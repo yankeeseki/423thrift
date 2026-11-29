@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.20-20261129">
+<meta name="ctt-build" content="v34.21-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -3320,7 +3320,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.20 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.21 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -8064,7 +8064,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
         // address on one line (shrinks a little if needed), then the Open until / Reviews line is sized so Reviews ends where the address text ends
         var card = e.closest('.ctt-tag'), ad = card && card.querySelector('.ctt-tag-info > .ctt-tag-addr'), al = ad && ad.querySelector('a'), row = card && card.querySelector('.ctt-tag-info > .ctt-tag-bottom-row');
         if (ad) { ad.classList.remove('ctt-chatt-short'); ad.style.fontSize = ''; if (ad.scrollWidth > ad.clientWidth + 1 && ad.querySelector('.ctt-chatt')) ad.classList.add('ctt-chatt-short'); var af = parseFloat(getComputedStyle(ad).fontSize) || 12; while (ad.scrollWidth > ad.clientWidth + 1 && af > 10) { af -= 0.5; ad.style.fontSize = af + 'px'; } }
-        if (row) { row.style.width = 'max-content'; row.style.justifySelf = 'start'; var nat = row.getBoundingClientRect().width; row.style.width = ''; row.style.justifySelf = ''; if (al && al.offsetWidth) { var w = al.getBoundingClientRect().right - row.getBoundingClientRect().left; if (w >= nat && w <= row.getBoundingClientRect().width) { row.style.width = w + 'px'; row.style.justifySelf = 'start'; } } }
+        if (row) { row.style.width = 'max-content'; row.style.justifySelf = 'start'; var nat = row.getBoundingClientRect().width; row.style.width = ''; row.style.justifySelf = ''; if (al && al.offsetWidth && !window.matchMedia('(min-width: 781px) and (min-height: 521px)').matches) { var w = al.getBoundingClientRect().right - row.getBoundingClientRect().left; if (w >= nat && w <= row.getBoundingClientRect().width) { row.style.width = w + 'px'; row.style.justifySelf = 'start'; } } }
         if (card) cttAlignBody(card);
       }
     }
