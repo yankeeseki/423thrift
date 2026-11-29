@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.4-20261129">
+<meta name="ctt-build" content="v34.6-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2015,7 +2015,8 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   #ctt-map.ctt-map-locked .leaflet-control-zoom { display: none !important; }
   /* v33.10: Follow Me. The map follows the phone and a small bar names the next shop and how far away it is. */
   #ctt-map .ctt-follow-info { position: absolute; top: 8px; left: 50px; right: 8px; z-index: 1000; font-family: 'Libre Franklin', sans-serif; color: var(--ink); background: var(--card); border: 1px solid var(--olive); border-radius: 12px; padding: 5px 12px; text-align: center; pointer-events: none; }
-  #ctt-map .ctt-fi-1 { font-size: 14px; font-weight: 700; line-height: 1.25; }
+  #ctt-map .ctt-fi-1 { min-width: 0; font-size: 16.8px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* v34.5 (Mod): turn text 20% larger (14 -> 16.8px) */
+  #ctt-map .ctt-follow-info { box-sizing: border-box; height: 29px; padding-top: 0 !important; padding-bottom: 0 !important; display: flex; align-items: center; justify-content: center; } #ctt-map .ctt-follow-info[hidden] { display: none; } /* v34.5: the bar keeps its old size */
   #ctt-map .ctt-fi-arr { display: none; position: absolute; top: 50%; transform: translateY(-50%); font-size: 18px; font-weight: 900; letter-spacing: -1px; color: var(--rust); animation: cttArrowFlash .8s ease-in-out infinite alternate; } /* v33.46 (Mod): flashing << or >> beside the turn text */
   #ctt-map .ctt-fi-arr.l { left: 10px; } #ctt-map .ctt-fi-arr.r { right: 10px; }
   #ctt-map .ctt-follow-info.turn-l .ctt-fi-arr.l, #ctt-map .ctt-follow-info.turn-r .ctt-fi-arr.r { display: block; }
@@ -2846,7 +2847,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     .ctt-tag-photo-col, .ctt-tag-rating-wrap, .ctt-tag-note, .ctt-review-toggle-row, .ctt-review-section, .ctt-tag .ctt-directions-link, #ctt-list-bar, #ctt-filter-panel, .ctt-visited-drop, .ctt-own-box, .ctt-bottom-row, .ctt-footnav, .ctt-tip-section, .ctt-disclaimer, .ctt-offroute-container, .ctt-tag-bottom-row, .ctt-tag .ctt-reorder-up, .ctt-tag .ctt-reorder-down { display: none !important; } /* v23.2 (Mod): reviews and the per-shop Get Directions link are hidden sideways too */
     #ctt-map .leaflet-control-zoom, #ctt-map .ctt-names-toggle, .ctt-names-toggle, #ctt-map .ctt-lock-toggle, #ctt-map .ctt-full-toggle, #ctt-map .ctt-follow-toggle, #ctt-map .ctt-mapbar { display: none !important; }
     #ctt-map .ctt-follow-info { left: 8px; top: 6px; padding: 3px 10px; } /* v33.18 (Mod): the turn bar shows on sideways phones too (the zoom buttons are hidden here, so it spans the top) */
-    #ctt-map .ctt-fi-1 { font-size: 13px; }
+    #ctt-map .ctt-fi-1 { font-size: 15.6px; line-height: 1.1; } #ctt-map .ctt-follow-info { height: 22px; } /* v34.5: 13 -> 15.6px, bar size unchanged */
     html.ctt-few-left .ctt-ls-tips { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 14px 0 6px; padding: 4px 10px; }
     .ctt-ls-tips-label { font: 700 14px 'Libre Franklin', sans-serif; color: var(--ink); }
     .ctt-ls-tips-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
@@ -2902,7 +2903,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num:not(.star):not(.diamond) { display: inline; position: static; width: auto; height: auto; padding: 0; margin: 0 7px 0 0; background: none; border-radius: 0; box-shadow: none; color: #2c3e44; font: inherit; font-weight: 800; } /* the number is part of the title: brand blue, bold */
     #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num:not(.star):not(.diamond)::after { content: '.'; }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.star, #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.diamond { display: inline-flex; vertical-align: -4px; margin-right: 7px; }
-    #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow { grid-column: 1 / -1 !important; grid-row: 6 !important; margin: 4px 0 0 !important; align-self: start; } /* v33.17 (Mod): on phones, Featured Shop + Opens in + Today's deal run along the whole bottom of the card, under the buttons; Featured first */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow { grid-column: 1 / -1 !important; grid-row: 6 !important; margin: 4.8px 0 -1.8px !important; align-self: start; } /* v34.6 (Mod): 20% more space above the Today: deal line, 20% less below */ /* v33.17 (Mod): on phones, Featured Shop + Opens in + Today's deal run along the whole bottom of the card, under the buttons; Featured first */
     #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-featured-ribbon { grid-column: 1 / 3; grid-row: 6; margin: 2px 0 0; align-self: start; } /* v24.3: the Featured Shop label always sits under the buttons, never over the title */
     #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.star { width: 27px; height: 27px; padding-top: 3px; font-size: 11px; margin-right: 5px; } #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.star.two { font-size: 8.5px; }
     #ctt-thrift-wrap .ctt-tag .ctt-vbadge { display: none !important; }
@@ -3243,7 +3244,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.4 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.6 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
