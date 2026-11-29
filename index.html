@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.21-20261129">
+<meta name="ctt-build" content="v33.22-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1656,6 +1656,16 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-layout .ctt-map-col { order: -1; min-width: 0; }
   .ctt-map-col .ctt-route-stat-row { margin: 0 0 8px 0; justify-content: center; }
   .ctt-map-col .ctt-howworks-panel { margin: 0 0 10px 0; }
+  /* v33.22 (Mod, trial): the Route / Bonus / Featured key tucks behind a small "Map Key" chip (open the first time someone visits), and "How It Works" is a labeled chip beside it. Slightly smaller text. */
+  #ctt-thrift-wrap .ctt-map-col .ctt-route-stat-row { justify-content: center; gap: 8px; }
+  #ctt-thrift-wrap .ctt-map-col .ctt-key-toggle, #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle { display: inline-flex; align-items: center; gap: 4px; height: 24px; box-sizing: border-box; padding: 0 11px; font-family: 'Libre Franklin', sans-serif !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; color: var(--rust); background: var(--card); border: 1px solid var(--rust); border-radius: 14px; text-decoration: none; cursor: pointer; white-space: nowrap; align-self: center; }
+  #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle .ctt-hw-t, #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle .ctt-hw-c { display: inline !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; }
+  .ctt-key-toggle .ctt-key-c { font-size: 11px; }
+  .ctt-map-col .ctt-key-panel { margin: 0 0 8px; padding: 6px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; justify-content: center; }
+  .ctt-map-col .ctt-key-panel .ctt-legend-group { justify-content: center; gap: 14px; flex-wrap: wrap; }
+  #ctt-thrift-wrap .ctt-map-col .ctt-key-panel .ctt-legend-item { font-size: 12px !important; line-height: 1.3 !important; height: auto; }
+  .ctt-map-col.ctt-map-hidden .ctt-key-toggle, .ctt-map-col.ctt-map-hidden .ctt-key-panel { display: none !important; }
+
   @media (min-width: 781px) {
     .ctt-layout .ctt-map-col { order: 0; position: sticky; top: 12px; }
     .ctt-layout .ctt-map-col #ctt-map { position: relative; }
@@ -2791,7 +2801,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     .ctt-footnav > .ctt-ls-extra { display: inline !important; }
     .ctt-menu { position: fixed; top: 6px; right: 8px; max-height: calc(100vh - 12px); }
     .ctt-menu.ctt-menu-wide { width: min(460px, calc(100vw - 16px)); }
-    #ctt-thrift-wrap .ctt-map-col .ctt-route-stat-row, #ctt-thrift-wrap .ctt-map-col .ctt-howworks-panel { display: none !important; }
+    #ctt-thrift-wrap .ctt-map-col .ctt-route-stat-row, #ctt-thrift-wrap .ctt-map-col .ctt-howworks-panel, #ctt-thrift-wrap .ctt-map-col .ctt-key-panel { display: none !important; }
     /* v22.8 (Mod): sideways, also hide Take It With You + Share The Trail, and Browse By Neighborhood with everything below it (newsletter, version, credits, About). The footer link row and tip buttons stay. */
     #ctt-thrift-wrap .ctt-split-row, .ctt-newsband, .ctt-seo, .ctt-news, .ctt-version, .ctt-footer { display: none !important; }
     .ctt-paren, .ctt-thriftword, .ctt-statezip, .ctt-suite { display: none !important; }
@@ -3073,13 +3083,16 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     <!-- v22.3 (Mod, trial): map legend + How This Works sit just above the map (were in the page header). -->
     <div class="ctt-map-col">
       <div class="ctt-route-stat-row">
+        <button type="button" class="ctt-key-toggle" id="ctt-key-toggle" aria-expanded="false" aria-controls="ctt-key-panel">Map Key <span class="ctt-key-c">&#9662;</span></button>
+        <button class="ctt-howworks-toggle" id="ctt-howworks-toggle" aria-label="How This Works" aria-expanded="false">&#8505;&#65039;<span class="ctt-hw-t"> How It Works</span> <span class="ctt-hw-c">&#9662;</span></button>
+      </div>
+      <div class="ctt-key-panel" id="ctt-key-panel" style="display:none;">
         <div class="ctt-legend-group">
           <span class="ctt-legend-item"><span class="ctt-mini-num">1</span>Route</span>
           <span class="ctt-legend-item"><span class="ctt-mini-diamond"></span>Bonus</span>
           <span class="ctt-legend-item" id="ctt-legend-beyond" style="display:none"><span class="ctt-mini-hex"></span>Beyond</span>
           <span class="ctt-legend-item"><svg class="ctt-legend-starsvg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="overflow:visible"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 19.771l-7.416 3.642 1.48-8.279-6.064-5.828 8.332-1.151z" fill="#eddcac" stroke="#a3872f" stroke-width="1.6"/></svg>Featured</span>
         </div>
-        <button class="ctt-howworks-toggle" id="ctt-howworks-toggle" aria-label="How This Works" aria-expanded="false">&#8505;&#65039;<span class="ctt-hw-t"> How This Works</span> <span class="ctt-hw-c">&#9662;</span></button>
       </div>
   <div class="ctt-howworks-panel" id="ctt-howworks-panel" style="display:none;">
     <p style="font-weight:700; color:var(--ink);">Your Customizable and Automatically Optimized Second-Hand Treasure Map!</p>
@@ -3210,7 +3223,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.21 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.22 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -6908,6 +6921,12 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     btn.innerHTML = '&#128424;&#65039; Print the Trail';
   });
 
+  (function() {
+    var kb = document.getElementById('ctt-key-toggle'), kp = document.getElementById('ctt-key-panel'); if (!kb || !kp) return;
+    function setKey(on) { kp.style.display = on ? 'flex' : 'none'; kb.setAttribute('aria-expanded', on ? 'true' : 'false'); var c = kb.querySelector('.ctt-key-c'); if (c) c.innerHTML = on ? '&#9652;' : '&#9662;'; }
+    kb.addEventListener('click', function() { setKey(kp.style.display === 'none'); });
+    try { if (!localStorage.getItem('ctt-key-seen')) { setKey(true); localStorage.setItem('ctt-key-seen', '1'); } } catch (e) {}
+  })();
   document.getElementById('ctt-howworks-toggle').addEventListener('click', function() {
     var panel = document.getElementById('ctt-howworks-panel');
     var isHidden = panel.style.display === 'none';
