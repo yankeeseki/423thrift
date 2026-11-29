@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.40-20261129">
+<meta name="ctt-build" content="v33.43-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1536,7 +1536,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-offroute-container {
     margin-top: 14px;
     padding: 12px 14px;
-    border: 2px solid var(--ink);
+    border: 2px solid #2d4a2b; /* v33.41 (Mod): dark green border */
     border-radius: 6px;
     background: var(--card);
   }
@@ -1544,7 +1544,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     font-family: 'Libre Franklin', sans-serif;
     font-weight: 700;
     font-size: 15px;
-    color: var(--ink);
+    color: #2d4a2b; /* v33.41 (Mod): dark green */
     background: none;
     border: none;
     text-align: left;
@@ -2326,16 +2326,16 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   }
   .ctt-bonus-icon span { transform: rotate(-45deg); display: block; }
 
-  .ctt-newsband { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; box-sizing: border-box; width: 100%; margin: 14px 0; padding: 12px 18px; background: var(--card); border: 1.5px solid var(--line); border-left: 6px solid var(--rust); border-radius: 10px; } /* v29 (Mod): full-width Trail News teaser under Take It With You / Share The Trail */
+  .ctt-newsband { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; box-sizing: border-box; width: 100%; margin: 14px 0; padding: 12px 18px; background: var(--card); border: 1.5px solid #2d4a2b; border-left: 6px solid var(--rust); border-radius: 10px; } /* v33.42: dark green border */ /* v29 (Mod): full-width Trail News teaser under Take It With You / Share The Trail */
   .ctt-newsband[hidden] { display: none; }
   .ctt-nb-img { flex: 0 0 auto; width: clamp(84px, 22vw, 124px); aspect-ratio: 1200 / 630; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; display: block; } .ctt-nb-img[hidden] { display: none; } /* v29.1 (Mod): teaser photo when the story has one */
   .ctt-nb-text { flex: 1 1 320px; min-width: 0; }
   .ctt-nb-kick { margin: 0 0 2px; font-family: 'Libre Franklin', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--rust); }
-  .ctt-nb-title { margin: 0; font-family: 'Archivo Black', Georgia, serif; font-weight: 400; font-size: clamp(17px, 4.4vw, 22px); line-height: 1.15; color: var(--ink); }
+  .ctt-nb-title { margin: 0; font-family: 'Archivo Black', Georgia, serif; font-weight: 400; font-size: clamp(17px, 4.4vw, 22px); line-height: 1.15; color: #2d4a2b; }
   .ctt-nb-tl { color: inherit; text-decoration: none; } .ctt-nb-tl:hover { text-decoration: underline; }
   .ctt-nb-sum { margin: 3px 0 0; font-size: 14.5px; color: var(--taupe); }
-  .ctt-nb-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 18px; border: 1.5px solid #2c3e44; border-radius: 999px; background: #2c3e44; color: #fff; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-  .ctt-nb-btn:hover { background: #fff; color: #2c3e44; }
+  .ctt-nb-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 18px; border: 1.5px solid #2d4a2b; border-radius: 999px; background: #2d4a2b; color: #fff; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .ctt-nb-btn:hover { background: #fff; color: #2d4a2b; }
   .ctt-split-row {
     display: flex;
     gap: 16px;
@@ -2633,6 +2633,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-howworks-panel .ctt-homescreen-link { margin-top: 4px; font-size: inherit; line-height: inherit; }
   .ctt-howworks-links { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; margin: 8px 0 0; }
   .ctt-howworks-links .ctt-homescreen-link { margin: 0 0 0 auto; font-size: 13px; line-height: inherit; text-align: right; }
+  .ctt-howworks-links { flex-wrap: nowrap; } .ctt-howworks-links a, .ctt-howworks-links button { white-space: nowrap; } /* v33.43 (Mod): Full How-To Guide and Get the Web App share one line */
   .ctt-homescreen-panel {
     margin: 0 0 14px 0; padding: 16px 20px; background: var(--card);
     border: 1.5px dashed var(--line); border-radius: 6px;
@@ -3051,7 +3052,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     <p><strong>The big button:</strong> Once your route is built, that one button runs the whole trip. Tap it when you reach a shop to be pointed to the next one, double-tap it to step back a shop, press and hold it to open driving directions, or draw a &gt; on it in one stroke to reverse the stops still ahead, handy for a change of scenery or to reach shops you previously missed.</p>
     <p><strong>The numbers up top:</strong> Shops left, miles left, time left before your last shop closes, and approximately the time you can spend at each stop in order to hit all the desired shops on your route.</p>
     <p><strong>Bonus shops:</strong> Gold diamonds are bonus shops worth a visit, off the main loop. Tap + Add to Route to bring any of them into today's plan.</p>
-    <div class="ctt-howworks-links"><a class="ctt-fullguide-link" href="how-to/">&#128214; Read the Full How-To Guide &rarr;</a><button type="button" class="ctt-homescreen-link">&#128242; Get the Web App</button></div>
+    <div class="ctt-howworks-links"><a class="ctt-fullguide-link" href="how-to/">&#128214; Full How-To Guide &rarr;</a><button type="button" class="ctt-homescreen-link">&#128242; Get the Web App</button></div>
   </div>
       <div class="ctt-day-plan-inputs" id="ctt-day-plan-inputs" style="display:none;">
         <input type="date" class="ctt-schedule-input" id="ctt-schedule-date" title="Pick a date">
@@ -3230,7 +3231,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.40 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.43 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
