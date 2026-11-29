@@ -360,6 +360,118 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
 <p class="hours"><strong>Hours:</strong> Mon-Wed Closed · Thu 2-6 · Fri 11-4 · Sat 10-5 · Sun Closed</p>
 <p>The Robin's Nest is an antique and gift shop in an old mall just off the I-75 exit, where reviewers say the people are the friendliest around. You'll find antiques, farmhouse furniture, handmade goods (lots of soaps), collectibles and seasonal decor for every holiday, plus some elegant statement pieces. Owners go the extra mile, even calling around to find a matching buffet in minutes, and shoppers say prices are fair. A little cafe area is perfect for a relaxing lunch before or after browsing. It's an easy stop when you're driving through Soddy-Daisy.</p><p class="links"><a href="https://www.google.com/maps/dir/?api=1&destination=178+Depot+St,+Soddy-Daisy,+TN+37379">Get Directions</a> &middot; <a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Robin%27s%20Nest%20178%20Depot%20St%2C%20Soddy-Daisy%2C%20TN%2037379&amp;query_place_id=ChIJH596fSFnYIgRAtS6FznHsg4" rel="noopener">Google Listing</a></p></article>
 </section>
+<div id="by-day" class="bd" role="region" aria-labelledby="bd-h">
+<h2 id="bd-h">&#128197; Shop by Day of the Week</h2>
+<p class="bd-sub">Plan your trip around the day. Here is how each day looks across the Trail: who has a deal, who stays open late, and who is closed. Today is open and marked.</p>
+<div id="bd-list"></div>
+</div>
+<style>
+/* v34.18 (Mod): Shop by Day of the Week. A div, not a section (the filter script above hides every <section>). Built from the shop cards on this page (hours) plus the deal list below; expired [until] deals drop off. */
+.bd{margin:26px 0;padding:16px;background:var(--card);border:1.5px solid #2d4a2b;border-radius:10px}
+.bd h2{margin:0 0 4px;font-family:'Archivo Black',Georgia,serif;font-weight:400;font-size:22px;color:#2d4a2b}
+.bd-sub{margin:0 0 12px;font-size:14px;color:var(--taupe,#6b6252)}
+.bd details{border-top:1px solid var(--line,#c9bb99);padding:2px 0}
+.bd summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:9px 0;font-weight:800;font-size:17px;color:#2d4a2b}
+.bd summary::-webkit-details-marker{display:none}
+.bd summary::before{content:"\25B8";color:#2d4a2b;font-size:15px}
+.bd details[open] summary::before{content:"\25BE"}
+.bd summary .bd-n{font-weight:600;font-size:13px;color:var(--taupe,#6b6252)}
+.bd summary .bd-today{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#2d4a2b;color:#fff;border-radius:999px;padding:2px 8px}
+.bd .bd-body{padding:0 0 10px 20px;font-size:14.5px;line-height:1.5}
+.bd .bd-body p{margin:6px 0}
+.bd .bd-best{font-weight:400}
+.bd .bd-lab{font-weight:800;color:#2d4a2b}
+.bd ul{margin:4px 0 6px;padding-left:18px}
+.bd li{margin:2px 0}
+.bd .bd-small{font-size:13px;color:var(--taupe,#6b6252)}
+.bd a{color:inherit}
+</style>
+<script>
+(function () {
+  /* Deals by shop (same list the Trail cards use). When a shop's deal changes in index.html, change it here too. A deal ending in [until YYYY-MM-DD] drops off after that date. */
+  var DEALS = {"vinterest-hixson": "Fri-Mon: Black Friday 10% off storewide, booth sales up to 50% off [until 2026-11-30]", "ladies-of-charity-thrift": "2nd Tue: 1/2 off day on most items | Last Wed: 1/2 off day on most items", "st-timothy-s-thrift-shop": "Wed-Sat: various sales", "goodwill-fort-oglethorpe": "Mon: last week's color tags $1.29 | Wed: seniors 55+ 25% off | Thu: military 25% off | Daily: color of the week 50% off", "chambliss-thrift-brainerd": "Sun: college students 20% off | Mon: seniors 65+ 20% off | Tue: Military & 1st Responders 20% off", "america-s-thrift-brainerd": "Mon: seniors 55+ 10% off | Wed: Military & 1st Responders 10% off | Thu: college students & teachers 10% off | Weekly color tags 30-50% off", "hunts-thrift": "Mon: Media Monday, books & media half off | Weekly color tags 50% off | Bag deals", "goodwill-east-brainerd": "Mon: last week's color tags $1.29 | Wed: seniors 55+ 25% off | Thu: military 25% off | Daily: color of the week 50% off", "america-s-thrift-northgate": "Mon: seniors 55+ 10% off | Wed: Military & 1st Responders 10% off | Thu: college students & teachers 10% off | Weekly color tags 30-50% off", "goodwill-hwy-58": "Mon: last week's color tags $1.29 | Wed: seniors 55+ 25% off | Thu: military 25% off | Daily: color of the week 50% off", "humane-ed-soc-thrift": "Tue: military 10% off | Thu: seniors 55+ 10% off", "friends-family-thrift": "Mon: furniture half off | Tue: select clothing half off | Wed: art half off | Thu: media half off | Fri: shoes half off | Sat: glassware half off", "chambliss-thrift-red-bank": "Sun: college students 20% off | Mon: seniors 65+ 20% off | Tue: Military & 1st Responders 20% off", "goodwill-hixson": "Mon: last week's color tags $1.29 | Wed: seniors 55+ 25% off | Thu: military 25% off | Daily: color of the week 50% off", "vinterest-southside": "Fri-Mon: Black Friday 10% off storewide, booth sales up to 50% off [until 2026-11-30]", "goodwill-east-ridge": "Mon: last week's color tags $1.29 | Wed: seniors 55+ 25% off | Thu: military 25% off | Daily: color of the week 50% off", "chattanooga-room-in-the-inn-thrift-store": "Sun: 50-90% off | Mon: 50% off select items | Tue-Thu: 75% off select items | Wed: seniors & military extra 10% off | Sat: 90% off", "dirty-jane-s-antiques": "Fri: Black Friday full-booth sales [until 2026-11-27] | Sat: Small Business Saturday 10%+ off everything [until 2026-11-28]"};
+  var DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], AB = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var ORDER = [1, 2, 3, 4, 5, 6, 0];
+  function dayIdx(t) { t = t.slice(0, 3).toLowerCase(); for (var i = 0; i < 7; i++) if (AB[i].toLowerCase() === t) return i; return -1; }
+  function expand(tok) { // 'Mon-Fri', 'Sat', 'Fri-Mon' (wraps), 'Daily'
+    if (/^daily$/i.test(tok)) return [0, 1, 2, 3, 4, 5, 6];
+    var p = tok.split('-'), a = dayIdx(p[0]); if (a < 0) return null;
+    if (p.length === 1) return [a];
+    var b = dayIdx(p[1]); if (b < 0) return null; var out = [], i = a; for (var n = 0; n < 8; n++) { out.push(i); if (i === b) break; i = (i + 1) % 7; } return out;
+  }
+  function hr(a, isClose) { a = +a; if (isClose) return a < 12 ? a + 12 : a; return (a >= 1 && a <= 6) ? a + 12 : a; }
+  function parseHours(str) {
+    var days = [null, null, null, null, null, null, null], got = false;
+    String(str).replace(/\([^)]*\)/g, '').split('·').forEach(function (piece) {
+      var m = /^\s*([A-Za-z\/\-]+)\s+(.+?)\s*$/.exec(piece); if (!m) return;
+      var tm = /^(\d{1,2})-(\d{1,2})$/.exec(m[2]), closed = /^closed$/i.test(m[2]); if (!tm && !closed) return;
+      m[1].split('/').forEach(function (tok) { var ds = expand(tok); if (!ds) return; ds.forEach(function (d) { days[d] = closed ? 'closed' : { o: hr(tm[1], false), c: hr(tm[2], true) }; got = true; }); });
+    });
+    return got ? days : null;
+  }
+  function fmt(h) { return h === 12 ? 'noon' : h === 24 ? 'midnight' : (h > 12 ? h - 12 : h) + (h >= 12 ? ' PM' : ' AM'); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function todayISO() { var p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); return p; }
+  function todayIdx() { var w = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(new Date()); return dayIdx(w); }
+  var iso = todayISO(), now = todayIdx();
+  function parseDeals(str) { // -> [{days:[..], nth:'2nd'|'Last'|'', text}]
+    var out = [];
+    String(str).split(' | ').forEach(function (seg) {
+      var u = /\[until (\d{4}-\d{2}-\d{2})\]\s*$/.exec(seg); if (u && u[1] < iso) return;
+      seg = seg.replace(/\s*\[until \d{4}-\d{2}-\d{2}\]\s*$/, '');
+      var k = seg.indexOf(': '), label = k > 0 ? seg.slice(0, k) : '', text = k > 0 ? seg.slice(k + 2) : seg, nth = '', days = [0, 1, 2, 3, 4, 5, 6];
+      if (label) {
+        var nm = /^(1st|2nd|3rd|4th|Last)\s+(.+)$/.exec(label); if (nm) { nth = nm[1]; label = nm[2]; }
+        var ds = expand(label); if (ds) days = ds; else { text = seg; nth = ''; }
+      }
+      out.push({ days: days, nth: nth, every: !label || /^daily$/i.test(label), text: text.charAt(0).toUpperCase() + text.slice(1) });
+    });
+    return out;
+  }
+  var shops = [];
+  [].forEach.call(document.querySelectorAll('article.shop'), function (a) {
+    var h3 = a.querySelector('h3'), hp = a.querySelector('p.hours'); if (!h3 || !hp) return;
+    var hours = parseHours(hp.textContent.replace(/^\s*Hours:\s*/, ''));
+    shops.push({ id: a.id, name: h3.textContent.trim(), hours: hours, deals: DEALS[a.id] ? parseDeals(DEALS[a.id]) : [] });
+  });
+  var host = document.getElementById('bd-list'); if (!host || !shops.length) return;
+  function link(s) { return '<a href="#' + esc(s.id) + '">' + esc(s.name) + '</a>'; }
+  var html = '';
+  ORDER.forEach(function (d) {
+    var open = [], closed = [], late = [], early = [], dealRows = [], everyRows = [], unknown = 0;
+    shops.forEach(function (s) {
+      if (!s.hours) { unknown++; return; }
+      var h = s.hours[d];
+      if (!h || h === 'closed') { closed.push(s); return; }
+      open.push(s); if (h.c >= 20) late.push(s); if (h.o <= 8) early.push(s);
+      var best = 0, picks = [];
+      s.deals.forEach(function (dl) { if (dl.days.indexOf(d) < 0) return; if (dl.every) { everyRows.push({ s: s, t: dl.text }); best += 1; return; } picks.push(dl); best += 3; });
+      s._score = best + (h.c >= 20 ? 1 : 0) + (h.c - h.o >= 9 ? 1 : 0); s._picks = picks; s._h = h;
+      if (picks.length) dealRows.push(s);
+    });
+    var total = open.length + closed.length;
+    var cand = open.slice().sort(function (a, b) { return (b._score - a._score) || (a.name < b.name ? -1 : 1); }).filter(function (s) { return s._score > 0; }).slice(0, 3);
+    var bestTxt = cand.map(function (s) {
+      var dl = s._picks.filter(function (p) { return !p.every; })[0] || s._picks[0];
+      return link(s) + ' (' + (dl ? esc(dl.text) : 'open ' + fmt(s._h.o) + ' to ' + fmt(s._h.c)) + ')';
+    }).join(', ');
+    html += '<details' + (d === now ? ' open' : '') + '><summary>' + DN[d] + (d === now ? ' <span class="bd-today">Today</span>' : '') + ' <span class="bd-n">' + open.length + ' of ' + total + ' shops open</span></summary><div class="bd-body">';
+    html += '<p>' + (dealRows.length ? dealRows.length + ' shop' + (dealRows.length === 1 ? ' has' : 's have') + ' a deal just for ' + DN[d] + 's.' : 'No one-day deals are listed for ' + DN[d] + 's, so it is a good day for a relaxed browse.') + (late.length ? ' ' + late.length + ' stay open until 8 PM or later.' : '') + '</p>';
+    if (bestTxt) html += '<p class="bd-best"><span class="bd-lab">Best bets:</span> ' + bestTxt + '.</p>';
+    if (dealRows.length) {
+      html += '<p><span class="bd-lab">' + DN[d] + ' deals</span></p><ul>';
+      dealRows.forEach(function (s) { html += '<li>' + link(s) + ': ' + s._picks.map(function (p) { return esc(p.text) + (p.nth ? ' (' + p.nth + ' ' + DN[d] + ' of the month)' : ''); }).join('; ') + '</li>'; });
+      html += '</ul>';
+    }
+    if (everyRows.length) { var names = {}, texts = []; everyRows.forEach(function (r) { (names[r.t] = names[r.t] || []).push(r.s); }); Object.keys(names).forEach(function (t) { texts.push(esc(t) + ' at ' + names[t].map(link).join(', ')); }); html += '<p><span class="bd-lab">Every day:</span> ' + texts.join('; ') + '.</p>'; }
+    if (late.length) html += '<p><span class="bd-lab">Open late (8 PM or later):</span> ' + late.map(function (s) { return link(s) + ' (until ' + fmt(s._h.c) + ')'; }).join(', ') + '.</p>';
+    if (early.length) html += '<p><span class="bd-lab">Early birds (open by 8 AM):</span> ' + early.map(function (s) { return link(s) + ' (' + fmt(s._h.o) + ')'; }).join(', ') + '.</p>';
+    html += '<p class="bd-small"><span class="bd-lab">Closed ' + DN[d] + ':</span> ' + (closed.length ? closed.map(function (s) { return link(s); }).join(', ') : 'none') + '.</p>';
+    html += '</div></details>';
+  });
+  host.innerHTML = html;
+})();
+</script>
 <div id="most-visited" class="mv" role="region" aria-labelledby="mv-h" hidden>
 <h2 id="mv-h">&#128293; Most Visited Shops</h2>
 <p class="mv-sub" id="mv-sub"></p>
