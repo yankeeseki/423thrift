@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.32-20261129">
+<meta name="ctt-build" content="v33.33-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1660,12 +1660,13 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-map-col .ctt-howworks-panel { margin: 0 0 10px 0; }
   /* v33.22 (Mod, trial): the Route / Bonus / Featured key tucks behind a small "Map Key" chip (open the first time someone visits), and "How It Works" is a labeled chip beside it. Slightly smaller text. */
   #ctt-thrift-wrap .ctt-map-col .ctt-route-stat-row { justify-content: flex-end !important; gap: 14px; }
-  #ctt-thrift-wrap .ctt-map-col .ctt-key-toggle, #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle { display: inline-flex; align-items: center; gap: 4px; height: 24px; box-sizing: border-box; padding: 0; font-family: 'Libre Franklin', sans-serif !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; color: var(--rust); background: none; border: 0; border-radius: 0; text-decoration: none; cursor: pointer; white-space: nowrap; align-self: center; }
-  #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle .ctt-hw-t, #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle .ctt-hw-c { display: inline !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; }
+  #ctt-thrift-wrap .ctt-map-col .ctt-key-toggle, #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle, #ctt-thrift-wrap .ctt-trail-header .ctt-howworks-toggle { display: inline-flex; margin-left: auto; align-items: center; gap: 4px; height: 24px; box-sizing: border-box; padding: 0; font-family: 'Libre Franklin', sans-serif !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; color: var(--rust); background: none; border: 0; border-radius: 0; text-decoration: none; cursor: pointer; white-space: nowrap; align-self: center; }
+  #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle .ctt-hw-t, #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle .ctt-hw-c, #ctt-thrift-wrap .ctt-trail-header .ctt-howworks-toggle .ctt-hw-t, #ctt-thrift-wrap .ctt-trail-header .ctt-howworks-toggle .ctt-hw-c { display: inline !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; }
   /* v33.32 (Mod): the key (Route / Bonus / Featured) lives at the top of How It Works, always visible there (not collapsible). */
   .ctt-howworks-panel .ctt-hw-key { margin: 0 0 8px; padding: 0 0 8px; border-bottom: 1px solid var(--line); }
   .ctt-howworks-panel .ctt-legend-group { justify-content: center; gap: 16px; flex-wrap: wrap; }
-  #ctt-thrift-wrap .ctt-map-col .ctt-howworks-panel .ctt-legend-item { font-size: 12px !important; line-height: 1.3 !important; height: auto; }
+  #ctt-thrift-wrap .ctt-map-col .ctt-howworks-panel .ctt-legend-item, #ctt-thrift-wrap .ctt-list-outer .ctt-howworks-panel .ctt-legend-item { font-size: 12px !important; line-height: 1.3 !important; height: auto; }
+  .ctt-list-outer .ctt-howworks-panel { margin: 6px 0 10px; }
   .ctt-key-toggle .ctt-key-c { font-size: 11px; }
   .ctt-map-col .ctt-key-panel { margin: 0 0 8px; padding: 6px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; justify-content: center; }
   .ctt-map-col .ctt-key-panel .ctt-legend-group { justify-content: center; gap: 14px; flex-wrap: wrap; }
@@ -3018,11 +3019,29 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
       <div id="ctt-featured-day" class="ctt-featured-day" style="display:none;"></div>
       <div class="ctt-trail-header">
         <div class="ctt-title-col"><span class="ctt-trail-title">Your Route<span class="ctt-list-label">Open Now</span></span></div>
+        <button class="ctt-howworks-toggle" id="ctt-howworks-toggle" aria-label="How This Works" aria-expanded="false">&#8505;&#65039;<span class="ctt-hw-t"> How It Works</span> <span class="ctt-hw-c">&#9662;</span></button>
         <div class="ctt-custom-order-banner" id="ctt-saved-note" style="display:none;">
         Your changes are saved on this device &middot; <button id="ctt-start-over-btn">Start Over</button>
         </div>
 
       </div>
+  <div class="ctt-howworks-panel" id="ctt-howworks-panel" style="display:none;">
+    <div class="ctt-hw-key">
+      <div class="ctt-legend-group">
+          <span class="ctt-legend-item"><span class="ctt-mini-num">1</span>Route</span>
+          <span class="ctt-legend-item"><span class="ctt-mini-diamond"></span>Bonus</span>
+          <span class="ctt-legend-item" id="ctt-legend-beyond" style="display:none"><span class="ctt-mini-hex"></span>Beyond</span>
+          <span class="ctt-legend-item"><svg class="ctt-legend-starsvg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="overflow:visible"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 19.771l-7.416 3.642 1.48-8.279-6.064-5.828 8.332-1.151z" fill="#eddcac" stroke="#a3872f" stroke-width="1.6"/></svg>Featured</span>
+        </div>
+    </div>
+    <p style="font-weight:700; color:var(--ink);">Your Customizable and Automatically Optimized Second-Hand Treasure Map!</p>
+    <p><strong>How it works:</strong> Tap Let's Go Thrifting! to build today's plan from wherever you are. Closed shops are set aside automatically, and you can add or remove any shop yourself.</p>
+    <p><strong>The route:</strong> A loop through Southside, Rossville, Fort O, Brainerd, East Brainerd, Hamilton Place, Hixson, Red Bank &amp; North Shore &mdash; join wherever you are, and it carries you back to your start.</p>
+    <p><strong>The big button:</strong> Once your route is built, that one button runs the whole trip. Tap it when you reach a shop to be pointed to the next one, double-tap it to step back a shop, press and hold it to open driving directions, or draw a &gt; on it in one stroke to reverse the stops still ahead, handy for a change of scenery or to reach shops you previously missed.</p>
+    <p><strong>The numbers up top:</strong> Shops left, miles left, time left before your last shop closes, and approximately the time you can spend at each stop in order to hit all the desired shops on your route.</p>
+    <p><strong>Bonus shops:</strong> Gold diamonds are bonus shops worth a visit, off the main loop. Tap + Add to Route to bring any of them into today's plan.</p>
+    <div class="ctt-howworks-links"><a class="ctt-fullguide-link" href="how-to/">&#128214; Read the Full How-To Guide &rarr;</a><button type="button" class="ctt-homescreen-link">&#128242; Get the Web App</button></div>
+  </div>
       <div class="ctt-day-plan-inputs" id="ctt-day-plan-inputs" style="display:none;">
         <input type="date" class="ctt-schedule-input" id="ctt-schedule-date" title="Pick a date">
         <input type="time" class="ctt-schedule-input" id="ctt-schedule-time" value="09:00" min="07:00" max="19:00" title="Most shops close by 6-8 PM (a couple stay open till 10 PM Fri/Sat)">
@@ -3080,26 +3099,6 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     </div>
     <!-- v22.3 (Mod, trial): map legend + How This Works sit just above the map (were in the page header). -->
     <div class="ctt-map-col">
-      <div class="ctt-route-stat-row">
-        <button class="ctt-howworks-toggle" id="ctt-howworks-toggle" aria-label="How This Works" aria-expanded="false">&#8505;&#65039;<span class="ctt-hw-t"> How It Works</span> <span class="ctt-hw-c">&#9662;</span></button>
-      </div>
-  <div class="ctt-howworks-panel" id="ctt-howworks-panel" style="display:none;">
-    <div class="ctt-hw-key">
-      <div class="ctt-legend-group">
-          <span class="ctt-legend-item"><span class="ctt-mini-num">1</span>Route</span>
-          <span class="ctt-legend-item"><span class="ctt-mini-diamond"></span>Bonus</span>
-          <span class="ctt-legend-item" id="ctt-legend-beyond" style="display:none"><span class="ctt-mini-hex"></span>Beyond</span>
-          <span class="ctt-legend-item"><svg class="ctt-legend-starsvg" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="overflow:visible"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 19.771l-7.416 3.642 1.48-8.279-6.064-5.828 8.332-1.151z" fill="#eddcac" stroke="#a3872f" stroke-width="1.6"/></svg>Featured</span>
-        </div>
-    </div>
-    <p style="font-weight:700; color:var(--ink);">Your Customizable and Automatically Optimized Second-Hand Treasure Map!</p>
-    <p><strong>How it works:</strong> Tap Let's Go Thrifting! to build today's plan from wherever you are. Closed shops are set aside automatically, and you can add or remove any shop yourself.</p>
-    <p><strong>The route:</strong> A loop through Southside, Rossville, Fort O, Brainerd, East Brainerd, Hamilton Place, Hixson, Red Bank &amp; North Shore &mdash; join wherever you are, and it carries you back to your start.</p>
-    <p><strong>The big button:</strong> Once your route is built, that one button runs the whole trip. Tap it when you reach a shop to be pointed to the next one, double-tap it to step back a shop, press and hold it to open driving directions, or draw a &gt; on it in one stroke to reverse the stops still ahead, handy for a change of scenery or to reach shops you previously missed.</p>
-    <p><strong>The numbers up top:</strong> Shops left, miles left, time left before your last shop closes, and approximately the time you can spend at each stop in order to hit all the desired shops on your route.</p>
-    <p><strong>Bonus shops:</strong> Gold diamonds are bonus shops worth a visit, off the main loop. Tap + Add to Route to bring any of them into today's plan.</p>
-    <div class="ctt-howworks-links"><a class="ctt-fullguide-link" href="how-to/">&#128214; Read the Full How-To Guide &rarr;</a><button type="button" class="ctt-homescreen-link">&#128242; Get the Web App</button></div>
-  </div>
     <div id="ctt-map" class="ctt-labels-off"></div>
     </div>
   </div>
@@ -3220,7 +3219,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.32 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.33 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
