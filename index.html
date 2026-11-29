@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.10-20261129">
+<meta name="ctt-build" content="v34.11-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -3244,7 +3244,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.10 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.11 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -4869,12 +4869,12 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     return L.divIcon({ html: '<div class="ctt-num-icon" style="background:' + color + ';">' + num + '</div>' + (name ? labelHtml(name) : ''), className: '', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -11] });
   }
   function featuredStarIcon(num, name) {
-    // The stop number is drawn INSIDE the star's own SVG (black, bold) so it can never be hidden or misplaced by page styles.
+    // The stop number is drawn INSIDE the star's own SVG (black, bold) so it can never be hidden or misplaced by page styles. v34.11 (Mod): the number's vertical center sits on the star's inner pentagon (about y=13.3 of 24), not up in the top point.
     var fs = String(num).length > 1 ? 9.5 : 11.5;
     var html = '<div style="position:relative;z-index:1;width:30px;height:30px;">' +
       '<svg width="30" height="30" viewBox="0 0 24 24" style="position:absolute;top:0;left:0;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.35));">' +
         '<path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279L12 19.771l-7.416 3.642 1.48-8.279-6.064-5.828 8.332-1.151z" fill="#eddcac" stroke="#a3872f" stroke-width="1"/>' +
-        '<text x="12" y="14.6" text-anchor="middle" font-family="Libre Franklin, Arial, sans-serif" font-size="' + fs + '" font-weight="800" fill="#000000" stroke="none">' + num + '</text>' +
+        '<text x="12" y="' + (13.3 + 0.36 * fs).toFixed(2) + '" text-anchor="middle" font-family="Libre Franklin, Arial, sans-serif" font-size="' + fs + '" font-weight="800" fill="#000000" stroke="none">' + num + '</text>' +
       '</svg>' +
     '</div>' + (name ? labelHtml(name) : '');
     return L.divIcon({ html: html, className: '', iconSize: [30, 30], iconAnchor: [15, 17], popupAnchor: [0, -15] });
