@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.50-20261129">
+<meta name="ctt-build" content="v33.52-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2039,11 +2039,12 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   #ctt-map.ctt-map-full .leaflet-control-zoom a { width: 36px; height: 36px; line-height: 36px; font-size: 20px; }
   html.ctt-map-fs-lock, html.ctt-map-fs-lock body { overflow: hidden !important; }
   /* v33.35 (Mod): Full Screen is just an icon, locked to the bottom right of the map (above the map credit): no background, no border. In full screen it becomes a close X in the same spot. */
-  #ctt-map .ctt-mapbar > button.ctt-full-toggle { position: static !important; margin: 0 0 1px 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 4px 6px !important; font-size: 22px !important; line-height: 1 !important; color: #2c2417 !important; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; pointer-events: auto; }
+  #ctt-map .ctt-mapbar > button.ctt-full-toggle { position: absolute !important; right: calc(2px + env(safe-area-inset-right, 0px)) !important; bottom: 1px !important; left: auto !important; margin: 0 !important; font-weight: 900 !important; -webkit-text-stroke: 1.2px #2c2417; /* v33.51 (Mod): bolder, locked in the corner */ background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 4px 6px !important; font-size: 26px !important; line-height: 1 !important; color: #2c2417 !important; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; pointer-events: auto; }
   #ctt-map .ctt-mapbar > button.ctt-full-toggle .ctt-full-l { display: none !important; }
   #ctt-map .ctt-mapbar > button.ctt-full-toggle .ctt-full-s { display: inline !important; }
+  #ctt-map .ctt-mapbar > button:not(.ctt-full-toggle) { background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: #2c2417 !important; font-weight: 900 !important; font-size: 13px; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; padding: 4px 6px !important; } /* v33.52 (Mod): Hide Map and Names match the bare Full Screen icon: no background, no border, bold dark text with a white halo */
   #ctt-map.ctt-map-full .ctt-mapbar { justify-content: flex-end; padding-right: calc(6px + env(safe-area-inset-right, 0px)); box-sizing: border-box; }
-  #ctt-map .ctt-mapbar { justify-content: space-evenly; } /* v33.44 (Mod): Hide Map, Names On/Off and the Full Screen icon share one row, spaced evenly along the bottom */
+  #ctt-map .ctt-mapbar { justify-content: center; gap: 18px; } /* v33.44 (Mod): Hide Map, Names On/Off and the Full Screen icon share one row, spaced evenly along the bottom */
 
   /* v33.34 (Mod): no + / - zoom buttons on touch screens (pinch to zoom, double-tap to recenter). Mouse users keep them, since a mouse cannot pinch. */
   @media (pointer: coarse) { #ctt-map .leaflet-control-zoom, #ctt-map.ctt-map-full .leaflet-control-zoom { display: none !important; } #ctt-map .ctt-follow-info { left: 8px; } }
@@ -3237,7 +3238,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.50 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.52 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
