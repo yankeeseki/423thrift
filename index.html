@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.49-20261129">
+<meta name="ctt-build" content="v33.50-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -3237,7 +3237,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.49 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.50 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -4214,7 +4214,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     map.invalidateSize();
     var pts = stops.map(function(s) { return [s.lat, s.lng]; });
     var fi = document.querySelector('#ctt-map .ctt-follow-info'), topPad = 30;
-    try { if (fi && !fi.hidden && fi.offsetHeight) topPad = 30 + fi.offsetHeight + 8; } catch (e) {} /* v33.47 (Mod): leave room under the turn bar so its text never covers the route */
+    try { if (fi && !fi.hidden && fi.offsetHeight) topPad = Math.max(30, 8 + fi.offsetHeight + 10); } catch (e) {} /* v33.47 (Mod): leave room under the turn bar (its bottom edge + 10px, not extra on top of the normal margin) so its text never covers the route */
     map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [30, topPad], paddingBottomRight: [30, 30], maxZoom: 16 });
   }
 
