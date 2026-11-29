@@ -2766,6 +2766,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-list-outer, .ctt-layout > * { min-width: 0; } .ctt-featured-day { max-width: 100%; box-sizing: border-box; } /* v22.7: the one-line Featured text must never widen the page */
   .ctt-featured-day { background: none !important; border: 0 !important; padding: 2px 0 !important; } .ctt-featured-day .ctt-fd-gold { color: #7f610b !important; } .ctt-featured-day .ctt-fd-link { color: #a9c1cb; } /* v33.62 (Mod): no dark gold box; the Featured Shop of the Day label and stars are dark gold, the shop name stays blue */
   #ctt-thrift-wrap .ctt-featured-day { margin-bottom: 4px !important; } #ctt-thrift-wrap .ctt-list-outer .ctt-trail-header .ctt-trail-title { line-height: 1.1; } /* v33.38 (Mod): Your Route sits closer to the Featured Shop box */
+  @media (max-width: 600px) and (orientation: portrait) { #ctt-thrift-wrap .ctt-featured-day { padding: 0 !important; margin-top: -3px !important; margin-bottom: -5px !important; line-height: 1.2 !important; } } /* v33.66 (Mod): upright phone: less space above and below the Featured Shop of the Day line */
   .ctt-cta-btnwrap { width: 100%; }
   .ctt-cta-btnwrap .ctt-cta-btn { width: min(100%, 760px); height: 150px; box-sizing: border-box; justify-content: center; overflow: hidden; }
   .ctt-cta-btn-line1, .ctt-cta-btn-sub { max-width: 100%; overflow-wrap: anywhere; }
