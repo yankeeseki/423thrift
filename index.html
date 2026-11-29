@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.11-20261129">
+<meta name="ctt-build" content="v33.12-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1995,7 +1995,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   #ctt-map .ctt-lock-toggle:hover { color: #2c2417; }
   #ctt-map.ctt-map-locked .leaflet-control-zoom { display: none !important; }
   /* v33.10: Follow Me. The map follows the phone and a small bar names the next shop and how far away it is. */
-  #ctt-map .ctt-follow-info { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1000; max-width: calc(100% - 90px); font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--card); border: 1px solid var(--olive); border-radius: 14px; padding: 5px 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+  #ctt-map .ctt-follow-info { position: absolute; top: 8px; left: 50px; right: 8px; text-align: center; z-index: 1000; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--card); border: 1px solid var(--olive); border-radius: 14px; padding: 5px 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
   #ctt-map.ctt-map-full .ctt-follow-info { top: calc(8px + env(safe-area-inset-top, 0px)); }
   #ctt-map .ctt-mapbar > button.ctt-follow-on { background: var(--olive); color: #fff; }
   /* v33.2 (Mod): the map's bottom buttons (Hide map on upright phones, Hide Zoom, Names, Full Screen) sit in one bar, centered along the bottom with equal gaps. In full screen the bar shows Names and Close, and the + / - zoom buttons stay on. */
@@ -3195,7 +3195,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.11 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.12 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -7365,13 +7365,13 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
   (function() {
     var mapEl = document.getElementById('ctt-map'), btn = document.createElement('button'), info = document.createElement('div'), watchId = null, wake = null, zoomed = false;
     btn.type = 'button'; btn.className = 'ctt-follow-toggle'; info.className = 'ctt-follow-info'; info.hidden = true; info.setAttribute('role', 'status');
-    function nextShop() { for (var i = 0; i < activeRoute.length; i++) { if (!visitedStores[activeRoute[i].name]) return activeRoute[i]; } return null; }
+    function nextShop() { return dirTarget(); } /* same shop the big button points to and Directions use */
     function paint() { var on = watchId !== null; btn.textContent = on ? 'Stop Following' : 'Follow Me'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.classList.toggle('ctt-follow-on', on); info.hidden = !on; }
     function say(lat, lng) {
       var s = nextShop();
       if (!s) { info.textContent = 'All stops done'; return; }
       var mi = haversineMiles(lat, lng, s.lat, s.lng);
-      info.textContent = 'Next: ' + dn(s.name) + ' · ' + (mi < 0.1 ? 'almost there' : mi.toFixed(1) + ' mi away');
+      info.textContent = 'Next: ' + dn(s.name) + ' · ' + (mi < 0.1 ? 'here' : mi.toFixed(1) + ' mi');
     }
     function getWake() { try { if (navigator.wakeLock && watchId !== null && !document.hidden) navigator.wakeLock.request('screen').then(function(l) { wake = l; }).catch(function() {}); } catch (e) {} }
     function stop(msg) {
