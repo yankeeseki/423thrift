@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.2-20261129">
+<meta name="ctt-build" content="v34.4-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1319,6 +1319,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-cr-phone { display: none; }
   .ctt-ls-short { display: none; } /* shown only sideways, see the landscape block */
   .ctt-slash { font-size: 67%; font-weight: 800; }
+  .ctt-togo { font-size: 67%; } /* v34.4 (Mod): 'to go' is the same small size as '/shop' */
   .ctt-per-short, .ctt-per-long { font-size: 67%; } .ctt-per-short .ctt-slash { font-size: 100%; } /* v24.4 (Mod): 'shop' (and 'per shop') is the same small size as the / */ /* v23.2 (Mod): the / in '/shop' is a third smaller */ /* v23.0: '/shop' is only used when the phone is sideways */
   .ctt-nw { white-space: nowrap; } /* v22.3: a line break can only fall between the groups (after a dot), never inside 'min per shop' or at the start of a line */
   .ctt-route-stat, .ctt-status-stat-row { text-wrap: balance; } /* v22.3: if either line has to wrap on a narrow phone, break it evenly instead of leaving one word alone on the second line */
@@ -3242,7 +3243,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.2 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.4 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -4219,7 +4220,8 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     map.invalidateSize();
     var pts = stops.map(function(s) { return [s.lat, s.lng]; });
     var fi = document.querySelector('#ctt-map .ctt-follow-info'), topPad = 30;
-    try { if (fi && !fi.hidden && fi.offsetHeight) topPad = Math.max(30, 8 + fi.offsetHeight + 10); } catch (e) {} /* v33.47 (Mod): leave room under the turn bar (its bottom edge + 10px, not extra on top of the normal margin) so its text never covers the route */
+    try { if (fi && !fi.hidden && fi.offsetHeight) topPad = Math.max(30, 8 + fi.offsetHeight + 10); } catch (e) {}
+    try { if (topPad < 52 && localStorage.getItem('ctt-has-located') === '1') topPad = 52; } catch (e) {} /* v34.3: room for the turn bar that appears once location is on */ /* v33.47 (Mod): leave room under the turn bar (its bottom edge + 10px, not extra on top of the normal margin) so its text never covers the route */
     map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [30, topPad], paddingBottomRight: [30, 30], maxZoom: 16 });
   }
 
@@ -4555,7 +4557,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     if (!el || !b) return;
     try { document.documentElement.classList.toggle('ctt-few-left', b.count <= 3); } catch (e) {} // v24.3: 3 or fewer shops left -> sideways phones show Leave a tip under the list
     var g = [];
-    g.push('<strong>' + b.count + ' ' + b.noun + (b.count === 1 ? '' : 's') + '</strong> to go'); // v24.3 (Mod): 'to go' replaces the 'Remaining:' lead word
+    g.push('<strong>' + b.count + ' ' + b.noun + (b.count === 1 ? '' : 's') + '</strong><span class="ctt-togo"> to go</span>'); // v24.3 (Mod): 'to go' replaces the 'Remaining:' lead word
     g.push('<strong>' + b.miles + (String(b.miles) === '1' ? ' mile' : ' miles') + '</strong>'); // v24.7 (Mod): back to 'miles' (v24.6 used 'mi')
     if (timerParts) { g.push('<strong>' + timerParts.time + '</strong>'); g.push(timerParts.per); }
     var html = (SHOW_STAT_DATE && b.date ? '<span class="ctt-nw"><strong class="ctt-stat-date">' + b.date + '</strong> &middot;</span> ' : '') + '<span class="ctt-nw">' + (timerParts && timerParts.lead ? timerParts.lead : '') + '</span> ';
@@ -6383,7 +6385,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       recalibrate(bestIdx);
       placeStartMarker(uLat, uLng);
       try { if (window.cttFollowAuto) window.cttFollowAuto(); } catch (e) {}
-      if (!window.cttMapLocked) map.setView([uLat, uLng], isRefresh ? map.getZoom() : 11); /* v28.1: not while the map is locked */
+      if (!window.cttMapLocked) { if (isRefresh) map.setView([uLat, uLng], map.getZoom()); else { try { var _rem = (activeRoute || []).filter(function(x) { return !visitedStores[x.name]; }); fitRouteView((_rem.length ? _rem : activeRoute).concat([{ lat: uLat, lng: uLng }])); } catch (e) { map.setView([uLat, uLng], 11); } } } /* v28.1: not while the map is locked. v34.3 (Mod): after locating, frame the whole route (with you on it) so the map is centered on the route, not on your pin */
       var prefix;
       if (picked.reason === 'opens-soon') {
         prefix = 'Nothing nearby is open yet \u2014 starting with <strong>' + allLocations[bestIdx].name + '</strong>, which opens at ' + formatHour(picked.opensAt) + '. ';
@@ -7542,7 +7544,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
         try { placeStartMarker(lat, lng); } catch (e) {}
         render(lat, lng);
         if (window.cttNavChanged) window.cttNavChanged();
-        if (!window.cttMapLocked && Date.now() - lastDrag > 12000) { try { if (!zoomed) { zoomed = true; map.setView([lat, lng], Math.max(map.getZoom(), 15)); } else { map.panTo([lat, lng]); } } catch (e) {} }
+        if (!window.cttMapLocked && Date.now() - lastDrag > 12000) { try { zoomed = true; if (!map.getBounds().pad(-0.12).contains([lat, lng])) map.panTo([lat, lng]); /* v34.3 (Mod): Follow Me keeps your pin in view but no longer re-centers or zooms the map onto you while it is already visible */ } catch (e) {} }
       }, function(err) {
         if (err && err.code === 1) stop('Location permission denied');
       }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
