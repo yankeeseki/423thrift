@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.53-20261129">
+<meta name="ctt-build" content="v33.55-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2044,7 +2044,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   #ctt-map .ctt-mapbar > button.ctt-full-toggle .ctt-full-s { display: inline !important; }
   #ctt-map .ctt-mapbar > button:not(.ctt-full-toggle) { background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: #2c2417 !important; font-weight: 900 !important; font-size: 13px; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; padding: 4px 6px !important; } /* v33.52 (Mod): Hide Map and Names match the bare Full Screen icon: no background, no border, bold dark text with a white halo */
   #ctt-map.ctt-map-full .ctt-mapbar { justify-content: flex-end; padding-right: calc(6px + env(safe-area-inset-right, 0px)); box-sizing: border-box; }
-  #ctt-map .ctt-mapbar { justify-content: center; gap: 18px; } /* v33.44 (Mod): Hide Map, Names On/Off and the Full Screen icon share one row, spaced evenly along the bottom */
+  #ctt-map .ctt-mapbar { justify-content: center; gap: 0; box-sizing: border-box; padding-right: 36px; } #ctt-map .ctt-mapbar > button:not(.ctt-full-toggle) { flex: 1 1 0; text-align: center; } /* v33.55 (Mod): Hide Map and Names each centered in their own half of the row (the corner icon is outside the row) */ /* v33.44 (Mod): Hide Map, Names On/Off and the Full Screen icon share one row, spaced evenly along the bottom */
 
   /* v33.34 (Mod): no + / - zoom buttons on touch screens (pinch to zoom, double-tap to recenter). Mouse users keep them, since a mouse cannot pinch. */
   @media (pointer: coarse) { #ctt-map .leaflet-control-zoom, #ctt-map.ctt-map-full .leaflet-control-zoom { display: none !important; } #ctt-map .ctt-follow-info { left: 8px; } }
@@ -3238,7 +3238,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.53 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.55 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -4569,7 +4569,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     /* the line sits in a centered flex column, so it is as wide as its own text; measure it against the gold box instead */
     var box = el.closest('.ctt-cta-row') || el.parentElement; if (!box || !box.clientWidth) return;
     var cs = getComputedStyle(box), avail = box.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-    avail += Math.min(8, ((parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0)) - 4 > 0 ? ((parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0)) - 4 : 0); /* v33.39 (Mod): the stats may run a few px into the box padding */
+    avail += Math.min(18, ((parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0)) - 4 > 0 ? ((parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0)) - 4 : 0); /* v33.39 (Mod): the stats may run a few px into the box padding */
     if (avail < 50) return;
     function wide() { return Math.max(el.scrollWidth, el.getBoundingClientRect().width); }
     var s = 28; el.style.setProperty('--st-size', s + 'px');
