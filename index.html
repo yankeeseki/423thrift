@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.22-20261129">
+<meta name="ctt-build" content="v33.25-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1657,8 +1657,8 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-map-col .ctt-route-stat-row { margin: 0 0 8px 0; justify-content: center; }
   .ctt-map-col .ctt-howworks-panel { margin: 0 0 10px 0; }
   /* v33.22 (Mod, trial): the Route / Bonus / Featured key tucks behind a small "Map Key" chip (open the first time someone visits), and "How It Works" is a labeled chip beside it. Slightly smaller text. */
-  #ctt-thrift-wrap .ctt-map-col .ctt-route-stat-row { justify-content: center; gap: 8px; }
-  #ctt-thrift-wrap .ctt-map-col .ctt-key-toggle, #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle { display: inline-flex; align-items: center; gap: 4px; height: 24px; box-sizing: border-box; padding: 0 11px; font-family: 'Libre Franklin', sans-serif !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; color: var(--rust); background: var(--card); border: 1px solid var(--rust); border-radius: 14px; text-decoration: none; cursor: pointer; white-space: nowrap; align-self: center; }
+  #ctt-thrift-wrap .ctt-map-col .ctt-route-stat-row { justify-content: flex-end !important; gap: 14px; }
+  #ctt-thrift-wrap .ctt-map-col .ctt-key-toggle, #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle { display: inline-flex; align-items: center; gap: 4px; height: 24px; box-sizing: border-box; padding: 0; font-family: 'Libre Franklin', sans-serif !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; color: var(--rust); background: none; border: 0; border-radius: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; white-space: nowrap; align-self: center; }
   #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle .ctt-hw-t, #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle .ctt-hw-c { display: inline !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; }
   .ctt-key-toggle .ctt-key-c { font-size: 11px; }
   .ctt-map-col .ctt-key-panel { margin: 0 0 8px; padding: 6px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; justify-content: center; }
@@ -3071,7 +3071,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
         <div class="ctt-ls-tips" id="ctt-ls-tips"><span class="ctt-ls-tips-label">Enjoying the trail?</span><span class="ctt-ls-tips-btns"><a class="ctt-tip-btn ctt-ls-tip" href="https://venmo.com/derekp13" target="_blank" rel="noopener">Tip via Venmo</a><a class="ctt-tip-btn ctt-ls-tip" href="https://cash.app/$derekp" target="_blank" rel="noopener">Tip via Cash App</a></span></div>
       </div>
       <div class="ctt-offroute-container">
-        <div class="ctt-offroute-head"><button class="ctt-offroute-toggle" id="ctt-offroute-toggle">More Shops &#9662;</button><span class="ctt-offroute-note">closed, removed, and other shops</span></div>
+        <div class="ctt-offroute-head"><button class="ctt-offroute-toggle" id="ctt-offroute-toggle">Bonus, Closed &amp; Removed Shops &#9662;</button><span class="ctt-offroute-note"></span></div>
         <div id="ctt-offroute-list" style="display:none;"></div>
         <div id="ctt-offroute-enablers" class="ctt-en-more" hidden></div>
       </div>
@@ -3083,7 +3083,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     <!-- v22.3 (Mod, trial): map legend + How This Works sit just above the map (were in the page header). -->
     <div class="ctt-map-col">
       <div class="ctt-route-stat-row">
-        <button type="button" class="ctt-key-toggle" id="ctt-key-toggle" aria-expanded="false" aria-controls="ctt-key-panel">Map Key <span class="ctt-key-c">&#9662;</span></button>
+        <button type="button" class="ctt-key-toggle" id="ctt-key-toggle" aria-expanded="false" aria-controls="ctt-key-panel"><span aria-hidden="true">&#128273;</span> Map Key <span class="ctt-key-c">&#9662;</span></button>
         <button class="ctt-howworks-toggle" id="ctt-howworks-toggle" aria-label="How This Works" aria-expanded="false">&#8505;&#65039;<span class="ctt-hw-t"> How It Works</span> <span class="ctt-hw-c">&#9662;</span></button>
       </div>
       <div class="ctt-key-panel" id="ctt-key-panel" style="display:none;">
@@ -3223,7 +3223,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.22 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.25 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -4738,7 +4738,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
   var liveStartIdx = 0; // the start picked for "today", remembered while a future-day preview is open
   var routeListEl = document.getElementById('ctt-route-list');
   var offRouteListEl = document.getElementById('ctt-offroute-list');
-  function offRouteLabel() { return typeMode() === 'wide' ? 'All Other Shops' : 'More Shops'; }
+  function offRouteLabel() { return typeMode() === 'wide' ? 'All Other Shops' : 'Bonus, Closed &amp; Removed Shops'; } /* v33.24 (Mod): says what is inside */
   function refreshOffRouteLabel() { var b = document.getElementById('ctt-offroute-toggle'); if (b) b.innerHTML = offRouteLabel() + ' ' + (offRouteExpanded ? '&#9652;' : '&#9662;'); }
   var offRouteExpanded = false;
   var LIST_VISIBLE = 6; // how many shops show before the list scrolls inside its own box (v24.8 (Mod): desktop shows 5, see listVisible())
@@ -5063,7 +5063,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
   function cardTitle(store) { /* v31.9 (Mod): card titles drop 'Store' and a trailing 'Antiques', and drop a (Area) that the address line already shows. */
     var n = dn(store.name).replace(/East Brainerd/g, 'E.Brainerd').replace(/\s+Store(?=\s*\(|$)/, '').replace(/\s+Antiques(?=\s*\(|$)/, '');
     var addr = cttSuiteCity(store.address || '').toLowerCase();
-    n = n.replace(/\s*\(([^)]*)\)/, function(m0, a) { var t = a.replace(/Fort O$/, 'Fort Oglethorpe').toLowerCase().replace('e.brainerd', 'east brainerd'); return addr.indexOf(t) > -1 ? '' : m0; });
+    n = n.replace(/\s*\([^)]*\)/g, ''); /* v33.23 (Mod): no (Area) on shop cards at all; the address line says where it is. The big button keeps the full name. */
     return n;
   }
   function buildCard(store, label, color, onRoute, routeIndex, routeTotal) {
