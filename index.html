@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.58-20261129">
+<meta name="ctt-build" content="v33.60-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2044,7 +2044,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   #ctt-map .ctt-mapbar > button.ctt-full-toggle .ctt-full-s { display: inline !important; }
   #ctt-map .ctt-mapbar > button:not(.ctt-full-toggle) { background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: #2c2417 !important; font-weight: 900 !important; font-size: 13px; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; padding: 4px 6px !important; } /* v33.52 (Mod): Hide Map and Names match the bare Full Screen icon: no background, no border, bold dark text with a white halo */
   #ctt-map.ctt-map-full .ctt-mapbar { justify-content: flex-end; padding-right: calc(6px + env(safe-area-inset-right, 0px)); box-sizing: border-box; }
-  #ctt-map .ctt-mapbar { justify-content: center; gap: 0; box-sizing: border-box; padding-right: 36px; } #ctt-map .ctt-mapbar > button:not(.ctt-full-toggle) { flex: 1 1 0; text-align: center; } /* v33.55 (Mod): Hide Map and Names each centered in their own half of the row (the corner icon is outside the row) */ /* v33.44 (Mod): Hide Map, Names On/Off and the Full Screen icon share one row, spaced evenly along the bottom */
+  #ctt-map .ctt-mapbar { justify-content: center; gap: 0; } #ctt-map .ctt-mapbar > button.ctt-maphide-btn { position: absolute !important; left: calc(2px + env(safe-area-inset-left, 0px)) !important; right: auto !important; bottom: 1px !important; } /* v33.59 (Mod): Hide Map locked in the bottom-left corner; Names centered */ /* v33.55 (Mod): Hide Map and Names each centered in their own half of the row (the corner icon is outside the row) */ /* v33.44 (Mod): Hide Map, Names On/Off and the Full Screen icon share one row, spaced evenly along the bottom */
 
   /* v33.34 (Mod): no + / - zoom buttons on touch screens (pinch to zoom, double-tap to recenter). Mouse users keep them, since a mouse cannot pinch. */
   @media (pointer: coarse) { #ctt-map .leaflet-control-zoom, #ctt-map.ctt-map-full .leaflet-control-zoom { display: none !important; } #ctt-map .ctt-follow-info { left: 8px; } }
@@ -2911,10 +2911,10 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     #ctt-thrift-wrap .ctt-tag .ctt-tag-info > *:not(.ctt-tag-top):not(.ctt-tag-bottom-row):not(.ctt-review-section) { grid-column: 2; margin-top: 4px; }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-tag-addr { grid-row: 2; align-self: start; margin-top: 8px; line-height: 1.3; white-space: nowrap; } /* v24.0: address +2px lower (margin 6->8), Open until net 2px higher (badge margin 8->4) */ /* address on ONE line (a long one shrinks a little, see the fit script) */
     #ctt-thrift-wrap .ctt-tag .ctt-tag-addr > a:first-child { display: inline; }
-    #ctt-thrift-wrap .ctt-tag .ctt-tag-bottom-row .ctt-directions-link { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; height: 38px; box-sizing: border-box; margin: 0; padding: 0 clamp(8px, 3vw, 14px); border: 1.5px solid #2c3e44; border-radius: 999px; font-size: clamp(11px, 3.3vw, 12.5px); font-weight: 700; white-space: nowrap; } /* v23.8 trial: Get Directions moved down to the bottom line, as a brand-blue pill the same height as the buttons on the right (38px) */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-bottom-row .ctt-directions-link { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; height: 30px; box-sizing: border-box; margin: 0; padding: 0 clamp(8px, 3vw, 14px); border: 1.5px solid #2c3e44; border-radius: 999px; font-size: clamp(11px, 3.3vw, 12.5px); font-weight: 700; white-space: nowrap; } /* v23.8 trial: Get Directions moved down to the bottom line, as a brand-blue pill the same height as the buttons on the right (38px) */
     #ctt-thrift-wrap .ctt-tag .ctt-tag-addr .ctt-open-badge { display: table; margin: 4px 0 0; } /* v23.8 trial: Open until moved up under the address */
     #ctt-thrift-wrap .ctt-tag .ctt-tag-bottom-row .ctt-review-toggle-row { margin: 0; padding: 0; flex: 0 1 auto; min-width: 0; } #ctt-thrift-wrap .ctt-tag .ctt-tag-bottom-row .ctt-review-toggle-btn { max-width: 100%; min-width: 0; overflow: hidden; }
-    #ctt-thrift-wrap .ctt-tag .ctt-tag-bottom-row .ctt-review-toggle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 38px; box-sizing: border-box; padding: 0 clamp(8px, 3vw, 14px); border: 1.5px solid var(--olive); border-radius: 999px; background: none; color: #000; font-size: clamp(11px, 3.3vw, 12.5px); font-weight: 700; text-decoration: none; white-space: nowrap; } /* v23.8 trial: Reviews is a pill button too (olive, like its old link colour) */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-bottom-row .ctt-review-toggle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 30px; box-sizing: border-box; padding: 0 clamp(8px, 3vw, 14px); border: 1.5px solid var(--olive); border-radius: 999px; background: none; color: #000; font-size: clamp(11px, 3.3vw, 12.5px); font-weight: 700; text-decoration: none; white-space: nowrap; } /* v23.8 trial: Reviews is a pill button too (olive, like its old link colour) */
     #ctt-thrift-wrap .ctt-tag .ctt-tag-controls-col { grid-column: 3; grid-row: 1 / 5; contain: none; align-self: start; margin-top: 42px; /* v23.8: the button column is pinned to the card's top-right corner: Visited at the very top, these right under it (38 + 4) */ display: grid; grid-template-columns: 38px 38px; grid-auto-rows: 38px; gap: 4px; justify-content: space-between; }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-controls-col > * { width: 38px !important; height: 38px !important; min-height: 0 !important; margin: 0 !important; flex: none !important; border-radius: 10px; box-sizing: border-box; }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-controls-col > .ctt-start-here { order: 1; font-size: 18px; color: var(--taupe, #6b6252); }
@@ -3240,7 +3240,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.58 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.60 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
