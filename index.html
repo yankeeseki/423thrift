@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.19-20261129">
+<meta name="ctt-build" content="v34.20-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2769,6 +2769,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-featured-day { background: none !important; border: 0 !important; padding: 2px 0 !important; } .ctt-featured-day .ctt-fd-gold { color: #7f610b !important; } .ctt-featured-day .ctt-fd-link { color: #a9c1cb; } /* v33.62 (Mod): no dark gold box; the Featured Shop of the Day label and stars are dark gold, the shop name stays blue */
   #ctt-thrift-wrap .ctt-featured-day { margin-bottom: 4px !important; } #ctt-thrift-wrap .ctt-list-outer .ctt-trail-header .ctt-trail-title { line-height: 1.1; } /* v33.38 (Mod): Your Route sits closer to the Featured Shop box */
   @media (max-width: 600px) and (orientation: portrait) { #ctt-thrift-wrap .ctt-featured-day { padding: 0 !important; margin-top: -9px !important; margin-bottom: 4px !important; line-height: 1.2 !important; } } /* v33.66 (Mod): upright phone: less space above and below the Featured Shop of the Day line */
+  @media (min-width: 781px) and (min-height: 521px) { #ctt-thrift-wrap .ctt-featured-day.ctt-fd-above-map { margin: 0 0 6px !important; padding: 0 !important; line-height: 1.2 !important; } } /* v34.20 (Mod): Featured Shop of the Day above the desktop map */
   .ctt-cta-btnwrap { width: 100%; }
   .ctt-cta-btnwrap .ctt-cta-btn { width: min(100%, 760px); height: 150px; box-sizing: border-box; justify-content: center; overflow: hidden; }
   .ctt-cta-btn-line1, .ctt-cta-btn-sub { max-width: 100%; overflow-wrap: anywhere; }
@@ -2930,6 +2931,81 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-row { min-height: 138px; }
   .ctt-offroute-container { padding: 5px 6px; } /* v24.3: cards inside More Shops are as wide as the route cards */
   .ctt-tag:hover, .ctt-tag.active { transform: none; } /* v24.3: no sideways nudge on phones (it clipped the Featured card's right edge) */
+  #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-controls-col { width: 100%; grid-template-columns: 1fr; }
+    #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-controls-col { grid-row: 1 / 3; grid-column: 3; margin-top: 0; justify-self: stretch; }
+    #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-controls-col > .ctt-toggle-btn { width: 100% !important; height: 38px !important; border-radius: 10px; } /* the Add button sits where Visited sits on a route card */
+    #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-photo-col { grid-row: 2 / 4; }
+    #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-info > .ctt-tag-meta { grid-column: 2; grid-row: 3; align-self: start; margin-top: 2px; }
+    #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-info > .ctt-tag-meta .ctt-offroute-reason { display: block; white-space: normal; font-size: 10.5px; line-height: 1.25; }
+    #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-info > .ctt-tag-bottom-row { grid-column: 1 / -1; grid-row: 4; align-self: end; }
+    #ctt-thrift-wrap .ctt-tag.visited .ctt-tag-controls-col { grid-row: 2 / 5; grid-column: 3; justify-self: end; margin-top: 42px; grid-template-columns: 38px; justify-content: end; } /* visited cards: just the name, the ticked box and Remove under it */
+    #ctt-thrift-wrap .ctt-tag.visited .ctt-tag-info > .ctt-tag-bottom-row { border-top: 0; margin-top: 0; padding-top: 0; }
+    /* v24.6 (Mod): upright phones: a visited (struck-through) card is two lines: the title, then the Visited box and Reviews. No Get Directions, no Remove. */
+    #ctt-thrift-wrap .ctt-tag.visited .ctt-tag-name { grid-column: 1 / -1; }
+    #ctt-thrift-wrap .ctt-tag.visited .ctt-tag-top .ctt-visited-check { grid-row: 2; grid-column: 3; align-self: center; justify-self: end; width: auto; white-space: nowrap; gap: 4px; padding: 3px 6px; }
+    #ctt-thrift-wrap .ctt-tag.visited .ctt-tag-info > .ctt-tag-bottom-row { grid-column: 1 / 3; grid-row: 2; align-self: center; }
+    #ctt-thrift-wrap .ctt-tag.visited .ctt-tag-row { min-height: 0; }
+  }
+  /* v34.20 (Mod): desktop shop cards match the phone cards: same grid (title across the top, photo + address + pills on the left, Visited and the four buttons on the right, deal line along the bottom). Copied from the phone rules above; desktop keeps full shop and city names. */
+  @media (min-width: 781px) and (min-height: 521px) {
+  .ctt-tag-row{display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:0;align-items:start}
+  .ctt-tag-info{display:contents}
+  .ctt-tag-top{grid-column:1 / -1;grid-row:1}
+  .ctt-tag-photo-col{grid-column:1;grid-row:2 / span 30;align-self:center}
+  .ctt-tag-info > *:not(.ctt-tag-top){grid-column:2}
+  .ctt-tag-row{grid-template-columns:auto 1fr auto}
+  .ctt-tag-top{grid-column:1 / 3}
+  .ctt-tag-controls-col{grid-column:3;grid-row:1 / span 30;align-self:start}
+  .ctt-tag-bottom-row{justify-content:space-between;gap:6px 8px}
+  .ctt-tag-bottom-row > .ctt-tag-meta{display:contents}
+  .ctt-tag-bottom-row .ctt-review-toggle-row{margin-left:0;margin-right:0;padding-left:0}
+  .ctt-tag-controls-col { contain: block-size; align-self: stretch; }
+  .ctt-tag-info ~ .ctt-tag-controls-col, .ctt-tag-controls-col { grid-row: 1 / 41; } /* v23.5 (Mod): the controls column runs all the way down to the card's bottom; Start here / up / down share the height so nothing sits below the down arrow */
+  .ctt-tag-controls-col > .ctt-ctrl-btn { flex: 1 1 0; min-height: 26px; width: 30px; } .ctt-tag-photo-col { grid-row: 2 / span 4; } /* short spans so any extra height lands on the real rows, not on 26 empty ones */
+  .ctt-tag-row { min-height: 126px; }
+  .ctt-tag-note { display: none !important; }
+  .ctt-review-desc { display: block; margin: 0 0 10px; font-size: 13px; line-height: 1.45; color: #6b6252; text-align: left; }
+  .ctt-statezip { display: none; }
+  .ctt-tag-meta .ctt-badge { display: none !important; } /* v23.5 (Mod): phones: no category tag (Thrift Shop / Vintage Shop) on the cards; desktop keeps it */
+  .ctt-tag-info > *, .ctt-tag-row > * { min-width: 0; } .ctt-review-section { max-width: 100%; box-sizing: border-box; } .ctt-review-section input, .ctt-review-section textarea { max-width: 100%; box-sizing: border-box; } /* v23.2: an open Reviews drop-down must not push the card wider than the screen */
+  .ctt-tag-info > .ctt-tag-bottom-row { grid-column: 1 / 3; grid-row: 40; margin-top: 8px; }
+  .ctt-tag-info > .ctt-review-section { grid-column: 1 / -1; grid-row: 41; }
+  .ctt-tag-bottom-row { flex-wrap: nowrap; justify-content: space-between; gap: 6px; white-space: nowrap; align-items: center; }
+  .ctt-tag-bottom-row .ctt-badge { font-size: clamp(8.5px, 2.7vw, 11px); letter-spacing: .03em; padding: 3px 6px 1px; }
+  .ctt-tag-bottom-row .ctt-open-badge { font-size: clamp(9.5px, 3vw, 12px); padding: 1px 8px; }
+  .ctt-tag-bottom-row .ctt-review-toggle-row { flex-wrap: nowrap; gap: 0; }
+  .ctt-tag-bottom-row .ctt-review-toggle-btn { font-size: clamp(9.5px, 3vw, 12.5px); white-space: nowrap; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 80px; grid-template-rows: auto auto auto 1fr; column-gap: 12px; row-gap: 0; align-items: start; min-height: 0; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-top { display: contents; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-name { grid-column: 1 / 3; grid-row: 1; margin: 0 0 2px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(13px, 4vw, 15.5px); } /* v23.8: the title runs across the whole card top, one line only */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num:not(.star):not(.diamond) { display: inline; position: static; width: auto; height: auto; padding: 0; margin: 0 7px 0 0; background: none; border-radius: 0; box-shadow: none; color: #2c3e44; font: inherit; font-weight: 800; } /* the number is part of the title: brand blue, bold */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num:not(.star):not(.diamond)::after { content: '.'; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.star, #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.diamond { display: inline-flex; vertical-align: -4px; margin-right: 7px; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow { grid-column: 1 / -1 !important; grid-row: 6 !important; margin: 5.3px 0 -1.8px !important; align-self: start; } /* v34.6 (Mod): 20% more space above the Today: deal line, 20% less below */ /* v33.17 (Mod): on phones, Featured Shop + Opens in + Today's deal run along the whole bottom of the card, under the buttons; Featured first */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-featured-ribbon { grid-column: 1 / 3; grid-row: 6; margin: 2px 0 0; align-self: start; } /* v24.3: the Featured Shop label always sits under the buttons, never over the title */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.star { width: 27px; height: 27px; padding-top: 3px; font-size: 11px; margin-right: 5px; } #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.star.two { font-size: 8.5px; }
+    #ctt-thrift-wrap .ctt-tag .ctt-vbadge { display: none !important; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-name.ctt-name-short .ctt-ls-long { display: none !important; } #ctt-thrift-wrap .ctt-tag .ctt-tag-name.ctt-name-short .ctt-ls-short { display: inline !important; }
+    #ctt-thrift-wrap .ctt-tag .ctt-visited-check { grid-column: 3; grid-row: 1 / 5; margin-top: 0 !important; justify-self: stretch; align-self: start; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 5px; height: 38px; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 10px; background: #fbf6ea; box-sizing: border-box; } /* Visited is one 30px-tall pill, the same height as the buttons under it */
+    #ctt-thrift-wrap .ctt-tag .ctt-visited-check .ctt-visited-checkbox { width: 20px; height: 20px; }
+    #ctt-thrift-wrap .ctt-tag .ctt-visited-check .ctt-vtext { display: block; font: 700 10.5px/1 'Libre Franklin', sans-serif; color: var(--ink); }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-photo-col { grid-column: 1; grid-row: 2 / 5; align-self: start; margin-top: 6px; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-info > *:not(.ctt-tag-top):not(.ctt-tag-bottom-row):not(.ctt-review-section) { grid-column: 2; margin-top: 4px; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-tag-addr { grid-row: 2; align-self: start; margin-top: 8px; line-height: 1.3; white-space: nowrap; } /* v24.0: address +2px lower (margin 6->8), Open until net 2px higher (badge margin 8->4) */ /* address on ONE line (a long one shrinks a little, see the fit script) */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-addr > a:first-child { display: inline; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-bottom-row .ctt-directions-link { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; height: 30px; box-sizing: border-box; margin: 0; padding: 0 clamp(8px, 3vw, 14px); border: 1.5px solid #2c3e44; border-radius: 999px; font-size: clamp(11px, 3.3vw, 12.5px); font-weight: 700; white-space: nowrap; } /* v23.8 trial: Get Directions moved down to the bottom line, as a brand-blue pill the same height as the buttons on the right (38px) */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-addr .ctt-open-badge { display: table; margin: 4px 0 0; } /* v23.8 trial: Open until moved up under the address */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-bottom-row .ctt-review-toggle-row { margin: 0; padding: 0; flex: 0 1 auto; min-width: 0; } #ctt-thrift-wrap .ctt-tag .ctt-tag-bottom-row .ctt-review-toggle-btn { max-width: 100%; min-width: 0; overflow: hidden; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-bottom-row .ctt-review-toggle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 30px; box-sizing: border-box; padding: 0 clamp(8px, 3vw, 14px); border: 1.5px solid #2d4a2b; border-radius: 999px; background: none; color: #2d4a2b; font-size: clamp(11px, 3.3vw, 12.5px); font-weight: 700; text-decoration: none; white-space: nowrap; } /* v33.63 (Mod): More Info text and outline dark green */ /* v23.8 trial: Reviews is a pill button too (olive, like its old link colour) */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-controls-col { grid-column: 3; grid-row: 1 / 5; contain: none; align-self: start; margin-top: 42px; /* v23.8: the button column is pinned to the card's top-right corner: Visited at the very top, these right under it (38 + 4) */ display: grid; grid-template-columns: 38px 38px; grid-auto-rows: 38px; gap: 4px; justify-content: space-between; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-controls-col > * { width: 38px !important; height: 38px !important; min-height: 0 !important; margin: 0 !important; flex: none !important; border-radius: 10px; box-sizing: border-box; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-controls-col > .ctt-start-here { order: 1; font-size: 18px; color: var(--taupe, #6b6252); }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-controls-col > .ctt-toggle-btn { order: 2; font-size: 24px; } #ctt-thrift-wrap .ctt-tag .ctt-tag-controls-col > .ctt-reorder-up, #ctt-thrift-wrap .ctt-tag .ctt-tag-controls-col > .ctt-reorder-down { font-size: 16px; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-controls-col > .ctt-reorder-up { order: 3; } #ctt-thrift-wrap .ctt-tag .ctt-tag-controls-col > .ctt-reorder-down { order: 4; }
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-tag-bottom-row { grid-column: 1 / 3; grid-row: 3 / 5; align-self: end; justify-self: stretch; box-sizing: border-box; gap: 8px; flex-wrap: nowrap; margin-top: 6px; margin-bottom: 0; padding-top: 0; border-top: 0; } /* Open until ... Reviews sits at the bottom of the card, its bottom level with the bottom of the button column; its width is set so Reviews ends exactly where the address ends */ /* Open until ... Reviews sits under the photo + address, beside the buttons, so the card has no empty gap */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-review-section { grid-column: 1 / -1; grid-row: 41; }
+    /* v24.0 (Mod): upright phones: More Shops cards (closed, removed, not on today's route) get a clean version of the same grid: title; thumbnail | address + status pill | Add button; the reason line (Closed today ...) under the address; Get Directions + Reviews across the full bottom. */
+    #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-row { min-height: 138px; }
   #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-controls-col { width: 100%; grid-template-columns: 1fr; }
     #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-controls-col { grid-row: 1 / 3; grid-column: 3; margin-top: 0; justify-self: stretch; }
     #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-controls-col > .ctt-toggle-btn { width: 100% !important; height: 38px !important; border-radius: 10px; } /* the Add button sits where Visited sits on a route card */
@@ -3244,7 +3320,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.19 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.20 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -7934,7 +8010,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
   })();
   // v23.8 (Mod): phones held upright: each shop title must fit on ONE line. A title that is too long for the card shrinks a little (down to 10px) instead of being cut off.
   (function() {
-    if (!window.matchMedia) return; var mq = window.matchMedia('(max-width: 600px) and (orientation: portrait)'), raf = 0;
+    if (!window.matchMedia) return; var mq = window.matchMedia('(max-width: 600px) and (orientation: portrait), (min-width: 781px) and (min-height: 521px)'), raf = 0; /* v34.20: desktop cards use the phone layout too */
     // v23.8 trial: upright phones swap Open until and Get Directions: Open until goes under the address, Get Directions joins Reviews on the bottom line. Moved back on other screens.
     function cttSwapIn(e) {
       var c = e.closest('.ctt-tag'), ad = c && c.querySelector('.ctt-tag-info > .ctt-tag-addr'), row = c && c.querySelector('.ctt-tag-info > .ctt-tag-bottom-row'); if (!ad || !row) return;
@@ -8027,6 +8103,18 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(sched); sched();
   })();
 
+  // v34.20 (Mod): desktop: the Featured Shop of the Day line sits above the map (instead of above Your Route). Phones and sideways phones keep it where it was.
+  (function() {
+    var fd = document.getElementById('ctt-featured-day'), mapEl = document.getElementById('ctt-map'); if (!fd || !mapEl || !window.matchMedia) return;
+    var homeParent = fd.parentNode, homeNext = fd.nextSibling, mq = window.matchMedia('(min-width: 781px) and (min-height: 521px)');
+    function place() {
+      if (mq.matches) { if (fd.nextSibling !== mapEl) mapEl.parentNode.insertBefore(fd, mapEl); fd.classList.add('ctt-fd-above-map'); }
+      else { if (fd.parentNode !== homeParent) homeParent.insertBefore(fd, homeNext && homeNext.parentNode === homeParent ? homeNext : null); fd.classList.remove('ctt-fd-above-map'); }
+      try { if (typeof fitFeaturedLine === 'function') setTimeout(fitFeaturedLine, 60); } catch (e) {}
+      try { if (window.map && map.invalidateSize) setTimeout(function() { map.invalidateSize(); }, 100); } catch (e) {}
+    }
+    place(); if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
+  })();
   // v24.5 (Mod, trial): on desktop the Add Your Own Stop / Add a Coffee Stop circles move under the map (bottom level with the trail cards); everywhere else they stay under the list.
   (function() {
     var own = document.querySelector('.ctt-own-box'), col = document.querySelector('.ctt-map-col'); if (!own || !col || !window.matchMedia) return;
