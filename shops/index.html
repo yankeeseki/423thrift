@@ -35,6 +35,9 @@ h3{margin:0 0 2px;font-size:19px}
 nav{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 16px;font-family:system-ui,sans-serif}
 nav a{font-size:13px;font-weight:600;color:var(--olive);border:1px solid var(--olive);border-radius:14px;padding:4px 11px;text-decoration:none;background:var(--card)}
 nav a:hover{background:var(--olive);color:#fff}
+nav a.bd-jump{background:#2d4a2b;border-color:#2d4a2b;color:#fff;white-space:nowrap}
+nav a.bd-jump:hover{background:#1f351e}
+#by-day{scroll-margin-top:12px}
 #q{width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-family:system-ui,sans-serif}
 .bestdays{margin:0 0 14px;padding:12px 16px;background:var(--card,#fbf6ea);border:1.5px solid var(--line,#c9bb99);border-left:6px solid var(--olive,#4a5a3a);border-radius:6px;font-family:system-ui,sans-serif;font-size:14.5px;line-height:1.5}.bestdays p{margin:0}.bestdays .bd-h{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;margin-bottom:4px}
 .shop:target,.shop.shop-hit{outline:3px solid #7f610b;outline-offset:3px;scroll-margin-top:16px}
@@ -135,7 +138,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
 </script>
-<nav aria-label="Jump to a neighborhood"><a href="#hixson">Hixson</a><a href="#north-shore">North Shore</a><a href="#southside">Southside</a><a href="#highland-park">Highland Park</a><a href="#east-ridge">East Ridge</a><a href="#brainerd-hamilton-place">Brainerd &amp; Hamilton Place</a><a href="#red-bank">Red Bank</a><a href="#fort-oglethorpe">Fort O, GA</a><a href="#signal-mountain">Signal Mountain</a><a href="#ooltewah">Ooltewah</a><a href="#soddy-daisy">Soddy-Daisy</a></nav>
+<nav aria-label="Jump to a neighborhood"><a href="#hixson">Hixson</a><a href="#north-shore">North Shore</a><a href="#southside">Southside</a><a href="#highland-park">Highland Park</a><a href="#east-ridge">East Ridge</a><a href="#brainerd-hamilton-place">Brainerd &amp; Hamilton Place</a><a href="#red-bank">Red Bank</a><a href="#fort-oglethorpe">Fort O, GA</a><a href="#signal-mountain">Signal Mountain</a><a href="#ooltewah">Ooltewah</a><a href="#soddy-daisy">Soddy-Daisy</a><a class="bd-jump" href="#by-day">&#128197; Shop by Day</a></nav>
 <input id="q" type="search" placeholder="Search by shop name or neighborhood, like &ldquo;Hixson&rdquo;" aria-label="Search shops">
 <p id="none">No shops match that search.</p>
 <section id="hixson"><h2>Hixson <span class="count">(6)</span></h2><article class="shop" id="vinterest-hixson" data-search="vinterest - hixson hixson 2105 northpoint blvd, hixson, tn 37343 vintage / curated"><h3>Vinterest (Hixson)</h3>
