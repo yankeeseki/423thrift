@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.13-20261129">
+<meta name="ctt-build" content="v33.14-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -3198,7 +3198,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.13 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.14 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -7412,9 +7412,9 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       if (!tg) { info.hidden = true; return; }
       info.hidden = false;
       var straight = meters(lat, lng, tg.lat, tg.lng), nm = dn(tg.name);
-      if (straight < 60) { l1.textContent = 'Arrived at ' + nm; l2.textContent = 'Tap the big button when you are ready to move on'; return; }
+      if (straight < 60) { l1.textContent = 'Arrived at ' + nm; l2.textContent = ''; return; }
       if (!rt || rt.key !== tg.name) { rt = null; fetchRoute(lat, lng, tg); l1.textContent = 'Finding the way to ' + nm + '…'; l2.textContent = ''; return; }
-      if (!rt.steps) { l1.textContent = 'To ' + nm; l2.textContent = distText(straight) + ' away'; if (Date.now() - lastFetch > 30000) fetchRoute(lat, lng, tg); return; }
+      if (!rt.steps) { l1.textContent = distText(straight) + ' to go'; l2.textContent = ''; if (Date.now() - lastFetch > 30000) fetchRoute(lat, lng, tg); return; }
       var steps = rt.steps, best = 1e12, idx = 0, i, j;
       for (i = 0; i < steps.length; i++) {
         var g = steps[i].geometry && steps[i].geometry.coordinates || [];
@@ -7425,7 +7425,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       for (k = idx + 1; k < steps.length; k++) rem += steps[k].distance || 0;
       var mins = rt.dist ? Math.max(1, Math.round(rt.dur / 60 * Math.min(1, rem / rt.dist))) : 0;
       l1.textContent = up.maneuver && up.maneuver.type === 'arrive' ? distText(dm) + ' · Arrive at ' + nm : distText(dm) + ' · ' + turnText(up);
-      l2.textContent = 'To ' + nm + ' · ' + (rem / 1609.34).toFixed(1) + ' mi' + (mins ? ' · ' + mins + ' min' : '');
+      l2.textContent = '';
     }
     function getWake() { try { if (navigator.wakeLock && watchId !== null && !document.hidden) navigator.wakeLock.request('screen').then(function(l) { wake = l; }).catch(function() {}); } catch (e) {} }
     function stop(msg) {
