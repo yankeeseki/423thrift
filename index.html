@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.19-20261129">
+<meta name="ctt-build" content="v33.20-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -3210,7 +3210,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.19 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.20 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -6215,7 +6215,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     if (!l1 || !l2 || !l1.classList.contains('is-next')) return;
     var t = stopLineText(); if (t) l2.textContent = t;
   }
-  // v33.19 (Mod, trial): the big button also shows the live trip to the next shop (miles, minutes, and when it closes), and says "Done here? On to <shop>" once your phone is at the current stop. The "Current stop" line stays.
+  // v33.19 (Mod, trial): the big button also shows the live trip to the next shop (miles, minutes, and when it closes), The "Current stop" line stays.
   function atCurrentStop() {
     if (preStart() || !lastUserPos || Date.now() - lastUserPos.t > 180000) return false;
     var f = firstUnvisited(); if (!f || f.isErrand) return false;
@@ -6235,7 +6235,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     ctaBtn.classList.toggle('has-live', !!parts.length);
   }
   var lastAtStop = false;
-  window.cttNavChanged = function() { try { var at = atCurrentStop(); if (at !== lastAtStop) { lastAtStop = at; refreshCtaLabel(); } else updateLiveLine(); } catch (e) {} };
+  window.cttNavChanged = function() { try { updateLiveLine(); } catch (e) {} }; /* v33.20 (Mod): no 'Done here?' wording; the label stays 'Continue to <shop>' */
   function nextBtnLabel() {
     var ns = [];
     for (var i = 0; i < activeRoute.length; i++) { if (!visitedStores[activeRoute[i].name]) ns.push(activeRoute[i]); }
@@ -6243,7 +6243,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     function esc2(n) { return cttParen(dn(n).replace(/&/g, '&amp;').replace(/</g, '&lt;')); }
     if (preStart()) return '<span class="ctt-cta-emoji">' + cttIconGlyph() + '</span> Head to ' + esc2(ns[0].name);
     // One button: tapping it ticks the current shop Visited and the label moves on to the shop after it.
-    return ns[1] ? '<span class="ctt-cta-emoji">' + cttIconGlyph() + '</span> ' + (atCurrentStop() ? 'Done here? On to ' : 'Continue to ') + esc2(ns[1].name) : '<span class="ctt-cta-emoji">&#127937;</span> Last stop done';
+    return ns[1] ? '<span class="ctt-cta-emoji">' + cttIconGlyph() + '</span> ' + 'Continue to ' + esc2(ns[1].name) : '<span class="ctt-cta-emoji">&#127937;</span> Last stop done';
   }
   var updatedText = '';
   function stampUpdated() {
