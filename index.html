@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.55-20261129">
+<meta name="ctt-build" content="v33.58-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1733,7 +1733,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     font-family: 'Libre Franklin', sans-serif;
     font-weight: 700;
     font-size: 19px;
-    color: var(--ink);
+    color: #2d4a2b; /* v33.56 (Mod): dark green */
   }
   .ctt-list-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--paper); border-bottom: none; padding: 6px 4px 6px 2px; margin-right: -4px; }
   .ctt-list-bar .ctt-filter-toggle, .ctt-list-bar .ctt-filter-toggle.on { font-size: 13px; font-weight: 700; padding: 5px 34px; min-height: 32px; background: #a9c1cb; color: #2c3e44; border: none; border-radius: 999px; text-decoration: none; }
@@ -2422,6 +2422,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   /* ---- All shops popup ---- */
   .ctt-shops-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(44,36,23,0.6); display: none; align-items: flex-start; justify-content: center; padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .ctt-shops-overlay.open { display: flex; }
+  .ctt-shops-body .ctt-shop-card { scroll-margin-top: 96px; } .ctt-shop-card.ctt-shop-flash { box-shadow: 0 0 0 3px var(--gold); transition: box-shadow .4s ease; } /* v33.58 */
   .ctt-lsearch { position: relative; margin: 0 0 10px; }
   .ctt-lsearch input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 11px 46px 11px 14px; font-size: 16px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font-family: 'Libre Franklin', sans-serif; -webkit-appearance: none; appearance: none; }
   .ctt-lsearch input:focus { outline: none; border-color: var(--rust); box-shadow: 0 0 0 2px rgba(174,76,44,0.25); }
@@ -2730,6 +2731,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-cr-phone { display: inline; } .ctt-cr-full { display: none; } .ctt-tag-name .ctt-cr-tw { display: none; } /* v23.6 (Mod): phone list: 'Chatt Room in the Inn' (no 'Thrift Store') */
   .ctt-tag-meta .ctt-badge { display: none !important; } /* v23.5 (Mod): phones: no category tag (Thrift Shop / Vintage Shop) on the cards; desktop keeps it */
   .ctt-tag-addr .ctt-ls-long { display: none; } .ctt-tag-addr .ctt-ls-short { display: inline; } .ctt-tag-addr .ctt-suite { display: none; } /* v23.5 (Mod): vertical phone view: short city names (Chatt, Fort O, E.Ridge, E.Brainerd) and no suite/apt numbers in the shown address; the Get Directions / maps links still use the full address. */ /* v23.3 (Mod): no state or zip code in the phone cards (sideways hides them too); desktop/tablet keep the full address */
+  @media (max-width: 600px) and (orientation: portrait) { .ctt-tag-addr .ctt-chatt.ctt-ls-long { display: inline; } .ctt-tag-addr .ctt-chatt.ctt-ls-short { display: none; } .ctt-tag-addr.ctt-chatt-short .ctt-chatt.ctt-ls-long { display: none; } .ctt-tag-addr.ctt-chatt-short .ctt-chatt.ctt-ls-short { display: inline; } } /* v33.57 (Mod): upright phones spell out Chattanooga; the fit pass switches a card to Chatt only when the address would not fit on one line */
   .ctt-tag-info > *, .ctt-tag-row > * { min-width: 0; } .ctt-review-section { max-width: 100%; box-sizing: border-box; } .ctt-review-section input, .ctt-review-section textarea { max-width: 100%; box-sizing: border-box; } /* v23.2: an open Reviews drop-down must not push the card wider than the screen */
   /* v23.3 (Mod): the bottom row (category, Open until, Reviews) spans the WHOLE card width, under the thumbnail, spread out equally. The thumbnail only spans the rows above it (the bottom row is pinned far down the grid, the 30-row photo span stops above it). */
   .ctt-tag-info > .ctt-tag-bottom-row { grid-column: 1 / 3; grid-row: 40; margin-top: 8px; }
@@ -3238,7 +3240,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.55 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.58 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -3968,7 +3970,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
   // v23.2 (Mod): the word 'Thrift' (and a 'Store' / 'Shop' right after it) is wrapped too (.ctt-thriftword) so the sideways view can hide it: 'Lookout Thrift' -> 'Lookout'. Not touched: 'The Thrift Stop', 'Nifty Thrifty', 'Chattanooga Thrift Trail'.
   // v23.2 (Mod): the ', TN 37408' at the end of an address is wrapped (.ctt-statezip) so the sideways view can hide it.
   // v23.4 (Mod): sideways, suite / apartment numbers (' #108', ' Ste A') are hidden (.ctt-suite) and 'Chattanooga' reads 'Chatt'.
-  function cttSuiteCity(a) { return String(a).replace(/\s+(?:#\w+|(?:Ste|Suite|Apt|Unit)\.?\s+\w+)(?=,)/i, function(m) { return '<span class="ctt-suite">' + m + '</span>'; }).replace(/Chattanooga/, '<span class="ctt-ls-long">Chattanooga</span><span class="ctt-ls-short">Chatt</span>').replace(/(Fort Oglethorpe|East Ridge|East Brainerd)/, function(m) { return '<span class="ctt-ls-long">' + m + '</span><span class="ctt-ls-short">' + m.replace('Fort Oglethorpe', 'Fort O').replace('East Ridge', 'E.Ridge').replace('East Brainerd', 'E.Brainerd') + '</span>'; }); }
+  function cttSuiteCity(a) { return String(a).replace(/\s+(?:#\w+|(?:Ste|Suite|Apt|Unit)\.?\s+\w+)(?=,)/i, function(m) { return '<span class="ctt-suite">' + m + '</span>'; }).replace(/Chattanooga/, '<span class="ctt-ls-long ctt-chatt">Chattanooga</span><span class="ctt-ls-short ctt-chatt">Chatt</span>').replace(/(Fort Oglethorpe|East Ridge|East Brainerd)/, function(m) { return '<span class="ctt-ls-long">' + m + '</span><span class="ctt-ls-short">' + m.replace('Fort Oglethorpe', 'Fort O').replace('East Ridge', 'E.Ridge').replace('East Brainerd', 'E.Brainerd') + '</span>'; }); }
   function cttStateZip(a) { return cttSuiteCity(a).replace(/(,\s*[A-Z]{2})(\s+\d{5}(?:-\d{4})?)\s*$/, '<span class="ctt-statezip">$1<span class="ctt-zip">$2</span></span>'); }
   function cttParen(h) { h = String(h); if (!/^The Thrift/.test(h)) h = h.replace(/(\S)(\s+Thrift(?:\s+(?:Store|Shop))?)(?![A-Za-z])(?!\s+Trail)/, '$1<span class="ctt-thriftword' + (/Room in the Inn/.test(h) ? ' ctt-cr-tw' : '') + '">$2</span>'); h = h.replace(/Northside Neighborhood House/, '<span class="ctt-ls-long">$&</span><span class="ctt-ls-short">NNH</span>').replace(/Electric Crocodile/, '<span class="ctt-ls-long">$&</span><span class="ctt-ls-short">Electric Croc</span>').replace(/Chattanooga Room in the Inn/, '<span class="ctt-ls-long"><span class="ctt-cr-full">Chattanooga</span><span class="ctt-cr-phone">Chatt</span> Room in the Inn</span><span class="ctt-ls-short">CRITI</span>'); return h.replace(/\s*\(([^)]*)\)/g, '<span class="ctt-paren"> ($1)</span><span class="ctt-loc"> - $1</span>'); }
   function dn(n) { return String(n).replace(/Fort Oglethorpe/g, 'Fort O').replace(/^NNH Thrift/, 'Northside Neighborhood House').replace(/^THE REFINDERY on McCallie$/i, 'Refindery').replace(/^Humane Ed\. Soc\./, 'Humane Edu').replace(/^SACs Thrift Avenue/, 'SACs Thrift Ave'); } // on-screen name: 'Fort O'. The full name stays the key for saved data.
@@ -7216,7 +7218,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       secs += '<div class="ctt-shops-sec"><h3 class="ctt-shops-hood" id="' + id + '">' + g[0].replace(/&/g, '&amp;') + ' <span>(' + rows.length + ')</span></h3>';
       rows.forEach(function(x) {
         var q = (x.name + ' ' + x.area + ' ' + x.address + ' ' + (SHOP_CAT[x.category] || '')).toLowerCase();
-        secs += '<div class="ctt-shop-card" data-q="' + q.replace(/"/g, '') + '"><h4>' + x.name + '</h4>' +
+        secs += '<div class="ctt-shop-card" data-slug="' + String(x.name).toLowerCase().replace(/&amp;/g, '&').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '" data-q="' + q.replace(/"/g, '') + '"><h4>' + x.name + '</h4>' +
           '<p><span class="ctt-shop-tag">' + (SHOP_CAT[x.category] || 'Shop') + '</span>' + x.address + '</p>' +
           '<p><strong>Hours:</strong> ' + x.hours + '</p><p>' + x.note + '</p>' +
           shopDetailsHtml(x.name, 'p') +
@@ -7271,6 +7273,20 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     document.body.style.overflow = '';
     if (shopsLastFocus && shopsLastFocus.focus) shopsLastFocus.focus();
   }
+  /* v33.58 (Mod): More Info on a shop card opens the Shops & Charities popup right at that shop (Back to the Map returns home) instead of a new tab */
+  function openShopInfo(slug) {
+    openShopsPopup();
+    var ov = document.getElementById('ctt-shops-overlay'), q = document.getElementById('ctt-shops-q');
+    if (q && q.value) { q.value = ''; q.dispatchEvent(new Event('input')); }
+    var card = ov.querySelector('.ctt-shop-card[data-slug="' + slug + '"]');
+    if (!card) return;
+    setTimeout(function() { try { card.scrollIntoView({ block: 'start' }); } catch (e) {} card.classList.add('ctt-shop-flash'); setTimeout(function() { card.classList.remove('ctt-shop-flash'); }, 2200); }, 30);
+  }
+  document.addEventListener('click', function(e) {
+    var a = e.target.closest && e.target.closest('a.ctt-moreinfo'); if (!a) return;
+    var m = /^\/shops\/#(.+)$/.exec(a.getAttribute('href') || ''); if (!m) return;
+    e.preventDefault(); e.stopPropagation(); openShopInfo(m[1]);
+  }, true);
   var shopsOpenEl = document.getElementById('ctt-shops-open');
   if (shopsOpenEl) shopsOpenEl.addEventListener('click', function(e) { e.preventDefault(); openShopsPopup(); });
   document.getElementById('ctt-shops-close').addEventListener('click', closeShopsPopup);
@@ -7953,7 +7969,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
         }
         // address on one line (shrinks a little if needed), then the Open until / Reviews line is sized so Reviews ends where the address text ends
         var card = e.closest('.ctt-tag'), ad = card && card.querySelector('.ctt-tag-info > .ctt-tag-addr'), al = ad && ad.querySelector('a'), row = card && card.querySelector('.ctt-tag-info > .ctt-tag-bottom-row');
-        if (ad) { ad.style.fontSize = ''; var af = parseFloat(getComputedStyle(ad).fontSize) || 12; while (ad.scrollWidth > ad.clientWidth + 1 && af > 10) { af -= 0.5; ad.style.fontSize = af + 'px'; } }
+        if (ad) { ad.classList.remove('ctt-chatt-short'); ad.style.fontSize = ''; if (ad.scrollWidth > ad.clientWidth + 1 && ad.querySelector('.ctt-chatt')) ad.classList.add('ctt-chatt-short'); var af = parseFloat(getComputedStyle(ad).fontSize) || 12; while (ad.scrollWidth > ad.clientWidth + 1 && af > 10) { af -= 0.5; ad.style.fontSize = af + 'px'; } }
         if (row) { row.style.width = 'max-content'; row.style.justifySelf = 'start'; var nat = row.getBoundingClientRect().width; row.style.width = ''; row.style.justifySelf = ''; if (al && al.offsetWidth) { var w = al.getBoundingClientRect().right - row.getBoundingClientRect().left; if (w >= nat && w <= row.getBoundingClientRect().width) { row.style.width = w + 'px'; row.style.justifySelf = 'start'; } } }
         if (card) cttAlignBody(card);
       }
