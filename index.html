@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.13-20261129">
+<meta name="ctt-build" content="v34.14-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1536,7 +1536,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-pdf-btn:disabled { opacity: 0.6; cursor: wait; }
   .ctt-offroute-container {
     margin-top: 14px;
-    padding: 12px 14px;
+    padding: 7px 14px;
     border: 2px solid #2d4a2b; /* v33.41 (Mod): dark green border */
     border-radius: 6px;
     background: var(--card);
@@ -1556,7 +1556,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-offroute-toggle:hover { color: var(--rust); }
   .ctt-offroute-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .ctt-offroute-head .ctt-offroute-toggle { width: auto; flex: 0 1 auto; font-size: 19px; font-weight: 800; }
-  .ctt-offroute-head { padding: 4px 0; }
+  .ctt-offroute-head { padding: 3.5px 0; } /* v34.14 (Mod): More Shops box about 20% shorter, text unchanged */
   .ctt-offroute-head .ctt-offroute-toggle, .ctt-offroute-head .ctt-offroute-note { white-space: nowrap; }
   @media (max-width: 480px) { .ctt-offroute-head { gap: 6px; } .ctt-offroute-head .ctt-offroute-toggle { font-size: 17px; } .ctt-offroute-head .ctt-offroute-note { font-size: 11px; min-width: 0; overflow: hidden; text-overflow: ellipsis; } }
   @media (max-width: 380px) { .ctt-offroute-head .ctt-offroute-toggle { font-size: 16px; } .ctt-offroute-head .ctt-offroute-note { font-size: 10px; } }
@@ -2928,7 +2928,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-review-section { grid-column: 1 / -1; grid-row: 41; }
     /* v24.0 (Mod): upright phones: More Shops cards (closed, removed, not on today's route) get a clean version of the same grid: title; thumbnail | address + status pill | Add button; the reason line (Closed today ...) under the address; Get Directions + Reviews across the full bottom. */
     #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-row { min-height: 138px; }
-  .ctt-offroute-container { padding: 10px 6px; } /* v24.3: cards inside More Shops are as wide as the route cards */
+  .ctt-offroute-container { padding: 5px 6px; } /* v24.3: cards inside More Shops are as wide as the route cards */
   .ctt-tag:hover, .ctt-tag.active { transform: none; } /* v24.3: no sideways nudge on phones (it clipped the Featured card's right edge) */
   #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-controls-col { width: 100%; grid-template-columns: 1fr; }
     #ctt-thrift-wrap .ctt-tag.offroute .ctt-tag-controls-col { grid-row: 1 / 3; grid-column: 3; margin-top: 0; justify-self: stretch; }
@@ -3244,7 +3244,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.13 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.14 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
