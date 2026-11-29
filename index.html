@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.43-20261129">
+<meta name="ctt-build" content="v33.45-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2034,10 +2034,11 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   #ctt-map.ctt-map-full .leaflet-control-zoom a { width: 36px; height: 36px; line-height: 36px; font-size: 20px; }
   html.ctt-map-fs-lock, html.ctt-map-fs-lock body { overflow: hidden !important; }
   /* v33.35 (Mod): Full Screen is just an icon, locked to the bottom right of the map (above the map credit): no background, no border. In full screen it becomes a close X in the same spot. */
-  #ctt-map .ctt-mapbar > button.ctt-full-toggle { position: absolute !important; right: 6px !important; bottom: 22px !important; left: auto !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 4px 6px !important; font-size: 22px !important; line-height: 1 !important; color: #2c2417 !important; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; pointer-events: auto; }
+  #ctt-map .ctt-mapbar > button.ctt-full-toggle { position: static !important; margin: 0 0 1px 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 4px 6px !important; font-size: 22px !important; line-height: 1 !important; color: #2c2417 !important; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; pointer-events: auto; }
   #ctt-map .ctt-mapbar > button.ctt-full-toggle .ctt-full-l { display: none !important; }
   #ctt-map .ctt-mapbar > button.ctt-full-toggle .ctt-full-s { display: inline !important; }
-  #ctt-map.ctt-map-full .ctt-mapbar > button.ctt-full-toggle { bottom: calc(22px + env(safe-area-inset-bottom, 0px)) !important; right: calc(6px + env(safe-area-inset-right, 0px)) !important; }
+  #ctt-map.ctt-map-full .ctt-mapbar { justify-content: flex-end; padding-right: calc(6px + env(safe-area-inset-right, 0px)); box-sizing: border-box; }
+  #ctt-map .ctt-mapbar { justify-content: space-evenly; } /* v33.44 (Mod): Hide Map, Names On/Off and the Full Screen icon share one row, spaced evenly along the bottom */
 
   /* v33.34 (Mod): no + / - zoom buttons on touch screens (pinch to zoom, double-tap to recenter). Mouse users keep them, since a mouse cannot pinch. */
   @media (pointer: coarse) { #ctt-map .leaflet-control-zoom, #ctt-map.ctt-map-full .leaflet-control-zoom { display: none !important; } #ctt-map .ctt-follow-info { left: 8px; } }
@@ -3231,7 +3232,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.43 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.45 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -7449,18 +7450,17 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       var px = (lng - A[0]) * kx, py = (lat - A[1]) * ky, bx = (B[0] - A[0]) * kx, by = (B[1] - A[1]) * ky, L = bx * bx + by * by, t = L ? Math.max(0, Math.min(1, (px * bx + py * by) / L)) : 0;
       var dx = px - t * bx, dy = py - t * by; return Math.sqrt(dx * dx + dy * dy);
     }
-    function turnText(st) {
-      var mv = st.maneuver || {}, t = mv.type, m = mv.modifier || '', nm = st.name || '', on = nm ? ' onto ' + nm : '', txt;
-      function dir(x) { return x === 'slight right' ? 'Bear right' : x === 'slight left' ? 'Bear left' : x === 'straight' ? 'Continue straight' : x === 'uturn' ? 'Make a U-turn' : x ? 'Turn ' + x : 'Turn'; }
-      if (t === 'arrive') return 'Arrive at your stop';
-      if (t === 'depart') return nm ? 'Start on ' + nm : 'Start driving';
-      if (t === 'end of road') return dir(m) + (m && m !== 'uturn' && m !== 'straight' ? ' at the end of the road' : '') + (m === 'uturn' || m === 'straight' ? '' : on);
-      if (t === 'fork') return 'Keep ' + (m.indexOf('left') >= 0 ? 'left' : 'right') + (nm ? ' for ' + nm : '');
+    function turnText(st) { /* v33.45 (Mod): short wording: "Left on Main St", "Straight", "Exit 2" */
+      var mv = st.maneuver || {}, t = mv.type, m = mv.modifier || '', nm = st.name || '', on = nm ? ' on ' + nm : '';
+      function dir(x) { return x === 'slight right' ? 'Bear right' : x === 'slight left' ? 'Bear left' : x === 'straight' ? 'Continue straight' : x === 'uturn' ? 'U-turn' : x ? x.charAt(0).toUpperCase() + x.slice(1) : 'Turn'; }
+      if (t === 'arrive') return 'Arrive';
+      if (t === 'depart') return nm ? 'Head out on ' + nm : 'Go';
+      if (t === 'fork') return 'Keep ' + (m.indexOf('left') >= 0 ? 'left' : 'right');
       if (t === 'merge') return 'Merge' + on;
-      if (t === 'on ramp') return 'Take the ramp' + on;
-      if (t === 'off ramp') return 'Take the exit' + on;
-      if (t === 'roundabout' || t === 'rotary' || t === 'roundabout turn') return 'At the roundabout, take exit ' + (mv.exit || '') + on;
-      if (t === 'continue' || t === 'new name') return 'Continue' + (nm ? ' on ' + nm : '');
+      if (t === 'on ramp') return 'Ramp' + on;
+      if (t === 'off ramp') return 'Exit' + on;
+      if (t === 'roundabout' || t === 'rotary' || t === 'roundabout turn') return 'Roundabout, exit ' + (mv.exit || '');
+      if (t === 'continue' || t === 'new name') return 'Continue straight' + on;
       return dir(m) + on;
     }
     function target() { return dirTarget(); } /* same shop the big button points to and Directions use */
@@ -7493,7 +7493,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       for (k = idx + 1; k < steps.length; k++) rem += steps[k].distance || 0;
       var mins = rt.dist ? Math.max(1, Math.round(rt.dur / 60 * Math.min(1, rem / rt.dist))) : 0;
       window.cttNavInfo = { key: tg.name, mi: rem / 1609.34, mins: mins, t: Date.now() };
-      l1.textContent = up.maneuver && up.maneuver.type === 'arrive' ? distText(dm) + ' · Arrive at ' + nm : distText(dm) + ' · ' + turnText(up);
+      l1.textContent = up.maneuver && up.maneuver.type === 'arrive' ? distText(dm) + ' · Arrive' : distText(dm) + ' · ' + turnText(up);
       l2.textContent = '';
     }
     function getWake() { try { if (navigator.wakeLock && watchId !== null && !document.hidden) navigator.wakeLock.request('screen').then(function(l) { wake = l; }).catch(function() {}); } catch (e) {} }
