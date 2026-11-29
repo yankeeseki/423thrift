@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.12-20261129">
+<meta name="ctt-build" content="v33.13-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1995,7 +1995,10 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   #ctt-map .ctt-lock-toggle:hover { color: #2c2417; }
   #ctt-map.ctt-map-locked .leaflet-control-zoom { display: none !important; }
   /* v33.10: Follow Me. The map follows the phone and a small bar names the next shop and how far away it is. */
-  #ctt-map .ctt-follow-info { position: absolute; top: 8px; left: 50px; right: 8px; text-align: center; z-index: 1000; font-family: 'Libre Franklin', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--card); border: 1px solid var(--olive); border-radius: 14px; padding: 5px 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+  #ctt-map .ctt-follow-info { position: absolute; top: 8px; left: 50px; right: 8px; z-index: 1000; font-family: 'Libre Franklin', sans-serif; color: var(--ink); background: var(--card); border: 1px solid var(--olive); border-radius: 12px; padding: 5px 12px; text-align: center; pointer-events: none; }
+  #ctt-map .ctt-fi-1 { font-size: 14px; font-weight: 700; line-height: 1.25; }
+  #ctt-map .ctt-fi-2 { font-size: 11.5px; color: #6b6252; line-height: 1.25; }
+  #ctt-map .ctt-fi-2:empty { display: none; }
   #ctt-map.ctt-map-full .ctt-follow-info { top: calc(8px + env(safe-area-inset-top, 0px)); }
   #ctt-map .ctt-mapbar > button.ctt-follow-on { background: var(--olive); color: #fff; }
   /* v33.2 (Mod): the map's bottom buttons (Hide map on upright phones, Hide Zoom, Names, Full Screen) sit in one bar, centered along the bottom with equal gaps. In full screen the bar shows Names and Close, and the + / - zoom buttons stay on. */
@@ -3195,7 +3198,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.12 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.13 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -6297,6 +6300,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       keepZoomOnce = isRefresh;
       recalibrate(bestIdx);
       placeStartMarker(uLat, uLng);
+      try { if (window.cttFollowAuto) window.cttFollowAuto(); } catch (e) {}
       if (!window.cttMapLocked) map.setView([uLat, uLng], isRefresh ? map.getZoom() : 11); /* v28.1: not while the map is locked */
       var prefix;
       if (picked.reason === 'opens-soon') {
@@ -7361,41 +7365,100 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     mapEl.appendChild(btn); paint(false);
   })();
 
-  // ---- v33.10: Follow Me. The pin moves with the phone, the map follows, and a bar at the top names the next shop and the distance to it. Off by default; Stop Following (or leaving the page) ends it. ----
+  // ---- v33.13: Follow Me + turn bar. Once someone has allowed location, the map follows them and a bar at the top of the map gives the next turn, the distance to it, and the time left to the next shop. It stays on across visits (Stop Following turns it off). Directions come from OpenStreetMap roads (OSRM). Text only. ----
   (function() {
-    var mapEl = document.getElementById('ctt-map'), btn = document.createElement('button'), info = document.createElement('div'), watchId = null, wake = null, zoomed = false;
+    var mapEl = document.getElementById('ctt-map'), btn = document.createElement('button'), info = document.createElement('div'), l1 = document.createElement('div'), l2 = document.createElement('div');
+    var watchId = null, wake = null, zoomed = false, lastDrag = 0, rt = null, inflight = false, lastFetch = 0, lastFix = null;
     btn.type = 'button'; btn.className = 'ctt-follow-toggle'; info.className = 'ctt-follow-info'; info.hidden = true; info.setAttribute('role', 'status');
-    function nextShop() { return dirTarget(); } /* same shop the big button points to and Directions use */
-    function paint() { var on = watchId !== null; btn.textContent = on ? 'Stop Following' : 'Follow Me'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.classList.toggle('ctt-follow-on', on); info.hidden = !on; }
-    function say(lat, lng) {
-      var s = nextShop();
-      if (!s) { info.textContent = 'All stops done'; return; }
-      var mi = haversineMiles(lat, lng, s.lat, s.lng);
-      info.textContent = 'Next: ' + dn(s.name) + ' · ' + (mi < 0.1 ? 'here' : mi.toFixed(1) + ' mi');
+    l1.className = 'ctt-fi-1'; l2.className = 'ctt-fi-2'; info.appendChild(l1); info.appendChild(l2);
+    function pref() { try { return localStorage.getItem('ctt-follow'); } catch (e) { return null; } }
+    function setPref(v) { try { localStorage.setItem('ctt-follow', v); } catch (e) {} }
+    function paint() { var on = watchId !== null; btn.textContent = on ? 'Stop Following' : 'Follow Me'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.classList.toggle('ctt-follow-on', on); if (!on) info.hidden = true; }
+    function meters(a, b, c, d) { return haversineMiles(a, b, c, d) * 1609.34; }
+    function distText(m) { if (m < 160) return Math.max(50, Math.round(m * 3.281 / 50) * 50) + ' ft'; return (m / 1609.34).toFixed(1) + ' mi'; }
+    function segDist(lat, lng, A, B) { // meters from the point to the segment A-B (A, B are [lng, lat])
+      var kx = 111320 * Math.cos(lat * Math.PI / 180), ky = 110540;
+      var px = (lng - A[0]) * kx, py = (lat - A[1]) * ky, bx = (B[0] - A[0]) * kx, by = (B[1] - A[1]) * ky, L = bx * bx + by * by, t = L ? Math.max(0, Math.min(1, (px * bx + py * by) / L)) : 0;
+      var dx = px - t * bx, dy = py - t * by; return Math.sqrt(dx * dx + dy * dy);
+    }
+    function turnText(st) {
+      var mv = st.maneuver || {}, t = mv.type, m = mv.modifier || '', nm = st.name || '', on = nm ? ' onto ' + nm : '', txt;
+      function dir(x) { return x === 'slight right' ? 'Bear right' : x === 'slight left' ? 'Bear left' : x === 'straight' ? 'Continue straight' : x === 'uturn' ? 'Make a U-turn' : x ? 'Turn ' + x : 'Turn'; }
+      if (t === 'arrive') return 'Arrive at your stop';
+      if (t === 'depart') return nm ? 'Start on ' + nm : 'Start driving';
+      if (t === 'end of road') return dir(m) + (m && m !== 'uturn' && m !== 'straight' ? ' at the end of the road' : '') + (m === 'uturn' || m === 'straight' ? '' : on);
+      if (t === 'fork') return 'Keep ' + (m.indexOf('left') >= 0 ? 'left' : 'right') + (nm ? ' for ' + nm : '');
+      if (t === 'merge') return 'Merge' + on;
+      if (t === 'on ramp') return 'Take the ramp' + on;
+      if (t === 'off ramp') return 'Take the exit' + on;
+      if (t === 'roundabout' || t === 'rotary' || t === 'roundabout turn') return 'At the roundabout, take exit ' + (mv.exit || '') + on;
+      if (t === 'continue' || t === 'new name') return 'Continue' + (nm ? ' on ' + nm : '');
+      return dir(m) + on;
+    }
+    function target() { return dirTarget(); } /* same shop the big button points to and Directions use */
+    function fetchRoute(lat, lng, tg) {
+      if (inflight) return; inflight = true; lastFetch = Date.now();
+      var url = 'https://router.project-osrm.org/route/v1/driving/' + lng + ',' + lat + ';' + tg.lng + ',' + tg.lat + '?steps=true&geometries=geojson&overview=false';
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null, timer = setTimeout(function() { if (ctrl) ctrl.abort(); }, 8000);
+      fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function(r) { return r.json(); }).then(function(d) {
+        clearTimeout(timer); inflight = false;
+        var rr = d && d.routes && d.routes[0], st = rr && rr.legs && rr.legs[0] && rr.legs[0].steps;
+        if (st && st.length) rt = { key: tg.name, steps: st, dur: rr.duration, dist: rr.distance }; else rt = { key: tg.name, steps: null };
+        if (lastFix) render(lastFix[0], lastFix[1]);
+      }).catch(function() { clearTimeout(timer); inflight = false; rt = { key: tg.name, steps: null }; if (lastFix) render(lastFix[0], lastFix[1]); });
+    }
+    function render(lat, lng) {
+      var tg = target();
+      if (!tg) { info.hidden = true; return; }
+      info.hidden = false;
+      var straight = meters(lat, lng, tg.lat, tg.lng), nm = dn(tg.name);
+      if (straight < 60) { l1.textContent = 'Arrived at ' + nm; l2.textContent = 'Tap the big button when you are ready to move on'; return; }
+      if (!rt || rt.key !== tg.name) { rt = null; fetchRoute(lat, lng, tg); l1.textContent = 'Finding the way to ' + nm + '…'; l2.textContent = ''; return; }
+      if (!rt.steps) { l1.textContent = 'To ' + nm; l2.textContent = distText(straight) + ' away'; if (Date.now() - lastFetch > 30000) fetchRoute(lat, lng, tg); return; }
+      var steps = rt.steps, best = 1e12, idx = 0, i, j;
+      for (i = 0; i < steps.length; i++) {
+        var g = steps[i].geometry && steps[i].geometry.coordinates || [];
+        for (j = 0; j + 1 < g.length; j++) { var d0 = segDist(lat, lng, g[j], g[j + 1]); if (d0 < best) { best = d0; idx = i; } }
+      }
+      if (best > 150) { if (Date.now() - lastFetch > 15000) fetchRoute(lat, lng, tg); }
+      var up = steps[Math.min(idx + 1, steps.length - 1)], ml = up.maneuver && up.maneuver.location, dm = ml ? meters(lat, lng, ml[1], ml[0]) : 0, rem = dm, k;
+      for (k = idx + 1; k < steps.length; k++) rem += steps[k].distance || 0;
+      var mins = rt.dist ? Math.max(1, Math.round(rt.dur / 60 * Math.min(1, rem / rt.dist))) : 0;
+      l1.textContent = up.maneuver && up.maneuver.type === 'arrive' ? distText(dm) + ' · Arrive at ' + nm : distText(dm) + ' · ' + turnText(up);
+      l2.textContent = 'To ' + nm + ' · ' + (rem / 1609.34).toFixed(1) + ' mi' + (mins ? ' · ' + mins + ' min' : '');
     }
     function getWake() { try { if (navigator.wakeLock && watchId !== null && !document.hidden) navigator.wakeLock.request('screen').then(function(l) { wake = l; }).catch(function() {}); } catch (e) {} }
     function stop(msg) {
       if (watchId !== null) { try { navigator.geolocation.clearWatch(watchId); } catch (e) {} watchId = null; }
       try { if (wake) { wake.release(); wake = null; } } catch (e) {}
-      zoomed = false; paint();
-      if (msg) { info.hidden = false; info.textContent = msg; setTimeout(function() { if (watchId === null) info.hidden = true; }, 5000); }
+      zoomed = false; rt = null; paint();
+      if (msg) { l1.textContent = msg; l2.textContent = ''; info.hidden = false; setTimeout(function() { if (watchId === null) info.hidden = true; }, 5000); }
     }
     function start() {
+      if (watchId !== null) return;
       if (!navigator.geolocation) { stop('Location isn’t available on this device'); return; }
-      info.textContent = 'Finding you…';
       watchId = navigator.geolocation.watchPosition(function(pos) {
         var lat = pos.coords.latitude, lng = pos.coords.longitude;
-        lastUserPos = { lat: lat, lng: lng, t: Date.now() };
+        lastFix = [lat, lng]; lastUserPos = { lat: lat, lng: lng, t: Date.now() };
         try { placeStartMarker(lat, lng); } catch (e) {}
-        say(lat, lng);
-        if (!window.cttMapLocked) { try { if (!zoomed) { zoomed = true; map.setView([lat, lng], Math.max(map.getZoom(), 14)); } else { map.panTo([lat, lng]); } } catch (e) {} }
+        render(lat, lng);
+        if (!window.cttMapLocked && Date.now() - lastDrag > 12000) { try { if (!zoomed) { zoomed = true; map.setView([lat, lng], Math.max(map.getZoom(), 15)); } else { map.panTo([lat, lng]); } } catch (e) {} }
       }, function(err) {
         if (err && err.code === 1) stop('Location permission denied');
       }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
       paint(); getWake();
     }
-    btn.addEventListener('click', function() { if (watchId === null) start(); else stop(); if (typeof cttTrack === 'function') { try { cttTrack('map_follow_' + (watchId === null ? 'off' : 'on')); } catch (e) {} } });
+    btn.addEventListener('click', function() { if (watchId === null) { setPref('on'); start(); } else { setPref('off'); stop(); } if (typeof cttTrack === 'function') { try { cttTrack('map_follow_' + (watchId === null ? 'off' : 'on')); } catch (e) {} } });
+    map.on('dragstart', function() { lastDrag = Date.now(); });
     document.addEventListener('visibilitychange', function() { if (!document.hidden) getWake(); });
+    // Starts by itself once location is allowed (right after the first successful locate, and on later visits when the phone already allows location). Stays on unless Stop Following is tapped.
+    window.cttFollowAuto = function() { if (pref() !== 'off' && watchId === null) start(); };
+    setTimeout(function() {
+      try {
+        if (pref() === 'off' || localStorage.getItem('ctt-has-located') !== '1' || !navigator.permissions || !navigator.permissions.query) return;
+        navigator.permissions.query({ name: 'geolocation' }).then(function(r) { if (r && r.state === 'granted') window.cttFollowAuto(); }).catch(function() {});
+      } catch (e) {}
+    }, 1500);
     if (window.L && L.DomEvent) { L.DomEvent.disableClickPropagation(btn); }
     mapEl.appendChild(info); mapEl.appendChild(btn); paint();
   })();
