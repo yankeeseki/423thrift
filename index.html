@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.17-20261129">
+<meta name="ctt-build" content="v33.19-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2739,6 +2739,11 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-cta-btnwrap .ctt-cta-btn { width: min(100%, 760px); height: 150px; box-sizing: border-box; justify-content: center; overflow: hidden; }
   .ctt-cta-btn-line1, .ctt-cta-btn-sub { max-width: 100%; overflow-wrap: anywhere; }
   @media (max-width: 600px) { .ctt-cta-btnwrap .ctt-cta-btn { height: 118px; } }
+  /* v33.19 (Mod, trial): live trip line under the big button's text */
+  .ctt-cta-btn-live { font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 700; color: var(--paper, #f2ead9); text-align: center; line-height: 1.3; }
+  .ctt-cta-btn-live:empty { display: none; }
+  @media (max-width: 600px) and (orientation: portrait) { .ctt-cta-btnwrap .ctt-cta-btn.has-live { height: 136px; } }
+  @media (orientation: landscape) and (max-height: 520px) { .ctt-cta-btn-live { display: none !important; } }
   /* v22.7/v22.8 (Mod): phone held sideways. The LEFT half is locked in place: big button + numbers on top, map below. The whole rest of the home page (title, banners, Your Route list, footer) scrolls on the RIGHT half. Portrait phones and tablets are untouched (the height limit keeps tablets out). --ctt-cta-h is set by a small script (landscapeFit) to the height of the button box so the map sits right under it. */
   @media (orientation: landscape) and (max-height: 520px) {
     :root { --ls-btn: 40px; --ls-left: max(330px, calc(100vw - 347px - max(10px, env(safe-area-inset-right)))); } /* v23.7 (Mod): the left side is as wide as it can be while the right side keeps ~379px for the list, the narrowest it can go before any shop name gets cut shorter or any line wraps (was clamp(330px, 40vw, 380px)) */ /* v23.2 (Mod): the left column is only as wide as the big button needs */
@@ -2806,7 +2811,9 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     #ctt-thrift-wrap .ctt-cta-navrow, #ctt-cta-navrow, .ctt-cta-status, #ctt-cta-status, .ctt-cta-collapse { display: none !important; }
     #ctt-thrift-wrap .ctt-trail-header, #ctt-saved-note { display: none !important; }
     .ctt-tag-photo-col, .ctt-tag-rating-wrap, .ctt-tag-note, .ctt-review-toggle-row, .ctt-review-section, .ctt-tag .ctt-directions-link, #ctt-list-bar, #ctt-filter-panel, .ctt-visited-drop, .ctt-own-box, .ctt-bottom-row, .ctt-footnav, .ctt-tip-section, .ctt-disclaimer, .ctt-offroute-container, .ctt-tag-bottom-row, .ctt-tag .ctt-reorder-up, .ctt-tag .ctt-reorder-down { display: none !important; } /* v23.2 (Mod): reviews and the per-shop Get Directions link are hidden sideways too */
-    #ctt-map .leaflet-control-zoom, #ctt-map .ctt-names-toggle, .ctt-names-toggle, #ctt-map .ctt-lock-toggle, #ctt-map .ctt-full-toggle, #ctt-map .ctt-follow-toggle, #ctt-map .ctt-follow-info, #ctt-map .ctt-mapbar { display: none !important; }
+    #ctt-map .leaflet-control-zoom, #ctt-map .ctt-names-toggle, .ctt-names-toggle, #ctt-map .ctt-lock-toggle, #ctt-map .ctt-full-toggle, #ctt-map .ctt-follow-toggle, #ctt-map .ctt-mapbar { display: none !important; }
+    #ctt-map .ctt-follow-info { left: 8px; top: 6px; padding: 3px 10px; } /* v33.18 (Mod): the turn bar shows on sideways phones too (the zoom buttons are hidden here, so it spans the top) */
+    #ctt-map .ctt-fi-1 { font-size: 13px; }
     html.ctt-few-left .ctt-ls-tips { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 14px 0 6px; padding: 4px 10px; }
     .ctt-ls-tips-label { font: 700 14px 'Libre Franklin', sans-serif; color: var(--ink); }
     .ctt-ls-tips-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
@@ -3203,7 +3210,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.17 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.19 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -6184,11 +6191,12 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     if (Object.keys(visitedStores).some(function(n) { return visitedStores[n]; }) && !(pinnedStartName && f.name === pinnedStartName)) return false;
     return arrivedFirst !== f.name; // arriving counts only for the shop you were at; a re-plan to a different first shop asks again
   }
-  var NEXT_LABEL_RE = /Head to|Continue to|Last stop done/;
+  var NEXT_LABEL_RE = /Head to|Continue to|Done here|Last stop done/;
   function setCtaBtnText(line1, line2) {
-    ctaBtn.innerHTML = '<span class="ctt-cta-btn-line1' + (NEXT_LABEL_RE.test(String(line1)) ? ' is-next' : '') + '">' + line1 + '</span><span class="ctt-cta-btn-sub"><span class="ctt-cta-btn-line2" id="ctt-cta-btn-line2">' + line2 + '</span><span class="ctt-cta-btn-line3" id="ctt-cta-updated" aria-live="polite">' + updatedText + '</span></span>';
+    ctaBtn.innerHTML = '<span class="ctt-cta-btn-line1' + (NEXT_LABEL_RE.test(String(line1)) ? ' is-next' : '') + '">' + line1 + '</span><span class="ctt-cta-btn-sub"><span class="ctt-cta-btn-line2" id="ctt-cta-btn-line2">' + line2 + '</span><span class="ctt-cta-btn-line3" id="ctt-cta-updated" aria-live="polite">' + updatedText + '</span></span><span class="ctt-cta-btn-live" id="ctt-cta-live"></span>';
     setStopLine();
     updateCtaPrompt();
+    try { updateLiveLine(); } catch (e) {}
   }
   // One big button that alternates: "Continue to X" (opens directions) -> after you come back "Move to Y" (ticks X Visited) -> "Continue to Y"...
   var lastCtaAction = null, ctaStack = [];
@@ -6207,6 +6215,27 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     if (!l1 || !l2 || !l1.classList.contains('is-next')) return;
     var t = stopLineText(); if (t) l2.textContent = t;
   }
+  // v33.19 (Mod, trial): the big button also shows the live trip to the next shop (miles, minutes, and when it closes), and says "Done here? On to <shop>" once your phone is at the current stop. The "Current stop" line stays.
+  function atCurrentStop() {
+    if (preStart() || !lastUserPos || Date.now() - lastUserPos.t > 180000) return false;
+    var f = firstUnvisited(); if (!f || f.isErrand) return false;
+    return haversineMiles(lastUserPos.lat, lastUserPos.lng, f.lat, f.lng) < 0.03;
+  }
+  function updateLiveLine() {
+    var el = document.getElementById('ctt-cta-live'); if (!el) return;
+    var tg = null; try { tg = dirTarget(); } catch (e) {}
+    var parts = [];
+    if (tg && !tg.isErrand) {
+      var ni = window.cttNavInfo;
+      if (ni && ni.key === tg.name && Date.now() - ni.t < 120000) { parts.push(ni.mi.toFixed(1) + ' mi'); if (ni.mins) parts.push(ni.mins + ' min'); }
+      else if (lastUserPos && Date.now() - lastUserPos.t < 300000) parts.push(haversineMiles(lastUserPos.lat, lastUserPos.lng, tg.lat, tg.lng).toFixed(1) + ' mi');
+      if (parts.length && tg.hours && !isHoursCheckDay()) { try { var s = getOpenStatus(tg.hours); if (s && s.text) parts.push(s.text); } catch (e) {} }
+    }
+    el.textContent = parts.join(' · ');
+    ctaBtn.classList.toggle('has-live', !!parts.length);
+  }
+  var lastAtStop = false;
+  window.cttNavChanged = function() { try { var at = atCurrentStop(); if (at !== lastAtStop) { lastAtStop = at; refreshCtaLabel(); } else updateLiveLine(); } catch (e) {} };
   function nextBtnLabel() {
     var ns = [];
     for (var i = 0; i < activeRoute.length; i++) { if (!visitedStores[activeRoute[i].name]) ns.push(activeRoute[i]); }
@@ -6214,7 +6243,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     function esc2(n) { return cttParen(dn(n).replace(/&/g, '&amp;').replace(/</g, '&lt;')); }
     if (preStart()) return '<span class="ctt-cta-emoji">' + cttIconGlyph() + '</span> Head to ' + esc2(ns[0].name);
     // One button: tapping it ticks the current shop Visited and the label moves on to the shop after it.
-    return ns[1] ? '<span class="ctt-cta-emoji">' + cttIconGlyph() + '</span> Continue to ' + esc2(ns[1].name) : '<span class="ctt-cta-emoji">&#127937;</span> Last stop done';
+    return ns[1] ? '<span class="ctt-cta-emoji">' + cttIconGlyph() + '</span> ' + (atCurrentStop() ? 'Done here? On to ' : 'Continue to ') + esc2(ns[1].name) : '<span class="ctt-cta-emoji">&#127937;</span> Last stop done';
   }
   var updatedText = '';
   function stampUpdated() {
@@ -6479,7 +6508,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     drop.querySelector('summary').innerHTML = '&#10003; Visited (' + body.children.length + ') <span aria-hidden="true">' + (drop.open ? '&#9652;' : '&#9662;') + '</span>';
     if (!body.children.length) drop.remove();
   }
-  function isNextLabel(t) { return /Head to|Continue to|Last stop done|Next shop|Route Reversed/.test(t); }
+  function isNextLabel(t) { return /Head to|Continue to|Done here|Last stop done|Next shop|Route Reversed/.test(t); }
   // Small row under the big button: Undo (double-tap) | Directions (hold) | Next (tap). Same actions as the gestures, for anyone who prefers a plain tap.
   function dirTarget() {
     var ns = activeRoute.filter(function(s) { return !visitedStores[s.name]; });
@@ -7427,6 +7456,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       var up = steps[Math.min(idx + 1, steps.length - 1)], ml = up.maneuver && up.maneuver.location, dm = ml ? meters(lat, lng, ml[1], ml[0]) : 0, rem = dm, k;
       for (k = idx + 1; k < steps.length; k++) rem += steps[k].distance || 0;
       var mins = rt.dist ? Math.max(1, Math.round(rt.dur / 60 * Math.min(1, rem / rt.dist))) : 0;
+      window.cttNavInfo = { key: tg.name, mi: rem / 1609.34, mins: mins, t: Date.now() };
       l1.textContent = up.maneuver && up.maneuver.type === 'arrive' ? distText(dm) + ' · Arrive at ' + nm : distText(dm) + ' · ' + turnText(up);
       l2.textContent = '';
     }
@@ -7445,6 +7475,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
         lastFix = [lat, lng]; lastUserPos = { lat: lat, lng: lng, t: Date.now() };
         try { placeStartMarker(lat, lng); } catch (e) {}
         render(lat, lng);
+        if (window.cttNavChanged) window.cttNavChanged();
         if (!window.cttMapLocked && Date.now() - lastDrag > 12000) { try { if (!zoomed) { zoomed = true; map.setView([lat, lng], Math.max(map.getZoom(), 15)); } else { map.panTo([lat, lng]); } } catch (e) {} }
       }, function(err) {
         if (err && err.code === 1) stop('Location permission denied');
