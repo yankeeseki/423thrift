@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v33.45-20261129">
+<meta name="ctt-build" content="v33.47-20261129">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2015,6 +2015,12 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   /* v33.10: Follow Me. The map follows the phone and a small bar names the next shop and how far away it is. */
   #ctt-map .ctt-follow-info { position: absolute; top: 8px; left: 50px; right: 8px; z-index: 1000; font-family: 'Libre Franklin', sans-serif; color: var(--ink); background: var(--card); border: 1px solid var(--olive); border-radius: 12px; padding: 5px 12px; text-align: center; pointer-events: none; }
   #ctt-map .ctt-fi-1 { font-size: 14px; font-weight: 700; line-height: 1.25; }
+  #ctt-map .ctt-fi-arr { display: none; position: absolute; top: 50%; transform: translateY(-50%); font-size: 18px; font-weight: 900; letter-spacing: -1px; color: var(--rust); animation: cttArrowFlash .9s steps(1, end) infinite; } /* v33.46 (Mod): flashing << or >> beside the turn text */
+  #ctt-map .ctt-fi-arr.l { left: 10px; } #ctt-map .ctt-fi-arr.r { right: 10px; }
+  #ctt-map .ctt-follow-info.turn-l .ctt-fi-arr.l, #ctt-map .ctt-follow-info.turn-r .ctt-fi-arr.r { display: block; }
+  #ctt-map .ctt-follow-info.turn-l, #ctt-map .ctt-follow-info.turn-r { padding-left: 38px; padding-right: 38px; }
+  @keyframes cttArrowFlash { 0% { opacity: 1; } 50% { opacity: .15; } }
+  @media (prefers-reduced-motion: reduce) { #ctt-map .ctt-fi-arr { animation: none; } }
   #ctt-map .ctt-fi-2 { font-size: 11.5px; color: #6b6252; line-height: 1.25; }
   #ctt-map .ctt-fi-2:empty { display: none; }
   #ctt-map.ctt-map-full .ctt-follow-info { top: calc(8px + env(safe-area-inset-top, 0px)); }
@@ -3232,7 +3238,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.45 &mdash; November 29, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v33.47 &mdash; November 29, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -4208,7 +4214,9 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     if (keepZoomOnce) { keepZoomOnce = false; return; }
     map.invalidateSize();
     var pts = stops.map(function(s) { return [s.lat, s.lng]; });
-    map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 16 });
+    var fi = document.querySelector('#ctt-map .ctt-follow-info'), topPad = 30;
+    try { if (fi && !fi.hidden && fi.offsetHeight) topPad = 30 + fi.offsetHeight + 8; } catch (e) {} /* v33.47 (Mod): leave room under the turn bar so its text never covers the route */
+    map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [30, topPad], paddingBottomRight: [30, 30], maxZoom: 16 });
   }
 
   (function() {
@@ -7440,6 +7448,9 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     var watchId = null, wake = null, zoomed = false, lastDrag = 0, rt = null, inflight = false, lastFetch = 0, lastFix = null;
     btn.type = 'button'; btn.className = 'ctt-follow-toggle'; info.className = 'ctt-follow-info'; info.hidden = true; info.setAttribute('role', 'status');
     l1.className = 'ctt-fi-1'; l2.className = 'ctt-fi-2'; info.appendChild(l1); info.appendChild(l2);
+    var arL = document.createElement('span'), arR = document.createElement('span');
+    arL.className = 'ctt-fi-arr l'; arL.textContent = '<<'; arR.className = 'ctt-fi-arr r'; arR.textContent = '>>'; arL.setAttribute('aria-hidden', 'true'); arR.setAttribute('aria-hidden', 'true'); info.appendChild(arL); info.appendChild(arR);
+    function setArrow(d) { info.classList.toggle('turn-l', d === 'l'); info.classList.toggle('turn-r', d === 'r'); }
     function pref() { return null; } /* v33.15 (Mod): no Stop Following option; once location is allowed, following stays on */
     function setPref(v) { try { localStorage.setItem('ctt-follow', v); } catch (e) {} }
     function paint() { var on = watchId !== null; btn.textContent = on ? 'Stop Following' : 'Follow Me'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.classList.toggle('ctt-follow-on', on); if (!on) info.hidden = true; }
@@ -7480,9 +7491,9 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       if (!tg) { info.hidden = true; return; }
       info.hidden = false;
       var straight = meters(lat, lng, tg.lat, tg.lng), nm = dn(tg.name);
-      if (straight < 60) { l1.textContent = 'Arrived at ' + nm; l2.textContent = ''; return; }
-      if (!rt || rt.key !== tg.name) { rt = null; fetchRoute(lat, lng, tg); l1.textContent = 'Finding the way to ' + nm + '…'; l2.textContent = ''; return; }
-      if (!rt.steps) { l1.textContent = distText(straight) + ' to go'; l2.textContent = ''; if (Date.now() - lastFetch > 30000) fetchRoute(lat, lng, tg); return; }
+      if (straight < 60) { setArrow(''); l1.textContent = 'Arrived at ' + nm; l2.textContent = ''; return; }
+      if (!rt || rt.key !== tg.name) { setArrow(''); rt = null; fetchRoute(lat, lng, tg); l1.textContent = 'Finding the way to ' + nm + '…'; l2.textContent = ''; return; }
+      if (!rt.steps) { setArrow(''); l1.textContent = distText(straight) + ' to go'; l2.textContent = ''; if (Date.now() - lastFetch > 30000) fetchRoute(lat, lng, tg); return; }
       var steps = rt.steps, best = 1e12, idx = 0, i, j;
       for (i = 0; i < steps.length; i++) {
         var g = steps[i].geometry && steps[i].geometry.coordinates || [];
@@ -7493,6 +7504,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       for (k = idx + 1; k < steps.length; k++) rem += steps[k].distance || 0;
       var mins = rt.dist ? Math.max(1, Math.round(rt.dur / 60 * Math.min(1, rem / rt.dist))) : 0;
       window.cttNavInfo = { key: tg.name, mi: rem / 1609.34, mins: mins, t: Date.now() };
+      var um = up.maneuver || {}, umm = um.modifier || ''; setArrow(um.type === 'arrive' || um.type === 'depart' || umm.indexOf('uturn') >= 0 ? '' : umm.indexOf('left') >= 0 ? 'l' : umm.indexOf('right') >= 0 ? 'r' : '');
       l1.textContent = up.maneuver && up.maneuver.type === 'arrive' ? distText(dm) + ' · Arrive' : distText(dm) + ' · ' + turnText(up);
       l2.textContent = '';
     }
