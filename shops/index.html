@@ -682,7 +682,11 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
 /* v34.38 (Mod): same circle photos and icons as the shop cards (storefront photo from the reviews, else a colored initial), and the Featured Shop of the Day uses the same photo */
 .shop .sh-head{display:flex;align-items:center;gap:11px;margin:0 0 4px}.shop .sh-head h3{margin:0;min-width:0}
 .sh-circ{flex-shrink:0;width:46px;height:46px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;border:2px solid var(--card,#fbf6ea);box-shadow:0 0 0 1.5px var(--line,#c9bb99);font:700 18px/1 'Libre Franklin',system-ui,sans-serif;color:#fbf6ea}
-.ftd .sh-circ.big{width:96px;height:96px;font-size:38px;margin:0 auto 8px;display:flex}
+.ftd .sh-circ.big{width:78px;height:78px;font-size:32px;margin:0}
+.ftd .ftd-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 10px}
+.ftd .ftd-row .ftd-txt{min-width:0;text-align:left}
+.ftd .ftd-row .ftd-name,.ftd .ftd-row .ftd-meta{text-align:left!important;margin-left:0!important;margin-right:0!important}
+.ftd .ftd-row .ftd-meta{margin-bottom:0!important}
 </style>
 <script>
 (function(){
@@ -704,7 +708,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
   function featured(){
     var box=document.getElementById('featured-today'), n=window.cttFeaturedName; if(!box||!n||box.querySelector('.sh-circ')) return;
     var el; if(photos[n]) el=img(photos[n],true); else {el=document.createElement('div'); el.className='sh-circ big'; el.style.background=color[n]||COL.thrift; el.textContent=init(n);}
-    document.getElementById('ftd-name').parentNode.insertBefore(el,document.getElementById('ftd-name'));
+    var nmEl=document.getElementById('ftd-name'), mtEl=document.getElementById('ftd-meta'), row=document.createElement('div'), tx=document.createElement('div'); row.className='ftd-row'; tx.className='ftd-txt'; nmEl.parentNode.insertBefore(row,nmEl); row.appendChild(el); row.appendChild(tx); tx.appendChild(nmEl); tx.appendChild(mtEl);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(featured,0);}); else setTimeout(featured,0);
   if(!window.fetch) return;
@@ -712,7 +716,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
   .then(function(r){if(!r.ok) throw new Error('x'); return r.json();}).then(function(rows){
     rows.forEach(function(r){var f=r.document&&r.document.fields; if(!f||!f.storeName||!f.photoUrl) return; var n=f.storeName.stringValue, u=f.photoUrl.stringValue; if(!u) return; n=Object.prototype.hasOwnProperty.call(ALIAS,n)?ALIAS[n]:n; if(!photos[n]) photos[n]=u;});
     Object.keys(circs).forEach(function(n){ if(photos[n]) circs[n].forEach(function(c){ if(c.parentNode) c.parentNode.replaceChild(img(photos[n]),c); }); });
-    var old=document.querySelector('#featured-today .sh-circ'); if(old) old.parentNode.removeChild(old); featured();
+    var old=document.querySelector('#featured-today .sh-circ'); if(old){ var rw=old.parentNode, ph=photos[window.cttFeaturedName]; if(ph) rw.replaceChild(img(ph,true),old); }
   }).catch(function(){});
 })();
 </script>
