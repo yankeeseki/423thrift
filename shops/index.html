@@ -118,6 +118,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
   var mt=document.getElementById('ftd-meta'); mt.textContent=[tag.trim(),addr.trim()].filter(Boolean).join(' \u00b7 '); if(hrs){mt.appendChild(document.createElement('br')); mt.appendChild(document.createTextNode(hrs.trim()));}
   document.getElementById('ftd-copy').textContent=COPY[name]||'';
   var acts=document.getElementById('ftd-acts'); [].forEach.call(art.querySelectorAll('a'),function(a){var t=a.textContent.trim(); if(t==='Get Directions'||t==='Website'){var c=a.cloneNode(true); if(acts.childNodes.length) acts.appendChild(document.createTextNode(' \u00b7 ')); acts.appendChild(c);}});
+  if(art.id){var mo=document.createElement('a');mo.className='ftd-more';mo.href='#'+art.id;mo.textContent='Learn More \u2193';acts.parentNode.insertBefore(mo,acts.nextSibling);mo.addEventListener('click',function(){art.classList.add('ftd-hit');setTimeout(function(){art.classList.remove('ftd-hit')},2500)});}
   box.hidden=false;
   }
   // the card sits ABOVE the shop list in the page, so wait until the shop articles exist
@@ -583,6 +584,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
 #rvm textarea,#rvm input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:8px 10px;margin:0 0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
 #rvm .rvm-post{font:700 14px/1.2 'Libre Franklin',system-ui,sans-serif;padding:9px 18px;border-radius:999px;border:none;background:var(--olive);color:#fff;cursor:pointer}
 #rvm .rvm-post:disabled{opacity:.6}
+#rvm .rvm-file{width:100%;margin:0 0 8px;font-size:14px}#rvm .rvm-cats{display:flex;gap:8px;margin:0 0 8px}#rvm .rvm-cats button{font:700 13px 'Libre Franklin',system-ui,sans-serif;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}#rvm .rvm-cats button.on{background:var(--olive);border-color:var(--olive);color:#fff}
 #rvm .rvm-st{margin-left:10px;font-weight:700}
 #rvm .rvm-st.err{color:var(--rust)}#rvm .rvm-st.ok{color:var(--olive)}
 #rvm .rvm-list{margin-top:14px;border-top:1px dashed var(--line);padding-top:6px}
@@ -637,7 +639,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
   function dirty(t){t=t.toLowerCase();return BAD.some(function(w){return new RegExp('\\b'+w+'\\b','i').test(t);});}
   var m=document.createElement('div'); m.id='rvm'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
   m.innerHTML='<div class="rvm-box"><button type="button" class="rvm-x" aria-label="Close">&times;</button><h3></h3><p class="rvm-sum"></p>'
-    +'<div class="rvm-stars" role="group" aria-label="Your rating"></div><textarea rows="3" placeholder="Write a review..." maxlength="900"></textarea><input type="text" placeholder="Your name" maxlength="50" autocomplete="name">'
+    +'<div class="rvm-stars" role="group" aria-label="Your rating"></div><textarea rows="3" placeholder="Write a review..." maxlength="900"></textarea><input type="text" placeholder="Your name" maxlength="50" autocomplete="name"><input type="file" accept="image/*" class="rvm-file"><div class="rvm-cats" style="display:none"><button type="button" data-pc="Storefront" class="on">Storefront</button><button type="button" data-pc="Interior">Interior</button></div>'
     +'<div><button type="button" class="rvm-post">Post Review</button><span class="rvm-st"></span></div><div class="rvm-list"></div></div>';
   document.body.appendChild(m);
   var cur='', stars=0, lastFocus=null;
@@ -657,6 +659,14 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
   }
   function closeM(){ m.classList.remove('open'); document.body.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
   m.querySelector('.rvm-x').addEventListener('click',closeM);
+  var rf=m.querySelector('.rvm-file'), rc=m.querySelector('.rvm-cats');
+  rf.addEventListener('change',function(){ rc.style.display=rf.files&&rf.files[0]?'':'none'; });
+  [].forEach.call(rc.children,function(b){ b.addEventListener('click',function(){ [].forEach.call(rc.children,function(o){o.className=o===b?'on':'';}); }); });
+  function shrink(file){
+    var tries=[[1000,.7],[800,.6],[600,.5],[400,.4]], i=0;
+    function one(){ var o=tries[i]; return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(e){ var im=new Image(); im.onload=function(){ var w=im.width,h=im.height,mx=o[0]; if(w>h&&w>mx){h=Math.round(h*mx/w);w=mx;}else if(h>=w&&h>mx){w=Math.round(w*mx/h);h=mx;} var c=document.createElement('canvas'); c.width=w;c.height=h; c.getContext('2d').drawImage(im,0,0,w,h); res(c.toDataURL('image/jpeg',o[1])); }; im.onerror=rej; im.src=e.target.result; }; r.onerror=rej; r.readAsDataURL(file); }).then(function(d){ if(d.length<700000||i===tries.length-1) return d; i++; return one(); }); }
+    return one();
+  }
   m.addEventListener('click',function(e){ if(e.target===m) closeM(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&m.classList.contains('open')) closeM(); });
   document.addEventListener('click',function(e){
@@ -668,12 +678,16 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
     st.className='rvm-st err';
     if(!n||!t||!stars){ st.textContent='Name, rating, and review text are required.'; return; }
     if(dirty(n)||dirty(t)){ st.textContent='Please remove inappropriate language.'; return; }
-    st.className='rvm-st'; st.textContent='Posting...'; pb.disabled=true;
-    var body={fields:{storeName:{stringValue:cur},reviewerName:{stringValue:n},rating:{integerValue:String(stars)},text:{stringValue:t},photoUrl:{nullValue:null},photoCategory:{nullValue:null},upvotes:{integerValue:'0'},downvotes:{integerValue:'0'},createdAt:{timestampValue:new Date().toISOString()}}};
-    fetch('https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/reviews?key='+API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
-      if(!r.ok) throw new Error('x');
-      (by[cur]=by[cur]||[]).push({r:stars,t:t,n:n,sc:0}); renderList();
-      st.className='rvm-st ok'; st.textContent='Posted! Thank you.'; ta.value=''; stars=0; [].forEach.call(sb.children,function(c){c.className='';}); pb.disabled=false;
+    var hasF=rf.files&&rf.files[0], pcat=(rc.querySelector('.on')||{}).textContent||'Storefront';
+    st.className='rvm-st'; st.textContent=hasF?'Processing photo...':'Posting...'; pb.disabled=true;
+    (hasF?shrink(rf.files[0]):Promise.resolve(null)).then(function(photo){
+      st.textContent='Posting...';
+      var body={fields:{storeName:{stringValue:cur},reviewerName:{stringValue:n},rating:{integerValue:String(stars)},text:{stringValue:t},photoUrl:photo?{stringValue:photo}:{nullValue:null},photoCategory:photo?{stringValue:pcat}:{nullValue:null},upvotes:{integerValue:'0'},downvotes:{integerValue:'0'},createdAt:{timestampValue:new Date().toISOString()}}};
+      return fetch('https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/reviews?key='+API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
+        if(!r.ok) throw new Error('x');
+        (by[cur]=by[cur]||[]).push({r:stars,t:t,n:n,sc:0}); renderList();
+        st.className='rvm-st ok'; st.textContent='Posted! Thank you.'; ta.value=''; rf.value=''; rc.style.display='none'; stars=0; [].forEach.call(sb.children,function(c){c.className='';}); pb.disabled=false;
+      });
     }).catch(function(){ st.className='rvm-st err'; st.textContent='Something went wrong. Try again.'; pb.disabled=false; });
   });
 })();
@@ -683,6 +697,9 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
 .shop .sh-head{display:flex;align-items:center;gap:11px;margin:0 0 4px}.shop .sh-head h3{margin:0;min-width:0}
 .sh-circ{flex-shrink:0;width:46px;height:46px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;border:2px solid var(--card,#fbf6ea);box-shadow:0 0 0 1.5px var(--line,#c9bb99);font:700 18px/1 'Libre Franklin',system-ui,sans-serif;color:#fbf6ea}
 .ftd .sh-circ.big{width:78px;height:78px;font-size:32px;margin:0}
+.ftd .ftd-more{display:inline-block;margin:0 0 10px;padding:9px 22px;border-radius:999px;background:var(--rust);color:#fff!important;font:800 15px system-ui,sans-serif;text-decoration:none!important}
+article.shop.ftd-hit{outline:3px solid #c98a2b;outline-offset:4px;border-radius:6px}
+html{scroll-padding-top:12px}
 .ftd .ftd-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 10px}
 .ftd .ftd-row .ftd-txt{min-width:0;text-align:left}
 .ftd .ftd-row .ftd-name,.ftd .ftd-row .ftd-meta{text-align:left!important;margin-left:0!important;margin-right:0!important}
