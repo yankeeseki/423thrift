@@ -568,6 +568,29 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
 .shop .rv-acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .shop .rv-acts a{display:inline-block;font:700 13px/1.2 'Libre Franklin',system-ui,sans-serif;padding:6px 14px;border-radius:999px;border:1px solid #2c3e44;color:#2c3e44;background:var(--card);text-decoration:none}
 .shop .rv-acts a:hover,.shop .rv-acts a:focus-visible{background:var(--olive);border-color:var(--olive);color:#fff}
+.shop .rv-acts button{display:inline-block;cursor:pointer;font:700 13px/1.2 'Libre Franklin',system-ui,sans-serif;padding:6px 14px;border-radius:999px;border:1px solid #2c3e44;color:#2c3e44;background:var(--card)}
+.shop .rv-acts button:hover,.shop .rv-acts button:focus-visible{background:var(--olive);border-color:var(--olive);color:#fff}
+/* v34.32 review popup: reviews are read and written right here, no trip back to the map */
+#rvm{position:fixed;inset:0;z-index:60;background:rgba(44,36,23,.55);display:none;align-items:flex-start;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 12px 14px;overflow-y:auto;font-family:system-ui,sans-serif}
+#rvm.open{display:flex}
+#rvm .rvm-box{background:var(--card);border:1.5px solid var(--line);border-radius:12px;width:100%;max-width:520px;padding:16px 18px 18px;position:relative;color:var(--ink);font-size:14px}
+#rvm .rvm-x{position:absolute;right:8px;top:6px;background:none;border:none;font-size:26px;line-height:1;color:var(--taupe);cursor:pointer;padding:6px 10px}
+#rvm h3{margin:0 28px 2px 0;font-family:'Archivo Black',Georgia,serif;font-weight:400;font-size:20px;color:var(--rust)}
+#rvm .rvm-sum{font-weight:700;margin:0 0 10px}
+#rvm .rvm-stars{display:flex;gap:2px;margin:4px 0 8px}
+#rvm .rvm-stars button{background:none;border:none;font-size:30px;line-height:1;color:#c9bb99;cursor:pointer;padding:0 2px}
+#rvm .rvm-stars button.on{color:#b8891a}
+#rvm textarea,#rvm input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:8px 10px;margin:0 0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+#rvm .rvm-post{font:700 14px/1.2 'Libre Franklin',system-ui,sans-serif;padding:9px 18px;border-radius:999px;border:none;background:var(--olive);color:#fff;cursor:pointer}
+#rvm .rvm-post:disabled{opacity:.6}
+#rvm .rvm-st{margin-left:10px;font-weight:700}
+#rvm .rvm-st.err{color:var(--rust)}#rvm .rvm-st.ok{color:var(--olive)}
+#rvm .rvm-list{margin-top:14px;border-top:1px dashed var(--line);padding-top:6px}
+#rvm .rvm-item{padding:8px 0;border-bottom:1px dotted var(--line)}
+#rvm .rvm-item:last-child{border-bottom:none}
+#rvm .rvm-item b{color:var(--ink)}#rvm .rvm-item .rv-star{color:#b8891a}
+#rvm .rvm-item p{margin:3px 0 0!important;font-size:14px!important;line-height:1.45}
+#rvm .rvm-none{color:var(--taupe);margin:8px 0 0}
 </style>
 <script>
 (function(){
@@ -578,7 +601,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
   cards.forEach(function(a){
     var h=a.querySelector('h3'); if(!h) return; var name=h.textContent.trim(), url='/#reviews='+encodeURIComponent(name);
     var d=document.createElement('div'); d.className='rv';
-    d.innerHTML='<div class="rv-top"><span class="rv-h">Trail Reviews</span><span class="rv-sum" data-sum></span></div><div data-q></div><div class="rv-acts"><a class="rv-read" href="'+url+'">Read Reviews</a><a class="rv-write" href="'+url+'">Write a Review</a></div>';
+    d.innerHTML='<div class="rv-top"><span class="rv-h">Trail Reviews</span><span class="rv-sum" data-sum></span></div><div data-q></div><div class="rv-acts"><button type="button" class="rv-read" data-rvn="'+esc(name)+'">Read Reviews</button><button type="button" class="rv-write" data-rvn="'+esc(name)+'">Write a Review</button></div>';
     a.appendChild(d); (box[name]=box[name]||[]).push(d);
   });
   if(!window.fetch) return;
@@ -595,8 +618,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
       });
       return j.nextPageToken?page(j.nextPageToken):0;});
   }
-  page('').then(function(){
-    Object.keys(box).forEach(function(name){
+  function paint(name){
       var list=by[name]||[], sum, q='';
       if(!list.length){ sum='No reviews yet. Be the first!'; }
       else {
@@ -605,9 +627,55 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
         var best=list.filter(function(x){return x.t.trim();}).sort(function(a,b){return b.sc-a.sc||b.t.length-a.t.length;})[0];
         if(best){var tx=best.t.trim().replace(/\s+/g,' '); if(tx.length>170) tx=tx.slice(0,167).replace(/\s+\S*$/,'')+'\u2026'; q='<p class="rv-q">&ldquo;'+esc(tx)+'&rdquo;'+(best.n?' <b>&mdash; '+esc(best.n)+'</b>':'')+'</p>';}
       }
-      box[name].forEach(function(d){d.querySelector('[data-sum]').innerHTML=sum; d.querySelector('[data-q]').innerHTML=q;});
-    });
-  }).catch(function(){});
+      (box[name]||[]).forEach(function(d){d.querySelector('[data-sum]').innerHTML=sum; d.querySelector('[data-q]').innerHTML=q;});
+      return sum;
+  }
+  page('').then(function(){ Object.keys(box).forEach(paint); }).catch(function(){});
+
+  /* v34.32 (Mod): Read Reviews / Write a Review open a popup on this page instead of sending people to the map */
+  var BAD=['fuck','shit','bitch','asshole','bastard','cunt','dick','piss','cock','whore','slut','fag','nigger','nigga','retard','douchebag','twat'];
+  function dirty(t){t=t.toLowerCase();return BAD.some(function(w){return new RegExp('\\b'+w+'\\b','i').test(t);});}
+  var m=document.createElement('div'); m.id='rvm'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+  m.innerHTML='<div class="rvm-box"><button type="button" class="rvm-x" aria-label="Close">&times;</button><h3></h3><p class="rvm-sum"></p>'
+    +'<div class="rvm-stars" role="group" aria-label="Your rating"></div><textarea rows="3" placeholder="Write a review..." maxlength="900"></textarea><input type="text" placeholder="Your name" maxlength="50" autocomplete="name">'
+    +'<div><button type="button" class="rvm-post">Post Review</button><span class="rvm-st"></span></div><div class="rvm-list"></div></div>';
+  document.body.appendChild(m);
+  var cur='', stars=0, lastFocus=null;
+  var sb=m.querySelector('.rvm-stars'), ta=m.querySelector('textarea'), nm=m.querySelector('input'), st=m.querySelector('.rvm-st'), pb=m.querySelector('.rvm-post'), lst=m.querySelector('.rvm-list');
+  for(var k=1;k<=5;k++){(function(n){var b=document.createElement('button'); b.type='button'; b.textContent='\u2605'; b.setAttribute('aria-label',n+(n===1?' star':' stars')); b.addEventListener('click',function(){stars=n; [].forEach.call(sb.children,function(c,i){c.className=i<n?'on':'';});}); sb.appendChild(b);})(k);}
+  function renderList(){
+    var list=(by[cur]||[]).slice().sort(function(a,b){return b.sc-a.sc;});
+    m.querySelector('.rvm-sum').innerHTML=paint(cur)||'';
+    lst.innerHTML=list.length?list.map(function(x){return '<div class="rvm-item"><b>'+esc(x.n||'A visitor')+'</b> '+(x.r?'<span class="rv-star">'+'\u2605'.repeat(x.r)+'</span>':'')+(x.t.trim()?'<p>'+esc(x.t.trim())+'</p>':'')+'</div>';}).join(''):'<p class="rvm-none">No reviews yet. Be the first!</p>';
+  }
+  function openM(name,write){
+    cur=name; stars=0; [].forEach.call(sb.children,function(c){c.className='';}); ta.value=''; st.textContent=''; st.className='rvm-st'; pb.disabled=false;
+    try{ var a=JSON.parse(localStorage.getItem('ctt-account')||'null')||{}; nm.value=a.name||nm.value||''; }catch(e){}
+    m.querySelector('h3').textContent=name; renderList();
+    lastFocus=document.activeElement; m.classList.add('open'); document.body.style.overflow='hidden'; m.scrollTop=0;
+    if(write) setTimeout(function(){ta.focus();},50); else lst.scrollIntoView({block:'start'});
+  }
+  function closeM(){ m.classList.remove('open'); document.body.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+  m.querySelector('.rvm-x').addEventListener('click',closeM);
+  m.addEventListener('click',function(e){ if(e.target===m) closeM(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&m.classList.contains('open')) closeM(); });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button[data-rvn]'); if(!b) return;
+    openM(b.getAttribute('data-rvn'), b.classList.contains('rv-write'));
+  });
+  pb.addEventListener('click',function(){
+    var n=nm.value.trim(), t=ta.value.trim();
+    st.className='rvm-st err';
+    if(!n||!t||!stars){ st.textContent='Name, rating, and review text are required.'; return; }
+    if(dirty(n)||dirty(t)){ st.textContent='Please remove inappropriate language.'; return; }
+    st.className='rvm-st'; st.textContent='Posting...'; pb.disabled=true;
+    var body={fields:{storeName:{stringValue:cur},reviewerName:{stringValue:n},rating:{integerValue:String(stars)},text:{stringValue:t},photoUrl:{nullValue:null},photoCategory:{nullValue:null},upvotes:{integerValue:'0'},downvotes:{integerValue:'0'},createdAt:{timestampValue:new Date().toISOString()}}};
+    fetch('https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/reviews?key='+API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
+      if(!r.ok) throw new Error('x');
+      (by[cur]=by[cur]||[]).push({r:stars,t:t,n:n,sc:0}); renderList();
+      st.className='rvm-st ok'; st.textContent='Posted! Thank you.'; ta.value=''; stars=0; [].forEach.call(sb.children,function(c){c.className='';}); pb.disabled=false;
+    }).catch(function(){ st.className='rvm-st err'; st.textContent='Something went wrong. Try again.'; pb.disabled=false; });
+  });
 })();
 </script>
 <footer>If you discover anything that could be more accurate, please let the moderators know by using <a href="/" data-ctt-feedback>this form</a>.</footer>
