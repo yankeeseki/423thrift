@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.30-20261201">
+<meta name="ctt-build" content="v34.31-20261201">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2459,6 +2459,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-shops-hood { font-family: 'Archivo Black', sans-serif; font-size: 22px; color: var(--ink); margin: 26px 0 10px; padding-bottom: 4px; border-bottom: 1.5px dashed var(--line); scroll-margin-top: 110px; }
   .ctt-shops-hood span { font-family: 'Libre Franklin', sans-serif; font-weight: 400; font-size: 14px; color: #6b6252; }
   .ctt-shop-card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 15px; margin: 0 0 10px; font-family: 'Libre Franklin', sans-serif; font-size: 14px; color: var(--ink); }
+  .ctt-shop-head { display: flex; align-items: center; gap: 11px; margin: 0 0 4px; } .ctt-shop-head .ctt-tag-photo, .ctt-shop-head .ctt-tag-photo-fallback { width: 46px; height: 46px; } .ctt-shop-head h4 { margin: 0; min-width: 0; } /* v34.31 */
   .ctt-shop-card h4 { font-family: 'Archivo Black', sans-serif; font-size: 18px; margin: 0 0 3px; color: var(--rust); }
   .ctt-shop-card p { margin: 3px 0; }
   .ctt-shop-card .ctt-shop-tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--olive); border: 1px solid var(--olive); border-radius: 10px; padding: 0 7px; margin-right: 4px; }
@@ -3326,7 +3327,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.30 &mdash; December 1, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.31 &mdash; December 1, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -7321,7 +7322,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       secs += '<div class="ctt-shops-sec"><h3 class="ctt-shops-hood" id="' + id + '">' + g[0].replace(/&/g, '&amp;') + ' <span>(' + rows.length + ')</span></h3>';
       rows.forEach(function(x) {
         var q = (x.name + ' ' + x.area + ' ' + x.address + ' ' + (SHOP_CAT[x.category] || '')).toLowerCase();
-        secs += '<div class="ctt-shop-card" data-slug="' + String(x.name).toLowerCase().replace(/&amp;/g, '&').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '" data-q="' + q.replace(/"/g, '') + '"><h4>' + x.name + '</h4>' +
+        secs += '<div class="ctt-shop-card" data-slug="' + String(x.name).toLowerCase().replace(/&amp;/g, '&').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '" data-q="' + q.replace(/"/g, '') + '"><div class="ctt-shop-head"><div class="ctt-tag-photo-col" data-photo-col="' + encodeURIComponent(String(x.name).replace(/&amp;/g, '&')) + '"><div class="ctt-tag-photo-fallback" style="background:' + (CATEGORY_COLORS[x.category] || '#4a5a3a') + ';">' + String(x.name).replace(/&amp;/g, '&').charAt(0).toUpperCase() + '</div></div><h4>' + x.name + '</h4></div>' + /* v34.31 (Mod): same photo circle as the shop cards (storefront photo from the reviews, else the colored initial) */
           '<p><span class="ctt-shop-tag">' + (SHOP_CAT[x.category] || 'Shop') + '</span>' + x.address + '</p>' +
           '<p><strong>Hours:</strong> ' + x.hours + '</p><p>' + x.note + '</p>' +
           shopDetailsHtml(x.name, 'p') +
