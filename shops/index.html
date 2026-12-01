@@ -678,6 +678,44 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
   });
 })();
 </script>
+<style>
+/* v34.38 (Mod): same circle photos and icons as the shop cards (storefront photo from the reviews, else a colored initial), and the Featured Shop of the Day uses the same photo */
+.shop .sh-head{display:flex;align-items:center;gap:11px;margin:0 0 4px}.shop .sh-head h3{margin:0;min-width:0}
+.sh-circ{flex-shrink:0;width:46px;height:46px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;border:2px solid var(--card,#fbf6ea);box-shadow:0 0 0 1.5px var(--line,#c9bb99);font:700 18px/1 'Libre Franklin',system-ui,sans-serif;color:#fbf6ea}
+.ftd .sh-circ.big{width:96px;height:96px;font-size:38px;margin:0 auto 8px;display:flex}
+</style>
+<script>
+(function(){
+  var API='AIzaSyDSJYyUkpUQuwyZ6E7gNwutNb819BS_sTU', PROJ='chattanooga-thrift-trail';
+  var ALIAS={"Goodwill Store E. Brainerd": "Goodwill (East Brainerd)", "Goodwill Store East Ridge": "Goodwill (East Ridge)", "Goodwill Store Fort Oglethorpe": "Goodwill (Fort Oglethorpe)", "Goodwill Store Hixson": "Goodwill (Hixson)", "Goodwill Store Hwy 58": "Goodwill (Hwy 58)", "The Thrift Store (Chambliss, Red Bank)": "Chambliss Thrift (Red Bank)", "The Thrift Store (benefits Chambliss Center)": "Chambliss Thrift (Brainerd)", "Northside Neighborhood House Northshore": "NNH Thrift (N. Shore)", "Vinterest - Hixson": "Vinterest (Hixson)", "Vinterest Southside": "Vinterest (Southside)", "America's Thrift (Brainerd Rd)": "America's Thrift (Brainerd)", "America's Thrift Stores (Brainerd)": "America's Thrift (Brainerd)", "America's Thrift Stores (Northgate)": "America's Thrift (Northgate)", "Chambliss Thrift Store (Brainerd)": "Chambliss Thrift (Brainerd)", "Chambliss Thrift Store (Red Bank)": "Chambliss Thrift (Red Bank)", "Electric Crocodile (North Shore)": "Electric Crocodile (N. Shore)", "Habitat For Humanity ReStore": "Habitat For Humanity", "Archive Thrift Store": "Archive Thrift", "Ladies of Charity Thrift Store": "Ladies of Charity Thrift", "Providence Thrift Store (Fort Oglethorpe)": "Providence Thrift (Fort Oglethorpe)", "Providence Thrift Store (Lee Hwy)": "Providence Thrift (Lee Hwy)", "Humane Educational Society Boutique & Thrift": "Humane Ed. Soc. Thrift", "Bethel Thrift Store": "Bethel Thrift", "Friends and Family Discount and Thrift": "Friends & Family Thrift", "Northside Neighborhood House (Red Bank)": "NNH Thrift (Red Bank)", "Northside Neighborhood House (North Shore)": "NNH Thrift (N. Shore)", "Providence Thrift Store": "Providence Thrift (Fort Oglethorpe)"};
+  var COL={thrift:'#4a5a3a',antique:'#c98a2b',vintage:'#ae4c2c'};
+  function cat(a){var t=((a.querySelector('.tag')||{}).textContent||'').toLowerCase(); return t.indexOf('antique')>-1?COL.antique:t.indexOf('vintage')>-1?COL.vintage:COL.thrift;}
+  function init(name){var m=(name||'?').match(/[A-Za-z0-9]/); return (m?m[0]:'?').toUpperCase();}
+  var circs={}, color={};
+  [].forEach.call(document.querySelectorAll('article.shop'),function(a){
+    var h=a.querySelector('h3'); if(!h) return; var name=h.textContent.trim();
+    var w=document.createElement('div'); w.className='sh-head';
+    var c=document.createElement('div'); c.className='sh-circ'; c.style.background=cat(a); c.textContent=init(name);
+    h.parentNode.insertBefore(w,h); w.appendChild(c); w.appendChild(h);
+    (circs[name]=circs[name]||[]).push(c); color[name]=cat(a);
+  });
+  var photos={};
+  function img(url,big){var i=document.createElement('img'); i.className='sh-circ'+(big?' big':''); i.alt=''; i.loading='lazy'; i.src=url; return i;}
+  function featured(){
+    var box=document.getElementById('featured-today'), n=window.cttFeaturedName; if(!box||!n||box.querySelector('.sh-circ')) return;
+    var el; if(photos[n]) el=img(photos[n],true); else {el=document.createElement('div'); el.className='sh-circ big'; el.style.background=color[n]||COL.thrift; el.textContent=init(n);}
+    document.getElementById('ftd-name').parentNode.insertBefore(el,document.getElementById('ftd-name'));
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(featured,0);}); else setTimeout(featured,0);
+  if(!window.fetch) return;
+  fetch('https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents:runQuery?key='+API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'reviews'}],where:{fieldFilter:{field:{fieldPath:'photoCategory'},op:'EQUAL',value:{stringValue:'Storefront'}}},select:{fields:[{fieldPath:'storeName'},{fieldPath:'photoUrl'}]},limit:300}})})
+  .then(function(r){if(!r.ok) throw new Error('x'); return r.json();}).then(function(rows){
+    rows.forEach(function(r){var f=r.document&&r.document.fields; if(!f||!f.storeName||!f.photoUrl) return; var n=f.storeName.stringValue, u=f.photoUrl.stringValue; if(!u) return; n=Object.prototype.hasOwnProperty.call(ALIAS,n)?ALIAS[n]:n; if(!photos[n]) photos[n]=u;});
+    Object.keys(circs).forEach(function(n){ if(photos[n]) circs[n].forEach(function(c){ if(c.parentNode) c.parentNode.replaceChild(img(photos[n]),c); }); });
+    var old=document.querySelector('#featured-today .sh-circ'); if(old) old.parentNode.removeChild(old); featured();
+  }).catch(function(){});
+})();
+</script>
 <footer>If you discover anything that could be more accurate, please let the moderators know by using <a href="/" data-ctt-feedback>this form</a>.</footer>
 <p class="gi">Love thrift and vintage? <a href="/#get-involved">Get Involved</a> and help the Trail grow.</p>
 <div class="tip"><span>Enjoying the trail?</span><a href="https://venmo.com/derekp13" target="_blank" rel="noopener">Tip via Venmo</a><a href="https://cash.app/$derekp" target="_blank" rel="noopener">Tip via Cash App</a></div>

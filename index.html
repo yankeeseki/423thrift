@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.37-20261201">
+<meta name="ctt-build" content="v34.38-20261201">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2462,6 +2462,19 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-shops-hood span { font-family: 'Libre Franklin', sans-serif; font-weight: 400; font-size: 14px; color: #6b6252; }
   .ctt-shop-card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 15px; margin: 0 0 10px; font-family: 'Libre Franklin', sans-serif; font-size: 14px; color: var(--ink); }
   .ctt-shop-head { display: flex; align-items: center; gap: 11px; margin: 0 0 4px; } .ctt-shop-head .ctt-tag-photo, .ctt-shop-head .ctt-tag-photo-fallback { width: 46px; height: 46px; } .ctt-shop-head h4 { margin: 0; min-width: 0; } /* v34.31 */
+  .ctt-shop-card .ctt-prv { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--line); font-size: 13.5px; } /* v34.38 (Mod): Trail Reviews in the Shops & Charities popup */
+  .ctt-prv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; } .ctt-prv-h { font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--taupe, #6b6252); } .ctt-prv-sum { font-weight: 700; } .ctt-prv-star { color: #b8891a; }
+  .ctt-prv-q { margin: 5px 0 0; font-style: italic; color: #6b6252; line-height: 1.45; } .ctt-prv-q b { font-style: normal; color: var(--ink); }
+  .ctt-prv-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; } .ctt-prv-acts button { cursor: pointer; font: 700 13px/1.2 'Libre Franklin', system-ui, sans-serif; padding: 6px 14px; border-radius: 999px; border: 1px solid #2c3e44; color: #2c3e44; background: var(--card); } .ctt-prv-acts button:hover { background: var(--olive); border-color: var(--olive); color: #fff; }
+  #ctt-rvm { position: fixed; inset: 0; z-index: 10050; background: rgba(44,36,23,.55); display: none; align-items: flex-start; justify-content: center; padding: max(14px, env(safe-area-inset-top)) 12px 14px; overflow-y: auto; font-family: 'Libre Franklin', system-ui, sans-serif; } #ctt-rvm.open { display: flex; }
+  #ctt-rvm .rvm-box { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; width: 100%; max-width: 520px; padding: 16px 18px 18px; position: relative; color: var(--ink); font-size: 14px; }
+  #ctt-rvm .rvm-x { position: absolute; right: 8px; top: 6px; background: none; border: none; font-size: 26px; line-height: 1; color: var(--taupe, #6b6252); cursor: pointer; padding: 6px 10px; }
+  #ctt-rvm h3 { margin: 0 28px 2px 0; font-family: 'Archivo Black', Georgia, serif; font-weight: 400; font-size: 20px; color: var(--rust); } #ctt-rvm .rvm-sum { font-weight: 700; margin: 0 0 10px; }
+  #ctt-rvm .rvm-stars { display: flex; gap: 2px; margin: 4px 0 8px; } #ctt-rvm .rvm-stars button { background: none; border: none; font-size: 30px; line-height: 1; color: #c9bb99; cursor: pointer; padding: 0 2px; } #ctt-rvm .rvm-stars button.on { color: #b8891a; }
+  #ctt-rvm textarea, #ctt-rvm input[type=text] { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 8px 10px; margin: 0 0 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  #ctt-rvm .rvm-post { font: 700 14px/1.2 'Libre Franklin', system-ui, sans-serif; padding: 9px 18px; border-radius: 999px; border: none; background: var(--olive); color: #fff; cursor: pointer; } #ctt-rvm .rvm-post:disabled { opacity: .6; }
+  #ctt-rvm .rvm-st { margin-left: 10px; font-weight: 700; } #ctt-rvm .rvm-st.err { color: var(--rust); } #ctt-rvm .rvm-st.ok { color: var(--olive); }
+  #ctt-rvm .rvm-list { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 6px; } #ctt-rvm .rvm-item { padding: 8px 0; border-bottom: 1px dotted var(--line); } #ctt-rvm .rvm-item:last-child { border-bottom: none; } #ctt-rvm .rvm-item p { margin: 3px 0 0; line-height: 1.45; } #ctt-rvm .rvm-star { color: #b8891a; } #ctt-rvm .rvm-none { color: var(--taupe, #6b6252); margin: 8px 0 0; }
   .ctt-shop-card h4 { font-family: 'Archivo Black', sans-serif; font-size: 18px; margin: 0 0 3px; color: var(--rust); }
   .ctt-shop-card p { margin: 3px 0; }
   .ctt-shop-card .ctt-shop-tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--olive); border: 1px solid var(--olive); border-radius: 10px; padding: 0 7px; margin-right: 4px; }
@@ -3249,9 +3262,9 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   (function () { // v29 (Mod): Trail News teaser, filled from /news.json (the pinned Big News story, else the newest); stays hidden if the file can't load
     fetch('news.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
       var L = (j && j.news || []).filter(function (n) { return n.kind !== 'press'; });
-      var n = L.filter(function (x) { return x.pin; })[0] || L.sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0]; if (!n) return;
+      var n = L.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; })[0]; if (!n) return;
       var s = String(n.text || ''), cut = s.search(/[.!?](\s|$)/); if (cut > 0) s = s.slice(0, cut + 1);
-      document.getElementById('ctt-nb-kick').innerHTML = n.pin ? 'Trail News &middot; Big News' : 'Trail News';
+      document.getElementById('ctt-nb-kick').innerHTML = 'Trail News &middot; Big News';
       var tt = document.getElementById('ctt-nb-title'); tt.textContent = ''; if (n.link) { var a = document.createElement('a'); a.href = n.link; a.textContent = n.title; a.className = 'ctt-nb-tl'; if (/^https?:/.test(n.link)) { a.target = '_blank'; a.rel = 'noopener'; } tt.appendChild(a); } else { tt.textContent = n.title; }
       document.getElementById('ctt-nb-sum').textContent = s;
       var im = document.getElementById('ctt-nb-img'); if (n.img) { im.referrerPolicy = 'no-referrer'; im.style.objectPosition = n.imgPos || '50% 50%'; if (n.imgFallback) { im.onerror = function () { im.onerror = null; im.src = n.imgFallback; }; } im.src = n.img; im.hidden = false; }
@@ -7332,7 +7345,8 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
           (SHOP_BENEFIT[x.name] ? '<p class="ctt-shop-benefit">&#128155; <strong>Proceeds benefit</strong> ' + SHOP_BENEFIT[x.name] + '</p>' : '') +
           (x.closesAfter ? '<p class="ctt-shop-closing">Closing after Dec 27, 2026.</p>' : '') +
           '<p><a href="' + directionsLink(x.address) + '" target="_blank" rel="noopener">Get Directions &rarr;</a>' +
-          (x.url ? ' &middot; <a href="' + x.url + '" target="_blank" rel="noopener">Website</a>' : '') + '</p></div>';
+          (x.url ? ' &middot; <a href="' + x.url + '" target="_blank" rel="noopener">Website</a>' : '') + '</p>' +
+          '<div class="ctt-prv" data-prv="' + String(x.name) + '"><div class="ctt-prv-top"><span class="ctt-prv-h">Trail Reviews</span><span class="ctt-prv-sum"></span></div><div class="ctt-prv-q"></div><div class="ctt-prv-acts"><button type="button" data-prvn="' + String(x.name) + '">Read Reviews</button><button type="button" class="ctt-prv-write" data-prvn="' + String(x.name) + '">Write a Review</button></div></div></div>';
       });
       secs += '</div>';
     });
@@ -8670,6 +8684,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       var starHtml = renderBlendedStars(avg);
       if (el.getAttribute('data-applied') !== starHtml) { el.innerHTML = starHtml; el.setAttribute('data-applied', starHtml); }
     });
+    try { paintPopupReviews(); } catch (e) {}
     document.querySelectorAll('[data-photo-col]').forEach(function(el) {
       var name = decodeURIComponent(el.getAttribute('data-photo-col'));
       var revs = reviewsByStore[name] || [];
@@ -8679,6 +8694,67 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       }
     });
   }
+  // v34.38 (Mod): Trail Reviews inside the Shops & Charities popup: summary, best quote, and Read / Write buttons that open a review popup right there.
+  function prvEsc(t) { return String(t).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function prvSummary(name) {
+    var list = reviewsByStore[name] || [];
+    if (!list.length) return 'No reviews yet. Be the first!';
+    var rated = list.filter(function(x) { return x.rating > 0; }), avg = rated.length ? rated.reduce(function(a, x) { return a + x.rating; }, 0) / rated.length : 0;
+    return (avg ? '<span class="ctt-prv-star" aria-hidden="true">&#9733;</span> ' + avg.toFixed(1) + ' &middot; ' : '') + list.length + (list.length === 1 ? ' review' : ' reviews');
+  }
+  function paintPopupReviews() {
+    document.querySelectorAll('.ctt-prv[data-prv]').forEach(function(el) {
+      var name = el.getAttribute('data-prv'), list = reviewsByStore[name] || [], q = '';
+      var best = list.filter(function(x) { return (x.text || '').trim(); })[0];
+      if (best) { var tx = best.text.trim().replace(/\s+/g, ' '); if (tx.length > 170) tx = tx.slice(0, 167).replace(/\s+\S*$/, '') + '…'; q = '“' + prvEsc(tx) + '”' + (best.reviewerName ? ' <b>— ' + prvEsc(best.reviewerName) + '</b>' : ''); }
+      var s = prvSummary(name), sEl = el.querySelector('.ctt-prv-sum'), qEl = el.querySelector('.ctt-prv-q');
+      if (sEl.innerHTML !== s) sEl.innerHTML = s; if (qEl.innerHTML !== q) qEl.innerHTML = q;
+    });
+  }
+  var PRV_BAD = ['fuck', 'shit', 'bitch', 'asshole', 'bastard', 'cunt', 'dick', 'piss', 'cock', 'whore', 'slut', 'fag', 'nigger', 'nigga', 'retard', 'douchebag', 'twat'];
+  function prvDirty(t) { return PRV_BAD.some(function(w) { return new RegExp('\\b' + w + '\\b', 'i').test(t); }); }
+  var prvM = null, prvCur = '', prvStars = 0, prvLast = null;
+  function prvBuild() {
+    prvM = document.createElement('div'); prvM.id = 'ctt-rvm'; prvM.setAttribute('role', 'dialog'); prvM.setAttribute('aria-modal', 'true');
+    prvM.innerHTML = '<div class="rvm-box"><button type="button" class="rvm-x" aria-label="Close">&times;</button><h3></h3><p class="rvm-sum"></p><div class="rvm-stars" role="group" aria-label="Your rating"></div><textarea rows="3" placeholder="Write a review..." maxlength="900"></textarea><input type="text" placeholder="Your name" maxlength="50" autocomplete="name"><div><button type="button" class="rvm-post">Post Review</button><span class="rvm-st"></span></div><div class="rvm-list"></div></div>';
+    document.body.appendChild(prvM);
+    var sb = prvM.querySelector('.rvm-stars');
+    for (var k = 1; k <= 5; k++) { (function(n) { var b = document.createElement('button'); b.type = 'button'; b.textContent = '★'; b.setAttribute('aria-label', n + (n === 1 ? ' star' : ' stars')); b.addEventListener('click', function() { prvStars = n; [].forEach.call(sb.children, function(c, i) { c.className = i < n ? 'on' : ''; }); }); sb.appendChild(b); })(k); }
+    function close() { prvM.classList.remove('open'); if (prvLast && prvLast.focus) prvLast.focus(); }
+    prvM.querySelector('.rvm-x').addEventListener('click', close);
+    prvM.addEventListener('click', function(e) { if (e.target === prvM) close(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && prvM.classList.contains('open')) { e.stopPropagation(); close(); } }, true);
+    prvM.querySelector('.rvm-post').addEventListener('click', function() {
+      var ta = prvM.querySelector('textarea'), nm = prvM.querySelector('input'), st = prvM.querySelector('.rvm-st'), pb = prvM.querySelector('.rvm-post');
+      var n = nm.value.trim(), t = ta.value.trim(); st.className = 'rvm-st err';
+      if (!n || !t || !prvStars) { st.textContent = 'Name, rating, and review text are required.'; return; }
+      if (prvDirty(n) || prvDirty(t)) { st.textContent = 'Please remove inappropriate language.'; return; }
+      st.className = 'rvm-st'; st.textContent = 'Posting...'; pb.disabled = true;
+      var body = { fields: { storeName: { stringValue: prvCur }, reviewerName: { stringValue: n }, rating: { integerValue: String(prvStars) }, text: { stringValue: t }, photoUrl: { nullValue: null }, photoCategory: { nullValue: null }, upvotes: { integerValue: '0' }, downvotes: { integerValue: '0' }, createdAt: { timestampValue: new Date().toISOString() } } };
+      fetch('https://firestore.googleapis.com/v1/projects/chattanooga-thrift-trail/databases/(default)/documents/reviews?key=AIzaSyDSJYyUkpUQuwyZ6E7gNwutNb819BS_sTU', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function(r) {
+        if (!r.ok) throw new Error('x');
+        (reviewsByStore[prvCur] = reviewsByStore[prvCur] || []).unshift({ storeName: prvCur, reviewerName: n, rating: prvStars, text: t, upvotes: 0, downvotes: 0 });
+        prvList(); paintPopupReviews(); applyReviewData();
+        st.className = 'rvm-st ok'; st.textContent = 'Posted! Thank you.'; ta.value = ''; prvStars = 0; [].forEach.call(sb.children, function(c) { c.className = ''; }); pb.disabled = false;
+      }).catch(function() { st.className = 'rvm-st err'; st.textContent = 'Something went wrong. Try again.'; pb.disabled = false; });
+    });
+  }
+  function prvList() {
+    var list = reviewsByStore[prvCur] || [];
+    prvM.querySelector('.rvm-sum').innerHTML = prvSummary(prvCur);
+    prvM.querySelector('.rvm-list').innerHTML = list.length ? list.map(function(x) { return '<div class="rvm-item"><b>' + prvEsc(x.reviewerName || 'A visitor') + '</b> ' + (x.rating ? '<span class="rvm-star">' + '★'.repeat(Math.min(5, Math.round(x.rating))) + '</span>' : '') + ((x.text || '').trim() ? '<p>' + prvEsc(x.text.trim()) + '</p>' : '') + '</div>'; }).join('') : '<p class="rvm-none">No reviews yet. Be the first!</p>';
+  }
+  document.addEventListener('click', function(e) {
+    var b = e.target.closest && e.target.closest('button[data-prvn]'); if (!b) return;
+    if (!prvM) prvBuild();
+    prvCur = b.getAttribute('data-prvn'); prvStars = 0;
+    var sb = prvM.querySelector('.rvm-stars'), ta = prvM.querySelector('textarea'), nm = prvM.querySelector('input'), st = prvM.querySelector('.rvm-st');
+    [].forEach.call(sb.children, function(c) { c.className = ''; }); ta.value = ''; st.textContent = ''; st.className = 'rvm-st'; prvM.querySelector('.rvm-post').disabled = false;
+    try { var a = JSON.parse(localStorage.getItem('ctt-account') || 'null') || {}; nm.value = a.name || nm.value || ''; } catch (err) {}
+    prvM.querySelector('h3').textContent = prvCur; prvList();
+    prvLast = document.activeElement; prvM.classList.add('open'); prvM.scrollTop = 0;
+    if (b.classList.contains('ctt-prv-write')) setTimeout(function() { ta.focus(); }, 50); else prvM.querySelector('.rvm-list').scrollIntoView({ block: 'start' });
+  });
   var reviewObserver = null, reviewApplyQueued = false;
   function queueReviewApply() {
     if (!reviewsLoaded || reviewApplyQueued) return;

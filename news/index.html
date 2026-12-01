@@ -112,6 +112,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
 .np-kick{font-family:system-ui,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin:0 0 4px}
 .np-lead{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:center;padding-bottom:18px;margin-bottom:18px;border-bottom:1.5px solid var(--ink)}
 .np-lead img{width:100%;aspect-ratio:1200/630;object-fit:cover;border:1px solid var(--line);border-radius:4px;display:block}
+.np-lead img.full{aspect-ratio:auto;height:auto}
 .np-lead h2{border:0;margin:0 0 10px;padding:0;font-size:clamp(26px,6vw,40px);line-height:1.06}.np-lead p{font-size:17px}
 .np-lead p,.np-card p{margin:0 0 8px;font-size:16px}
 .np-by{font-family:system-ui,sans-serif;font-size:12.5px;color:var(--taupe)}
@@ -137,7 +138,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
 </div>
 <p class="sm-foot">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener">Thrifty Flea</a></p><script src="/menu.js" defer></script>
 <script>
-/* Trail News. Stories live in /news.json (edit that file; newest first). pin:true = the one full-width Big News story (otherwise the newest is used); the rest run in two columns. kind "press" shows in the dark Thank You band. Fields: date, kind, pin, kicker, title, text, img, link, linkText, by. */
+/* Trail News. Stories live in /news.json (edit that file; newest first). the NEWEST Trail story is always the full-width featured story (no pin needed); the rest run in two columns. kind "press" shows in the dark Thank You band. Fields: date, kind, pin, kicker, title, text, img, link, linkText, by. */
 (function(){
   fetch('/news.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){render((j&&j.news)||[]);}).catch(function(){});
   function render(NEWS){  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -151,8 +152,8 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
   function more2(n){return n.link2?' <a class="more2" href="'+esc(n.link2)+'" target="_blank" rel="noopener">'+esc(n.link2Text||'Visit')+'</a>':'';}
   function more(n){return n.link?'<a class="more" href="'+esc(n.link)+'"'+(/^https?:/.test(n.link)?' target="_blank" rel="noopener"':'')+'>'+esc(n.linkText||'Read More')+' &rarr;</a>'+more2(n):'';}
   document.getElementById('np-press').innerHTML=press.map(function(n){return '<div class="np-press"><p class="np-kick">Thank You</p><h3>'+ttl(n)+'</h3><p>'+tx(n.text)+'</p>'+more(n)+'</div>';}).join('');
-  var lead=stories.filter(function(n){return n.pin;})[0]||stories[0], rest=stories.filter(function(n){return n!==lead;});
-  if(lead)document.getElementById('np-lead').innerHTML='<article class="np-lead">'+(lead.img?im(lead):'')+'<div><p class="np-kick">'+(lead.kicker||'')+'</p><h2>'+ttl(lead)+'</h2><p>'+esc(lead.text)+'</p><p class="np-by">'+esc(lead.by||'')+' &middot; '+pretty(lead.date)+'</p>'+more(lead)+'</div></article>';
+  var lead=stories[0], rest=stories.filter(function(n){return n!==lead;});
+  if(lead)document.getElementById('np-lead').innerHTML='<article class="np-lead">'+(lead.img?im(lead,lead.imgFull?' class="full"':''):'')+'<div><p class="np-kick">'+(lead.kicker||'')+'</p><h2>'+ttl(lead)+'</h2><p>'+esc(lead.text)+'</p><p class="np-by">'+esc(lead.by||'')+' &middot; '+pretty(lead.date)+'</p>'+more(lead)+'</div></article>';
   document.getElementById('np-grid').innerHTML=rest.map(function(n){return '<article class="np-card">'+(n.img?im(n,' loading="lazy"'+(n.imgFull?' class="full"':'')):'')+'<p class="np-kick">'+esc(n.kicker||'')+'</p><h3>'+ttl(n)+'</h3><p>'+tx(n.text)+'</p><p class="np-by">'+esc(n.by||'')+' &middot; '+pretty(n.date)+'</p>'+more(n)+'</article>';}).join('');
   }
 })();
