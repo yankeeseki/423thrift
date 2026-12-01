@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.28-20261130">
+<meta name="ctt-build" content="v34.29-20261201">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -3326,7 +3326,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.28 &mdash; November 30, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.29 &mdash; December 1, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -4121,6 +4121,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
 
     // 3. Thrift spotlight days (and Small Business Saturday)
     var star = HOLIDAY_STARS[mmdd];
+    if (hdDaysUntil(t, 10, thanks + 5) === 0) star = { e: '💛', n: 'Giving Tuesday', t: 'Many shops on the Trail support local charities. Tap Filter and check Supports a charity to find them.', top: true }; /* v34.29 (Mod): Giving Tuesday is an annual popup (Tuesday after Thanksgiving) */
     if (t.m === 10 && t.d === thanks + 2) star = { e: '🛍️', n: 'Small Business Saturday', t: 'Shop small, shop local, and thrift with your neighbors!', top: true };
     if (star) return { kind: 'star', top: true, e: star.e, tag: 'Thrift spotlight', head: 'Today is ' + star.n + '!', body: star.t };
 
@@ -4133,6 +4134,8 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     }
     var sbd = hdDaysUntil(t, 10, thanks + 2);
     if (sbd >= 1 && sbd <= 3 && (!lead || sbd < lead.tn)) lead = { tn: sbd, s: { e: '🛍️', n: 'Small Business Saturday', t: 'Shop small, shop local, and thrift with your neighbors!' }, mo: 10, dd: thanks + 2 };
+    var gtd = hdDaysUntil(t, 10, thanks + 5);
+    if (gtd >= 1 && gtd <= 3 && (!lead || gtd < lead.tn)) { var gtDate = new Date(Date.UTC(y, 10, thanks + 5)); lead = { tn: gtd, s: { e: '💛', n: 'Giving Tuesday', t: 'Many shops on the Trail support local charities. Tap Filter and check Supports a charity to find them.' }, mo: gtDate.getUTCMonth(), dd: gtDate.getUTCDate() }; }
     if (lead) {
       return { kind: 'star', top: true, e: lead.s.e, tag: 'Coming up',
         head: lead.tn === 1 ? 'Tomorrow is ' + lead.s.n + '!' : lead.s.n + ' is in ' + lead.tn + ' days (' + HD_MONTHS[lead.mo] + ' ' + lead.dd + ')!', body: 'Plan your route ahead, and find every special day on the Community Calendar.' };
