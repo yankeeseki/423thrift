@@ -118,9 +118,12 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
 .np-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
 .np-card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
 .np-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;display:block;margin:0 0 8px}
+.np-card img.full{aspect-ratio:auto;height:auto}
 .np-card h3{font-size:19px;line-height:1.15;margin:0 0 6px}
 .np-card a.more,.np-lead a.more{font-family:system-ui,sans-serif;font-size:13.5px;font-weight:700;color:var(--rust);text-decoration:none}
 .np-card a.more:hover,.np-lead a.more:hover{text-decoration:underline}
+.np-card a.more2,.np-lead a.more2{display:inline-block;margin:6px 0 0 10px;font-family:system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--cream,#fbf6ea);background:var(--rust,#ae4c2c);padding:6px 12px;border-radius:8px;text-decoration:none}
+.np-card p a:not(.more):not(.more2),.np-lead p a:not(.more):not(.more2){color:var(--rust);font-weight:700}
 .np-press{background:var(--ink);color:var(--paper);border-radius:6px;padding:14px 16px;margin:0 0 18px}
 .np-press .np-kick{color:#d4a72c}.np-press h3{color:var(--paper);margin:0 0 4px}.np-press p{margin:0 0 8px;font-size:15.5px}.np-press a{color:#f5e2bc}
 .np-tl{color:inherit;text-decoration:none}.np-tl:hover{text-decoration:underline}.np-press .np-tl{color:var(--paper)}
@@ -144,11 +147,13 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
   var press=NEWS.filter(function(n){return n.kind==='press';}), stories=NEWS.filter(function(n){return n.kind!=='press';});
   function im(n,extra){var s=esc(n.img),f=esc(n.imgFallback||''),pos=esc(n.imgPos||'50% 50%');return '<img src="'+s+'" alt="" referrerpolicy="no-referrer" style="object-position:'+pos+'"'+(f?' onerror="this.onerror=null;this.src=\''+f+'\'"':'')+(extra||'')+'>';}
   function ttl(n){var s=esc(n.title);return n.link?'<a class="np-tl" href="'+esc(n.link)+'"'+(/^https?:/.test(n.link)?' target="_blank" rel="noopener"':'')+'>'+s+'</a>':s;}
-  function more(n){return n.link?'<a class="more" href="'+esc(n.link)+'"'+(/^https?:/.test(n.link)?' target="_blank" rel="noopener"':'')+'>'+esc(n.linkText||'Read More')+' &rarr;</a>':'';}
-  document.getElementById('np-press').innerHTML=press.map(function(n){return '<div class="np-press"><p class="np-kick">Thank You</p><h3>'+ttl(n)+'</h3><p>'+esc(n.text)+'</p>'+more(n)+'</div>';}).join('');
+  function tx(s){return esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');}
+  function more2(n){return n.link2?' <a class="more2" href="'+esc(n.link2)+'" target="_blank" rel="noopener">'+esc(n.link2Text||'Visit')+'</a>':'';}
+  function more(n){return n.link?'<a class="more" href="'+esc(n.link)+'"'+(/^https?:/.test(n.link)?' target="_blank" rel="noopener"':'')+'>'+esc(n.linkText||'Read More')+' &rarr;</a>'+more2(n):'';}
+  document.getElementById('np-press').innerHTML=press.map(function(n){return '<div class="np-press"><p class="np-kick">Thank You</p><h3>'+ttl(n)+'</h3><p>'+tx(n.text)+'</p>'+more(n)+'</div>';}).join('');
   var lead=stories.filter(function(n){return n.pin;})[0]||stories[0], rest=stories.filter(function(n){return n!==lead;});
   if(lead)document.getElementById('np-lead').innerHTML='<article class="np-lead">'+(lead.img?im(lead):'')+'<div><p class="np-kick">'+(lead.kicker||'')+'</p><h2>'+ttl(lead)+'</h2><p>'+esc(lead.text)+'</p><p class="np-by">'+esc(lead.by||'')+' &middot; '+pretty(lead.date)+'</p>'+more(lead)+'</div></article>';
-  document.getElementById('np-grid').innerHTML=rest.map(function(n){return '<article class="np-card">'+(n.img?im(n,' loading="lazy"'):'')+'<p class="np-kick">'+esc(n.kicker||'')+'</p><h3>'+ttl(n)+'</h3><p>'+esc(n.text)+'</p><p class="np-by">'+esc(n.by||'')+' &middot; '+pretty(n.date)+'</p>'+more(n)+'</article>';}).join('');
+  document.getElementById('np-grid').innerHTML=rest.map(function(n){return '<article class="np-card">'+(n.img?im(n,' loading="lazy"'+(n.imgFull?' class="full"':'')):'')+'<p class="np-kick">'+esc(n.kicker||'')+'</p><h3>'+ttl(n)+'</h3><p>'+tx(n.text)+'</p><p class="np-by">'+esc(n.by||'')+' &middot; '+pretty(n.date)+'</p>'+more(n)+'</article>';}).join('');
   }
 })();
 </script>
