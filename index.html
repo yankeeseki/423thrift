@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.64-20261202">
+<meta name="ctt-build" content="v34.65-20261202">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -4329,7 +4329,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     var now = effectiveNow();
     var today = schedule[now.dayIdx];
     if (today && now.decHour >= today[0] && now.decHour < today[1]) {
-      if (today[1] - now.decHour <= 1) { var mins = Math.max(1, Math.round((today[1] - now.decHour) * 60)); return { state: 'soon', text: 'Closing in ' + (mins >= 60 ? '1:00' : ':' + (mins < 10 ? '0' : '') + mins) }; }
+      if (today[1] - now.decHour <= 1) { var mins = Math.max(1, Math.round((today[1] - now.decHour) * 60)); if (mins < 60) return { state: 'soon', text: 'Closing in :' + (mins < 10 ? '0' : '') + mins }; } /* v34.65 (Mod): nothing about 'Closing in' until it is down to :59 */
       return { state: 'open', text: 'Open \u2019til ' + formatHour(today[1]).replace(/ ?[AP]M$/, '') };
     }
     for (var offset = 0; offset < 8; offset++) {
