@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.48-20261202">
+<meta name="ctt-build" content="v34.49-20261202">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2896,6 +2896,12 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     .ctt-visited-check .ctt-visited-checkbox { width: 26px; height: 26px; }
     .ctt-tag-controls-col .ctt-start-here { grid-column: 3; font-size: 20px; }
     .ctt-tag-controls-col .ctt-toggle-btn { grid-column: 4; font-size: 30px; }
+    /* v34.49 (Mod): sideways: the Visited box is retired too; the name gets its space and Move to Top / Remove slide over (a ticked card still shows its box). Delete these 4 lines to bring it back. */
+    #ctt-route-list .ctt-tag:not(.visited):not(.offroute) .ctt-tag-row, #ctt-list .ctt-tag:not(.visited):not(.offroute) .ctt-tag-row { grid-template-columns: minmax(0, 1fr) var(--ls-btn, 40px) var(--ls-btn, 40px); }
+    .ctt-tag:not(.visited):not(.offroute) .ctt-visited-check { display: none !important; }
+    .ctt-tag:not(.visited):not(.offroute) .ctt-tag-controls-col .ctt-start-here { grid-column: 2; }
+    .ctt-tag:not(.visited):not(.offroute) .ctt-tag-controls-col .ctt-toggle-btn { grid-column: 3; }
+    .ctt-tag-info > .ctt-tag-addr .ctt-infopill { display: none !important; } /* v34.49 (Mod): no Shop Info pill on sideways phones */
     .ctt-tag-info > .ctt-opens-in, .ctt-tag-info > .ctt-tag-meta, .ctt-tag-info > .ctt-tag-addr, .ctt-tag-info > .ctt-members { grid-column: 1; grid-row: auto; margin: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 17px; font-size: 12px; }
     .ctt-tag-info > .ctt-tag-addr a { display: inline; }
     .ctt-tag-info > .ctt-tag-addr { height: 18px; line-height: 18px; overflow: visible; }
@@ -2942,7 +2948,9 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     #ctt-thrift-wrap .ctt-tag .ctt-vbadge { display: none !important; }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-name.ctt-name-short .ctt-ls-long { display: none !important; } #ctt-thrift-wrap .ctt-tag .ctt-tag-name.ctt-name-short .ctt-ls-short { display: inline !important; }
     #ctt-thrift-wrap .ctt-tag .ctt-visited-check { grid-column: 3; grid-row: 1 / 5; margin-top: 0 !important; justify-self: stretch; align-self: start; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 5px; height: 38px; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 10px; background: #fbf6ea; box-sizing: border-box; } /* Visited is one 30px-tall pill, the same height as the buttons under it */
+    #ctt-thrift-wrap .ctt-tag:not(.visited):not(.offroute) .ctt-tag-controls-col { margin-top: 0; }
     #ctt-thrift-wrap .ctt-tag .ctt-visited-check .ctt-visited-checkbox { width: 20px; height: 20px; }
+    #ctt-thrift-wrap .ctt-tag:not(.visited) .ctt-visited-check { display: none !important; } /* v34.49 (Mod): Visited box retired on phone cards (the remove button covers it); still in the page for the arrival button, and shown on a card once it is marked visited. To bring it back, delete this line. */
     #ctt-thrift-wrap .ctt-tag .ctt-visited-check .ctt-vtext { display: block; font: 700 10.5px/1 'Libre Franklin', sans-serif; color: var(--ink); }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-photo-col { grid-column: 1; grid-row: 2 / 5; align-self: start; margin-top: 6px; }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-info > *:not(.ctt-tag-top):not(.ctt-tag-bottom-row):not(.ctt-review-section) { grid-column: 2; margin-top: 4px; }
@@ -3020,7 +3028,9 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     #ctt-thrift-wrap .ctt-tag .ctt-vbadge { display: none !important; }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-name.ctt-name-short .ctt-ls-long { display: none !important; } #ctt-thrift-wrap .ctt-tag .ctt-tag-name.ctt-name-short .ctt-ls-short { display: inline !important; }
     #ctt-thrift-wrap .ctt-tag .ctt-visited-check { grid-column: 3; grid-row: 1 / 5; margin-top: 0 !important; justify-self: stretch; align-self: start; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 5px; height: 38px; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 10px; background: #fbf6ea; box-sizing: border-box; } /* Visited is one 30px-tall pill, the same height as the buttons under it */
+    #ctt-thrift-wrap .ctt-tag:not(.visited):not(.offroute) .ctt-tag-controls-col { margin-top: 0; }
     #ctt-thrift-wrap .ctt-tag .ctt-visited-check .ctt-visited-checkbox { width: 20px; height: 20px; }
+    #ctt-thrift-wrap .ctt-tag:not(.visited) .ctt-visited-check { display: none !important; } /* v34.49 (Mod): Visited box retired on phone cards (the remove button covers it); still in the page for the arrival button, and shown on a card once it is marked visited. To bring it back, delete this line. */
     #ctt-thrift-wrap .ctt-tag .ctt-visited-check .ctt-vtext { display: block; font: 700 10.5px/1 'Libre Franklin', sans-serif; color: var(--ink); }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-photo-col { grid-column: 1; grid-row: 2 / 5; align-self: start; margin-top: 6px; }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-info > *:not(.ctt-tag-top):not(.ctt-tag-bottom-row):not(.ctt-review-section) { grid-column: 2; margin-top: 4px; }
@@ -8202,6 +8212,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
         if (ob) ob.style.marginTop = '5px';
         if (al) { var cmid = want + h / 2, bm = (al.getBoundingClientRect().top + (sr && sr.offsetHeight ? sr.getBoundingClientRect().bottom : (ob ? ob.getBoundingClientRect().bottom : al.getBoundingClientRect().bottom))) / 2; ad.style.marginTop = ((parseFloat(getComputedStyle(ad).marginTop) || 0) + cmid - bm) + 'px'; }
       }
+      if (al) { var gap = (nm.getBoundingClientRect().bottom + 6) - al.getBoundingClientRect().top; if (gap > 0) ad.style.marginTop = ((parseFloat(getComputedStyle(ad).marginTop) || 0) + gap) + 'px'; } /* v34.49: a tall block (two-line deal) never rides up into the title; the card grows instead */
     }
     function cttSwapBack(e) {
       var c = e.closest('.ctt-tag'), ad = c && c.querySelector('.ctt-tag-info > .ctt-tag-addr'), row = c && c.querySelector('.ctt-tag-info > .ctt-tag-bottom-row'); if (!ad || !row) return;
@@ -8212,8 +8223,8 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     function fit() {
       raf = 0; var els = document.querySelectorAll('#ctt-list .ctt-tag-name, #ctt-offroute-list .ctt-tag-name');
       for (var i = 0; i < els.length; i++) {
-        var e = els[i]; e.style.fontSize = ''; e.classList.remove('ctt-name-short'); if (!mq.matches) { cttSwapBack(e); continue; } cttSwapIn(e); if (!e.offsetWidth) continue;
-        var fs = parseFloat(getComputedStyle(e).fontSize) || 15, fs0 = fs;
+        var e = els[i]; e.style.fontSize = ''; e.classList.remove('ctt-name-short'); var nmn = e.querySelector('.ctt-tag-num:not(.star):not(.diamond)'); if (nmn) nmn.style.fontSize = ''; if (!mq.matches) { cttSwapBack(e); continue; } cttSwapIn(e); if (!e.offsetWidth) continue;
+        var fs = parseFloat(getComputedStyle(e).fontSize) || 15, fs0 = fs; if (nmn) nmn.style.fontSize = fs0 + 'px'; /* v34.49 (Mod): the route number keeps its full size; only the shop title shrinks to fit */
         while (e.scrollWidth > e.clientWidth + 1 && fs > 10) { fs -= 0.5; e.style.fontSize = fs + 'px'; }
         if (e.scrollWidth > e.clientWidth + 1 && e.querySelector('.ctt-ls-short')) { // still too long: use the short name (NNH ...) at full size
           e.classList.add('ctt-name-short'); fs = fs0; e.style.fontSize = '';
