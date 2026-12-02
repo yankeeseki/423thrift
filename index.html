@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.40-20261201">
+<meta name="ctt-build" content="v34.41-20261201">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -5050,6 +5050,16 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
   }
   function layoutLabels() {
     if (!routeMarkers.length) return;
+    // v34.41 (Mod): numbered stops that land on top of each other (e.g. two Hixson shops on the Lookout Loop) are fanned out sideways so every number can be seen
+    var spreadDx = [], spreadDone = [];
+    routeMarkers.forEach(function(m, i) { spreadDx[i] = 0; });
+    routeMarkers.forEach(function(m, i) {
+      if (spreadDone[i] || !m._icon) return;
+      var p = map.latLngToContainerPoint(m.getLatLng()), grp = [i];
+      routeMarkers.forEach(function(o, j) { if (j !== i && !spreadDone[j] && o._icon) { var q = map.latLngToContainerPoint(o.getLatLng()); if (Math.abs(q.x - p.x) < 20 && Math.abs(q.y - p.y) < 20) grp.push(j); } });
+      grp.forEach(function(j, k) { spreadDone[j] = true; spreadDx[j] = grp.length > 1 ? Math.round((k - (grp.length - 1) / 2) * 24) : 0; });
+    });
+    routeMarkers.forEach(function(m, i) { if (m._icon) m._icon.style.marginLeft = spreadDx[i] ? spreadDx[i] + 'px' : ''; });
     if (document.getElementById('ctt-map').classList.contains('ctt-labels-off')) {
       // Numbers-only view: no stacking or leader lines; a single name shows beside its number on hover or tap.
       routeMarkers.forEach(function(m) {
@@ -5062,11 +5072,11 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     }
     var size = map.getSize();
     var items = [], obstacles = [];
-    routeMarkers.forEach(function(m) {
+    routeMarkers.forEach(function(m, mi) {
       var el = m._icon;
       var label = el && el.querySelector('.ctt-map-label');
       if (!label) return;
-      var pt = map.latLngToContainerPoint(m.getLatLng());
+      var pt = map.latLngToContainerPoint(m.getLatLng()); pt = { x: pt.x + spreadDx[mi], y: pt.y };
       var r = m._cttR || 11;
       obstacles.push({ x: pt.x - r, y: pt.y - r, w: r * 2, h: r * 2, owner: items.length });
       items.push({ x: pt.x, y: pt.y, r: r, w: label.offsetWidth, h: label.offsetHeight || 16, label: label, anchor: m._cttAnchor || [11, 11] });
@@ -7675,8 +7685,10 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     window.cttFollowAuto = function() { if (pref() !== 'off' && watchId === null) start(); };
     setTimeout(function() {
       try {
-        if (pref() === 'off' || localStorage.getItem('ctt-has-located') !== '1' || !navigator.permissions || !navigator.permissions.query) return;
-        navigator.permissions.query({ name: 'geolocation' }).then(function(r) { if (r && r.state === 'granted') window.cttFollowAuto(); }).catch(function() {});
+        if (pref() === 'off' || localStorage.getItem('ctt-has-located') !== '1') return;
+        /* v34.41 (Mod): the turn bar went missing on iPhone because Safari often reports 'prompt' (or has no permission check) even after location was allowed; only an explicit 'denied' now keeps it off */
+        if (!navigator.permissions || !navigator.permissions.query) { window.cttFollowAuto(); return; }
+        navigator.permissions.query({ name: 'geolocation' }).then(function(r) { if (!r || r.state !== 'denied') window.cttFollowAuto(); }).catch(function() { window.cttFollowAuto(); });
       } catch (e) {}
     }, 1500);
     if (window.L && L.DomEvent) { L.DomEvent.disableClickPropagation(btn); }
