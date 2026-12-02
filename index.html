@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.54-20261202">
+<meta name="ctt-build" content="v34.55-20261202">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2950,7 +2950,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num:not(.star):not(.diamond)::after { content: '.'; }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.star, #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.diamond { display: inline-flex; vertical-align: -4px; margin-right: 7px; }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow { grid-column: 2 !important; grid-row: 3 !important; margin: 4px 0 0 !important; align-self: start; min-width: 0; }
-    #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow, #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow .ctt-deals { text-align: left; justify-content: flex-start; } #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow .ctt-deals { flex-wrap: wrap; overflow: visible; white-space: normal; font-size: 12px; } #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow .ctt-deal-link { white-space: normal; line-height: 1.25; overflow: visible; text-overflow: clip; } /* v34.48 (Mod): the deal line sits in the empty space under Open until instead of adding a row at the bottom */ /* v34.6 (Mod): 20% more space above the Today: deal line, 20% less below */ /* v33.17 (Mod): on phones, Featured Shop + Opens in + Today's deal run along the whole bottom of the card, under the buttons; Featured first */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow, #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow .ctt-deals { text-align: left; justify-content: flex-start; } #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow .ctt-deals { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; font-size: 12px; min-width: 0; } #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow .ctt-deal-link { white-space: nowrap; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100%; } /* v34.48 (Mod): the deal line sits in the empty space under Open until instead of adding a row at the bottom */ /* v34.6 (Mod): 20% more space above the Today: deal line, 20% less below */ /* v33.17 (Mod): on phones, Featured Shop + Opens in + Today's deal run along the whole bottom of the card, under the buttons; Featured first */
     #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-featured-ribbon { grid-column: 1 / 3; grid-row: 6; margin: 2px 0 0; align-self: start; } /* v24.3: the Featured Shop label always sits under the buttons, never over the title */
     #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.star { width: 27px; height: 27px; padding-top: 3px; font-size: 11px; margin-right: 5px; } #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.star.two { font-size: 8.5px; }
     #ctt-thrift-wrap .ctt-tag .ctt-vbadge { display: none !important; }
@@ -3030,7 +3030,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num:not(.star):not(.diamond)::after { content: '.'; }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.star, #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.diamond { display: inline-flex; vertical-align: -4px; margin-right: 7px; }
     #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow { grid-column: 2 !important; grid-row: 3 !important; margin: 4px 0 0 !important; align-self: start; min-width: 0; }
-    #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow .ctt-deals { flex-wrap: wrap; overflow: visible; white-space: normal; } #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow .ctt-deal-link { white-space: normal; line-height: 1.25; overflow: visible; text-overflow: clip; } /* v34.48 (Mod): the deal line sits in the empty space under Open until instead of adding a row at the bottom */ /* v34.6 (Mod): 20% more space above the Today: deal line, 20% less below */ /* v33.17 (Mod): on phones, Featured Shop + Opens in + Today's deal run along the whole bottom of the card, under the buttons; Featured first */
+    #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow .ctt-deals { flex-wrap: wrap; overflow: visible; white-space: normal; } #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-statusrow .ctt-deal-link { white-space: nowrap; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100%; } /* v34.48 (Mod): the deal line sits in the empty space under Open until instead of adding a row at the bottom */ /* v34.6 (Mod): 20% more space above the Today: deal line, 20% less below */ /* v33.17 (Mod): on phones, Featured Shop + Opens in + Today's deal run along the whole bottom of the card, under the buttons; Featured first */
     #ctt-thrift-wrap .ctt-tag .ctt-tag-info > .ctt-featured-ribbon { grid-column: 1 / 3; grid-row: 6; margin: 2px 0 0; align-self: start; } /* v24.3: the Featured Shop label always sits under the buttons, never over the title */
     #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.star { width: 27px; height: 27px; padding-top: 3px; font-size: 11px; margin-right: 5px; } #ctt-thrift-wrap .ctt-tag .ctt-tag-name .ctt-tag-num.star.two { font-size: 8.5px; }
     #ctt-thrift-wrap .ctt-tag .ctt-vbadge { display: none !important; }
@@ -3644,8 +3644,8 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     var line;
     if (!todays.length) line = 'Deal Days';
     else {
-      if (order.length) { order.sort(function(a, b) { return parseInt(b, 10) - parseInt(a, 10); }); line = 'Today: ' + order[0] + ' ' + groups[order[0]].join(', ').replace(/&amp;/g, '&'); if (order.length > 1 || rest || items.length > todays.length) line += ' + More'; }
-      else { line = 'Today: ' + firstOther.replace(/&amp;/g, '&'); if (todays.length > 1 || items.length > todays.length) line += ' + More'; }
+      if (order.length) { order.sort(function(a, b) { return parseInt(b, 10) - parseInt(a, 10); }); line = 'Today: ' + order[0] + ' ' + groups[order[0]].join(', ').replace(/&amp;/g, '&'); if (order.length > 1 || rest || items.length > todays.length) line += '<span class="ctt-more"> + More</span>'; }
+      else { line = 'Today: ' + firstOther.replace(/&amp;/g, '&'); if (todays.length > 1 || items.length > todays.length) line += '<span class="ctt-more"> + More</span>'; }
     }
     return '<div class="ctt-deals"><a href="#" class="ctt-deal-link" data-deals="' + encodeURIComponent(name) + '">' + line + '</a></div>';
   }
@@ -8247,6 +8247,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
         var card = e.closest('.ctt-tag'), ad = card && card.querySelector('.ctt-tag-info > .ctt-tag-addr'), al = ad && ad.querySelector('a'), row = card && card.querySelector('.ctt-tag-info > .ctt-tag-bottom-row');
         if (ad) { ad.classList.remove('ctt-chatt-short'); ad.style.fontSize = ''; if (ad.scrollWidth > ad.clientWidth + 1 && ad.querySelector('.ctt-chatt')) ad.classList.add('ctt-chatt-short'); var af = parseFloat(getComputedStyle(ad).fontSize) || 12; while (ad.scrollWidth > ad.clientWidth + 1 && af > 10) { af -= 0.5; ad.style.fontSize = af + 'px'; } }
         if (row) { row.style.width = 'max-content'; row.style.justifySelf = 'start'; var nat = row.getBoundingClientRect().width; row.style.width = ''; row.style.justifySelf = ''; if (al && al.offsetWidth && !window.matchMedia('(min-width: 781px) and (min-height: 521px)').matches) { var w = al.getBoundingClientRect().right - row.getBoundingClientRect().left; if (w >= nat && w <= row.getBoundingClientRect().width) { row.style.width = w + 'px'; row.style.justifySelf = 'start'; } } }
+        if (card) { var dl = card.querySelector('.ctt-tag-info > .ctt-statusrow .ctt-deal-link'); if (dl) { var mo = dl.querySelector('.ctt-more'); if (mo) mo.style.display = ''; dl.style.fontSize = ''; if (mo && dl.scrollWidth > dl.clientWidth + 1) mo.style.display = 'none'; var df = parseFloat(getComputedStyle(dl).fontSize) || 12; while (dl.scrollWidth > dl.clientWidth + 1 && df > 10.5) { df -= 0.5; dl.style.fontSize = df + 'px'; } } } /* v34.55 (Mod): the deal link stays on one line: '+ More' drops first, then the text shrinks a little */
         if (card) cttAlignBody(card);
       }
     }
