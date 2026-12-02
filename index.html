@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.52-20261202">
+<meta name="ctt-build" content="v34.53-20261202">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -7707,7 +7707,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     btn.type = 'button'; btn.className = 'ctt-follow-toggle'; info.className = 'ctt-follow-info'; info.hidden = true; info.setAttribute('role', 'status');
     l1.className = 'ctt-fi-1'; l2.className = 'ctt-fi-2'; info.appendChild(l1); info.appendChild(l2);
     var arL = document.createElement('span'), arR = document.createElement('span');
-    arL.className = 'ctt-fi-arr l'; arL.textContent = '<<'; arR.className = 'ctt-fi-arr r'; arR.textContent = '>>'; arL.setAttribute('aria-hidden', 'true'); arR.setAttribute('aria-hidden', 'true'); info.appendChild(arL); info.appendChild(arR);
+    arL.className = 'ctt-fi-arr l'; arL.textContent = '\u25C4\u25C4'; arR.className = 'ctt-fi-arr r'; arR.textContent = '\u25BA\u25BA'; arL.setAttribute('aria-hidden', 'true'); arR.setAttribute('aria-hidden', 'true'); info.appendChild(arL); info.appendChild(arR);
     function setArrow(d) { info.classList.toggle('turn-l', d === 'l'); info.classList.toggle('turn-r', d === 'r'); }
     function pref() { return null; } /* v33.15 (Mod): no Stop Following option; once location is allowed, following stays on */
     function setPref(v) { try { localStorage.setItem('ctt-follow', v); } catch (e) {} }
