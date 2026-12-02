@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.45-20261202">
+<meta name="ctt-build" content="v34.46-20261202">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1654,7 +1654,8 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     align-items: start;
   }
   .ctt-layout #ctt-map { order: -1; position: relative; height: clamp(320px, 64vh, 540px) !important; }
-  @media (max-width: 600px) and (orientation: portrait) { .ctt-layout #ctt-map { height: clamp(259px, 51.8vh, 437px) !important; } } /* v27.3 (Mod): upright phones: the map another 10% shorter (was clamp(288px, 57.6vh, 486px); v26.9 took it from clamp(320px, 64vh, 540px)) */
+  @media (max-width: 600px) and (orientation: portrait) { .ctt-layout #ctt-map { height: clamp(210px, 32vh, 320px) !important; } } /* v34.46 (Mod): upright phones: shorter map so Your Route shows on the first screen */
+/* was: { .ctt-layout #ctt-map { height: clamp(259px, 51.8vh, 437px) !important; } } /* v27.3 (Mod): upright phones: the map another 10% shorter (was clamp(288px, 57.6vh, 486px); v26.9 took it from clamp(320px, 64vh, 540px)) */
   .ctt-layout .ctt-list { overflow-y: auto; padding-right: 0; }
   .ctt-layout .ctt-map-col { order: -1; min-width: 0; }
   .ctt-map-col .ctt-route-stat-row { margin: 0 0 8px 0; justify-content: center; }
@@ -1832,6 +1833,10 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     cursor: pointer; padding: 0;
   }
   .ctt-custom-order-banner button:hover { color: var(--ink); }
+  /* v34.46 (Mod): Start Over was too small to tap: bigger text and a thumb-sized tap area */
+  #ctt-start-over-btn { font-size: 14px; position: relative; padding: 2px 0; }
+  #ctt-start-over-btn::after { content: ""; position: absolute; inset: -12px -10px; }
+
   .ctt-tag.featured { border-style: solid; border-color: var(--rust); border-width: 1.5px; background: #f5e2bc; }
   .ctt-tag.offroute { border-style: dashed; }
 
