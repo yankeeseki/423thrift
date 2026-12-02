@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.49-20261202">
+<meta name="ctt-build" content="v34.50-20261202">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2022,18 +2022,18 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   #ctt-map .ctt-lock-toggle:hover { color: #2c2417; }
   #ctt-map.ctt-map-locked .leaflet-control-zoom { display: none !important; }
   /* v33.10: Follow Me. The map follows the phone and a small bar names the next shop and how far away it is. */
-  #ctt-map .ctt-follow-info { position: absolute; top: 8px; left: 50px; right: 8px; z-index: 1000; font-family: 'Libre Franklin', sans-serif; color: var(--ink); background: var(--card); border: 1px solid var(--olive); border-radius: 12px; padding: 5px 12px; text-align: center; pointer-events: none; }
-  #ctt-map .ctt-fi-1 { min-width: 0; font-size: 16.8px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* v34.5 (Mod): turn text 20% larger (14 -> 16.8px) */
-  #ctt-map .ctt-follow-info { box-sizing: border-box; height: 29px; padding-top: 0 !important; padding-bottom: 0 !important; display: flex; align-items: center; justify-content: center; } #ctt-map .ctt-follow-info[hidden] { display: none; } /* v34.5: the bar keeps its old size */
-  #ctt-map .ctt-fi-arr { display: none; position: absolute; top: 50%; transform: translateY(-50%); font-size: 18px; font-weight: 900; letter-spacing: -1px; color: var(--rust); animation: cttArrowFlash .8s ease-in-out infinite alternate; } /* v33.46 (Mod): flashing << or >> beside the turn text */
-  #ctt-map .ctt-fi-arr.l { left: 10px; } #ctt-map .ctt-fi-arr.r { right: 10px; }
-  #ctt-map .ctt-follow-info.turn-l .ctt-fi-arr.l, #ctt-map .ctt-follow-info.turn-r .ctt-fi-arr.r { display: block; }
-  #ctt-map .ctt-follow-info.turn-l, #ctt-map .ctt-follow-info.turn-r { padding-left: 38px; padding-right: 38px; }
+  :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { position: absolute; top: 8px; left: 50px; right: 8px; z-index: 1000; font-family: 'Libre Franklin', sans-serif; color: var(--ink); background: var(--card); border: 1px solid var(--olive); border-radius: 12px; padding: 5px 12px; text-align: center; pointer-events: none; }
+  :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { min-width: 0; font-size: 16.8px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* v34.5 (Mod): turn text 20% larger (14 -> 16.8px) */
+  :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { box-sizing: border-box; height: 29px; padding-top: 0 !important; padding-bottom: 0 !important; display: flex; align-items: center; justify-content: center; } :is(#ctt-map, .ctt-cta-row) .ctt-follow-info[hidden] { display: none; } /* v34.5: the bar keeps its old size */
+  :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr { display: none; position: absolute; top: 50%; transform: translateY(-50%); font-size: 18px; font-weight: 900; letter-spacing: -1px; color: var(--rust); animation: cttArrowFlash .8s ease-in-out infinite alternate; } /* v33.46 (Mod): flashing << or >> beside the turn text */
+  :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr.l { left: 10px; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr.r { right: 10px; }
+  :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-l .ctt-fi-arr.l, :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-r .ctt-fi-arr.r { display: block; }
+  :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-l, :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-r { padding-left: 38px; padding-right: 38px; }
   @keyframes cttArrowFlash { from { opacity: 1; } to { opacity: .1; } }
-  #ctt-map .ctt-fi-2 { font-size: 11.5px; color: #6b6252; line-height: 1.25; }
-  #ctt-map .ctt-fi-2:empty { display: none; }
+  :is(#ctt-map, .ctt-cta-row) .ctt-fi-2 { font-size: 11.5px; color: #6b6252; line-height: 1.25; }
+  :is(#ctt-map, .ctt-cta-row) .ctt-fi-2:empty { display: none; }
   #ctt-map.ctt-map-full .ctt-follow-info { top: calc(8px + env(safe-area-inset-top, 0px)); }
-  @media (min-width: 781px) and (min-height: 521px) { #ctt-map .ctt-follow-info, #ctt-map.ctt-map-full .ctt-follow-info { display: none !important; } } /* v34.24 (Mod): desktop: no turn-by-turn bar over the map */
+  @media (min-width: 781px) and (min-height: 521px) { :is(#ctt-map, .ctt-cta-row) .ctt-follow-info, #ctt-map.ctt-map-full .ctt-follow-info { display: none !important; } } /* v34.24 (Mod): desktop: no turn-by-turn bar over the map */
   #ctt-map .ctt-mapbar > button.ctt-follow-on { background: var(--olive); color: #fff; }
   /* v33.2 (Mod): the map's bottom buttons (Hide map on upright phones, Hide Zoom, Names, Full Screen) sit in one bar, centered along the bottom with equal gaps. In full screen the bar shows Names and Close, and the + / - zoom buttons stay on. */
   #ctt-map .ctt-mapbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1000; display: flex; justify-content: center; align-items: flex-end; gap: 6px; pointer-events: none; }
@@ -2060,7 +2060,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   #ctt-map .ctt-mapbar { justify-content: center; gap: 0; } #ctt-map .ctt-mapbar > button.ctt-maphide-btn { position: absolute !important; left: calc(2px + env(safe-area-inset-left, 0px)) !important; right: auto !important; bottom: 1px !important; } /* v33.59 (Mod): Hide Map locked in the bottom-left corner; Names centered */ /* v33.55 (Mod): Hide Map and Names each centered in their own half of the row (the corner icon is outside the row) */ /* v33.44 (Mod): Hide Map, Names On/Off and the Full Screen icon share one row, spaced evenly along the bottom */
 
   /* v33.34 (Mod): no + / - zoom buttons on touch screens (pinch to zoom, double-tap to recenter). Mouse users keep them, since a mouse cannot pinch. */
-  @media (pointer: coarse) { #ctt-map .leaflet-control-zoom, #ctt-map.ctt-map-full .leaflet-control-zoom { display: none !important; } #ctt-map .ctt-follow-info { left: 8px; } }
+  @media (pointer: coarse) { #ctt-map .leaflet-control-zoom, #ctt-map.ctt-map-full .leaflet-control-zoom { display: none !important; } :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { left: 8px; } }
 
   #ctt-map.ctt-map-locked, #ctt-map.ctt-map-locked .leaflet-grab, #ctt-map.ctt-map-locked .leaflet-dragging .leaflet-grab { cursor: default; }
   #ctt-map .ctt-names-toggle { position: absolute; right: 0; bottom: 0; margin: 0; z-index: 1000; font-size: 12px; padding: 5px 11px; border: none; border-top: 1px solid var(--line); border-left: 1px solid var(--line); border-radius: 6px 0 0 0; }
@@ -2878,8 +2878,9 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     #ctt-thrift-wrap .ctt-trail-header, #ctt-saved-note { display: none !important; }
     .ctt-tag-photo-col, .ctt-tag-rating-wrap, .ctt-tag-note, .ctt-review-toggle-row, .ctt-review-section, .ctt-tag .ctt-directions-link, #ctt-list-bar, #ctt-filter-panel, .ctt-visited-drop, .ctt-own-box, .ctt-bottom-row, .ctt-footnav, .ctt-tip-section, .ctt-disclaimer, .ctt-offroute-container, .ctt-tag-bottom-row, .ctt-tag .ctt-reorder-up, .ctt-tag .ctt-reorder-down { display: none !important; } /* v23.2 (Mod): reviews and the per-shop Get Directions link are hidden sideways too */
     #ctt-map .leaflet-control-zoom, #ctt-map .ctt-names-toggle, .ctt-names-toggle, #ctt-map .ctt-lock-toggle, #ctt-map .ctt-full-toggle, #ctt-map .ctt-follow-toggle, #ctt-map .ctt-mapbar { display: none !important; }
-    #ctt-map .ctt-follow-info { left: 8px; top: 6px; padding: 3px 10px; } /* v33.18 (Mod): the turn bar shows on sideways phones too (the zoom buttons are hidden here, so it spans the top) */
-    #ctt-map .ctt-fi-1 { font-size: 15.6px; line-height: 1.1; } #ctt-map .ctt-follow-info { height: 22px; } /* v34.5: 13 -> 15.6px, bar size unchanged */
+    :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { left: 8px; top: 6px; padding: 3px 10px; } /* v33.18 (Mod): the turn bar shows on sideways phones too (the zoom buttons are hidden here, so it spans the top) */
+    :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { font-size: 15.6px; line-height: 1.1; } :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { height: 22px; } /* v34.5: 13 -> 15.6px, bar size unchanged */
+    #ctt-thrift-wrap > .ctt-cta-row .ctt-follow-info { position: relative; top: auto; left: auto; right: auto; z-index: auto; height: 26px; margin: 6px 0 0; padding-top: 0; padding-bottom: 0; } /* v34.50 (Mod): sideways: the turn bar sits between the big button and the map / list columns instead of over the map */
     html.ctt-few-left .ctt-ls-tips { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 14px 0 6px; padding: 4px 10px; }
     .ctt-ls-tips-label { font: 700 14px 'Libre Franklin', sans-serif; color: var(--ink); }
     .ctt-ls-tips-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
@@ -4395,7 +4396,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     var pts = stops.map(function(s) { return [s.lat, s.lng]; });
     var fi = document.querySelector('#ctt-map .ctt-follow-info'), topPad = 20, side = 20;
     try { if (fi && !fi.hidden && fi.offsetHeight) topPad = Math.max(20, 8 + fi.offsetHeight + 10); } catch (e) {}
-    try { if (topPad < 38 && localStorage.getItem('ctt-has-located') === '1' && !(window.matchMedia && window.matchMedia('(min-width: 781px) and (min-height: 521px)').matches)) topPad = (window.matchMedia && window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches) ? 38 : 46; } catch (e) {} /* v34.3 / v34.17: room for the turn bar that appears once location is on */
+    try { if (topPad < 38 && localStorage.getItem('ctt-has-located') === '1' && !(fi && fi.parentNode && fi.parentNode.classList.contains('ctt-cta-row')) && !(window.matchMedia && window.matchMedia('(min-width: 781px) and (min-height: 521px)').matches)) topPad = (window.matchMedia && window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches) ? 38 : 46; } catch (e) {} /* v34.3 / v34.17: room for the turn bar that appears once location is on */
     cttLastFit = stops; cttUserMoved = false; /* v34.17 (Mod): tighter margins (20px, was 30) so the route fills more of the map; remembered so a later resize can re-frame it */
     map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [side, topPad], paddingBottomRight: [side, side], maxZoom: 16 });
   }
@@ -7818,6 +7819,11 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     }, 1500);
     if (window.L && L.DomEvent) { L.DomEvent.disableClickPropagation(btn); }
     mapEl.appendChild(info); paint();
+    (function() { /* v34.50 (Mod): sideways phones: the turn bar lives between the big button and the map / list columns; everywhere else it stays on the map */
+      var slot = document.querySelector('.ctt-cta-row'), mq = window.matchMedia && window.matchMedia('(orientation: landscape) and (max-height: 520px)'); if (!slot || !mq) return;
+      function place() { var want = mq.matches ? slot : mapEl; if (info.parentNode !== want) { want.appendChild(info); setTimeout(function() { try { map.invalidateSize(); } catch (e) {} }, 60); } }
+      place(); if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
+    })();
   })();
 
   // ---- v33.2 (Mod): bottom button bar (centered, equal gaps) + Full Screen / Close. Real full screen where the browser allows it (not iPhone), otherwise the map covers the page. In full screen: + / - zoom (even if Hide Zoom was on), Names On/Off and Close; Esc also closes. ----
