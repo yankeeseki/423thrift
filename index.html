@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.50-20261202">
+<meta name="ctt-build" content="v34.51-20261202">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2834,9 +2834,10 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     #ctt-thrift-wrap .ctt-map-col .ctt-route-stat-row { flex-wrap: nowrap; justify-content: center; gap: 12px; }
     #ctt-thrift-wrap .ctt-map-col .ctt-legend-item, #ctt-thrift-wrap .ctt-map-col .ctt-howworks-toggle, #ctt-thrift-wrap .ctt-map-col .ctt-hw-t, #ctt-thrift-wrap .ctt-map-col .ctt-hw-c { font-size: 12px !important; white-space: nowrap; }
     /* v23.2 (Mod): sideways, the live numbers sit ON the big button, always along its bottom edge. The button is 24px taller with 26px of bottom padding reserved for them (fitCtaText already counts padding); the numbers line is taken out of the flow and laid over that strip. Taps pass through it to the button. */
-    .ctt-cta-btnwrap .ctt-cta-btn { height: 116px; padding: 6px 16px 26px; border-radius: 26px; }
+    .ctt-cta-btnwrap .ctt-cta-btn { height: 98px; padding: 6px 16px 26px; border-radius: 26px; }
+    .ctt-cta-btn-line2 { display: none !important; } /* v34.51 (Mod): sideways: no 'Stop 1 of 27' line */
     #ctt-thrift-wrap > .ctt-cta-row .ctt-status-panel { position: relative; }
-    #ctt-thrift-wrap > .ctt-cta-row #ctt-route-stat { position: absolute; left: 0; right: 0; top: 94px; margin: 0; z-index: 3; pointer-events: none; color: #fbf6ea !important; text-shadow: none; animation: none !important; font-weight: 600; }
+    #ctt-thrift-wrap > .ctt-cta-row #ctt-route-stat { position: absolute; left: 0; right: 0; top: 76px; margin: 0; z-index: 3; font-size: 11.5px; pointer-events: none; color: #fbf6ea !important; text-shadow: none; animation: none !important; font-weight: 600; }
     #ctt-route-stat strong { color: #fff !important; text-shadow: none !important; }
     #ctt-route-stat .ctt-sep, #ctt-route-stat .ctt-per-short { color: var(--rust) !important; } /* v24.0 (Mod): sideways: the bullets and '/shop' match the middle (rust) line */
     .ctt-cta-btn-line1 { font-size: 39.6px; } /* v24.2 (Mod): sideways top line +25% */
@@ -2869,7 +2870,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     #ctt-thrift-wrap .ctt-layout .ctt-list, #ctt-list { max-height: none !important; overflow: visible !important; } /* v23.4: the list must not be its own scroll box (it was capped at the map's height, taller than a sideways screen); the whole right side scrolls as one page */
     .ctt-route-stat { white-space: nowrap; overflow: hidden; font-size: 13.75px; }
     .ctt-st-long, .ctt-per-long { display: none !important; }
-    .ctt-miles { display: none !important; } /* v23.4 (Mod): no miles in the sideways numbers line */
+    /* v34.51 (Mod): miles are back in the sideways numbers line */
     #ctt-holiday .ctt-hd-side { display: none !important; } /* the flanking emoji would widen the narrower right column */
     #ctt-holiday, #ctt-holiday * { min-width: 0; max-width: 100%; box-sizing: border-box; }
     #ctt-holiday .ctt-holiday-btw, #ctt-holiday .ctt-holiday-btw span, #ctt-holiday .ctt-holiday-body { white-space: normal !important; overflow-wrap: anywhere; }
@@ -2879,8 +2880,8 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     .ctt-tag-photo-col, .ctt-tag-rating-wrap, .ctt-tag-note, .ctt-review-toggle-row, .ctt-review-section, .ctt-tag .ctt-directions-link, #ctt-list-bar, #ctt-filter-panel, .ctt-visited-drop, .ctt-own-box, .ctt-bottom-row, .ctt-footnav, .ctt-tip-section, .ctt-disclaimer, .ctt-offroute-container, .ctt-tag-bottom-row, .ctt-tag .ctt-reorder-up, .ctt-tag .ctt-reorder-down { display: none !important; } /* v23.2 (Mod): reviews and the per-shop Get Directions link are hidden sideways too */
     #ctt-map .leaflet-control-zoom, #ctt-map .ctt-names-toggle, .ctt-names-toggle, #ctt-map .ctt-lock-toggle, #ctt-map .ctt-full-toggle, #ctt-map .ctt-follow-toggle, #ctt-map .ctt-mapbar { display: none !important; }
     :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { left: 8px; top: 6px; padding: 3px 10px; } /* v33.18 (Mod): the turn bar shows on sideways phones too (the zoom buttons are hidden here, so it spans the top) */
-    :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { font-size: 15.6px; line-height: 1.1; } :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { height: 22px; } /* v34.5: 13 -> 15.6px, bar size unchanged */
-    #ctt-thrift-wrap > .ctt-cta-row .ctt-follow-info { position: relative; top: auto; left: auto; right: auto; z-index: auto; height: 26px; margin: 6px 0 0; padding-top: 0; padding-bottom: 0; } /* v34.50 (Mod): sideways: the turn bar sits between the big button and the map / list columns instead of over the map */
+    :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { font-size: 31px; line-height: 1.1; } :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { height: 22px; } /* v34.5: 13 -> 15.6px, bar size unchanged */
+    #ctt-thrift-wrap > .ctt-cta-row .ctt-follow-info { position: relative; top: auto; left: auto; right: auto; z-index: auto; height: 44px; margin: 6px 0 0; padding-top: 0; padding-bottom: 0; } /* v34.50 (Mod): sideways: the turn bar sits between the big button and the map / list columns instead of over the map */
     html.ctt-few-left .ctt-ls-tips { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 14px 0 6px; padding: 4px 10px; }
     .ctt-ls-tips-label { font: 700 14px 'Libre Franklin', sans-serif; color: var(--ink); }
     .ctt-ls-tips-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
