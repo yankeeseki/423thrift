@@ -75,8 +75,9 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
 
 /* v34.45 (Mod): on phones the neighborhood chips sit behind one Neighborhoods button */
 .nbtn{display:none}
+.nrow{display:flex;align-items:center;gap:8px;margin:4px 0 12px}.nrow #q{flex:1 1 auto;min-width:0;width:auto}
 @media(max-width:600px){
- .nbtn{display:inline-block;margin:4px 0 12px;font:700 14px 'Libre Franklin',system-ui,sans-serif;color:var(--olive);border:1px solid var(--olive);border-radius:14px;padding:6px 14px;background:var(--card);cursor:pointer}
+ .nbtn{display:inline-block;flex:0 0 auto;margin:0;white-space:nowrap;font:700 14px 'Libre Franklin',system-ui,sans-serif;color:var(--olive);border:1px solid var(--olive);border-radius:14px;padding:6px 14px;background:var(--card);cursor:pointer}
  .nbtn[aria-expanded=true]{background:var(--olive);color:#fff}
  nav[aria-label="Jump to a neighborhood"].nclosed{display:none}
 }
@@ -85,7 +86,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
 <p>Every thrift store, vintage shop and antique mall on the Chattanooga Thrift Trail, by neighborhood, with addresses, hours and what reviewers say. A &#128155; note shows which cause a shop&rsquo;s proceeds benefit.</p>
 <a class="cta" href="/">Plan Your Thrift Route &rarr;</a>
 <div class="ftd" role="region" id="featured-today" aria-labelledby="ftd-h" hidden>
-<p class="ftd-lab" id="ftd-h">&#9733; Featured Shop of the Day</p>
+<p class="ftd-lab" id="ftd-h">&#9733;&#9733;&#9733; Featured Shop of the Day &#9733;&#9733;&#9733;</p>
 <h2 class="ftd-name" id="ftd-name"></h2>
 <p class="ftd-meta" id="ftd-meta"></p>
 <p class="ftd-copy" id="ftd-copy"></p>
@@ -807,7 +808,9 @@ article.shop:target{outline:3px solid #c98a2b;outline-offset:3px;border-radius:1
 (function(){
   var nav=document.querySelector('nav[aria-label="Jump to a neighborhood"]'); if(!nav) return;
   var b=document.createElement('button'); b.type='button'; b.className='nbtn'; b.textContent='Neighborhoods \u25BE'; b.setAttribute('aria-expanded','false');
-  nav.classList.add('nclosed'); nav.parentNode.insertBefore(b,nav);
+  nav.classList.add('nclosed');
+  var q=document.getElementById('q'), row=document.createElement('div'); row.className='nrow';
+  nav.parentNode.insertBefore(row,nav); row.appendChild(b); if(q) row.appendChild(q); row.parentNode.insertBefore(nav,row.nextSibling);
   b.addEventListener('click',function(){ var o=nav.classList.toggle('nclosed'); b.setAttribute('aria-expanded',o?'false':'true'); b.textContent=o?'Neighborhoods \u25BE':'Neighborhoods \u25B4'; });
   nav.addEventListener('click',function(e){ if(e.target.tagName==='A'){ nav.classList.add('nclosed'); b.setAttribute('aria-expanded','false'); b.textContent='Neighborhoods \u25BE'; } });
 })();
