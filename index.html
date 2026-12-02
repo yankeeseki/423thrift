@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.63-20261202">
+<meta name="ctt-build" content="v34.64-20261202">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2566,6 +2566,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-infopill { display: inline-block; position: relative; margin: 4px 0 0 2px; font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 600; line-height: 1.3; padding: 1px 7px; border: 1px solid #2c3e44; border-radius: 11px; color: #2c3e44; text-decoration: none !important; white-space: nowrap; vertical-align: top; }
   .ctt-infopill::after { content: ""; position: absolute; inset: -9px -5px; }
   .ctt-infopill:hover { background: #2c3e44; color: #fff; }
+  .ctt-tag-addr a.ctt-infopill, .ctt-tag-addr a.ctt-infopill:hover { border: 1px solid #2c3e44; } /* v34.64 (Mod): the address underline rule was painting the pill's bottom edge tan; the whole border is one color now */
   #ctt-deal-pop { position: fixed; inset: 0; z-index: 99999; background: rgba(44,36,23,.45); display: none; align-items: center; justify-content: center; padding: 16px; }
   #ctt-deal-pop.on { display: flex; }
   #ctt-deal-pop .dp-box { background: #fbf6ea; border: 2px solid #2c2417; border-radius: 12px; max-width: 360px; width: 100%; padding: 14px 16px 12px; box-shadow: 0 8px 28px rgba(44,36,23,.4); }
@@ -4328,7 +4329,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     var now = effectiveNow();
     var today = schedule[now.dayIdx];
     if (today && now.decHour >= today[0] && now.decHour < today[1]) {
-      if (today[1] - now.decHour <= 1) { var mins = Math.max(1, Math.round((today[1] - now.decHour) * 60)); return { state: 'soon', text: 'Closes in ' + mins + ' min' }; }
+      if (today[1] - now.decHour <= 1) { var mins = Math.max(1, Math.round((today[1] - now.decHour) * 60)); return { state: 'soon', text: 'Closing in ' + (mins >= 60 ? '1:00' : ':' + (mins < 10 ? '0' : '') + mins) }; }
       return { state: 'open', text: 'Open \u2019til ' + formatHour(today[1]).replace(/ ?[AP]M$/, '') };
     }
     for (var offset = 0; offset < 8; offset++) {
@@ -8264,6 +8265,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
         var card = e.closest('.ctt-tag'), ad = card && card.querySelector('.ctt-tag-info > .ctt-tag-addr'), al = ad && ad.querySelector('a'), row = card && card.querySelector('.ctt-tag-info > .ctt-tag-bottom-row');
         if (ad) { ad.classList.remove('ctt-chatt-short'); ad.style.fontSize = ''; if (ad.scrollWidth > ad.clientWidth + 1 && ad.querySelector('.ctt-chatt')) ad.classList.add('ctt-chatt-short'); var af = parseFloat(getComputedStyle(ad).fontSize) || 12; while (ad.scrollWidth > ad.clientWidth + 1 && af > 10) { af -= 0.5; ad.style.fontSize = af + 'px'; } }
         if (row) { row.style.width = 'max-content'; row.style.justifySelf = 'start'; var nat = row.getBoundingClientRect().width; row.style.width = ''; row.style.justifySelf = ''; if (al && al.offsetWidth && !window.matchMedia('(min-width: 781px) and (min-height: 521px)').matches) { var w = al.getBoundingClientRect().right - row.getBoundingClientRect().left; if (w >= nat && w <= row.getBoundingClientRect().width) { row.style.width = w + 'px'; row.style.justifySelf = 'start'; } } }
+        if (ad) { var ob2 = ad.querySelector('.ctt-open-badge'), ip2 = ad.querySelector('.ctt-infopill'); if (ob2 && ip2) { ob2.style.fontSize = ''; ip2.style.fontSize = ''; var pf = parseFloat(getComputedStyle(ip2).fontSize) || 12, lim = ad.getBoundingClientRect().right; while (ip2.getBoundingClientRect().right > lim + 1 && pf > 9.5) { pf -= 0.5; ob2.style.fontSize = pf + 'px'; ip2.style.fontSize = pf + 'px'; } } } /* v34.64 (Mod): Open / Shop Info pills shrink a little rather than run under the up arrow */
         if (card) { var dl = card.querySelector('.ctt-tag-info > .ctt-statusrow .ctt-deal-link'); if (dl) { var mo = dl.querySelector('.ctt-more'); if (mo) mo.style.display = ''; dl.style.fontSize = ''; if (mo && dl.scrollWidth > dl.clientWidth + 1) mo.style.display = 'none'; var df = parseFloat(getComputedStyle(dl).fontSize) || 12; while (dl.scrollWidth > dl.clientWidth + 1 && df > 10.5) { df -= 0.5; dl.style.fontSize = df + 'px'; } } } /* v34.55 (Mod): the deal link stays on one line: '+ More' drops first, then the text shrinks a little */
         if (card) cttAlignBody(card);
       }
