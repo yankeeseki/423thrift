@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.43-20261202">
+<meta name="ctt-build" content="v34.44-20261202">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -7664,11 +7664,34 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
         var rr = d && d.routes && d.routes[0], st = rr && rr.legs && rr.legs[0] && rr.legs[0].steps;
         if (st && st.length) rt = { key: tg.name, steps: st, dur: rr.duration, dist: rr.distance }; else rt = { key: tg.name, steps: null };
         if (lastFix) render(lastFix[0], lastFix[1]);
-      }).catch(function() { clearTimeout(timer); inflight = false; rt = { key: tg.name, steps: null }; if (lastFix) render(lastFix[0], lastFix[1]); });
+      }).catch(function() { clearTimeout(timer); inflight = false; var cl = cachedLegFor(tg); rt = cl ? { key: tg.name, steps: cl.steps, dur: cl.dur, dist: cl.dist } : { key: tg.name, steps: null }; if (lastFix) render(lastFix[0], lastFix[1]); });
     }
+    /* v34.44: while there's signal, quietly load the directions for the next two legs (shop to shop) and keep them on the phone, so the turn bar still works in a dead zone. */
+    var legCache = {}, legBusy = false;
+    try { legCache = JSON.parse(localStorage.getItem('ctt-legs') || '{}') || {}; } catch (e) { legCache = {}; }
+    function legKey(a, b) { return a.name + '>' + b.name; }
+    function saveLegs() { try { var ks = Object.keys(legCache); while (ks.length > 8) { delete legCache[ks.shift()]; } localStorage.setItem('ctt-legs', JSON.stringify(legCache)); } catch (e) {} }
+    function prefetchLegs() {
+      if (legBusy || !navigator.onLine) return;
+      var ns = activeRoute.filter(function(s) { return !visitedStores[s.name]; }), todo = null, i;
+      for (i = 0; i + 1 < ns.length && i < 2; i++) { if (!legCache[legKey(ns[i], ns[i + 1])]) { todo = [ns[i], ns[i + 1]]; break; } }
+      if (!todo) return; legBusy = true;
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null, timer = setTimeout(function() { if (ctrl) ctrl.abort(); }, 8000);
+      fetch('https://router.project-osrm.org/route/v1/driving/' + todo[0].lng + ',' + todo[0].lat + ';' + todo[1].lng + ',' + todo[1].lat + '?steps=true&geometries=geojson&overview=false', ctrl ? { signal: ctrl.signal } : undefined).then(function(r) { return r.json(); }).then(function(d) {
+        clearTimeout(timer); legBusy = false;
+        var rr = d && d.routes && d.routes[0], st = rr && rr.legs && rr.legs[0] && rr.legs[0].steps;
+        if (st && st.length) { legCache[legKey(todo[0], todo[1])] = { steps: st, dur: rr.duration, dist: rr.distance }; saveLegs(); setTimeout(prefetchLegs, 1500); }
+      }).catch(function() { clearTimeout(timer); legBusy = false; });
+    }
+    function cachedLegFor(tg) { /* the saved leg into this shop from the stop before it */
+      for (var i = 0; i < activeRoute.length; i++) { if (activeRoute[i].name === tg.name && i > 0) { var c = legCache[legKey(activeRoute[i - 1], tg)]; if (c) return c; } }
+      return null;
+    }
+    setInterval(prefetchLegs, 60000);
     function render(lat, lng) {
       var tg = target();
       if (!tg) { info.hidden = true; return; }
+      prefetchLegs();
       info.hidden = false;
       var straight = meters(lat, lng, tg.lat, tg.lng), nm = dn(tg.name);
       if (straight < 60) { setArrow(''); l1.textContent = 'Arrived at ' + nm; l2.textContent = ''; return; }

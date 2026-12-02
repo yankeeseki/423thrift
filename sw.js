@@ -50,6 +50,30 @@ function staleWhileRevalidate(req, cacheName, max) {
   });
 }
 
+
+// v34.44: network first, but on weak signal fall back to the saved copy after a few seconds (the network request keeps going and refreshes the copy).
+function networkFirstFast(req, fetchUrl, cacheKey, ms, fixRedirect) {
+  return new Promise(function(resolve) {
+    var done = false;
+    function finish(r) { if (!done) { done = true; resolve(r); } }
+    var timer = setTimeout(function() {
+      caches.match(cacheKey, { ignoreSearch: true }).then(function(hit) { if (hit) finish(hit); });
+    }, ms);
+    fetch(fetchUrl, { cache: 'no-store', credentials: 'same-origin' }).then(function(res) {
+      if (fixRedirect && res && res.redirected && res.url && new URL(res.url).origin === self.location.origin) { clearTimeout(timer); finish(Response.redirect(res.url, 302)); return; }
+      if (res && res.ok) { var copy = res.clone(); caches.open(SHELL_CACHE).then(function(c) { c.put(cacheKey, copy); }); }
+      clearTimeout(timer); finish(res);
+    }).catch(function() {
+      clearTimeout(timer);
+      caches.match(cacheKey, { ignoreSearch: true }).then(function(hit) {
+        if (hit) return finish(hit);
+        if (fixRedirect) return caches.match('index.html').then(function(h) { return h || caches.match('./'); }).then(finish);
+        finish(Response.error());
+      });
+    });
+  });
+}
+
 self.addEventListener('fetch', function(e) {
   var req = e.request;
   if (req.method !== 'GET') return;
@@ -58,22 +82,7 @@ self.addEventListener('fetch', function(e) {
 
   // The page: network first, saved copy when offline.
   if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }).then(function(res) {
-        // v22.3: a page typed without its trailing slash (/itemsearch) gets a redirect from the host. A page request may not be answered with a followed redirect,
-        // so Safari showed 'This webpage was reloaded because a problem occurred' before recovering. Answer with a real redirect to the final address instead.
-        if (res && res.redirected && res.url && new URL(res.url).origin === self.location.origin) return Response.redirect(res.url, 302);
-        if (res && res.ok && url.origin === self.location.origin) {
-          var copy = res.clone();
-          caches.open(SHELL_CACHE).then(function(c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function() {
-        return caches.match(req, { ignoreSearch: true }).then(function(hit) {
-          return hit || caches.match('index.html') || caches.match('./');
-        });
-      })
-    );
+    e.respondWith(networkFirstFast(req, req.url, req, 3500, true));
     return;
   }
 
@@ -81,12 +90,7 @@ self.addEventListener('fetch', function(e) {
     // Pages, scripts, data and lists (html, js, json, xml, txt): network first, so a new release is never one reload behind (saved copy only when offline).
     // Pictures, icons and the manifest: saved copy first, refreshed quietly in the background.
     if (/\.(png|jpe?g|gif|svg|webp|ico|webmanifest|woff2?)$/i.test(url.pathname)) { e.respondWith(staleWhileRevalidate(req, SHELL_CACHE)); return; }
-    e.respondWith(
-      fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }).then(function(res) {
-        if (res && res.ok) { var copy = res.clone(); caches.open(SHELL_CACHE).then(function(c) { c.put(req, copy); }); }
-        return res;
-      }).catch(function() { return caches.match(req, { ignoreSearch: true }); })
-    );
+    e.respondWith(networkFirstFast(req, req.url, req, 3500, false));
     return;
   }
   if (/(^|\.)tile\.openstreetmap\.org$/.test(url.hostname)) {
