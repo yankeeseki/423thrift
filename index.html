@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.44-20261202">
+<meta name="ctt-build" content="v34.45-20261202">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2549,6 +2549,9 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-chip { background: #fbf6ea; border: 1px solid #c9bb99; border-radius: 999px; padding: 2px 8px; }
   .ctt-deals { display: flex; flex-wrap: nowrap; min-width: 0; overflow: hidden; gap: 3px 6px; font-size: 12.5px; line-height: 1.35; color: #6b6252; margin: 6px 0 0; }
   .ctt-deal-link { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #7f610b; font-weight: 700; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; }
+  /* v34.45 (Mod): Deals takes the spot Get Directions had (bottom row, same pill); the address link now opens directions */
+  #ctt-thrift-wrap .ctt-tag .ctt-tag-bottom-row .ctt-dealpill { text-decoration: none; overflow: visible; max-width: none; color: #2c3e44; }
+  #ctt-thrift-wrap .ctt-tag .ctt-tag-bottom-row .ctt-dealpill.now { background: #f5e2bc; border-color: #7f610b; color: #7f610b; }
   #ctt-deal-pop { position: fixed; inset: 0; z-index: 99999; background: rgba(44,36,23,.45); display: none; align-items: center; justify-content: center; padding: 16px; }
   #ctt-deal-pop.on { display: flex; }
   #ctt-deal-pop .dp-box { background: #fbf6ea; border: 2px solid #2c2417; border-radius: 12px; max-width: 360px; width: 100%; padding: 14px 16px 12px; box-shadow: 0 8px 28px rgba(44,36,23,.4); }
@@ -3618,6 +3621,11 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     }
     return '<div class="ctt-deals"><a href="#" class="ctt-deal-link" data-deals="' + encodeURIComponent(name) + '">' + line + '</a></div>';
   }
+  function dealPill(name) { /* v34.45 (Mod): the card's Deals pill (takes the old Get Directions spot); gold when something applies today */
+    var h = dealsHtml(name); if (!h) return '';
+    var m = /data-deals="([^"]*)">([^<]*)<\/a>/.exec(h); if (!m) return '';
+    return '<a href="#" class="ctt-directions-link ctt-deal-link ctt-dealpill' + (/^Today:/.test(m[2].replace(/&amp;/g, '&')) ? ' now' : '') + '" data-deals="' + m[1] + '">Deals</a>';
+  }
   function shopDetailsHtml(name, tag) {
     var d = SHOP_DETAILS[name]; if (!d) return '';
     var b = [];
@@ -3747,6 +3755,48 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
       if (history.replaceState) history.replaceState(null, '', location.pathname + (_rest ? '?' + _rest : '') + location.hash);
     }
   } catch (e) {}
+  /* v34.45 (Mod): the map icon on each Shops & Charities card links here (?shop=<slug>): open the Trail with the map centered on that shop */
+  try {
+    var _sq = new URLSearchParams(location.search), _sh = _sq.get('shop');
+    if (_sh) {
+      _sq.delete('shop'); var _srest = _sq.toString();
+      if (history.replaceState) history.replaceState(null, '', location.pathname + (_srest ? '?' + _srest : '') + location.hash);
+      var _stries = 0, _sslug = function(n) { return String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
+      (function goShop() {
+        var hit = null; Object.keys(locationsByName).forEach(function(n) { if (_sslug(n) === _sslug(_sh)) hit = n; });
+        if (!hit) { if (++_stries < 14) setTimeout(goShop, 500); return; }
+        var st = locationsByName[hit], pass = function() { try { map.setView([st.lat, st.lng], 16); stickyHL = hit; applyHL(); var m = markerByName[hit]; if (m && m.fire) m.fire('click'); } catch (e) {} };
+        pass(); try { document.getElementById('ctt-map').scrollIntoView({ block: 'center' }); } catch (e) {}
+        setTimeout(pass, 3500); setTimeout(pass, 8000);
+      })();
+    }
+  } catch (e) {}
+  /* v34.45 (Mod): once, right after someone's first finished stop, offer the Add to Home Screen steps. Never when the Trail is already open from the home screen, and only one time per phone. */
+  (function() {
+    function installed() { try { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; } }
+    function seen() { try { return localStorage.getItem('ctt-hs-nudged') === '1'; } catch (e) { return true; } }
+    function mark() { try { localStorage.setItem('ctt-hs-nudged', '1'); } catch (e) {} }
+    if (installed()) { mark(); return; } /* opened from the home screen: they have it, never ask */
+    function show() {
+      if (installed() || seen() || document.getElementById('ctt-hs-nudge')) return;
+      if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches)) return; /* phones and tablets only */
+      mark();
+      var d = document.createElement('div'); d.id = 'ctt-hs-nudge'; d.setAttribute('role', 'dialog');
+      d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:9000;width:min(92vw,380px);box-sizing:border-box;background:#fbf6ea;color:#2c2417;border:1.5px solid #c9bb99;border-radius:14px;box-shadow:0 8px 24px rgba(44,36,23,.28);padding:12px 14px;font-family:system-ui,sans-serif;font-size:15px;display:flex;align-items:center;gap:10px';
+      d.innerHTML = '<span style="flex:1;font-weight:700">Save the Trail to your home screen</span><button type="button" data-y style="font:700 14px system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:none;background:#4a5a3a;color:#fff;cursor:pointer">Show me how</button><button type="button" data-n aria-label="Close" style="font-size:22px;line-height:1;background:none;border:none;color:#6b6252;cursor:pointer;padding:4px 6px">&times;</button>';
+      document.body.appendChild(d);
+      var gone = setTimeout(function() { if (d.parentNode) d.remove(); }, 15000);
+      d.querySelector('[data-n]').addEventListener('click', function() { clearTimeout(gone); d.remove(); });
+      d.querySelector('[data-y]').addEventListener('click', function() {
+        clearTimeout(gone); d.remove();
+        var l = document.querySelector('.ctt-homescreen-link'); if (l) { try { l.click(); } catch (e) {} }
+        var pn = document.getElementById('ctt-homescreen-panel'); if (pn) { pn.style.display = ''; try { pn.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+      });
+    }
+    document.addEventListener('change', function(e) {
+      var t = e.target; if (t && t.classList && t.classList.contains('ctt-visited-checkbox') && t.checked && !seen()) setTimeout(show, 1800);
+    });
+  })();
   function saveFilters() { try { localStorage.setItem('ctt-filters', JSON.stringify(filters)); } catch (e) {} }
   function typeKey(cat) { return cat === 'Curated Shop' ? 'curated' : (cat === 'Antique Mall' ? 'antique' : 'thrift'); }
   // How the four "experience" boxes read:
@@ -5270,9 +5320,9 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
           '<a class="ctt-tag-name-link ctt-moreinfo" href="' + moreInfoHref(store) + '">' + cttParen(cardTitle(store)) + '</a>' + /* v23.5 (Mod): list view shows E.Brainerd; v34.30 (Mod): the title opens the shop's Shops & Charities popup */
         '</div>' + visitedHtml +
       '</div>' +
-      (function() { var parts = (isFeaturedToday(store) ? '<div class="ctt-featured-ribbon">\u2605 Featured Shop</div>' : '') + (onRoute ? opensInHtml(store) : '') + dealsHtml(store.name); return parts ? '<div class="ctt-statusrow">' + parts + '</div>' : ''; })() + /* v33.16 (Mod): Featured Shop, Opens in and the deal share one line (they only drop to a second line when they cannot fit) */
+      (function() { var parts = (isFeaturedToday(store) ? '<div class="ctt-featured-ribbon">\u2605 Featured Shop</div>' : '') + (onRoute ? opensInHtml(store) : ''); return parts ? '<div class="ctt-statusrow">' + parts + '</div>' : ''; })() + /* v33.16 (Mod): Featured Shop, Opens in and the deal share one line (they only drop to a second line when they cannot fit) */
       reasonHtml +
-      '<div class="ctt-tag-addr"><a href="' + mapsLink(store.address) + '" target="_blank" rel="noopener">' + cttStateZip(store.address) + '</a><a class="ctt-directions-link" href="' + directionsLink(store.address) + '" target="_blank" rel="noopener">Get Directions &rarr;</a></div>' +
+      '<div class="ctt-tag-addr"><a class="ctt-addr-dir" href="' + directionsLink(store.address) + '" target="_blank" rel="noopener">' + cttStateZip(store.address) + '</a>' + dealPill(store.name) + '</div>' +
       '<div class="ctt-tag-note ctt-recap">' + store.note + (store.myNote ? '<br><em>' + store.myNote + '</em>' : '') + '</div>' +
       membersHtml(store) +
       '<div class="ctt-tag-bottom-row">' +
@@ -5535,7 +5585,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       '<div class="ctt-tag-row"><div class="ctt-tag-photo-col"><div class="ctt-tag-photo-fallback">' + store.icon + '</div></div><div class="ctt-tag-info">' +
       '<div class="ctt-tag-top"><div class="ctt-tag-name">' + (label !== '' ? '<span class="ctt-tag-num">' + label + '</span>' : '') + cttEsc(dn(store.name)) + '</div>' +
         '<span class="ctt-vbadge">&#10003; Visited</span><label class="ctt-visited-check"><input type="checkbox" class="ctt-visited-checkbox"' + (isVisited ? ' checked' : '') + '> <span class="ctt-vtext">Visited</span></label></div>' +
-      '<div class="ctt-tag-addr"><a href="' + mapsLink(store.address) + '" target="_blank" rel="noopener">' + cttStateZip(cttEsc(store.address)) + '</a><a class="ctt-directions-link" href="' + directionsLink(store.address) + '" target="_blank" rel="noopener">Get Directions &rarr;</a></div>' +
+      '<div class="ctt-tag-addr"><a class="ctt-addr-dir" href="' + directionsLink(store.address) + '" target="_blank" rel="noopener">' + cttStateZip(cttEsc(store.address)) + '</a></div>' +
       (when ? '<div class="ctt-tag-note ctt-errand-when">' + when + '</div>' : '') +
       (store.coffee && store.hoursNote ? '<div class="ctt-tag-note ctt-errand-when">' + cttEsc(store.hoursNote) + '</div>' : '') +
       '<div class="ctt-tag-bottom-row"><div class="ctt-tag-meta"><span class="ctt-badge" style="background:' + (store.coffee ? '#5b3a29' : '#6b6252') + ';">' + (store.coffee ? 'Coffee Stop' : 'Your stop') + '</span></div><button type="button" class="ctt-makenext">Make This Next</button><button type="button" class="ctt-makenext ctt-starthere-own">Start Here</button></div>' +
@@ -6393,6 +6443,8 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     /* v34.43 (Mod): short line under the button: which stop you are on, or (once you have arrived) what comes next */
     var total = activeRoute.filter(function(x) { return !x.isErrand; }).length, doneN = activeRoute.filter(function(x) { return !x.isErrand && visitedStores[x.name]; }).length;
     if (arrive.name === ns[0].name) return 'Tap when you\u2019re done' + (ns[1] ? ' \u00B7 Next: ' + dn(ns[1].name).replace(/\s*\([^)]*\)\s*$/, '') : ' \u00B7 Last stop');
+    /* v34.45 (Mod): only on stop 1, say why it's first (the route starts at the closest open shop, unless the person picked the start or reordered) */
+    if (doneN === 0 && !pinnedStartName && !manualOrderNames) return 'Stop 1 of ' + total + ' \u00B7 closest open shop to you';
     return 'Stop ' + (doneN + 1) + ' of ' + total + ' \u00B7 tap when you\u2019re done there';
   }
   (function() { try { var mq = window.matchMedia('(orientation: landscape) and (max-height: 520px)'), f = function() { try { setStopLine(); } catch (e) {} }; if (mq.addEventListener) mq.addEventListener('change', f); else if (mq.addListener) mq.addListener(f); } catch (e) {} })();
@@ -6957,7 +7009,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
   ctaBtn.addEventListener('click', function() {
     var now = Date.now();
     // Double-tap: the first tap already moved on, so take that back AND the step before it = one step back from where you were.
-    if (ctaStack.length && lastNextAt && now - lastNextAt < 650) { lastNextAt = 0; doUndo(1); showToast('Undid that', false); return; }
+    if (ctaStack.length && lastNextAt && now - lastNextAt < 650) { lastNextAt = 0; doUndo(2); showToast('Went back one shop', false); return; } /* v34.45: the first tap of a double-tap already ticked the shop, so undo that tap AND the shop before it: net one shop back per double-tap */
     var l1 = ctaBtn.querySelector('.ctt-cta-btn-line1'), nx = l1 && l1.classList.contains('is-next') ? nextStop() : null;
     if (nx && preStart()) {
       // First tap after the plan is made: you're at shop 1 now, so the button moves on to shop 2. Nothing is ticked yet.
@@ -8392,7 +8444,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
   document.addEventListener('click', function(e) {
     var t = e.target;
     if (!t || !t.closest) return;
-    var dir = t.closest('.ctt-directions-link');
+    var dir = t.closest('.ctt-directions-link:not(.ctt-dealpill), .ctt-addr-dir');
     if (dir) {
       var dirCard = dir.closest('.ctt-tag');
       cttTrack('get_directions', { shop: dirCard ? decodeURIComponent(dirCard.getAttribute('data-store-name') || '') : '' });

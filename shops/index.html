@@ -68,6 +68,18 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
 .sm-menu a[aria-current=page]{color:var(--rust)!important}
 .sm-foot{text-align:center;font:12px/1.4 system-ui,sans-serif;color:#6b6252;margin:0;padding:8px 16px 36px}.sm-foot a{color:inherit}
 .feat{margin:18px 0;padding:14px 16px;background:var(--card);border:1.5px solid var(--rust);border-radius:10px}.feat h2{margin:0 0 4px;font-size:20px;border:0;color:var(--ink)}.feat-sub,.feat-note{margin:0 0 8px;font:14px/1.4 system-ui,sans-serif;color:var(--taupe)}.feat ul{list-style:none;margin:0 0 8px;padding:0;font:15px/1.5 system-ui,sans-serif;color:var(--ink)}.feat li{display:flex;gap:8px;padding:2px 0;border-bottom:1px dashed var(--line)}.feat .fd{flex:0 0 6.4em;font-weight:700}.feat-link{display:inline-block;font:700 14px system-ui,sans-serif;color:var(--rust)}
+
+/* v34.45 (Mod): handshake after the name of participating shops; map icon top right opens the Trail map on that shop */
+.shop{position:relative}
+.shop h3.part::after{content:" \1F91D";font-size:.85em}
+
+/* v34.45 (Mod): on phones the neighborhood chips sit behind one Neighborhoods button */
+.nbtn{display:none}
+@media(max-width:600px){
+ .nbtn{display:inline-block;margin:4px 0 12px;font:700 14px 'Libre Franklin',system-ui,sans-serif;color:var(--olive);border:1px solid var(--olive);border-radius:14px;padding:6px 14px;background:var(--card);cursor:pointer}
+ .nbtn[aria-expanded=true]{background:var(--olive);color:#fff}
+ nav[aria-label="Jump to a neighborhood"].nclosed{display:none}
+}
 </style></head><body><div class="topbar"><a class="sitetitle" href="/"><picture><source media="(max-width: 600px)" srcset="/ctt-title-stacked.webp"><img class="ctt-title-img" src="/ctt-title-wide.webp" alt="Chattanooga Thrift Trail" width="1400" height="134" style="display:block;height:auto;max-width:100%"></picture></a><button type="button" class="sm-btn" id="sm-btn" aria-label="Menu" aria-expanded="false" aria-controls="sm-menu"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 6h20M3 13h20M3 20h20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></button><nav class="sm-menu" id="sm-menu" aria-label="Menu" hidden><a href="/">🗺️ Trail Map</a><a href="/shops/">🛍️ Shops &amp; Charities</a><a href="/calendar/">📅 Community Calendar</a><a href="/how-to/">📖 How It Works</a><a href="/blog/">📝 Blog</a><a href="/#ctt-news">📬 Newsletter</a></nav></div><div class="wrap">
 <h1>Shops &amp; Charities</h1>
 <p>Every thrift store, vintage shop and antique mall on the Chattanooga Thrift Trail, organized by neighborhood, with addresses, hours and what reviewers say. A &#128155; note shows which local cause a shop&rsquo;s proceeds benefit.</p>
@@ -592,6 +604,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
 #rvm .rvm-item:last-child{border-bottom:none}
 #rvm .rvm-item b{color:var(--ink)}#rvm .rvm-item .rv-star{color:#b8891a}
 #rvm .rvm-item p{margin:3px 0 0!important;font-size:14px!important;line-height:1.45}
+#rvm .rvm-ph{display:block;max-width:100%;max-height:200px;margin:6px 0 0;border-radius:8px;border:1px solid var(--line);object-fit:cover}
 #rvm .rvm-none{color:var(--taupe);margin:8px 0 0}
 </style>
 <script>
@@ -607,7 +620,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
     a.appendChild(d); (box[name]=box[name]||[]).push(d);
   });
   if(!window.fetch) return;
-  var fields=['storeName','rating','reviewerName','text','upvotes','downvotes'].map(function(f){return 'mask.fieldPaths='+f;}).join('&');
+  var fields=['storeName','rating','reviewerName','text','upvotes','downvotes','photoCategory'].map(function(f){return 'mask.fieldPaths='+f;}).join('&');
   var by={};
   function page(tok){
     var u='https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/reviews?pageSize=300&'+fields+'&key='+API+(tok?'&pageToken='+encodeURIComponent(tok):'');
@@ -616,7 +629,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
         var f=doc.fields||{}, n=f.storeName&&f.storeName.stringValue; if(!n) return;
         var rt=f.rating&&(f.rating.integerValue||f.rating.doubleValue); rt=parseFloat(rt)||0;
         var up=parseInt((f.upvotes&&f.upvotes.integerValue)||0,10)||0, dn=parseInt((f.downvotes&&f.downvotes.integerValue)||0,10)||0;
-        (by[n]=by[n]||[]).push({r:rt,t:(f.text&&f.text.stringValue)||'',n:(f.reviewerName&&f.reviewerName.stringValue)||'',sc:up-dn});
+        (by[n]=by[n]||[]).push({r:rt,t:(f.text&&f.text.stringValue)||'',n:(f.reviewerName&&f.reviewerName.stringValue)||'',sc:up-dn,id:(doc.name||'').split('/').pop(),ph:!!(f.photoCategory&&f.photoCategory.stringValue)});
       });
       return j.nextPageToken?page(j.nextPageToken):0;});
   }
@@ -648,7 +661,14 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
   function renderList(){
     var list=(by[cur]||[]).slice().sort(function(a,b){return b.sc-a.sc;});
     m.querySelector('.rvm-sum').innerHTML=paint(cur)||'';
-    lst.innerHTML=list.length?list.map(function(x){return '<div class="rvm-item"><b>'+esc(x.n||'A visitor')+'</b> '+(x.r?'<span class="rv-star">'+'\u2605'.repeat(x.r)+'</span>':'')+(x.t.trim()?'<p>'+esc(x.t.trim())+'</p>':'')+'</div>';}).join(''):'<p class="rvm-none">No reviews yet. Be the first!</p>';
+    lst.innerHTML=list.length?list.map(function(x){return '<div class="rvm-item"><b>'+esc(x.n||'A visitor')+'</b> '+(x.r?'<span class="rv-star">'+'\u2605'.repeat(x.r)+'</span>':'')+(x.t.trim()?'<p>'+esc(x.t.trim())+'</p>':'')+(x.ph?'<img class="rvm-ph" alt="Photo from this review" '+(x.pu?'src="'+x.pu+'"':'data-rid="'+esc(x.id||'')+'"')+'>':'')+'</div>';}).join(''):'<p class="rvm-none">No reviews yet. Be the first!</p>';
+    [].forEach.call(lst.querySelectorAll('img[data-rid]'),function(im){
+      var id=im.getAttribute('data-rid'); if(!id) return;
+      fetch('https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/reviews/'+encodeURIComponent(id)+'?mask.fieldPaths=photoUrl&key='+API).then(function(r){return r.json();}).then(function(d){
+        var u=d&&d.fields&&d.fields.photoUrl&&d.fields.photoUrl.stringValue; if(!u){ im.remove(); return; }
+        list.forEach(function(x){ if(x.id===id) x.pu=u; }); im.src=u;
+      }).catch(function(){ im.remove(); });
+    });
   }
   function openM(name,write){
     cur=name; stars=0; [].forEach.call(sb.children,function(c){c.className='';}); ta.value=''; st.textContent=''; st.className='rvm-st'; pb.disabled=false;
@@ -685,7 +705,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
       var body={fields:{storeName:{stringValue:cur},reviewerName:{stringValue:n},rating:{integerValue:String(stars)},text:{stringValue:t},photoUrl:photo?{stringValue:photo}:{nullValue:null},photoCategory:photo?{stringValue:pcat}:{nullValue:null},upvotes:{integerValue:'0'},downvotes:{integerValue:'0'},createdAt:{timestampValue:new Date().toISOString()}}};
       return fetch('https://firestore.googleapis.com/v1/projects/'+PROJ+'/databases/(default)/documents/reviews?key='+API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
         if(!r.ok) throw new Error('x');
-        (by[cur]=by[cur]||[]).push({r:stars,t:t,n:n,sc:0}); renderList();
+        (by[cur]=by[cur]||[]).push({r:stars,t:t,n:n,sc:0,ph:!!photo,pu:photo||''}); renderList();
         st.className='rvm-st ok'; st.textContent='Posted! Thank you.'; ta.value=''; rf.value=''; rc.style.display='none'; stars=0; [].forEach.call(sb.children,function(c){c.className='';}); pb.disabled=false;
       });
     }).catch(function(){ st.className='rvm-st err'; st.textContent='Something went wrong. Try again.'; pb.disabled=false; });
@@ -773,4 +793,23 @@ article.shop:target{outline:3px solid #c98a2b;outline-offset:3px;border-radius:1
 <button type="button" id="ctt-top" aria-label="Back to Top">&uarr;</button>
 <script>(function(){var b=document.getElementById('ctt-top');function t(){b.classList.toggle('on',(window.pageYOffset||document.documentElement.scrollTop)>500)}window.addEventListener('scroll',t,{passive:true});t();b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});})();</script>
 <p class="sm-foot">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener">Thrifty Flea</a></p><script src="/menu.js" defer></script><script>document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('p.links a');if(!a)return;var c=a.closest('article');var h=c&&c.querySelector('h3');try{gtag('event','shop_link_click',{shop:h?h.textContent.trim():'',link:(a.textContent||'').trim(),source:'shops_page'});}catch(x){}},true);</script>
+<script>
+/* v34.45: Participating shops (supported the Trail or sent the shop manager form). Add a card id here to show the handshake. */
+(function(){
+  var PART={'st-timothy-s-thrift-shop':1};
+  [].forEach.call(document.querySelectorAll('article.shop'),function(a){
+    var h=a.querySelector('h3'); if(!h||!a.id) return;
+    if(PART[a.id]){ h.className=(h.className?h.className+' ':'')+'part'; h.title='Participating Shop'; }
+  });
+})();
+</script>
+<script>
+(function(){
+  var nav=document.querySelector('nav[aria-label="Jump to a neighborhood"]'); if(!nav) return;
+  var b=document.createElement('button'); b.type='button'; b.className='nbtn'; b.textContent='Neighborhoods \u25BE'; b.setAttribute('aria-expanded','false');
+  nav.classList.add('nclosed'); nav.parentNode.insertBefore(b,nav);
+  b.addEventListener('click',function(){ var o=nav.classList.toggle('nclosed'); b.setAttribute('aria-expanded',o?'false':'true'); b.textContent=o?'Neighborhoods \u25BE':'Neighborhoods \u25B4'; });
+  nav.addEventListener('click',function(e){ if(e.target.tagName==='A'){ nav.classList.add('nclosed'); b.setAttribute('aria-expanded','false'); b.textContent='Neighborhoods \u25BE'; } });
+})();
+</script>
 </body></html>
