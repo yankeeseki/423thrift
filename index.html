@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.42-20261202">
+<meta name="ctt-build" content="v34.43-20261202">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -6226,6 +6226,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       carCheckBusy = false;
       lastUserPos = { lat: pos.coords.latitude, lng: pos.coords.longitude, t: Date.now() };
       placeStartMarker(pos.coords.latitude, pos.coords.longitude);
+      if (window.cttNavChanged) window.cttNavChanged();
     }, function() { carCheckBusy = false; }, { enableHighAccuracy: false, maximumAge: fresh === true ? 0 : 20000, timeout: 10000 });
   }
   setInterval(recheckCar, 30000);
@@ -6364,17 +6365,19 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
   // hold = directions to it, tap = "I'm here" (ticks nothing). Only after that does it move on to "Continue to <shop 2>".
   // The tap that asks for location only plans the route; it never skips a shop. Saved per day in 'ctt-arrived'.
   var arrivedFirst = false;
+  var arrive = { name: null, t: 0 }; /* v34.43: set when you are within 0.1 mi of the shop the big button names */
   try { var arv = JSON.parse(localStorage.getItem('ctt-arrived') || 'null'); if (arv && arv.d === new Date().toDateString()) arrivedFirst = arv.n || false; } catch (e) {}
   function saveArrived() { try { if (arrivedFirst) localStorage.setItem('ctt-arrived', JSON.stringify({ d: new Date().toDateString(), n: arrivedFirst })); else localStorage.removeItem('ctt-arrived'); } catch (e) {} }
   function firstUnvisited() { for (var i = 0; i < activeRoute.length; i++) { if (!visitedStores[activeRoute[i].name]) return activeRoute[i]; } return null; }
   function preStart() {
+    return false; /* v34.43 (Mod): no more "tap = I'm here" step. The big button always names the shop you are heading to; one tap = done there. */
     if (!hasClickedLocateBefore) return false;
     var f = firstUnvisited(); if (!f) return false;
     // v22.1: tapping Start Here on a stop mid-trip makes it the first stop again, so the big button reads "Head to <that stop>" until you arrive.
     if (Object.keys(visitedStores).some(function(n) { return visitedStores[n]; }) && !(pinnedStartName && f.name === pinnedStartName)) return false;
     return arrivedFirst !== f.name; // arriving counts only for the shop you were at; a re-plan to a different first shop asks again
   }
-  var NEXT_LABEL_RE = /Head to|Continue to|Done here|Last stop done/;
+  var NEXT_LABEL_RE = /Head to|You\u2019ve arrived|Continue to|Done here|Last stop done/;
   function setCtaBtnText(line1, line2) {
     ctaBtn.innerHTML = '<span class="ctt-cta-btn-line1' + (NEXT_LABEL_RE.test(String(line1)) ? ' is-next' : '') + '">' + line1 + '</span><span class="ctt-cta-btn-live" id="ctt-cta-live"></span><span class="ctt-cta-btn-sub"><span class="ctt-cta-btn-line2" id="ctt-cta-btn-line2">' + line2 + '</span><span class="ctt-cta-btn-line3" id="ctt-cta-updated" aria-live="polite">' + updatedText + '</span></span>';
     setStopLine();
@@ -6387,10 +6390,10 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     var ns = [];
     for (var i = 0; i < activeRoute.length; i++) { if (!visitedStores[activeRoute[i].name]) ns.push(activeRoute[i]); }
     if (!ns.length) return null;
-    // v23.4 (Mod): sideways drops 'Your first shop.' and keeps the rest; every other view keeps the full line.
-    if (preStart()) return (window.matchMedia && window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches ? '' : 'Your first shop. ') + 'Hold for directions, tap when you get there.';
-    var any = Object.keys(visitedStores).some(function(n) { return visitedStores[n]; });
-    return (any || arrivedFirst ? 'Current stop: ' : 'First stop: ') + dn(ns[0].name);
+    /* v34.43 (Mod): short line under the button: which stop you are on, or (once you have arrived) what comes next */
+    var total = activeRoute.filter(function(x) { return !x.isErrand; }).length, doneN = activeRoute.filter(function(x) { return !x.isErrand && visitedStores[x.name]; }).length;
+    if (arrive.name === ns[0].name) return 'Tap when you\u2019re done' + (ns[1] ? ' \u00B7 Next: ' + dn(ns[1].name).replace(/\s*\([^)]*\)\s*$/, '') : ' \u00B7 Last stop');
+    return 'Stop ' + (doneN + 1) + ' of ' + total + ' \u00B7 tap when you\u2019re done there';
   }
   (function() { try { var mq = window.matchMedia('(orientation: landscape) and (max-height: 520px)'), f = function() { try { setStopLine(); } catch (e) {} }; if (mq.addEventListener) mq.addEventListener('change', f); else if (mq.addListener) mq.addListener(f); } catch (e) {} })();
   function setStopLine() {
@@ -6418,15 +6421,15 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     ctaBtn.classList.toggle('has-live', !!parts.length);
   }
   var lastAtStop = false;
-  window.cttNavChanged = function() { try { updateLiveLine(); } catch (e) {} }; /* v33.20 (Mod): no 'Done here?' wording; the label stays 'Continue to <shop>' */
+  window.cttNavChanged = function() { try { updateLiveLine(); } catch (e) {} try { checkArrival(); } catch (e) {} }; /* v33.20 (Mod): no 'Done here?' wording; the label stays 'Continue to <shop>' */
   function nextBtnLabel() {
     var ns = [];
     for (var i = 0; i < activeRoute.length; i++) { if (!visitedStores[activeRoute[i].name]) ns.push(activeRoute[i]); }
     if (!ns.length) return '<span class="ctt-cta-emoji">&#128717;</span> Next shop';
     function esc2(n) { return cttParen(dn(n).replace(/&/g, '&amp;').replace(/</g, '&lt;')); }
-    if (preStart()) return 'Head to ' + esc2(ns[0].name) + ' <span class="ctt-cta-emoji">' + cttIconGlyph() + '</span>';
-    // One button: tapping it ticks the current shop Visited and the label moves on to the shop after it.
-    return ns[1] ? 'Continue to ' + esc2(ns[1].name) + ' <span class="ctt-cta-emoji">' + cttIconGlyph() + '</span>' : '<span class="ctt-cta-emoji">&#127937;</span> Last stop done';
+    // v34.43 (Mod): the button names the shop you are heading to (or at). Tapping it means done there: it ticks that shop and moves on to the next.
+    if (arrive.name === ns[0].name) return '<span class="ctt-cta-emoji">&#10003;</span> You\u2019ve arrived at ' + esc2(ns[0].name);
+    return 'Head to ' + esc2(ns[0].name) + ' <span class="ctt-cta-emoji">' + cttIconGlyph() + '</span>';
   }
   var updatedText = '';
   function stampUpdated() {
@@ -6443,6 +6446,32 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     if (u && v) return v.t > u.t ? v : u;
     return u || v || null;
   }
+  // ---- v34.43 (Mod): arrival check. Within 0.1 mi of the shop the button names, the button says "You've arrived" and, if you leave the area after a couple of minutes or 7 minutes pass, the shop is ticked done and the button moves on to the next one (with Undo). Needs location; without it the tap works as before. ----
+  function autoDoneAt(tg) {
+    var c = cardByName(tg.name), cb = c && c.querySelector('.ctt-visited-checkbox');
+    arrive = { name: null, t: 0 };
+    if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); }
+    setUndo({ name: tg.name }); refreshCtaLabel();
+    cttTrack('auto_done_stop');
+    var mv = nextStop();
+    showToast(mv ? 'Done at ' + dn(tg.name).replace(/\s*\([^)]*\)\s*$/, '') + '. Heading to ' + dn(mv.name).replace(/\s*\([^)]*\)\s*$/, '') : 'Last stop done \u2713', true, 6000);
+  }
+  function checkArrival() {
+    try {
+      if (displayContext || !hasClickedLocateBefore || (ctaBtn && ctaBtn.disabled)) return;
+      var tg = firstUnvisited(); if (!tg || tg.isErrand || tg.coffee) { if (arrive.name) { arrive = { name: null, t: 0 }; refreshCtaLabel(); } return; }
+      var u = lastUserPos; if (!u || Date.now() - u.t > 240000) { if (arrive.name === tg.name && Date.now() - arrive.t >= 7 * 60000) autoDoneAt(tg); return; }
+      var d = haversineMiles(u.lat, u.lng, tg.lat, tg.lng);
+      if (arrive.name !== tg.name) {
+        if (d < 0.1) { arrive = { name: tg.name, t: Date.now() }; try { if (navigator.vibrate) navigator.vibrate(30); } catch (x) {} refreshCtaLabel(); cttTrack('arrived_at_stop'); }
+        return;
+      }
+      var mins = (Date.now() - arrive.t) / 60000;
+      if (mins >= 7 || (d > 0.3 && mins >= 2)) autoDoneAt(tg);
+    } catch (e) {}
+  }
+  setInterval(checkArrival, 15000);
+  document.addEventListener('visibilitychange', function() { if (!document.hidden) setTimeout(checkArrival, 400); });
   var usedFallback = false;
   function pickFallback(isRefresh) {
     var o = fallbackOrigin(); usedFallback = !!o;
@@ -6691,12 +6720,11 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     drop.querySelector('summary').innerHTML = '&#10003; Visited (' + body.children.length + ') <span aria-hidden="true">' + (drop.open ? '&#9652;' : '&#9662;') + '</span>';
     if (!body.children.length) drop.remove();
   }
-  function isNextLabel(t) { return /Head to|Continue to|Done here|Last stop done|Next shop|Route Reversed/.test(t); }
+  function isNextLabel(t) { return /Head to|You\u2019ve arrived|Continue to|Done here|Last stop done|Next shop|Route Reversed/.test(t); }
   // Small row under the big button: Undo (double-tap) | Directions (hold) | Next (tap). Same actions as the gestures, for anyone who prefers a plain tap.
   function dirTarget() {
     var ns = activeRoute.filter(function(s) { return !visitedStores[s.name]; });
-    if (preStart()) return ns[0] || null;
-    return ns[1] || ns[0] || null;
+    return ns[0] || null; /* v34.43: hold = directions to the shop the button names */
   }
   var hintPulsed = false; // the hint pulses for 3 seconds the first time it appears after the page opens
   function renderNavRow() {
@@ -6929,7 +6957,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
   ctaBtn.addEventListener('click', function() {
     var now = Date.now();
     // Double-tap: the first tap already moved on, so take that back AND the step before it = one step back from where you were.
-    if (ctaStack.length && lastNextAt && now - lastNextAt < 650) { lastNextAt = 0; doUndo(2); showToast('Went back a step', false); return; }
+    if (ctaStack.length && lastNextAt && now - lastNextAt < 650) { lastNextAt = 0; doUndo(1); showToast('Undid that', false); return; }
     var l1 = ctaBtn.querySelector('.ctt-cta-btn-line1'), nx = l1 && l1.classList.contains('is-next') ? nextStop() : null;
     if (nx && preStart()) {
       // First tap after the plan is made: you're at shop 1 now, so the button moves on to shop 2. Nothing is ticked yet.
