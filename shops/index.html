@@ -131,7 +131,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12.5px;color:v
   var mt=document.getElementById('ftd-meta'); mt.textContent=[tag.trim(),addr.trim()].filter(Boolean).join(' \u00b7 '); if(hrs){mt.appendChild(document.createElement('br')); mt.appendChild(document.createTextNode(hrs.trim()));}
   document.getElementById('ftd-copy').textContent=COPY[name]||'';
   var acts=document.getElementById('ftd-acts'); [].forEach.call(art.querySelectorAll('a'),function(a){var t=a.textContent.trim(); if(t==='Get Directions'||t==='Website'){var c=a.cloneNode(true); if(acts.childNodes.length) acts.appendChild(document.createTextNode(' \u00b7 ')); acts.appendChild(c);}});
-  if(art.id){var mo=document.createElement('a');mo.className='ftd-more';mo.href='#'+art.id;mo.textContent='Learn More \u2193';acts.parentNode.insertBefore(mo,acts.nextSibling);mo.addEventListener('click',function(){art.classList.add('ftd-hit');setTimeout(function(){art.classList.remove('ftd-hit')},2500)});}
+  if(art.id){var mo=document.createElement('a');mo.className='ftd-more';mo.href='#'+art.id;mo.textContent='Learn More';acts.parentNode.insertBefore(mo,acts.nextSibling);mo.addEventListener('click',function(){art.classList.add('ftd-hit');setTimeout(function(){art.classList.remove('ftd-hit')},2500)});}
   box.hidden=false;
   }
   // the card sits ABOVE the shop list in the page, so wait until the shop articles exist
