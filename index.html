@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.41-20261201">
+<meta name="ctt-build" content="v34.42-20261202">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -6254,6 +6254,8 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
 
   function pickStartingLocation(uLat, uLng, excludeVisited) {
     var now = effectiveNow();
+    /* v34.42 (Mod): once the trail has started (a shop is ticked, or you tapped that you are at the first one) the order is locked: your location no longer re-picks the next shop. It stays with the start already chosen; moving a shop (Move to Top, drag) or ticking one still re-plans. */
+    if (!displayContext && (arrivedFirst || Object.keys(visitedStores).some(function(n) { return visitedStores[n]; })) && allLocations[lastStartIdx]) return { idx: lastStartIdx, reason: 'locked' };
     var openNow = [], opensLater = [];
     allLocations.forEach(function(s, i) {
       if (!isOnRouteToday(s, now)) return;
@@ -6261,10 +6263,12 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       var sched = parseHoursString(s.hours)[now.dayIdx];
       if (!sched) return;
       var d = (uLat !== null) ? haversineMiles(uLat, uLng, s.lat, s.lng) : 0;
-      if (now.decHour >= sched[0]) { openNow.push({ idx: i, dist: d }); }
+      if (now.decHour >= sched[0]) { openNow.push({ idx: i, dist: d, tight: (sched[1] - now.decHour) * 60 < d * 1.25 / 25 * 60 + 20 }); } /* v34.42 (Mod): tight = it would close before you could drive there (25 mph, +25% for roads) and shop for about 20 minutes */
       else { opensLater.push({ idx: i, dist: d, opensAt: sched[0] }); }
     });
     if (openNow.length) {
+      var roomy = openNow.filter(function(x) { return !x.tight; });
+      if (roomy.length) openNow = roomy;
       openNow.sort(function(a, b) { return a.dist - b.dist; });
       return { idx: openNow[0].idx, reason: 'open' };
     }
