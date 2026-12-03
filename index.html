@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.83-20261203">
+<meta name="ctt-build" content="v34.84-20261203">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2107,7 +2107,9 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-holiday-head { font-family: 'Archivo Black', sans-serif; font-size: 16px; line-height: 1.25; }
   .ctt-holiday-headrow { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: nowrap; }
   .ctt-hd-side { display: inline-flex; gap: 5px; font-size: 22px; line-height: 1; flex: 0 0 auto; }
-  .ctt-hd-title { min-width: 0; text-align: center; }
+  .ctt-hd-title { min-width: 0; text-align: center; white-space: nowrap; } /* v34.84 (Mod): the day title never drops a word to a second line; fitHolidayLine() shrinks it to fit instead */
+  .ctt-pop-row span.ctt-fit1 { white-space: nowrap; } /* v34.84: a fun-fact line that fits on one line at a slightly smaller size stays on one line */
+  @media (max-width: 520px) { .ctt-holiday-card { padding-left: 24px; padding-right: 34px; } } /* v34.84: less dead space beside the text on phones so lines fit on one row (the right side still clears the X) */
   .ctt-hd-star.ctt-hd-top .ctt-hd-side { font-size: 26px; }
   @media (max-width: 520px) { .ctt-hd-e2, .ctt-hd-e3 { display: none; } .ctt-holiday-headrow { gap: 8px; } }
   .ctt-holiday-body { margin-top: 3px; color: #6b6252; }
@@ -3377,7 +3379,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.83 &mdash; December 3, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.84 &mdash; December 3, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
@@ -4290,6 +4292,20 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     while (fd.scrollWidth > fd.clientWidth + 0.5 && s > 7) { s -= 0.5; fd.style.setProperty('--fd-size', s + 'px'); }
   }
   (function() { var t; function again() { clearTimeout(t); t = setTimeout(fitFeaturedLine, 80); } window.addEventListener('resize', again); window.addEventListener('orientationchange', again); if (document.fonts && document.fonts.ready) document.fonts.ready.then(again); })();
+  function fitHolidayLine() { /* v34.84 (Mod): keep the day title (and short fun-fact lines) on one line by shrinking the font a little instead of wrapping */
+    var el = document.getElementById('ctt-holiday');
+    if (!el || el.style.display === 'none') return;
+    var t = el.querySelector('.ctt-hd-title');
+    if (t) { t.style.fontSize = ''; var s = parseFloat(getComputedStyle(t).fontSize) || 16, min = s * 0.6; while (t.scrollWidth > t.clientWidth + 0.5 && s > min) { s -= 0.5; t.style.fontSize = s + 'px'; } }
+    el.querySelectorAll('.ctt-pop-row span').forEach(function(sp) {
+      sp.classList.remove('ctt-fit1'); sp.style.fontSize = '';
+      var row = sp.parentNode, avail = row.clientWidth, base = parseFloat(getComputedStyle(sp).fontSize) || 12, f = base;
+      sp.classList.add('ctt-fit1');
+      while (sp.scrollWidth > avail + 0.5 && f > base * 0.8) { f -= 0.5; sp.style.fontSize = f + 'px'; }
+      if (sp.scrollWidth > avail + 0.5) { sp.classList.remove('ctt-fit1'); sp.style.fontSize = ''; } /* too long for one line even smaller: let it wrap at normal size */
+    });
+  }
+  (function() { var t; function again() { clearTimeout(t); t = setTimeout(fitHolidayLine, 80); } window.addEventListener('resize', again); window.addEventListener('orientationchange', again); if (document.fonts && document.fonts.ready) document.fonts.ready.then(again); })();
   function renderHolidayBanner() {
     var el = document.getElementById('ctt-holiday');
     if (!el) return;
@@ -4321,7 +4337,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       (popLines.length ? '<div class="ctt-holiday-btw ctt-pop-row">' + popLines.map(function(t) { return '<span>' + cttEsc(t) + '</span>'; }).join('') + '</div>' : '') +
       (function() { var en = getEasternNow(); /* v31.8 (Mod): Friday mornings until noon, tucked in as the last, least important line of a banner that is already showing */ return (en.dayIdx === DAY_ORDER.indexOf('Fri') && en.decHour < 12) ? '<div class="ctt-holiday-btw ctt-pop-row"><span>Today is the best day to visit the Signal Mountain shops.</span></div>' : ''; })() + '</div>' +
       '<button type="button" class="ctt-holiday-x" aria-label="Dismiss">&times;</button>';
-    el.style.display = 'flex';
+    el.style.display = 'flex'; fitHolidayLine();
     el.querySelector('.ctt-holiday-x').addEventListener('click', function() {
       el.style.display = 'none';
       try { localStorage.setItem('ctt-holiday-dismissed', ds); } catch (e) {}
@@ -6314,6 +6330,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       carCheckBusy = false;
       lastUserPos = { lat: pos.coords.latitude, lng: pos.coords.longitude, t: Date.now() };
       placeStartMarker(pos.coords.latitude, pos.coords.longitude);
+      try { if (window.cttFollowFix) window.cttFollowFix(pos.coords.latitude, pos.coords.longitude); } catch (e) {}
       if (window.cttNavChanged) window.cttNavChanged();
     }, function() { carCheckBusy = false; }, { enableHighAccuracy: false, maximumAge: fresh === true ? 0 : 20000, timeout: 10000 });
   }
@@ -6634,7 +6651,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       keepZoomOnce = isRefresh;
       recalibrate(bestIdx);
       placeStartMarker(uLat, uLng);
-      try { if (window.cttFollowAuto) window.cttFollowAuto(); } catch (e) {}
+      try { if (window.cttFollowAuto) window.cttFollowAuto(); if (window.cttFollowFix) window.cttFollowFix(uLat, uLng); } catch (e) {}
       if (!window.cttMapLocked) { if (isRefresh) map.setView([uLat, uLng], map.getZoom()); else { try { var _rem = (activeRoute || []).filter(function(x) { return !visitedStores[x.name]; }); fitRouteView((_rem.length ? _rem : activeRoute).concat([{ lat: uLat, lng: uLng }])); } catch (e) { map.setView([uLat, uLng], 11); } } } /* v28.1: not while the map is locked. v34.3 (Mod): after locating, frame the whole route (with you on it) so the map is centered on the route, not on your pin */
       var prefix;
       if (picked.reason === 'opens-soon') {
@@ -7716,7 +7733,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
   // ---- v33.13: Follow Me + turn bar. Once someone has allowed location, the map follows them and a bar at the top of the map gives the next turn, the distance to it, and the time left to the next shop. It stays on across visits (Stop Following turns it off). Directions come from OpenStreetMap roads (OSRM). Text only. ----
   (function() {
     var mapEl = document.getElementById('ctt-map'), btn = document.createElement('button'), info = document.createElement('div'), l1 = document.createElement('div'), l2 = document.createElement('div');
-    var watchId = null, wake = null, zoomed = false, lastDrag = 0, rt = null, inflight = false, lastFetch = 0, lastFix = null;
+    var watchId = null, lastFixAt = 0, lastWatchAt = 0, wake = null, zoomed = false, lastDrag = 0, rt = null, inflight = false, lastFetch = 0, lastFix = null;
     btn.type = 'button'; btn.className = 'ctt-follow-toggle'; info.className = 'ctt-follow-info'; info.hidden = true; info.setAttribute('role', 'status');
     l1.className = 'ctt-fi-1'; l2.className = 'ctt-fi-2'; info.appendChild(l1); info.appendChild(l2);
     var arL = document.createElement('span'), arR = document.createElement('span');
@@ -7812,9 +7829,10 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     function start() {
       if (watchId !== null) return;
       if (!navigator.geolocation) { stop('Location isn’t available on this device'); return; }
+      lastWatchAt = Date.now(); /* v34.84: grace period before a silent watch counts as stalled */
       watchId = navigator.geolocation.watchPosition(function(pos) {
         var lat = pos.coords.latitude, lng = pos.coords.longitude;
-        lastFix = [lat, lng]; lastUserPos = { lat: lat, lng: lng, t: Date.now() };
+        lastFix = [lat, lng]; lastFixAt = lastWatchAt = Date.now(); lastUserPos = { lat: lat, lng: lng, t: Date.now() };
         try { placeStartMarker(lat, lng); } catch (e) {}
         render(lat, lng);
         if (window.cttNavChanged) window.cttNavChanged();
@@ -7829,6 +7847,15 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     document.addEventListener('visibilitychange', function() { if (!document.hidden) getWake(); });
     // Starts by itself once location is allowed (right after the first successful locate, and on later visits when the phone already allows location). Stays on unless Stop Following is tapped.
     window.cttFollowAuto = function() { if (pref() !== 'off' && watchId === null) start(); };
+    /* v34.84 (Mod): the turn bar went missing on iPhone while the big button still had your location. iPhone can quietly stall the live location watch (after the app was in the background, or when a high-accuracy fix times out) while the regular location checks keep working. Now every location fix the Trail gets also feeds the turn bar, and a stalled watch is restarted. */
+    function restartWatch() { if (watchId !== null) { try { navigator.geolocation.clearWatch(watchId); } catch (e) {} watchId = null; } start(); }
+    window.cttFollowFix = function(lat, lng) {
+      if (pref() === 'off') return;
+      if (watchId === null) start(); else if (Date.now() - lastWatchAt > 30000) restartWatch();
+      if (Date.now() - lastFixAt > 8000) { lastFix = [lat, lng]; lastFixAt = Date.now(); render(lat, lng); }
+    };
+    document.addEventListener('visibilitychange', function() { if (!document.hidden && watchId !== null && Date.now() - lastWatchAt > 15000) restartWatch(); });
+    setInterval(function() { if (!document.hidden && watchId !== null && Date.now() - lastWatchAt > 45000) restartWatch(); }, 20000);
     setTimeout(function() {
       try {
         if (pref() === 'off' || localStorage.getItem('ctt-has-located') !== '1') return;
