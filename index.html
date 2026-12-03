@@ -8235,6 +8235,8 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       if (first) { inp.blur(); first.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     });
     x.addEventListener('click', function() { inp.value = ''; applyShopSearch(); inp.focus(); });
+    /* v34.84 (Mod): sideways the search box is hidden, so a search typed upright kept hiding every other shop (only one card showed). Turning the phone sideways now clears the search. */
+    try { var lsq = window.matchMedia('(orientation: landscape) and (max-height: 520px)'), clr = function() { if (lsq.matches && inp.value) { inp.value = ''; applyShopSearch(); } }; if (lsq.addEventListener) lsq.addEventListener('change', clr); else if (lsq.addListener) lsq.addListener(clr); window.addEventListener('orientationchange', function() { setTimeout(clr, 300); }); clr(); } catch (e) {}
   })();
   // v23.8 (Mod): phones held upright: each shop title must fit on ONE line. A title that is too long for the card shrinks a little (down to 10px) instead of being cut off.
   (function() {
