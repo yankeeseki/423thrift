@@ -1,6 +1,19 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "kind": "shop",
+   "kicker": "Shop News",
+   "title": "Vinterest Southside Closes December 27",
+   "text": "Vinterest Southside at 2121 Chestnut St has its last day Sunday, December 27. The Vinterest shop in Hixson stays open, and some Southside vendors are moving their booths there.",
+   "img": "https://images.chattanoogan.com/2026/11/article.526299.jpg",
+   "imgPos": "50% 50%",
+   "imgFallback": "/og-image.png",
+   "link": "/blog/vinterest-southside-chattanooga-closing-2026/",
+   "linkText": "Read More",
+   "by": "Photo: Chattanoogan.com"
+  },
+  {
    "date": "2026-12-01",
    "kind": "trail",
    "kicker": "Teaming Up · North Chatt Loop",
