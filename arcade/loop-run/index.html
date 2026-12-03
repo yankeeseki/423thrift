@@ -23,16 +23,16 @@ canvas{display:block;width:100%;height:100%}
 .ov[hidden]{display:none}
 .panel{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:18px 18px 16px;max-width:560px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.25)}
 .panel h2{font-family:'Archivo Black',Georgia,serif;font-weight:400;font-size:clamp(22px,4.6vw,30px);margin:0 0 6px;line-height:1.1}
-.panel p{margin:6px 0;font-size:14.5px;line-height:1.45;color:var(--taupe)}
+.panel p{margin:6px 0;font-size:14px;line-height:1.45;color:var(--taupe)}
 .panel p b{color:var(--ink)}
 .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 6px}
 .pick{border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 6px 8px;cursor:pointer;font:700 14px 'Libre Franklin',sans-serif;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:92px}
 .pick:hover,.pick:focus-visible{outline:3px solid var(--mustard);outline-offset:1px}
-.pick small{font-weight:400;font-size:11.5px;color:var(--taupe)}
+.pick small{font-weight:400;font-size:11px;color:var(--taupe)}
 .pick .car{width:44px;height:22px;border-radius:7px;border:2px solid #1a1a1a;position:relative;overflow:hidden}
 .pick .car i{position:absolute;top:0;bottom:0;width:4px;background:#fff;opacity:.9}
 .pick .car b{position:absolute;right:5px;top:-2px;font:900 15px/22px 'Libre Franklin',sans-serif;color:#fff}
-.keys{font-size:12.5px;color:var(--taupe);margin-top:10px}
+.keys{font-size:12px;color:var(--taupe);margin-top:10px}
 .btn{display:inline-block;margin:10px 5px 0;padding:11px 20px;border:0;border-radius:999px;background:var(--rust);color:#fff;font:700 15px 'Libre Franklin',sans-serif;cursor:pointer}
 .btn.alt{background:var(--olive);color:var(--btn-fg)}
 .btn:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
@@ -45,7 +45,7 @@ canvas{display:block;width:100%;height:100%}
 .pb{width:74px;height:74px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:rgba(28,24,16,.45);color:#fff;font:900 24px 'Archivo Black',sans-serif;display:flex;align-items:center;justify-content:center;touch-action:none}
 .pb.go{background:rgba(74,90,58,.7)}.pb.stop{background:rgba(174,76,44,.7);font-size:15px}
 .pb.on{background:rgba(201,138,43,.9)}
-.foot{margin:10px 0 0;font-size:12.5px;color:var(--taupe);max-width:80ch}
+.foot{margin:10px 0 0;font-size:12px;color:var(--taupe);max-width:80ch}
 .board{margin:12px auto 0;max-width:340px;text-align:left}
 .board h3{font:400 15px 'Archivo Black',Georgia,serif;margin:0 0 4px;text-align:center}
 .board ol{margin:0;padding:0;list-style:none;font-size:14px}
@@ -79,7 +79,7 @@ canvas{display:block;width:100%;height:100%}
     <div class="board" id="boardM"></div>
     <p class="keys"><b>Keys:</b> &uarr;/W gas &middot; &darr;/S brake &middot; &larr; &rarr;/A D steer &middot; P pause<br><b>Touch:</b> on-screen buttons</p>
   </div></div>
-  <div class="ov" id="end" hidden><div class="panel"><h2 id="endT"></h2><p id="endP"></p><ul class="res" id="endL"></ul><div class="sc" id="endS"></div><p id="endB" style="font-size:12.5px;margin:0 0 4px"></p><div class="board" id="boardE"></div><button class="btn" id="again" type="button">Race Again</button><button class="btn alt" id="change" type="button">Change Car</button></div></div>
+  <div class="ov" id="end" hidden><div class="panel"><h2 id="endT"></h2><p id="endP"></p><ul class="res" id="endL"></ul><div class="sc" id="endS"></div><p id="endB" style="font-size:12px;margin:0 0 4px"></p><div class="board" id="boardE"></div><button class="btn" id="again" type="button">Race Again</button><button class="btn alt" id="change" type="button">Change Car</button></div></div>
   <div class="ov" id="initials" hidden><div class="panel"><h2>New high score!</h2><div class="sc" id="iniS"></div><p>Enter your initials</p>
     <div class="ini" id="iniBox"></div><button class="btn" id="iniOk" type="button">Save Score</button><button class="btn alt" id="iniSkip" type="button">Skip</button></div></div>
   <div class="ov" id="paused" hidden><div class="panel"><h2>Paused</h2><button class="btn" id="resume" type="button">Resume</button></div></div>
