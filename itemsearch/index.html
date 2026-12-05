@@ -162,6 +162,13 @@
   .sm-menu a:hover,.sm-menu a:focus-visible{background:var(--paper)!important;color:var(--rust)!important;outline:none}
   @keyframes sp { to { transform:rotate(360deg); } }
 </style>
+<script>
+  window.CTT_GA_ID = 'G-6DXP5B81PJ';
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  window.cttTrack = function (name, params) { try { gtag('event', name, params || {}); } catch (e) {} };
+  (function () { var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(window.CTT_GA_ID); document.head.appendChild(g); gtag('js', new Date()); gtag('config', window.CTT_GA_ID); })();
+</script>
 </head>
 <body>
 <div class="topbar"><a class="sitetitle" href="/"><picture><source media="(max-width: 600px)" srcset="/ctt-title-stacked.webp"><img class="ctt-title-img" src="/ctt-title-wide.webp" alt="Chattanooga Thrift Trail" width="1400" height="134" style="display:block;height:auto;max-width:100%"></picture></a><a class="tiv-pres" href="/">Presented by Chattanooga Thrift Trail</a><button type="button" class="sm-btn" id="sm-btn" aria-label="Menu" aria-expanded="false" aria-controls="sm-menu"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 6h20M3 13h20M3 20h20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></button><nav class="sm-menu" id="sm-menu" aria-label="Menu" hidden><a href="/">🗺️ Trail Map</a><a href="/shops/">🛍️ Shops &amp; Charities</a><a href="/itemsearch/">📷 Item Search</a><a href="/calendar/">📅 Community Calendar</a><a href="/blog/">📝 Blog</a></nav></div>
@@ -309,7 +316,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
   function getEstimate() {
     var name = full(), body = $('est-body');
     if (!name) { body.innerHTML = '<div class="est-none">No evaluation data available</div>'; return; }
-    priced = name;
+    priced = name; cttTrack('tiv_price_check');
     body.innerHTML = '<div class="est-sub"><span class="spin"></span>Checking eBay...</div>';
     var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 20000);
     fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ price: name, keywords: lastKw, condition: cond.join(',') }), signal: ctl.signal })
@@ -318,8 +325,9 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
         clearTimeout(timer);
         if (priced !== name) return;
         var e = j && j.estimate;
-        if (!e) { approx = 0; calc(); body.innerHTML = '<div class="est-none">No evaluation data available</div>' + (/[?&]debug/.test(location.search) && j && j.why ? '<div class="est-sub">Why: ' + esc(j.why) + '</div>' : ''); return; }
+        if (!e) { cttTrack('tiv_price_none'); approx = 0; calc(); body.innerHTML = '<div class="est-none">No evaluation data available</div>' + (/[?&]debug/.test(location.search) && j && j.why ? '<div class="est-sub">Why: ' + esc(j.why) + '</div>' : ''); return; }
         /* v26.4 (Mod): one number. Approx = the Worker's average (extremes trimmed when there are 5+ listings), else the middle price. The range stays as a small line. */
+        cttTrack('tiv_price_ok', { listings: e.count });
         var one = e.average > 0 ? e.average : e.median; approx = one; calc();
         var range = e.low === e.high ? fmt(e.low) : fmt(e.low) + ' &ndash; ' + fmt(e.high);
         var h = '<div class="est-range">Approx $' + Math.max(1, Math.round(one)).toLocaleString() + '</div>'
@@ -327,6 +335,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
         var m = ((j && j.listings) || []).filter(function (l) { return l && /^https:\/\//.test(l.image || '') && /^https:\/\//.test(l.url || ''); })[0];
         if (m) h += '<a class="est-match" href="' + esc(m.url) + '" target="_blank" rel="noopener"><img src="' + esc(m.image) + '" alt="" loading="lazy"><span class="em-w"><span class="em-t">' + esc(m.title) + '</span><span class="em-p">' + fmt(Number(m.price)) + '</span></span></a>';
         body.innerHTML = h;
+        if (m) { cttTrack('tiv_match_shown'); var ml = body.querySelector('.est-match'); if (ml) ml.addEventListener('click', function () { cttTrack('tiv_match_click'); }); }
       })
       .catch(function () { clearTimeout(timer); if (priced === name) body.innerHTML = '<div class="est-none">No evaluation data available</div>'; });
   }
@@ -399,6 +408,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
     openApp('ebaycam', 'ebay://', 'https://apps.apple.com/app/ebay/id282614216');
   }
 
+  [['lens','tiv_google_search'],['ebaycam','tiv_ebay_search'],['sold','tiv_ebay_sold']].forEach(function (x) { var el = $(x[0]); if (el) el.addEventListener('click', function () { cttTrack(x[1]); }); });
   snap.addEventListener('click', function () { fileEl.value = ''; fileEl.click(); });
   $('retry').addEventListener('click', function () { if (!lastName && q.value) lastName = q.value; readPhoto(true); }); /* v27.1 (Mod): Try Again reads the same photo again and tells the reader the first name was wrong */
 
@@ -448,6 +458,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
   function readPhoto(again) {
     var kw = keywords(); lastKw = kw;
     if (!photo) return;
+    cttTrack(again ? 'tiv_try_again' : 'tiv_photo_read');
     if (!again) lastName = '';
     setRes(false);
     setStatus('Reading the photo...', false, true); startTicker();
@@ -456,7 +467,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (r) {
         clearTimeout(timer);
-        if (r.ok && r.j && r.j.query) { setStatus('' + (/[?&]debug/.test(location.search) && r.j.why ? ' [debug: ' + r.j.why + ']' : '')); lastName = r.j.query; showResults(r.j.query, again); results.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        if (r.ok && r.j && r.j.query) { cttTrack('tiv_read_ok'); setStatus('' + (/[?&]debug/.test(location.search) && r.j.why ? ' [debug: ' + r.j.why + ']' : '')); lastName = r.j.query; showResults(r.j.query, again); results.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        cttTrack('tiv_read_fail', { reason: r.status === 429 ? 'limit' : (r.j && r.j.google_status === 503 ? 'busy' : 'unknown') });
         if (r.status === 429) { setStatus("Today's free photo reads are used up. Try Google or eBay Image Search above.", true); return; }
         if (r.j && r.j.google_status === 503) { setStatus("The photo reader is busy right now. Try again in a minute.", true); return; }
         setStatus('I could not tell what that is. Type its name below.', true); setRes(true); if (!again) q.value = ''; q.focus(); links();
