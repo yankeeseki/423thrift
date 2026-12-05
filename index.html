@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.89-20261205">
+<meta name="ctt-build" content="v34.90-20261205">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2377,11 +2377,11 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   @media (min-width: 781px) { .ctt-split-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; } .ctt-split-row .ctt-split-half { flex: none; min-width: 0; } } /* v34.22 (Mod): desktop: Take It With You and Share The Trail sit in the same two columns as the trail list and the map above them */
   .ctt-share-section { margin: 0; padding: 18px 20px; background: var(--rust); border-radius: 5px; text-align: center; }
   @media (max-width: 780px) { .ctt-split-row .ctt-share-section { order: -1; } }
-  .ctt-tiv-row { display: none; } /* v34.89 (Mod): ThriftiVision logo button, upright phones only */
+  .ctt-tiv-row { display: none; } /* v34.90 (Mod): ThriftiVision logo button, upright phones only */
   @media (max-width: 600px) and (orientation: portrait) {
-    .ctt-split-row .ctt-tiv-row { display: flex; justify-content: center; order: -2; flex: 1 1 100%; margin-bottom: -4px; }
-    .ctt-tiv-btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 22px; background: var(--card); border: 2px solid var(--rust); border-radius: 14px; line-height: 0; text-decoration: none; }
-    .ctt-tiv-btn img { display: block; height: 52px; width: auto; }
+    .ctt-tiv-row { display: block; margin: 14px 0 0; }
+    .ctt-tiv-btn { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; padding: 14px 20px; background: var(--card); border: 2px solid var(--rust); border-radius: 14px; line-height: 0; text-decoration: none; }
+    .ctt-tiv-btn img { display: block; width: 100%; max-width: 300px; height: auto; }
     .ctt-tiv-btn:active { transform: scale(0.97); }
   }
   .ctt-share-title { font-family: 'Archivo Black', sans-serif; font-size: 22px; color: var(--paper); margin: 0 0 4px 0; }
@@ -3260,6 +3260,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
         <div id="ctt-offroute-list" style="display:none;"></div>
         <div id="ctt-offroute-enablers" class="ctt-en-more" hidden></div>
       </div>
+      <div class="ctt-tiv-row"><a class="ctt-tiv-btn" href="/itemsearch/" aria-label="ThriftiVision"><img src="/itemsearch/tiv-logo-wide.png" alt="ThriftiVision" width="1215" height="154"></a></div>
       <div class="ctt-own-box">
         <div class="ctt-own-btns"><button type="button" class="ctt-own-btn" id="ctt-addstop-open"><span class="ctt-own-ico">&#128205;</span><span>Add Your Own Stop</span></button><button type="button" class="ctt-own-btn ctt-coffee-open" id="ctt-coffee-open"><span class="ctt-own-ico">&#9749;</span><span>Add a Coffee Stop</span></button></div>
         <div class="ctt-coffee-panel" id="ctt-coffee-panel" role="region" aria-label="Coffee stop options"></div>
@@ -3272,7 +3273,6 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   </div>
 
   <div class="ctt-split-row">
-    <div class="ctt-tiv-row"><a class="ctt-tiv-btn" href="/itemsearch/" aria-label="ThriftiVision"><img src="/itemsearch/tiv-logo.png" alt="ThriftiVision" width="640" height="307"></a></div><!-- v34.89 (Mod): upright phones only: ThriftiVision logo button just above Share The Trail -->
     <div class="ctt-pdf-section ctt-split-half">
       <h3 class="ctt-pdf-title">Take It With You</h3>
       <p class="ctt-pdf-sub">Your custom route, built just for you &mdash; a simple one-page list of shops, addresses, and hours, in route order.</p>
@@ -3388,7 +3388,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
 <p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
-      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.89 &mdash; December 5, 2026</a></p>
+      <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.90 &mdash; December 5, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
       <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
