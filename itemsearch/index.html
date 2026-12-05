@@ -73,6 +73,11 @@
   .est { margin-top:14px; padding:12px 14px; border-radius:10px; background:#f2ead9; border:1.5px solid var(--line); }
   .est-head { font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--olive); margin-bottom:4px; }
   .est-range { font-family:'Archivo Black',Georgia,serif; font-size:26px; line-height:1.15; }
+  .est-match { display:flex; gap:12px; align-items:center; margin-top:12px; padding:8px; background:#fff; border:1.5px solid var(--line,#c9bb99); border-radius:14px; text-decoration:none; color:var(--ink); }
+  .est-match img { width:72px; height:72px; flex:0 0 72px; object-fit:cover; border-radius:10px; background:#eee; }
+  .est-match .em-w { min-width:0; }
+  .est-match .em-t { font-size:14px; line-height:1.25; font-weight:700; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .est-match .em-p { display:block; margin-top:3px; font-size:14px; font-weight:800; color:var(--rust,#ae4c2c); }
   .est-sub { font-size:13px; color:var(--taupe); margin-top:2px; }
   .est-none { font-size:15px; font-weight:600; color:var(--taupe); }
   .est ul { list-style:none; padding:0; margin:10px 0 0; }
@@ -319,6 +324,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
         var range = e.low === e.high ? fmt(e.low) : fmt(e.low) + ' &ndash; ' + fmt(e.high);
         var h = '<div class="est-range">Approx $' + Math.max(1, Math.round(one)).toLocaleString() + '</div>'
           + '<div class="est-sub">' + e.count + ' eBay listing' + (e.count === 1 ? '' : 's') + (e.count > 1 ? ', ' + range : '') + '</div>';
+        var m = ((j && j.listings) || []).filter(function (l) { return l && /^https:\/\//.test(l.image || '') && /^https:\/\//.test(l.url || ''); })[0];
+        if (m) h += '<a class="est-match" href="' + esc(m.url) + '" target="_blank" rel="noopener"><img src="' + esc(m.image) + '" alt="" loading="lazy"><span class="em-w"><span class="em-t">' + esc(m.title) + '</span><span class="em-p">' + fmt(Number(m.price)) + '</span></span></a>';
         body.innerHTML = h;
       })
       .catch(function () { clearTimeout(timer); if (priced === name) body.innerHTML = '<div class="est-none">No evaluation data available</div>'; });
