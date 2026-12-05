@@ -638,7 +638,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12px;color:var
         var rated=list.filter(function(x){return x.r>0;}), avg=rated.length?rated.reduce(function(a,x){return a+x.r;},0)/rated.length:0;
         sum=(avg?'<span class="rv-star" aria-hidden="true">&#9733;</span> '+avg.toFixed(1)+' &middot; ':'')+list.length+(list.length===1?' review':' reviews');
         var best=list.filter(function(x){return x.t.trim();}).sort(function(a,b){return b.sc-a.sc||b.t.length-a.t.length;})[0];
-        if(best){var tx=best.t.trim().replace(/\s+/g,' '); if(tx.length>170) tx=tx.slice(0,167).replace(/\s+\S*$/,'')+'\u2026'; q='<p class="rv-q">&ldquo;'+esc(tx)+'&rdquo;'+(best.n?' <b>&mdash; '+esc(best.n)+'</b>':'')+'</p>';}
+        if(best){var tx=best.t.trim().replace(/\s+/g,' '); if(tx.length>170) tx=tx.slice(0,167).replace(/\s+\S*$/,'')+'\u2026'; q='<p class="rv-q">&ldquo;'+esc(tx)+'&rdquo;'+(best.n?' <b>- '+esc(best.n)+'</b>':'')+'</p>';}
       }
       (box[name]||[]).forEach(function(d){d.querySelector('[data-sum]').innerHTML=sum; d.querySelector('[data-q]').innerHTML=q;});
       return sum;

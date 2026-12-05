@@ -412,7 +412,7 @@ function stepCar(c,dt,I){
   var f=Math.cos(c.ang),s=Math.sin(c.ang);
   var near=nearestNear(c.x,c.y,c.idx,60);
   if(near.d>300){var g=nearestAny(c.x,c.y);var dl=((g.i-c.idx+N+N/2)%N)-N/2;if(Math.abs(dl)<150&&g.d<400)near=g;else near={i:c.idx,d:near.d};}
-  var delta=((near.i-c.idx+N+N/2)%N)-N/2;c.prog+=delta;c.idx=near.i;if(!c.fin&&!G.af&&!(G.fly&&c.pl)&&c.vf>-8){for(var sq=0;sq<SPURS.length;sq++){var sp=SPURS[sq],rl=((c.idx-(sp.i-sp.t)+N+N/2)%N)-N/2;if(rl>=0&&rl<sp.t+sp.m-2){var ni=(sp.i+sp.m)%N,np=posAt(ni,0),spd=Math.min(Math.hypot(c.vx,c.vy),230);c.prog+=((ni-c.idx+N+N/2)%N)-N/2;c.idx=ni;c.x=np.x;c.y=np.y;c.ang=np.a;c.vx=Math.cos(np.a)*spd;c.vy=Math.sin(np.a)*spd;c.lane=0;c.laneT=0;c.lastGood=ni;if(c.pl)say('Shop stop \u2014 back on the road','','#ffd27a',1.1);break;}}}
+  var delta=((near.i-c.idx+N+N/2)%N)-N/2;c.prog+=delta;c.idx=near.i;if(!c.fin&&!G.af&&!(G.fly&&c.pl)&&c.vf>-8){for(var sq=0;sq<SPURS.length;sq++){var sp=SPURS[sq],rl=((c.idx-(sp.i-sp.t)+N+N/2)%N)-N/2;if(rl>=0&&rl<sp.t+sp.m-2){var ni=(sp.i+sp.m)%N,np=posAt(ni,0),spd=Math.min(Math.hypot(c.vx,c.vy),230);c.prog+=((ni-c.idx+N+N/2)%N)-N/2;c.idx=ni;c.x=np.x;c.y=np.y;c.ang=np.a;c.vx=Math.cos(np.a)*spd;c.vy=Math.sin(np.a)*spd;c.lane=0;c.laneT=0;c.lastGood=ni;if(c.pl)say('Shop stop, back on the road','','#ffd27a',1.1);break;}}}
   var d=near.d,gr=clamp((d-62)/28,0,1);var xrd=d>HALF+4&&d<225&&inXRoad(c.x,c.y,near.i);if(xrd)gr=0;var WR=xrd?216:(ELi(near.i)>2?HALF+13:HALF+44);if(c.pl){var inG=((near.i-EG.gate[0]+N+N/2)%N-N/2),gw=EG.gate[1]-EG.gate[0];if(EG.gate[0]>0&&!G.af&&d>HALF+30&&inG>=0&&inG<=gw)G.af=true;else if(G.af&&d<HALF+8)G.af=false;if(G.af)gr=Math.min(gr,.35);}
   if(c.pl){var qg=((near.i-AQG[0]+N+N/2)%N-N/2),qw=AQG[1]-AQG[0];if(!G.af&&d>HALF+30&&qg>=0&&qg<=qw){G.af=true;G.aqf=true;}if(!G.af)G.aqf=false;
     if(G.aqf&&!(c.fishT>0)){for(var aq=0;aq<AQ.length;aq++){var sp0=AQ[aq],ddx=c.x-sp0[0],ddy=c.y-sp0[1],cs0=Math.cos(sp0[2]),sn0=Math.sin(sp0[2]),uu=ddx*cs0+ddy*sn0,vv=-ddx*sn0+ddy*cs0;if(Math.abs(uu)<sp0[3]/2+4&&Math.abs(vv)<sp0[4]/2+4){startFish(c);break;}}}}
@@ -645,7 +645,7 @@ function drawHUD(){
     var pop=1+.14*Math.sin(Math.min(1,age/.35)*3.14),aa=age>2.4?1-(age-2.4)/.6:1,cyy=H*.3;ctx.globalAlpha=Math.max(0,aa);
     hudText('CHECKPOINT!',W/2,cyy,Math.min(sm?54:112,W*.9/8.9)*pop,'#ffd24a','center','900');
     hudText(G.tbName||'',W/2,cyy+(sm?44:78),sm?26:46,'#ffffff','center','900');
-    hudText('Shop '+G.tbK+' of '+NS+'  \u2014  Time extended  +'+G.tbV+' sec',W/2,cyy+(sm?76:128),sm?16:28,'#ffe9b0','center','900');
+    hudText('Shop '+G.tbK+' of '+NS+' ,  Time extended  +'+G.tbV+' sec',W/2,cyy+(sm?76:128),sm?16:28,'#ffe9b0','center','900');
     hudText('+'+G.tbV+'s',pad,pad+(sm?86:106),sm?26:34,'#ffd24a','left','900');ctx.globalAlpha=1;}}
   var rk=rankOf(me);hudText(ord(rk)+' / 3',W-pad,pad+(sm?36:44),sm?26:34,'#fff','right','900');
   hudText('SHOP '+Math.min(G.shops+1,NS)+' OF '+NS,W/2,pad+(sm?14:16),sm?12:14,'#ffe9b0','center');
@@ -1149,7 +1149,7 @@ function frame(now){
   render(tAcc);var _t2=performance.now();G.pS=(G.pS||0)*.9+(_t1-_t0)*.1;G.pR=(G.pR||0)*.9+(_t2-_t1)*.1;
   requestAnimationFrame(frame);
 }
-(function(){var h=document.querySelector('h1'),n=0,tm=0,buf='';function lab(){h.textContent='Thrift Trail Rally'+(G.rex?' \u2014 T. rex mode':'');}
+(function(){var h=document.querySelector('h1'),n=0,tm=0,buf='';function lab(){h.textContent='Thrift Trail Rally'+(G.rex?', T. rex mode':'');}
   function toggle(){G.rex=!G.rex;try{localStorage.setItem('rex',G.rex?'1':'0');}catch(e){}lab();}
   h.addEventListener('click',function(){var now=Date.now();if(now-tm>1500)n=0;tm=now;n++;if(n>=5){n=0;toggle();}});
   addEventListener('keydown',function(e){if(G.mode!=='menu'||!document.getElementById('initials').hidden)return;buf=(buf+(e.key||'')).slice(-3).toUpperCase();if(buf==='REX'){buf='';toggle();}});

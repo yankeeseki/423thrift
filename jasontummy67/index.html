@@ -784,7 +784,7 @@ function hud(){
     ctx.fillStyle=duckLock?'#e74c3c':'#9be7ff';ctx.fillRect(bx,by,bw*Math.max(0,1-duckT/2),8);ctx.textAlign='center';ctx.font='800 12px system-ui,sans-serif';
     const dtx=duckLock?'LET GO OF DUCK TO RESET':'DUCK TIME';ctx.strokeText(dtx,W/2,by-16);ctx.fillStyle='#fff';ctx.fillText(dtx,W/2,by-16);}
   if(state==='play'){ctx.textAlign='left';ctx.font='900 18px system-ui,sans-serif';const front=seat.row===ROWS.length-1&&!moving;
-    const at='POOP x'+ammo+(ammo?'  — SPACE TO THROW!':'');const ay=78+mapGeom().h+10;
+    const at='POOP x'+ammo+(ammo?' , SPACE TO THROW!':'');const ay=78+mapGeom().h+10;
     drawPoop2D(28,ay+18,10);ctx.strokeText(at,46,ay+4);ctx.fillStyle=ammo?'#ffd166':'#e0b27a';ctx.fillText(at,46,ay+4);
     const hb=Math.min(260,W*.4),hx=W/2-hb/2,hy2=58;ctx.fillStyle='rgba(0,0,0,.55)';rrect(hx-3,hy2-3,hb+6,16,6);ctx.fill();ctx.fillStyle='#e0b27a';ctx.fillRect(hx,hy2,hb*rHits/R_HITS,10);
     ctx.textAlign='center';ctx.font='800 13px system-ui,sans-serif';const ht='POOP HITS ON MR. R: '+rHits+' / '+R_HITS;ctx.strokeText(ht,W/2,hy2+16);ctx.fillStyle='#fff';ctx.fillText(ht,W/2,hy2+16);}
