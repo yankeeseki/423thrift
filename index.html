@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.93-20261205">
+<meta name="ctt-build" content="v34.94-20261205">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2277,6 +2277,23 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-hoodbox .ctt-seo-hoods a.ctt-seo-all:hover { background: var(--rust); color: #fff; }
   .ctt-news { max-width: 70ch; margin: 58px auto 6px; padding: 12px 16px; background: #add19e; border: 1px solid var(--line); border-radius: 12px; font-family: 'Libre Franklin', sans-serif; text-align: left; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
   .ctt-newsband ~ .ctt-news { max-width: none; margin: 14px 0; box-sizing: border-box; }
+  .ctt-minical { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 14px; align-items: stretch; box-sizing: border-box; width: 100%; margin: 14px 0; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; font-family: 'Libre Franklin', sans-serif; }
+  .ctt-mc-month { display: block; margin: 0 0 6px; text-align: center; font-size: 14px; font-weight: 800; color: var(--rust); text-decoration: none; }
+  .ctt-mc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  .ctt-mc-dow, .ctt-mc-d { text-align: center; font-size: 11px; line-height: 1; }
+  .ctt-mc-dow { font-weight: 700; color: #6b6252; padding-bottom: 3px; }
+  .ctt-mc-d { position: relative; padding: 6px 0 9px; color: var(--ink); border-radius: 8px; }
+  .ctt-mc-d.today { background: var(--rust); color: #fff; font-weight: 800; }
+  .ctt-mc-d i { position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; background: var(--rust); }
+  .ctt-mc-d.sp i { background: #2f3b43; }
+  .ctt-mc-d.today i { background: #fff; }
+  .ctt-mc-side { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-width: 0; }
+  .ctt-mc-kick { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--rust); }
+  .ctt-mc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .ctt-mc-list li { font-size: 13px; line-height: 1.25; color: var(--ink); }
+  .ctt-mc-list b { display: block; font-size: 12px; color: #6b6252; }
+  .ctt-mc-btn { align-self: flex-start; display: inline-block; padding: 8px 16px; background: #2f3b43; color: #fff; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; }
+  .ctt-mc-btn:hover { background: #1f2a31; }
   .ctt-news-text { flex: 0 1 auto; max-width: 100%; }
   #ctt-news-slot .ctt-news { flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: center; text-align: center; max-width: none; gap: 12px; padding: 18px 16px; }
   #ctt-news-slot .ctt-news .ctt-news-text p { white-space: normal; font-size: 14px; }
@@ -2878,7 +2895,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     .ctt-menu.ctt-menu-wide { width: min(460px, calc(100vw - 16px)); }
     #ctt-thrift-wrap .ctt-map-col .ctt-route-stat-row, #ctt-thrift-wrap .ctt-map-col .ctt-howworks-panel, #ctt-thrift-wrap .ctt-map-col .ctt-key-panel { display: none !important; }
     /* v22.8 (Mod): sideways, also hide Take It With You + Share The Trail, and Browse By Neighborhood with everything below it (newsletter, version, credits, About). The footer link row and tip buttons stay. */
-    #ctt-thrift-wrap .ctt-split-row, .ctt-newsband, .ctt-seo, .ctt-news, .ctt-version, .ctt-footer { display: none !important; }
+    #ctt-thrift-wrap .ctt-split-row, .ctt-newsband, .ctt-minical, .ctt-seo, .ctt-news, .ctt-version, .ctt-footer { display: none !important; }
     .ctt-paren, .ctt-thriftword, .ctt-statezip, .ctt-suite { display: none !important; }
     .ctt-deals { display: none !important; } /* v31.9 (Mod): no sales or deals on sideways phones; the cards are too scrunched */
     /* v23.6 (Mod): the big button now matches the list titles sideways (short name only, no location). */
@@ -3317,6 +3334,42 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
       var im = document.getElementById('ctt-nb-img'); if (n.img) { im.referrerPolicy = 'no-referrer'; im.style.objectPosition = n.imgPos || '50% 50%'; if (n.imgFallback) { im.onerror = function () { im.onerror = null; im.src = n.imgFallback; }; } im.src = n.img; im.hidden = false; }
       document.getElementById('ctt-newsband').hidden = false;
     }).catch(function () {});
+  })();
+  </script>
+
+  <section class="ctt-minical" id="ctt-minical" aria-label="Community calendar" hidden>
+    <div><a class="ctt-mc-month" id="ctt-mc-month" href="calendar/"></a><div class="ctt-mc-grid" id="ctt-mc-grid"></div></div>
+    <div class="ctt-mc-side"><p class="ctt-mc-kick">Coming Up</p><ul class="ctt-mc-list" id="ctt-mc-list"></ul><a class="ctt-mc-btn" href="calendar/">Full Calendar &rarr;</a></div>
+  </section>
+  <script src="/cal-core.js"></script>
+  <script>
+  (function () { // v34.94 (Mod): mini calendar under Trail News; same special days as /calendar/ plus community events from the database
+    var C = window.CTTCal; if (!C) return;
+    var sales = [], MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function today() { return new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }
+    function pretty(d) { var p = d.split('-'); return MON[+p[1] - 1] + ' ' + (+p[2]); }
+    function all(y) { var L = C.specials(y).slice(); sales.forEach(function (x) { L.push({ date: x.date, end: x.endDate || null, title: x.title, kind: 'sale' }); }); return L; }
+    function covers(x, d) { return x.date <= d && (x.end || x.date) >= d; }
+    function render() {
+      var t = today(), y = +t.slice(0, 4), m = +t.slice(5, 7) - 1, dim = new Date(y, m + 1, 0).getDate(), lead = new Date(y, m, 1).getDay();
+      var items = all(y).concat(m > 8 ? all(y + 1) : []);
+      document.getElementById('ctt-mc-month').textContent = C.CAL_MONTHS[m] + ' ' + y;
+      var h = ''; ['S','M','T','W','T','F','S'].forEach(function (d) { h += '<span class="ctt-mc-dow">' + d + '</span>'; });
+      for (var i = 0; i < lead; i++) h += '<span></span>';
+      for (var d = 1; d <= dim; d++) {
+        var ds = C.ymd(y, m, d), has = items.filter(function (x) { return covers(x, ds); });
+        var ev = has.some(function (x) { return x.kind === 'sale'; }), sp = has.length && !ev;
+        h += '<span class="ctt-mc-d' + (ds === t ? ' today' : '') + (sp ? ' sp' : '') + '">' + d + (has.length ? '<i></i>' : '') + '</span>';
+      }
+      document.getElementById('ctt-mc-grid').innerHTML = h;
+      var up = items.filter(function (x) { return (x.end || x.date) >= t; }).sort(function (a, b) { var da = a.date < t ? t : a.date, db = b.date < t ? t : b.date; return da < db ? -1 : da > db ? 1 : 0; });
+      var seen = {}, li = ''; up = up.filter(function (x) { var k = x.date + x.title; if (seen[k]) return false; seen[k] = 1; return true; }).slice(0, 3);
+      up.forEach(function (x) { var dt = x.date < t ? t : x.date; li += '<li><b>' + (dt === t ? 'Today' : pretty(dt)) + '</b>' + String(x.title).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }) + '</li>'; });
+      document.getElementById('ctt-mc-list').innerHTML = li;
+      document.getElementById('ctt-minical').hidden = false;
+    }
+    try { render(); } catch (e) {}
+    window.addEventListener('load', function () { try { if (window.cttLoadSales) window.cttLoadSales().then(function (L) { sales = L || []; render(); }).catch(function () {}); } catch (e) {} });
   })();
   </script>
 
@@ -8787,6 +8840,13 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       firebaseReady = true;
     }
   } catch (e) { firebaseReady = false; console.error('Chattanooga Thrift Trail: Firebase failed to initialize.', e); }
+
+  // v34.94: community events for the home-page mini calendar (read-only; same 'sales' collection as /calendar/)
+  window.cttLoadSales = function() {
+    if (!firebaseReady) return Promise.resolve([]);
+    var t = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    return getDocs(collection(db, 'sales')).then(function(snap) { var L = []; snap.forEach(function(d) { var x = d.data(); if ((x.reports || 0) < 3 && (x.endDate || x.date) >= t) L.push(x); }); return L; });
+  };
 
   // MOST VISITED COUNTER (v21.0). One tiny document per shop per day in the 'visits' collection: id = <shop-slug>__<YYYY-MM-DD Eastern>, field = count only
   // (the Firestore rule allows ONLY {count:1} on create and count+1 on update, nothing else, never delete). Called from everAdd() when a shop is marked visited.
