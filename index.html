@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.91-20261205">
+<meta name="ctt-build" content="v34.92-20261205">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2276,6 +2276,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-hoodbox .ctt-seo-hoods a.ctt-seo-all { flex: 0 1 auto; max-width: 100%; text-align: center; font-weight: 700; font-size: 13px; color: var(--rust); background: var(--card); border: 1px solid var(--rust); border-radius: 16px; padding: 4px 12px; margin-top: 0; }
   .ctt-hoodbox .ctt-seo-hoods a.ctt-seo-all:hover { background: var(--rust); color: #fff; }
   .ctt-news { max-width: 70ch; margin: 58px auto 6px; padding: 12px 16px; background: #add19e; border: 1px solid var(--line); border-radius: 12px; font-family: 'Libre Franklin', sans-serif; text-align: left; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+  .ctt-newsband ~ .ctt-news { max-width: none; margin: 14px 0; box-sizing: border-box; }
   .ctt-news-text { flex: 0 1 auto; max-width: 100%; }
   #ctt-news-slot .ctt-news { flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: center; text-align: center; max-width: none; gap: 12px; padding: 18px 16px; }
   #ctt-news-slot .ctt-news .ctt-news-text p { white-space: normal; font-size: 14px; }
@@ -3319,6 +3320,13 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   })();
   </script>
 
+<section class="ctt-news" id="ctt-news" aria-labelledby="ctt-news-h">
+<div class="ctt-news-text"><h2 id="ctt-news-h">Get the latest Shop &amp; Trail intel</h2>
+<p>We&rsquo;ll keep the emails infrequent and worth your time.</p></div>
+<div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
+<p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
+</section>
+
   <!-- v21.9 THRIFT ADDICTION ENABLERS banner. Filled from /enablers.json; stays hidden (and takes no space) when the file has no Enablers. Static on purpose: no popups, no motion, nothing over the map, route or shop list. -->
   <section class="ctt-enablers" id="ctt-enablers" aria-label="Thrift Addiction Enablers" hidden></section>
 
@@ -3381,12 +3389,6 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 <p class="ctt-seo-label">Browse by neighborhood</p>
 <p class="ctt-seo-hoods"><a href="thrift-stores-north-shore/">North Shore</a><a href="thrift-stores-southside/">Southside</a><a href="thrift-stores-highland-park/">Highland Park &amp; McCallie</a><a href="thrift-stores-east-ridge/">East Ridge</a><a href="thrift-stores-brainerd-hamilton-place/">Brainerd &amp; Hamilton Place</a><a href="thrift-stores-hixson/">Hixson</a><a href="thrift-stores-red-bank/">Red Bank</a><a href="thrift-stores-fort-oglethorpe/">Fort O</a><a href="thrift-stores-signal-mountain/">Signal Mountain</a><a href="thrift-stores-ooltewah/">Ooltewah</a><span class="ctt-seo-br"></span><a class="ctt-seo-all" href="shops/"><span class="ctt-seo-sa-long">See the full list of shops, with addresses and hours</span><span class="ctt-seo-sa-short">Additional shop info</span> &rarr;</a></p>
 </div>
-</section>
-<section class="ctt-news" id="ctt-news" aria-labelledby="ctt-news-h">
-<div class="ctt-news-text"><h2 id="ctt-news-h">Get the latest Shop &amp; Trail intel</h2>
-<p>We&rsquo;ll keep the emails infrequent and worth your time.</p></div>
-<div class="ctt-news-act"><form id="ctt-news-form" novalidate><label class="ctt-news-lab" for="ctt-news-email">Email</label><input type="email" id="ctt-news-email" maxlength="80" autocomplete="email" placeholder="you@example.com" required><button type="submit" id="ctt-news-btn">Sign Up</button></form>
-<p class="ctt-news-msg" id="ctt-news-msg" role="status"></p></div>
 </section>
       <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.90 &mdash; December 5, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
