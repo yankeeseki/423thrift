@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Map Test</title>
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<style>
+html,body{margin:0;height:100%;font-family:-apple-system,system-ui,sans-serif}
+#map{position:absolute;inset:0}
+#bar{position:absolute;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:5;display:none;background:#1a73e8;color:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#bar b{font-size:22px;display:block}#bar span{font-size:14px;opacity:.9}
+#ctl{position:absolute;left:8px;right:8px;bottom:max(10px,env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px}
+#ctl button{flex:1;font-size:16px;padding:12px;border:0;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);font-weight:600}
+#ctl button.go{background:#1a73e8;color:#fff}
+.pin{width:26px;height:26px;border-radius:50%;background:#d93025;color:#fff;font:700 13px/26px sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.me{width:44px;height:44px;transition:transform .2s}
+</style></head><body>
+<div id="map"></div>
+<div id="bar"><b id="bt"></b><span id="bs"></span></div>
+<div id="ctl"><button id="b1" class="go">Start navigation</button><button id="b2">Demo drive</button></div>
+<script src="lib/maplibre-gl.js"></script>
+<script>
+(function(){
+var STYLE=new URLSearchParams(location.search).get('style')||'https://tiles.openfreemap.org/styles/liberty';
+var map=new maplibregl.Map({container:'map',style:STYLE,center:[-85.31,35.045],zoom:11.5,attributionControl:{compact:true}});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
+var stops=[],route=null,steps=[],nav=false,meMarker,meEl,pos=null,demoT=null;
+function arrowSVG(){return '<svg class="me" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#1a73e8" fill-opacity=".18"/><path d="M22 5 L34 36 L22 29 L10 36 Z" fill="#1a73e8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>';}
+function dist(m){var f=m*3.28084;return f<500?Math.round(f/10)*10+' ft':(m/1609.34).toFixed(1)+' mi';}
+function txt(s){var m=s.maneuver,t=m.type,d=m.modifier||'',n=s.name?' onto '+s.name:'';
+ if(t==='depart')return 'Head '+(d||'out')+(s.name?' on '+s.name:'');if(t==='arrive')return 'Arrive at stop';
+ if(t==='roundabout'||t==='rotary')return 'Take the roundabout';
+ if(d==='straight'||t==='continue')return 'Continue'+(s.name?' on '+s.name:'');
+ return 'Turn '+d+n;}
+fetch('stores.json').then(function(r){return r.json()}).then(function(all){
+ var pick=['Lookout Thrift','Poor Taste','Vinterest (Southside)','Electric Crocodile (Southside)'];
+ stops=all.filter(function(s){return pick.indexOf(s.name)>-1});
+ stops.sort(function(a,b){return pick.indexOf(a.name)-pick.indexOf(b.name)});
+ stops.forEach(function(s,i){var e=document.createElement('div');e.className='pin';e.textContent=i+1;
+  new maplibregl.Marker({element:e}).setLngLat([s.lng,s.lat]).setPopup(new maplibregl.Popup({offset:16}).setText(s.name)).addTo(map);});
+ var c=stops.map(function(s){return s.lng+','+s.lat}).join(';');
+ return fetch('https://router.project-osrm.org/route/v1/driving/'+c+'?overview=full&geometries=geojson&steps=true');
+}).then(function(r){return r.json()}).then(function(j){
+ route=j.routes[0];route.legs.forEach(function(l){l.steps.forEach(function(s){steps.push(s)})});
+ function add(){map.addSource('r',{type:'geojson',data:{type:'Feature',geometry:route.geometry}});
+  map.addLayer({id:'rc',type:'line',source:'r',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0b57d0','line-width':['interpolate',['linear'],['zoom'],10,4,16,10],'line-opacity':.55}});
+  map.addLayer({id:'rl',type:'line',source:'r',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4285f4','line-width':['interpolate',['linear'],['zoom'],10,2.5,16,7]}});
+  var b=new maplibregl.LngLatBounds();route.geometry.coordinates.forEach(function(p){b.extend(p)});map.fitBounds(b,{padding:60,duration:0});}
+ if(map.isStyleLoaded())add();else map.once('load',add);
+}).catch(function(e){console.error('route',e)});
+function setPos(lng,lat,hd){pos=[lng,lat];
+ if(!meMarker){var w=document.createElement('div');w.innerHTML=arrowSVG();meEl=w.firstChild;meMarker=new maplibregl.Marker({element:meEl,rotationAlignment:'map'}).setLngLat(pos).addTo(map);}
+ meMarker.setLngLat(pos);if(hd!=null){meMarker.setRotation(hd);}
+ if(nav)map.easeTo({center:pos,bearing:hd||0,pitch:60,zoom:17,duration:600,essential:true});
+ // next step
+ var best=0,bd=1e9;steps.forEach(function(s,i){var p=s.maneuver.location,d=Math.hypot((p[0]-lng)*91,(p[1]-lat)*111);if(i>0&&d<bd&&d>0.03){bd=d;best=i;}});
+ if(steps.length){var s=steps[Math.min(best,steps.length-1)];document.getElementById('bt').textContent=txt(s);document.getElementById('bs').textContent=dist(bd*1000);}
+}
+function bearing(a,b){var r=Math.PI/180,y=Math.sin((b[0]-a[0])*r)*Math.cos(b[1]*r),x=Math.cos(a[1]*r)*Math.sin(b[1]*r)-Math.sin(a[1]*r)*Math.cos(b[1]*r)*Math.cos((b[0]-a[0])*r);return (Math.atan2(y,x)/r+360)%360;}
+function startNav(){nav=true;document.getElementById('bar').style.display='block';document.getElementById('b1').textContent='Stop';}
+function stopNav(){nav=false;clearInterval(demoT);document.getElementById('bar').style.display='none';document.getElementById('b1').textContent='Start navigation';map.easeTo({pitch:0,bearing:0,duration:500});}
+document.getElementById('b1').onclick=function(){
+ if(nav){stopNav();return;} startNav();
+ if(navigator.geolocation&&!window.__demo)navigator.geolocation.watchPosition(function(p){setPos(p.coords.longitude,p.coords.latitude,p.coords.heading);},function(){},{enableHighAccuracy:true});
+};
+document.getElementById('b2').onclick=function(){
+ if(!route)return;stopNav();startNav();var c=route.geometry.coordinates,i=0;clearInterval(demoT);
+ demoT=setInterval(function(){i=Math.min(i+2,c.length-2);setPos(c[i][0],c[i][1],bearing(c[i],c[i+1]));if(i>=c.length-2)clearInterval(demoT);},400);
+};
+window.__map=map;
+})();
+</script></body></html>
