@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v35.0-20261206">
+<meta name="ctt-build" content="v35.1-20261206">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2038,6 +2038,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { position: absolute; top: 8px; left: 50px; right: 8px; z-index: 1000; font-family: 'Libre Franklin', sans-serif; color: var(--ink); background: var(--card); border: 1px solid var(--olive); border-radius: 12px; padding: 5px 12px; text-align: center; pointer-events: none; }
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { min-width: 0; font-size: 19px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* v34.5 (Mod): turn text 20% larger (14 -> 16.8px) */
   :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { box-sizing: border-box; height: 38px; padding-top: 0 !important; padding-bottom: 0 !important; display: flex; align-items: center; justify-content: center; } :is(#ctt-map, .ctt-cta-row) .ctt-follow-info[hidden] { display: none; } /* v34.5: the bar keeps its old size */
+  @media (orientation: portrait) { :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { height: auto; min-height: 38px; padding-top: 3px !important; padding-bottom: 3px !important; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.15; font-size: 17px; } } /* v35.1 (Mod): the street name was being cut off with an ellipsis; the turn text now wraps to a second line instead */
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr { display: none; position: absolute; top: 50%; transform: translateY(-50%); width: 54px; height: 22px; font-size: 0; line-height: 0; color: transparent; overflow: hidden; background: no-repeat center / contain; animation: cttArrowFlash .8s ease-in-out infinite alternate; } /* v34.58 (Mod): drawn shapes, so they centre exactly top to bottom */
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr.l { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 30' preserveAspectRatio='none'><polygon points='22,0 0,15 22,30' fill='%23ae4c2c'/><polygon points='50,0 28,15 50,30' fill='%23ae4c2c'/></svg>"); } :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr.r { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 30' preserveAspectRatio='none'><polygon points='0,0 22,15 0,30' fill='%23ae4c2c'/><polygon points='28,0 50,15 28,30' fill='%23ae4c2c'/></svg>"); } /* v33.46 (Mod): flashing << or >> beside the turn text */
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr.l { left: 15px; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr.r { right: 15px; }
@@ -7839,7 +7840,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       var dx = px - t * bx, dy = py - t * by; return Math.sqrt(dx * dx + dy * dy);
     }
     function turnText(st) { /* v33.45 (Mod): short wording: "Left on Main St", "Straight", "Exit 2" */
-      var mv = st.maneuver || {}, t = mv.type, m = mv.modifier || '', nm = String(st.name || '').replace(/\b(North|South)(east|west)\b/gi, function(x, a, b) { return a.charAt(0).toUpperCase() + b.charAt(0).toUpperCase(); }).replace(/\b(West|East|North|South)\b/g, function(x) { return x.charAt(0) + '.'; }).replace(/\b(Street|Road|Avenue|Boulevard|Drive|Lane|Highway|Parkway|Court|Circle|Place|Terrace|Trail)\b/g, function(x) { return { Street: 'St.', Road: 'Rd.', Avenue: 'Ave.', Boulevard: 'Blvd.', Drive: 'Dr.', Lane: 'Ln.', Highway: 'Hwy', Parkway: 'Pkwy', Court: 'Ct.', Circle: 'Cir.', Place: 'Pl.', Terrace: 'Ter.', Trail: 'Trl.' }[x]; }), on = nm ? ' on ' + nm : ''; /* v34.8 (Mod): West 17th Street -> W. 17th St. (also Road -> Rd., Avenue -> Ave. and so on) */
+      var mv = st.maneuver || {}, t = mv.type, m = mv.modifier || '', nm = String(st.name || st.ref || '').replace(/\b(North|South)(east|west)\b/gi, function(x, a, b) { return a.charAt(0).toUpperCase() + b.charAt(0).toUpperCase(); }).replace(/\b(West|East|North|South)\b/g, function(x) { return x.charAt(0) + '.'; }).replace(/\b(Street|Road|Avenue|Boulevard|Drive|Lane|Highway|Parkway|Court|Circle|Place|Terrace|Trail)\b/g, function(x) { return { Street: 'St.', Road: 'Rd.', Avenue: 'Ave.', Boulevard: 'Blvd.', Drive: 'Dr.', Lane: 'Ln.', Highway: 'Hwy', Parkway: 'Pkwy', Court: 'Ct.', Circle: 'Cir.', Place: 'Pl.', Terrace: 'Ter.', Trail: 'Trl.' }[x]; }), on = nm ? ' on ' + nm : ''; /* v34.8 (Mod): West 17th Street -> W. 17th St. (also Road -> Rd., Avenue -> Ave. and so on) */
       function dir(x) { return x === 'slight right' ? 'Bear right' : x === 'slight left' ? 'Bear left' : x === 'straight' ? 'Continue straight' : x === 'uturn' ? 'U-turn' : x ? x.charAt(0).toUpperCase() + x.slice(1) : 'Turn'; }
       if (t === 'arrive') return 'Arrive';
       if (t === 'depart') return nm ? 'Head out on ' + nm : 'Go';
@@ -7849,7 +7850,8 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       if (t === 'off ramp') return 'Exit' + on;
       if (t === 'roundabout' || t === 'rotary' || t === 'roundabout turn') return 'Roundabout, exit ' + (mv.exit || '');
       if (t === 'continue' || t === 'new name') return 'Continue straight' + on;
-      return dir(m) + on;
+      var dd = dir(m); if (/^(Left|Right|Sharp)/.test(dd)) return 'Turn ' + dd.charAt(0).toLowerCase() + dd.slice(1) + (nm ? ' onto ' + nm : ''); /* v35.1 (Mod): 'Turn left onto Main St' so the road is always named */
+      return dd + (nm ? ' onto ' + nm : '');
     }
     function target() { return dirTarget(); } /* same shop the big button points to and Directions use */
     function fetchRoute(lat, lng, tg) {
