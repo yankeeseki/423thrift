@@ -13,6 +13,16 @@
   var rc=document.createElement('button'); rc.id='ctt-navrc'; rc.type='button'; rc.style.display='none'; rc.setAttribute('aria-label','Recenter'); rc.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2 L19 21 L12 17 L5 21 Z" fill="#fff"/></svg>'; navEl.appendChild(rc);
   var fs=document.createElement('button'); fs.id='ctt-navfs'; fs.type='button'; fs.setAttribute('aria-label','Full screen'); fs.innerHTML='&#9974;'; navEl.appendChild(fs);
   fs.onclick=function(){ var on=!navEl.classList.contains('ctt-navfull'); navEl.classList.toggle('ctt-navfull',on); if(on) document.body.appendChild(navEl); else col.appendChild(navEl); fs.innerHTML=on?'&#10005;':'&#9974;'; document.documentElement.style.overflow=on?'hidden':''; setTimeout(function(){ if(map) map.resize(); },60); };
+  var sat=document.createElement('button'); sat.id='ctt-navsat'; sat.type='button'; sat.setAttribute('aria-label','Satellite'); sat.innerHTML='&#127757;'; navEl.appendChild(sat);
+  var satOn=false,hidden=[];
+  sat.onclick=function(){ if(!map||!map.isStyleLoaded()) return; satOn=!satOn;
+    if(satOn){ if(!map.getSource('ctt-sat')) map.addSource('ctt-sat',{type:'raster',tiles:['https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18,attribution:'USGS'});
+      var first=null; map.getStyle().layers.forEach(function(l){ if(!first&&l.type==='symbol') first=l.id; });
+      if(!map.getLayer('ctt-satl')) map.addLayer({id:'ctt-satl',type:'raster',source:'ctt-sat'},first||undefined);
+      hidden=[]; map.getStyle().layers.forEach(function(l){ if((l.type==='fill'||l.type==='line'||l.type==='fill-extrusion'||l.type==='background')&&!/^(rc|rl|legc|legl|ctt-satl)$/.test(l.id)&&(l.layout&&l.layout.visibility)!=='none'){ try{ map.setLayoutProperty(l.id,'visibility','none'); hidden.push(l.id); }catch(e){} } });
+      map.setLayoutProperty('ctt-satl','visibility','visible'); }
+    else { hidden.forEach(function(i){ try{ map.setLayoutProperty(i,'visibility','visible'); }catch(e){} }); if(map.getLayer('ctt-satl')) map.setLayoutProperty('ctt-satl','visibility','none'); }
+    sat.style.background=satOn?'#1a73e8':'#202124'; };
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
