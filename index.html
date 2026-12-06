@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.98-20261205">
+<meta name="ctt-build" content="v34.99-20261205">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1557,9 +1557,17 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-offroute-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .ctt-offroute-head .ctt-offroute-toggle { width: auto; flex: 0 1 auto; font-size: 18px; font-weight: 800; }
   .ctt-offroute-head { padding: 3.5px 0; } /* v34.14 (Mod): More Shops box about 20% shorter, text unchanged */
+  .ctt-offroute-head { padding: 10px 0; align-items: center; } /* v34.99 (Mod): header bar bigger again */
+  @media (max-width: 600px) and (orientation: portrait) { .ctt-offroute-container { margin-top: 5px !important; } .ctt-offroute-container + .ctt-tiv-row { margin-top: 5px; } } /* v34.99 (Mod): same gaps around More Shops as between ThriftiVision and Add Your Own Stop */
+  .ctt-offroute-head .ctt-offroute-toggle { font-size: 22px; }
+  .ctt-offroute-head .ctt-offroute-note { font-size: 14px; }
   .ctt-offroute-head .ctt-offroute-toggle, .ctt-offroute-head .ctt-offroute-note { white-space: nowrap; }
   @media (max-width: 480px) { .ctt-offroute-head { gap: 6px; } .ctt-offroute-head .ctt-offroute-toggle { font-size: 16px; } .ctt-offroute-head .ctt-offroute-note { font-size: 11px; min-width: 0; overflow: hidden; text-overflow: ellipsis; } }
   @media (max-width: 380px) { .ctt-offroute-head .ctt-offroute-toggle { font-size: 16px; } .ctt-offroute-head .ctt-offroute-note { font-size: 10px; } }
+  @media (max-width: 480px) { .ctt-offroute-head .ctt-offroute-toggle { font-size: 20px; } .ctt-offroute-head .ctt-offroute-note { font-size: 12px; } }
+  @media (max-width: 390px) { .ctt-offroute-head .ctt-offroute-toggle { font-size: 19px; } .ctt-offroute-head .ctt-offroute-note { font-size: 11px; } }
+  @media (max-width: 380px) { .ctt-offroute-head .ctt-offroute-toggle { font-size: 17px; } .ctt-offroute-head .ctt-offroute-note { font-size: 10.5px; } }
+  @media (max-width: 340px) { .ctt-offroute-head .ctt-offroute-toggle { font-size: 16px; } .ctt-offroute-head .ctt-offroute-note { font-size: 10px; } }
   .ctt-offroute-note { font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 400; color: #6b6252; text-align: right; }
   #ctt-offroute-list { -webkit-transform: translateZ(0); transform: translateZ(0); /* v34.97: own layer so iPhone Safari repaints every card while the list scrolls */ margin-top: 10px; display: flex; flex-direction: column; gap: 9px; max-height: 900px; overflow-y: auto; padding-right: 0; scrollbar-width: none; scrollbar-color: var(--olive) var(--paper); }
   .ctt-schedule-row {
@@ -2294,7 +2302,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-mc-list b { display: block; font-size: 12px; color: #6b6252; }
   .ctt-mc-btn { align-self: flex-start; display: inline-block; white-space: nowrap; padding: 8px 10px; background: #2f3b43; color: #fff; border-radius: 999px; font-size: 12px; font-weight: 700; text-decoration: none; }
   .ctt-mc-btn:hover { background: #1f2a31; }
-  #ctt-offroute-list .ctt-tag-name .ctt-tag-num.diamond { display: none !important; } /* v34.98 (Mod): More Shops cards don't need the gold diamond */
+  #ctt-offroute-list .ctt-tag-name .ctt-tag-num.diamond { display: none !important; } /* v34.99 (Mod): More Shops cards don't need the gold diamond */
   .ctt-news-text { flex: 0 1 auto; max-width: 100%; }
   #ctt-news-slot .ctt-news { flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: center; text-align: center; max-width: none; gap: 12px; padding: 18px 16px; }
   #ctt-news-slot .ctt-news .ctt-news-text p { white-space: normal; font-size: 14px; }
@@ -2390,6 +2398,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     margin: 14px 0 14px 0; /* v27.2 (Mod): the Add Your Own Stop / Coffee buttons sit evenly between the map/list above and this row: 14px on each side */
   }
   .ctt-split-half { flex: 1 1 260px; }
+  @media (max-width: 780px) { .ctt-split-row { gap: 14px; } } /* v34.99 (Mod): same 14px between every stacked block on phones */
   @media (max-width: 780px) {
     .ctt-split-half { flex: 1 1 100%; }
   }
