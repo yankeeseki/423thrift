@@ -6,8 +6,12 @@
   pill.innerHTML='<button type="button" class="on" data-v="loop">Loop</button><button type="button" data-v="nav">Navigate</button>';
   col.appendChild(pill);
   var navEl=document.createElement('div'); navEl.id='ctt-navmap'; navEl.style.display='none'; col.appendChild(navEl);
-  var bar=document.createElement('div'); bar.id='ctt-navbar'; bar.style.display='none'; bar.innerHTML='<b></b><span></span>'; navEl.appendChild(bar);
+  var bar=document.createElement('div'); bar.id='ctt-navbar'; bar.style.display='none'; bar.innerHTML='<i></i><div><b></b><span></span></div>'; navEl.appendChild(bar);
   var go=document.createElement('button'); go.id='ctt-navgo'; go.type='button'; go.textContent='Start'; navEl.appendChild(go);
+  var info=document.createElement('div'); info.id='ctt-navinfo'; info.style.display='none'; info.innerHTML='<div><b></b><span></span></div><button type="button">Exit</button>'; navEl.appendChild(info);
+  var spd=document.createElement('div'); spd.id='ctt-navspd'; spd.style.display='none'; spd.innerHTML='<b>0</b><span>mph</span>'; navEl.appendChild(spd);
+  var rc=document.createElement('button'); rc.id='ctt-navrc'; rc.type='button'; rc.style.display='none'; rc.setAttribute('aria-label','Recenter'); rc.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2 L19 21 L12 17 L5 21 Z" fill="#fff"/></svg>'; navEl.appendChild(rc);
+  var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
     var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css'; document.head.appendChild(l);
@@ -75,7 +79,7 @@
     var k=T.name; if(k===legKey&&Date.now()-legAt<20000) return; legBusy=true;
     fetch('https://router.project-osrm.org/route/v1/driving/'+lng+','+lat+';'+T.lng+','+T.lat+'?overview=full&geometries=geojson&steps=true').then(function(r){return r.json()}).then(function(j){
       legBusy=false; var r=j.routes&&j.routes[0]; if(!r) return; legKey=k; legAt=Date.now();
-      steps=[]; r.legs.forEach(function(l){l.steps.forEach(function(s){steps.push(s)})});
+      legCoords=r.geometry.coordinates; legDur=r.duration; legDist=r.distance; steps=[]; r.legs.forEach(function(l){l.steps.forEach(function(s){steps.push(s)})});
       var d={type:'Feature',geometry:r.geometry};
       if(!map.isStyleLoaded()){ legKey=''; return; }
       if(map.getSource('leg')) map.getSource('leg').setData(d); else { map.addSource('leg',{type:'geojson',data:d});
@@ -83,17 +87,31 @@
         map.addLayer({id:'legl',type:'line',source:'leg',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4285f4','line-width':['interpolate',['linear'],['zoom'],10,4,16,9]}}); }
     }).catch(function(){legBusy=false;});
   }
-  function setPos(lng,lat,hd){ leg(lng,lat);
-    if(!me){var w=document.createElement('div');w.innerHTML='<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#1a73e8" fill-opacity=".18"/><path d="M22 5 L34 36 L22 29 L10 36 Z" fill="#1a73e8" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>';
-      me=new maplibregl.Marker({element:w.firstChild,rotationAlignment:'map'}).setLngLat([lng,lat]).addTo(map);}
+  function snap(lng,lat){ if(!legCoords||legCoords.length<2) return null; var kx=Math.cos(lat*Math.PI/180)*111320, ky=110540, best=1e9, out=null;
+    for(var i=0;i+1<legCoords.length;i++){ var a=legCoords[i],b=legCoords[i+1], ax=(a[0]-lng)*kx, ay=(a[1]-lat)*ky, bx=(b[0]-lng)*kx, by=(b[1]-lat)*ky, dx=bx-ax, dy=by-ay, L=dx*dx+dy*dy, t=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0, px=ax+t*dx, py=ay+t*dy, d=Math.hypot(px,py);
+      if(d<best){ best=d; out={lng:lng+px/kx,lat:lat+py/ky,d:d,hd:(Math.atan2(dx,dy)*180/Math.PI+360)%360}; } }
+    return out&&out.d<45?out:null; }
+  function setPos(lng,lat,hd,spdv){ leg(lng,lat); var sn=snap(lng,lat); if(sn){ lng=sn.lng; lat=sn.lat; if(hd==null||isNaN(hd)||(spdv!=null&&spdv<1)) hd=sn.hd; else { var df=Math.abs(((hd-sn.hd+540)%360)-180); if(df>60) hd=sn.hd; } }
+    if(!me){var w=document.createElement('div'); var gl=(document.querySelector('.ctt-you-pin')||{}).textContent||'\uD83D\uDE97';
+      w.innerHTML='<div style="position:relative;width:64px;height:64px"><svg width="64" height="64" viewBox="0 0 64 64" style="position:absolute;inset:0"><circle cx="32" cy="32" r="30" fill="#d93025" fill-opacity=".16"/><path d="M32 3 L46 24 L18 24 Z" fill="#d93025" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><div style="position:absolute;left:14px;top:18px;width:36px;height:36px;border-radius:50%;background:#fff;border:3px solid #d93025;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.45)">'+gl+'</div></div>';
+      me=new maplibregl.Marker({element:w.firstChild,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([lng,lat]).addTo(map);}
     me.setLngLat([lng,lat]); if(hd!=null&&!isNaN(hd)) me.setRotation(hd);
     if(nav) map.easeTo({center:[lng,lat],bearing:hd||map.getBearing(),pitch:60,zoom:17,duration:600,essential:true});
     var best=-1,bd=1e9; steps.forEach(function(s,i){var p=s.maneuver.location,d=Math.hypot((p[0]-lng)*91,(p[1]-lat)*111); if(i>0&&d<bd&&d>0.03){bd=d;best=i;}});
-    if(best>-1){bar.style.display='block';bar.firstChild.textContent=txt(steps[best]);bar.lastChild.textContent=dist(bd*1000);}
+    lastPos=[lng,lat]; if(hd!=null&&!isNaN(hd)) lastHd=hd;
+    if(best>-1){ var st=steps[best],mm=st.maneuver||{},md=mm.modifier||'',ty=mm.type;
+      var ar=ty==='arrive'?'\u2691':/uturn/.test(md)?'\u21B6':/sharp left/.test(md)?'\u2196':/sharp right/.test(md)?'\u2197':/slight left/.test(md)?'\u2196':/slight right/.test(md)?'\u2197':/left/.test(md)?'\u2190':/right/.test(md)?'\u2192':'\u2191';
+      bar.style.display='flex'; bar.firstChild.textContent=ar; bar.lastChild.firstChild.textContent=dist(bd*1000); bar.lastChild.lastChild.textContent=txt(st).replace(/^Turn (left|right) onto /,'').replace(/^(Head|Continue)[^]*? on /,'').replace(/^Turn /,'');
+      var rem=bd*1000; for(var q=best;q<steps.length;q++) rem+=steps[q].distance||0;
+      var mins=legDist?Math.max(1,Math.round(legDur/60*Math.min(1,rem/legDist))):0, eta=new Date(Date.now()+mins*60000), hh=eta.getHours()%12||12, mi=('0'+eta.getMinutes()).slice(-2);
+      info.style.display='flex'; go.style.display='none'; var ib=info.firstChild; ib.firstChild.textContent=mins+' min'; ib.lastChild.textContent=dist(rem)+' \u00B7 '+hh+':'+mi+(eta.getHours()>=12?' PM':' AM'); rc.style.display='block'; }
+    if(spdv!=null){ spd.style.display='flex'; spd.firstChild.textContent=Math.round(spdv*2.23694); }
   }
-  function stop(){nav=false;legKey='';bar.style.display='none';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
-  go.onclick=function(){ if(nav){stop();return;} if(!navigator.geolocation||!map) return; nav=true;go.textContent='Stop';
-    watch=navigator.geolocation.watchPosition(function(p){setPos(p.coords.longitude,p.coords.latitude,p.coords.heading);},function(){},{enableHighAccuracy:true}); };
+  function stop(){nav=false;legKey='';pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
+  info.lastChild.onclick=function(){ go.onclick(); };
+  rc.onclick=function(){ if(lastPos&&map) map.easeTo({center:lastPos,bearing:lastHd||0,pitch:60,zoom:17,duration:500}); };
+  go.onclick=function(){ if(nav){stop();return;} if(!navigator.geolocation||!map) return; nav=true;pill.style.display='none';go.textContent='Stop';
+    watch=navigator.geolocation.watchPosition(function(p){setPos(p.coords.longitude,p.coords.latitude,p.coords.heading,p.coords.speed);},function(){},{enableHighAccuracy:true}); };
   pill.onclick=function(e){ var v=e.target.getAttribute&&e.target.getAttribute('data-v'); if(!v) return;
     [].forEach.call(pill.children,function(b){b.className=b.getAttribute('data-v')===v?'on':''});
     if(v==='loop'){ stop(); navEl.style.display='none'; return; }
