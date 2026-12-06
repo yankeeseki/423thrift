@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v34.99-20261205">
+<meta name="ctt-build" content="v35.0-20261206">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -3120,6 +3120,15 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   /* v23.7 (Mod): ticking Visited by hand shows a green check in the box for 2 seconds first, then the shop is marked visited as usual */
   .ctt-visited-check.ctt-just-checked .ctt-visited-checkbox { accent-color: #4a5a3a; animation: cttCheckPop .35s ease-out; }
   @keyframes cttCheckPop { 0% { transform: scale(.7); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+/* v35.0 (Mod): Loop / Navigate switch on the map */
+#ctt-viewpill { position: absolute; left: 8px; top: 8px; z-index: 1000; display: flex; background: #fff; border-radius: 16px; box-shadow: 0 1px 5px rgba(0,0,0,.35); overflow: hidden; }
+#ctt-viewpill button { border: 0; background: #fff; color: #444; font: 700 12px 'Libre Franklin', sans-serif; padding: 6px 12px; cursor: pointer; }
+#ctt-viewpill button.on { background: var(--rust, #ae4c2c); color: #fff; }
+#ctt-navmap .maplibregl-ctrl-top-right { top: 6px; }
+#ctt-navbar { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 5; background: #1a73e8; color: #fff; border-radius: 12px; padding: 8px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+#ctt-navbar b { display: block; font-size: 18px; } #ctt-navbar span { font-size: 13px; opacity: .9; }
+#ctt-navgo { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5; background: #1a73e8; color: #fff; border: 0; border-radius: 22px; padding: 10px 26px; font: 700 15px 'Libre Franklin', sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.35); cursor: pointer; }
+.ctt-navpin { width: 24px; height: 24px; border-radius: 50%; background: #d93025; color: #fff; font: 700 12px/24px sans-serif; text-align: center; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
 </style>
 
 </head>
@@ -4953,7 +4962,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     if (points.length < 2) { updateRouteStat(points.length, 0); return; }
     var coords = points.map(function(s) { return [s.lat, s.lng]; });
     coords.push(coords[0]);
-    routePolyline = L.polyline(coords, { color: '#ae4c2c', weight: 2.5, opacity: 0.6, dashArray: '6, 8' }).addTo(map);
+    routePolyline = L.polyline(coords, { color: '#ae4c2c', weight: 2.5, opacity: 0.6, dashArray: '6, 8' }).addTo(map); window.cttNavRoute = { points: points.slice() };
     var approxMiles = 0;
     for (var i = 0; i < points.length; i++) approxMiles += haversineMiles(points[i].lat, points[i].lng, points[(i+1) % points.length].lat, points[(i+1) % points.length].lng);
     lastRoadRatio = 1.35;
@@ -5057,7 +5066,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       if (data && data.routes && data.routes[0] && data.routes[0].geometry) {
         totalDriveMinutes = Math.round(data.routes[0].duration / 60);
         var roadLatLngs = data.routes[0].geometry.coordinates.map(function(c) { return [c[1], c[0]]; });
-        routePolyline = L.polyline(roadLatLngs, { color: '#ae4c2c', weight: 3, opacity: 0.7 }).addTo(map);
+        routePolyline = L.polyline(roadLatLngs, { color: '#ae4c2c', weight: 3, opacity: 0.7 }).addTo(map); window.cttNavRoute = { points: points.slice() };
         try { var straightLoop = 0; for (var q = 0; q < points.length; q++) { var nx = points[(q + 1) % points.length]; straightLoop += haversineMiles(points[q].lat, points[q].lng, nx.lat, nx.lng); } var rr = (data.routes[0].distance / 1609.34) / straightLoop; lastRoadRatio = (rr >= 1.15 && rr <= 1.9) ? rr : 1.35; } catch (e) { lastRoadRatio = 1.35; }
         updateRouteStat(points.length, data.routes[0].distance / 1609.34);
         try { sideTune(points, data); } catch (e) {}
@@ -9397,5 +9406,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
   } catch (e) {}
 })();
 </script>
+<script src="/navmap.js"></script>
 </body>
 </html>
