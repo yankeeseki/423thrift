@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v35.1-20261206">
+<meta name="ctt-build" content="v35.3-20261206">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -3126,6 +3126,8 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 #ctt-viewpill button { border: 0; background: #fff; color: #444; font: 700 12px 'Libre Franklin', sans-serif; padding: 6px 12px; cursor: pointer; }
 #ctt-viewpill button.on { background: var(--rust, #ae4c2c); color: #fff; }
 #ctt-navmap .maplibregl-ctrl-top-right { top: 6px; }
+@media (orientation: landscape) and (max-height: 520px) { #ctt-viewpill { display: none !important; } }
+#ctt-navx { display: none; } @media (orientation: landscape) and (max-height: 520px) { #ctt-navx { display: block; position: absolute; left: 8px; bottom: 14px; z-index: 5; background: #fff; color: #333; border: 0; border-radius: 22px; padding: 10px 16px; font: 700 14px 'Libre Franklin', sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.35); } #ctt-navbar { right: 60px; } }
 #ctt-navbar { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 5; background: #1a73e8; color: #fff; border-radius: 12px; padding: 8px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
 #ctt-navbar b { display: block; font-size: 18px; } #ctt-navbar span { font-size: 13px; opacity: .9; }
 #ctt-navgo { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5; background: #1a73e8; color: #fff; border: 0; border-radius: 22px; padding: 10px 26px; font: 700 15px 'Libre Franklin', sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.35); cursor: pointer; }
@@ -7915,12 +7917,15 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       if (watchId !== null) { try { navigator.geolocation.clearWatch(watchId); } catch (e) {} watchId = null; }
       try { if (wake) { wake.release(); wake = null; } } catch (e) {}
       zoomed = false; rt = null; paint();
+      try { window.dispatchEvent(new CustomEvent('ctt-follow', { detail: { on: false } })); } catch (e) {} /* v35.2: not travelling -> Loop view */
       if (msg) { l1.textContent = msg; l2.textContent = ''; info.hidden = false; setTimeout(function() { if (watchId === null) info.hidden = true; }, 5000); }
     }
+    window.cttFollowTarget = function() { return target(); }; /* v35.2 (Mod): Navigate view reads the current shop */
     function start() {
       if (watchId !== null) return;
       if (!navigator.geolocation) { stop('Location isn’t available on this device'); return; }
       lastWatchAt = Date.now(); /* v34.88: grace period before a silent watch counts as stalled */
+      try { window.dispatchEvent(new CustomEvent('ctt-follow', { detail: { on: true } })); } catch (e) {} /* v35.2: travelling -> Navigate view */
       watchId = navigator.geolocation.watchPosition(function(pos) {
         var lat = pos.coords.latitude, lng = pos.coords.longitude;
         lastFix = [lat, lng]; lastFixAt = lastWatchAt = Date.now(); lastUserPos = { lat: lat, lng: lng, t: Date.now() };
