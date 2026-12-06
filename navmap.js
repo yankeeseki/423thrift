@@ -104,7 +104,7 @@
       if(d<best){ best=d; out={lng:lng+px/kx,lat:lat+py/ky,d:d,hd:(Math.atan2(dx,dy)*180/Math.PI+360)%360}; } }
     return out&&out.d<45?out:null; }
   function setPos(lng,lat,hd,spdv){ leg(lng,lat); var sn=snap(lng,lat); if(sn){ lng=sn.lng; lat=sn.lat; if(hd==null||isNaN(hd)||(spdv!=null&&spdv<1)) hd=sn.hd; else { var df=Math.abs(((hd-sn.hd+540)%360)-180); if(df>60) hd=sn.hd; } }
-    var ci=window.cttCustomIcon&&window.cttCustomIcon(); if(me&&me._ci!==ci){ me.remove(); me=null; }
+    var ci=null; /* v35.9 (Mod): custom emoji scrapped for now, red arrow only (was: window.cttCustomIcon&&window.cttCustomIcon()) */ if(me&&me._ci!==ci){ me.remove(); me=null; }
     if(!me){var w=document.createElement('div');
       var core=ci?'<div style="position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid #d93025;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.45)">'+ci+'</div>':'';
       w.innerHTML='<div style="position:relative;width:64px;height:64px"><svg width="64" height="64" viewBox="0 0 64 64" style="position:absolute;inset:0"><circle cx="32" cy="32" r="30" fill="#d93025" fill-opacity=".16"/>'+(ci?'<path d="M32 0 L52 17 L12 17 Z" fill="#d93025" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>':'<path d="M32 6 L48 54 L32 44 L16 54 Z" fill="#d93025" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>')+'</svg>'+core+'</div>';
