@@ -19,8 +19,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.37'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.37'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.38'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.38'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -60,13 +60,15 @@
   var LS=window.matchMedia('(orientation: landscape) and (max-height: 520px)');
   function land(){return LS.matches;}
   function size(){ if(land()) return; navEl.style.cssText='position:absolute;top:0;left:0;width:100%;height:'+loopEl.offsetHeight+'px;z-index:500;'+navEl.style.display.replace(/^/,'display:')+';'; }
+  var routeFull=false;
   function ensure(p0){ if(map) return; try{ map=new maplibregl.Map({container:navEl,style:'https://tiles.openfreemap.org/styles/liberty',center:p0?[p0.lng,p0.lat]:[-85.31,35.045],zoom:11,attributionControl:{compact:true}}); map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right'); map.on('style.load',function(){ try{ gstyle(map); }catch(e){} }); map.doubleClickZoom.disable(); var lt=0; map.on('dblclick',function(e){ if(e&&e.preventDefault) e.preventDefault(); lt=Date.now(); recenter(); }); navEl.addEventListener('touchend',function(e){ if(e.touches.length) return; var n=Date.now(); if(n-(navEl._tt||0)<320 && n-lt>600){ lt=n; recenter(); } navEl._tt=n; },{passive:true}); /* v36.29: double tap recenters */ }catch(e){ map=null; } }
   function build(){
     var R0=window.cttNavRoute; ensure(R0&&R0.points&&R0.points[0]);
     var R=window.cttNavRoute; if(!R||!R.points||R.points.length<2) return;
     var k=R.points.map(function(p){return p.name}).join('|'); if(map&&k===key) return; key=k;
-    var P=R.points;
+    var P=R.points; routeFull=false;
     function draw(route,part){
+      if(!part) routeFull=true;
       steps=[]; route.legs.forEach(function(l){l.steps.forEach(function(s){steps.push(s)})});
       function add(){ ['rc','rl'].forEach(function(i){ if(map.getLayer(i)) map.removeLayer(i); }); if(map.getSource('r')) map.removeSource('r');
         map.addSource('r',{type:'geojson',data:{type:'Feature',geometry:route.geometry}});
@@ -81,8 +83,8 @@
     var cs=P.map(function(s){return s.lng+','+s.lat}).join(';')+';'+P[0].lng+','+P[0].lat;
     function osrm(c,cb,fail){ fetch('https://router.project-osrm.org/route/v1/driving/'+c+'?overview=full&geometries=geojson&steps=true').then(function(r){return r.json()}).then(function(j){ if(key===k&&j.routes&&j.routes[0]) cb(j.routes[0]); else if(fail) fail(); }).catch(function(){ if(fail) fail(); }); }
     /* v36.33 (Mod): the first stretch (stops 1 to 3) draws right away, then the rest of the route loads behind it */
-    if(P.length>3){ osrm(P.slice(0,3).map(function(s){return s.lng+','+s.lat}).join(';'),function(r1){ draw(r1,true); osrm(cs,function(r2){ draw(r2,false); }); },function(){ osrm(cs,function(r){ draw(r,true); }); }); }
-    else osrm(cs,function(r){ draw(r,true); });
+    if(P.length>3){ osrm(P.slice(0,3).map(function(s){return s.lng+','+s.lat}).join(';'),function(r1){ draw(r1,true); osrm(cs,function(r2){ draw(r2,false); }); },function(){ osrm(cs,function(r){ draw(r,false); }); }); }
+    else osrm(cs,function(r){ draw(r,false); });
   }
   var legKey='',legAt=0,legBusy=false;
   function leg(lng,lat){
@@ -143,7 +145,7 @@
   /* v35.2 (Mod): sideways phones never show the Loop: whenever the map goes full screen there, it is the Navigate view */
   var xb=document.createElement('button'); xb.type='button'; xb.id='ctt-navx'; xb.innerHTML='&#10005; Close'; navEl.appendChild(xb);
   xb.onclick=function(){ var f=loopEl.querySelector('.ctt-full-toggle'); if(f) f.click(); };
-  function openFull(){ loopEl.appendChild(navEl); navEl.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;z-index:5000;display:block;'; load().then(function(){ build(); if(map) map.resize(); var t=0,iv=setInterval(function(){ if(map&&map.isStyleLoaded()||++t>40){ clearInterval(iv); if(map){ map.resize(); setTimeout(function(){ if(!nav&&navEl.style.display==='block') go.onclick(); },2000); /* v36.30 (Mod): hold the whole-route view 2 seconds longer before zooming in */ } } },250); }); }
+  function openFull(){ loopEl.appendChild(navEl); navEl.style.cssText='position:absolute;top:0;left:0;right:0;bottom:0;z-index:5000;display:block;'; load().then(function(){ build(); if(map) map.resize(); var t=0,iv=setInterval(function(){ if(map&&map.isStyleLoaded()||++t>40){ clearInterval(iv); if(map){ map.resize(); var w=0,wv=setInterval(function(){ if(routeFull||++w>40){ clearInterval(wv); setTimeout(function(){ if(!nav&&navEl.style.display==='block') go.onclick(); },3000); } },200); /* v36.38 (Mod): show the whole route for 3 seconds once it is drawn, then zoom to you */ } } },250); }); }
   function closeFull(){ stop(); navEl.style.cssText='display:none'; col.appendChild(navEl); }
   function sync(){ if(loopEl.classList.contains('ctt-map-full')&&!land()) openFull(); else if(navEl.parentNode===loopEl) closeFull(); } /* v36.32 (Mod): sideways phones keep the home-page map look; Navigate is for portrait full screen */
   if(LS.addEventListener) LS.addEventListener('change',sync);
