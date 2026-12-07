@@ -16,8 +16,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.11'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.11'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.12'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.12'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -56,7 +56,9 @@
   var LS=window.matchMedia('(orientation: landscape) and (max-height: 520px)');
   function land(){return LS.matches;}
   function size(){ if(land()) return; navEl.style.cssText='position:absolute;top:0;left:0;width:100%;height:'+loopEl.offsetHeight+'px;z-index:500;'+navEl.style.display.replace(/^/,'display:')+';'; }
+  function ensure(p0){ if(map) return; try{ map=new maplibregl.Map({container:navEl,style:'https://tiles.openfreemap.org/styles/liberty',center:p0?[p0.lng,p0.lat]:[-85.31,35.045],zoom:11,attributionControl:{compact:true}}); map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right'); map.on('style.load',function(){ try{ gstyle(map); }catch(e){} }); }catch(e){ map=null; } }
   function build(){
+    var R0=window.cttNavRoute; ensure(R0&&R0.points&&R0.points[0]);
     var R=window.cttNavRoute; if(!R||!R.points||R.points.length<2) return;
     var k=R.points.map(function(p){return p.name}).join('|'); if(map&&k===key) return; key=k;
     var P=R.points;
@@ -69,7 +71,6 @@
         var b=new maplibregl.LngLatBounds(); route.geometry.coordinates.forEach(function(p){b.extend(p)}); map.fitBounds(b,{padding:40,duration:0}); }
       if(map.isStyleLoaded()) add(); else { var tries=0,iv=setInterval(function(){ if(map.isStyleLoaded()||++tries>80){ clearInterval(iv); if(map.isStyleLoaded()) add(); } },150); } /* v35.2: map.loaded() stays false while tiles load, so the blue line was never added */
     }
-    if(!map){ map=new maplibregl.Map({container:navEl,style:'https://tiles.openfreemap.org/styles/liberty',center:[P[0].lng,P[0].lat],zoom:11,attributionControl:{compact:true}}); map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right'); map.on('style.load',function(){ try{ gstyle(map); }catch(e){} }); }
     (map._cttMk||[]).forEach(function(m){m.remove()}); map._cttMk=[];
     P.forEach(function(s,i){var e=document.createElement('div');e.className='ctt-navpin';e.textContent=i+1;
       map._cttMk.push(new maplibregl.Marker({element:e}).setLngLat([s.lng,s.lat]).setPopup(new maplibregl.Popup({offset:16}).setText(s.name)).addTo(map));});
@@ -122,12 +123,13 @@
     col.classList.toggle('ctt-nav-view',v==='nav');
     if(v==='loop'){ stop(); navEl.style.display='none'; return; }
     navEl.style.display='block'; size();
-    load().then(function(){ build(); if(map) map.resize(); }); };
+    load().then(function(){ build(); if(map) map.resize(); var n=0,iv=setInterval(function(){ if(navEl.style.display==='none'||++n>80){ clearInterval(iv); return; } size(); build(); if(map) map.resize(); },1500); }); };
   function setView(v){ var b=pill.querySelector('[data-v='+v+']'); if(b) pill.onclick({target:b}); }
   window.addEventListener('ctt-follow',function(e){
     if(e.detail&&e.detail.on){ setView('nav'); var t=0,iv=setInterval(function(){ if(map||++t>40){clearInterval(iv); if(map&&!nav) go.onclick();} },250); }
-    else { setView('loop'); }
+    else { stop(); setView('nav'); } /* v36.12 (Mod): Navigate is the home screen; stopping returns to it */
   });
+  setTimeout(function(){ if(!land()) setView('nav'); },400); /* v36.12 (Mod): Navigate is the default screen */
   window.addEventListener('resize',function(){ if(navEl.style.display!=='none'){size(); if(map) map.resize();} });
 
   /* v35.2 (Mod): sideways phones never show the Loop: whenever the map goes full screen there, it is the Navigate view */
