@@ -19,8 +19,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.58'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.58'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.59'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.59'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -73,13 +73,19 @@
         map.addSource('r',{type:'geojson',data:{type:'Feature',geometry:route.geometry}});
         map.addLayer({id:'rc',type:'line',source:'r',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0b57d0','line-width':['interpolate',['linear'],['zoom'],10,4,16,10],'line-opacity':.55}});
         map.addLayer({id:'rl',type:'line',source:'r',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4285f4','line-width':['interpolate',['linear'],['zoom'],10,2.5,16,7]}});
-        var b=new maplibregl.LngLatBounds(); route.geometry.coordinates.forEach(function(p){b.extend(p)}); if(!part&&!nav) map.fitBounds(b,{padding:40,duration:0}); if(!part) routeFull=true; }
+        /* v36.59 (Mod): stop numbers sit on the blue road */ try{ var rc=route.geometry.coordinates; (map._cttMk||[]).forEach(function(mk,ix){ var sp=P[ix],kx=Math.cos(sp.lat*Math.PI/180)*111320,best=null,bd=1e12; for(var q=0;q<rc.length;q++){ var dx=(rc[q][0]-sp.lng)*kx,dy=(rc[q][1]-sp.lat)*110540,d=dx*dx+dy*dy; if(d<bd){bd=d;best=rc[q];} } if(best&&bd<150*150) mk.setLngLat(best); }); }catch(e){} var b=new maplibregl.LngLatBounds(); route.geometry.coordinates.forEach(function(p){b.extend(p)}); if(!part&&!nav) map.fitBounds(b,{padding:40,duration:0}); if(!part) routeFull=true; }
       if(map.isStyleLoaded()) add(); else { var tries=0,iv=setInterval(function(){ if(map.isStyleLoaded()||++tries>80){ clearInterval(iv); if(map.isStyleLoaded()) add(); } },150); } /* v35.2: map.loaded() stays false while tiles load, so the blue line was never added */
     }
     (map._cttMk||[]).forEach(function(m){m.remove()}); map._cttMk=[];
-    P.forEach(function(s,i){var e=document.createElement('div');e.className='ctt-navpin';e.textContent=i+1;
+    P.forEach(function(s,i){var e=document.createElement('div');e.className='ctt-navpin';e.textContent=i+1; var nmEl=document.createElement('span'); nmEl.className='ctt-navpin-nm'; nmEl.textContent=String(s.name||'').replace(/ \([^)]*\)$/,''); e.appendChild(nmEl);
       map._cttMk.push(new maplibregl.Marker({element:e}).setLngLat([s.lng,s.lat]).setPopup(new maplibregl.Popup({offset:16}).setText(s.name)).addTo(map));});
     try{ var wb=new maplibregl.LngLatBounds(); P.forEach(function(s){wb.extend([s.lng,s.lat])}); map.fitBounds(wb,{padding:40,duration:0}); }catch(e){} /* v36.39: wide view right away */
+    /* v36.59 (Mod): each stop's building is blue and twice as tall */
+    var sbFound={},sbFeats=[];
+    function inRing(pt,r){ var c=false; for(var i=0,j=r.length-1;i<r.length;j=i++){ if(((r[i][1]>pt[1])!==(r[j][1]>pt[1]))&&(pt[0]<(r[j][0]-r[i][0])*(pt[1]-r[i][1])/(r[j][1]-r[i][1])+r[i][0])) c=!c; } return c; }
+    function inGeom(pt,g){ var polys=g.type==='Polygon'?[g.coordinates]:(g.type==='MultiPolygon'?g.coordinates:[]); return polys.some(function(pl){ return inRing(pt,pl[0]); }); }
+    function sbScan(){ try{ if(!map.getSource('openmaptiles')) return; var fs=null,added=false; P.forEach(function(sp){ if(sbFound[sp.name]) return; if(!fs) fs=map.querySourceFeatures('openmaptiles',{sourceLayer:'building'}); for(var i=0;i<fs.length;i++){ if(inGeom([sp.lng,sp.lat],fs[i].geometry)){ sbFound[sp.name]=1; sbFeats.push({type:'Feature',geometry:fs[i].geometry,properties:{h:fs[i].properties.render_height||12,b:fs[i].properties.render_min_height||0}}); added=true; break; } } }); if(!added) return; var data={type:'FeatureCollection',features:sbFeats}; if(map.getSource('sb')) map.getSource('sb').setData(data); else { map.addSource('sb',{type:'geojson',data:data}); map.addLayer({id:'ctt-sb',type:'fill-extrusion',source:'sb',paint:{'fill-extrusion-color':'#1a73e8','fill-extrusion-height':['*',2,['get','h']],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':0.92}}); } }catch(e){} }
+    map.on('idle',sbScan); map.on('moveend',sbScan);
     var cs=P.map(function(s){return s.lng+','+s.lat}).join(';')+';'+P[0].lng+','+P[0].lat;
     function osrm(c,cb,fail){ fetch('https://router.project-osrm.org/route/v1/driving/'+c+'?overview=full&geometries=geojson&steps=true').then(function(r){return r.json()}).then(function(j){ if(key===k&&j.routes&&j.routes[0]) cb(j.routes[0]); else if(fail) fail(); }).catch(function(){ if(fail) fail(); }); }
     /* v36.33 (Mod): the first stretch (stops 1 to 3) draws right away, then the rest of the route loads behind it */
