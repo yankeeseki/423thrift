@@ -19,8 +19,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.48'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.48'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.49'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.49'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -68,7 +68,7 @@
     var k=R.points.map(function(p){return p.name}).join('|'); if(map&&k===key) return; key=k;
     var P=R.points; routeFull=false;
     function draw(route,part){
-      steps=[]; route.legs.forEach(function(l){l.steps.forEach(function(s){steps.push(s)})});
+      /* v36.49: the whole-loop steps are not used for the turn bar (it follows the road to the next stop only) */
       function add(){ ['rc','rl'].forEach(function(i){ if(map.getLayer(i)) map.removeLayer(i); }); if(map.getSource('r')) map.removeSource('r');
         map.addSource('r',{type:'geojson',data:{type:'Feature',geometry:route.geometry}});
         map.addLayer({id:'rc',type:'line',source:'r',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0b57d0','line-width':['interpolate',['linear'],['zoom'],10,4,16,10],'line-opacity':.55}});
@@ -110,8 +110,8 @@
       var core=ci?'<div style="position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid #d93025;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.45)">'+ci+'</div>':'';
       w.innerHTML='<div style="position:relative;width:64px;height:64px"><svg width="64" height="64" viewBox="0 0 64 64" style="position:absolute;inset:0"><circle cx="32" cy="32" r="30" fill="#d93025" fill-opacity=".16"/>'+(ci?'<path d="M32 0 L52 17 L12 17 Z" fill="#d93025" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>':'<path d="M32 6 L48 54 L32 44 L16 54 Z" fill="#d93025" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>')+'</svg>'+core+'</div>';
       me=new maplibregl.Marker({element:w.firstChild,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([lng,lat]).addTo(map); me._ci=ci;}
+    var hd2=((hd!=null&&!isNaN(hd))&&!(spdv==null||spdv<1.5))?hd:aheadHd(lng,lat); if(hd2!=null) hd=hd2; /* v36.49: standing still or no heading: point down the road to the next stop */ /* v36.47 (Mod): always the view from behind, pointed down the road */
     me.setLngLat([lng,lat]); if(hd!=null&&!isNaN(hd)) me.setRotation(hd);
-    var hd2=(hd!=null&&!isNaN(hd))?hd:aheadHd(lng,lat); /* v36.47 (Mod): always the view from behind, pointed down the road */
     if(nav&&camFirst&&!legCoords&&Date.now()-navStart<3500){ /* wait a moment for the road ahead so the swoop ends facing the right way */ }
     else if(nav){ if(camFirst){ camFirst=false; camHold=Date.now()+3700; map.flyTo({center:[lng,lat],bearing:hd2,pitch:45,zoom:17,duration:3600,curve:1.6,essential:true}); } /* v36.44 (Mod): a smooth swoop from the wide view down into the 45 degree drive view */
       else if(Date.now()>camHold) map.easeTo({center:[lng,lat],bearing:hd2,pitch:45,zoom:17,duration:600,essential:true}); }
