@@ -20,8 +20,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.91'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.91'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.92'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.92'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -97,7 +97,7 @@
       function dcq(){ if(!dcBusy){ dcBusy=true; requestAnimationFrame(declutter); } } map.on('move',dcq); map.on('zoomend',dcq); map.on('idle',dcq); }
     /* v36.72 (Mod): all map text always sits on top of buildings and the blue route */
     if(!map._cttLtOn){ map._cttLtOn=1; map.on('idle',function(){ try{ var ls=map.getStyle().layers,sig=ls.length; if(sig===map._cttLtSig) return; ls.filter(function(l){return l.type==='symbol';}).forEach(function(l){ map.moveLayer(l.id); }); map._cttLtSig=map.getStyle().layers.length; }catch(e){} }); }
-    function sbScan(){ try{ if(!map.getSource('openmaptiles')) return; var fs=null,added=false; ((window.cttAllShops&&window.cttAllShops())||P).forEach(function(sp){ if(sbFound[sp.name]) return; if(!fs) fs=map.querySourceFeatures('openmaptiles',{sourceLayer:'building'}); var pg=pickPoly([sp.lng,sp.lat],fs); if(pg){ sbFound[sp.name]=1; sbFeats.push({type:'Feature',geometry:boxify(pg.g),properties:{c:sp.coffee?1:(sp.errand?2:0),h:pg.props.render_height||12,b:pg.props.render_min_height||0}}); added=true; } }); if(!added) return; var data={type:'FeatureCollection',features:sbFeats}; if(map.getSource('sb')) map.getSource('sb').setData(data); else { map.addSource('sb',{type:'geojson',data:data}); map.addLayer({id:'ctt-sb',type:'fill-extrusion',source:'sb',paint:{'fill-extrusion-color':['case',['==',['get','c'],1],'#6f4e37',['==',['get','c'],2],'#f28c28','#1a73e8'],'fill-extrusion-height':30,'fill-extrusion-base':0,'fill-extrusion-opacity':0.92}}); } }catch(e){} }
+    function sbScan(){ try{ var nowT=Date.now(); if(nowT-(map._cttSbT||0)<2000) return; map._cttSbT=nowT; if(!map.getSource('openmaptiles')) return; var fs=null,added=false; var vb=map.getBounds().toArray(); ((window.cttAllShops&&window.cttAllShops())||P).forEach(function(sp){ if(sbFound[sp.name]) return; if(sp.lng<vb[0][0]-0.01||sp.lng>vb[1][0]+0.01||sp.lat<vb[0][1]-0.01||sp.lat>vb[1][1]+0.01) return; if(!fs) fs=map.querySourceFeatures('openmaptiles',{sourceLayer:'building'}); var pg=pickPoly([sp.lng,sp.lat],fs); if(pg){ sbFound[sp.name]=1; sbFeats.push({type:'Feature',geometry:boxify(pg.g),properties:{c:sp.coffee?1:(sp.errand?2:0),h:pg.props.render_height||12,b:pg.props.render_min_height||0}}); added=true; } }); if(!added) return; var data={type:'FeatureCollection',features:sbFeats}; if(map.getSource('sb')) map.getSource('sb').setData(data); else { map.addSource('sb',{type:'geojson',data:data}); map.addLayer({id:'ctt-sb',type:'fill-extrusion',source:'sb',paint:{'fill-extrusion-color':['case',['==',['get','c'],1],'#6f4e37',['==',['get','c'],2],'#f28c28','#1a73e8'],'fill-extrusion-height':30,'fill-extrusion-base':0,'fill-extrusion-opacity':0.92}}); } }catch(e){} }
     if(!map._cttSbOn){ map._cttSbOn=1; map.on('idle',function(){ if(map._cttSbScan) map._cttSbScan(); }); map.on('moveend',function(){ if(map._cttSbScan) map._cttSbScan(); }); } map._cttSbScan=sbScan;
     var cs=P.map(function(s){return s.lng+','+s.lat}).join(';')+';'+P[0].lng+','+P[0].lat;
     function osrm(c,cb,fail){ fetch('https://router.project-osrm.org/route/v1/driving/'+c+'?overview=full&geometries=geojson&steps=true').then(function(r){return r.json()}).then(function(j){ if(key===k&&j.routes&&j.routes[0]) cb(j.routes[0]); else if(fail) fail(); }).catch(function(){ if(fail) fail(); }); }
@@ -144,13 +144,13 @@
       info.style.display='flex'; go.style.display='none'; var ib=info.firstChild; ib.firstChild.textContent=mins+' min'; ib.lastChild.textContent=dist(rem)+' \u00B7 '+hh+':'+mi+(eta.getHours()>=12?' PM':' AM'); rc.style.display='block'; }
     if(spdv!=null){ spd.style.display='flex'; spd.firstChild.textContent=Math.round(spdv*2.23694); }
   }
-  function stop(){ if(navEl.classList.contains('ctt-navfull')) fs.onclick(); nav=false;legKey='';shownShop='';pale(false);reBtn.style.display='none';freeUntil=0;pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
+  function stop(){ window.cttNavOn=false; if(navEl.classList.contains('ctt-navfull')) fs.onclick(); nav=false;legKey='';shownShop='';pale(false);reBtn.style.display='none';freeUntil=0;pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
   info.lastChild.onclick=function(){ go.onclick(); };
   /* v36.81 (Mod): like Google: touching the map stops the follow camera until you tap Re-center (or double tap) */
  /* v36.58 (Mod): 5 s of no touching goes back to the travel view */
   function recenter(){ freeUntil=0; reBtn.style.display='none'; camBr=null; if(nav){ camFirst=false; camHold=0; } if(lastPos&&map) map.easeTo({center:lastPos,bearing:lastHd||0,pitch:45,zoom:17,duration:500}); }
   rc.onclick=function(){ var f=loopEl.querySelector('.ctt-full-toggle'); if(f) f.click(); }; /* v36.29 (Mod): the circle is the full-screen button (exits); double tap recenters */
-  go.onclick=function(){ if(nav){stop();return;} if(!navigator.geolocation||!map) return; nav=true; camFirst=true; navStart=Date.now(); if(map._cttYou){ map._cttYou.remove(); map._cttYou=null; }pill.style.display='none';go.textContent='Stop';
+  go.onclick=function(){ if(nav){stop();return;} if(!navigator.geolocation||!map) return; nav=true; window.cttNavOn=true; camFirst=true; navStart=Date.now(); if(map._cttYou){ map._cttYou.remove(); map._cttYou=null; }pill.style.display='none';go.textContent='Stop';
     watch=navigator.geolocation.watchPosition(function(p){setPos(p.coords.longitude,p.coords.latitude,p.coords.heading,p.coords.speed);},function(){},{enableHighAccuracy:true}); };
   pill.onclick=function(e){ var v=e.target.getAttribute&&e.target.getAttribute('data-v'); if(!v) return;
     [].forEach.call(pill.children,function(b){var me=b.getAttribute('data-v')===v;b.className=me?'on':'';b.style.display=me?'none':'';});
