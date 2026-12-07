@@ -3,7 +3,7 @@
   var loopEl=document.getElementById('ctt-map'); if(!loopEl) return;
   var col=loopEl.parentNode; col.style.position='relative';
   var pill=document.createElement('div'); pill.id='ctt-viewpill';
-  pill.innerHTML='<button type="button" class="on" data-v="loop">Loop</button><button type="button" data-v="nav">Navigate</button>';
+  pill.innerHTML='<button type="button" class="on" data-v="loop">Route</button><button type="button" data-v="nav">Navigate</button>';
   pill.firstChild.style.display='none'; pill.firstChild.className=''; col.appendChild(pill); /* v36.4: the pill shows only the view you are not on */
   var navEl=document.createElement('div'); navEl.id='ctt-navmap'; navEl.style.display='none'; col.appendChild(navEl);
   var bar=document.createElement('div'); bar.id='ctt-navbar'; bar.style.display='none'; bar.innerHTML='<i></i><div><b></b><span></span></div>'; navEl.appendChild(bar);
