@@ -20,8 +20,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.88'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.88'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.89'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.89'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -74,7 +74,7 @@
         map.addSource('r',{type:'geojson',data:{type:'Feature',geometry:route.geometry}});
         map.addLayer({id:'rc',type:'line',source:'r',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0b57d0','line-width':['interpolate',['linear'],['zoom'],10,4,16,10],'line-opacity':.55}});
         map.addLayer({id:'rl',type:'line',source:'r',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4285f4','line-width':['interpolate',['linear'],['zoom'],10,2.5,16,7]}});
-        /* v36.59 (Mod): stop numbers sit on the blue road */ try{ var rc=route.geometry.coordinates; (map._cttMk||[]).forEach(function(mk,ix){ var sp=P[ix],kx=Math.cos(sp.lat*Math.PI/180)*111320,best=null,bd=1e12; for(var q=0;q<rc.length;q++){ var dx=(rc[q][0]-sp.lng)*kx,dy=(rc[q][1]-sp.lat)*110540,d=dx*dx+dy*dy; if(d<bd){bd=d;best=rc[q];} } if(best&&bd<150*150) mk.setLngLat(best); }); }catch(e){} var b=new maplibregl.LngLatBounds(); route.geometry.coordinates.forEach(function(p){b.extend(p)}); if(!part&&!nav) map.fitBounds(b,{padding:40,duration:0}); if(!part) routeFull=true; }
+        /* v36.59 (Mod): stop numbers sit on the blue road */ try{ var rc=route.geometry.coordinates; (map._cttMk||[]).forEach(function(mk,ix){ var sp=P[ix],kx=Math.cos(sp.lat*Math.PI/180)*111320,best=null,bd=1e12; for(var q=0;q<rc.length;q++){ var dx=(rc[q][0]-sp.lng)*kx,dy=(rc[q][1]-sp.lat)*110540,d=dx*dx+dy*dy; if(d<bd){bd=d;best=rc[q];} } if(best&&bd<150*150) mk.setLngLat(best); }); }catch(e){} var b=new maplibregl.LngLatBounds(); route.geometry.coordinates.forEach(function(p){b.extend(p)}); if(!part&&!nav) map.fitBounds(b,{padding:40,duration:0}); if(!part) routeFull=true; if(legCoords) pale(true); }
       if(map.isStyleLoaded()) add(); else { var tries=0,iv=setInterval(function(){ if(map.isStyleLoaded()||++tries>80){ clearInterval(iv); if(map.isStyleLoaded()) add(); } },150); } /* v35.2: map.loaded() stays false while tiles load, so the blue line was never added */
     }
     (map._cttMk||[]).forEach(function(m){m.remove()}); map._cttMk=[];
@@ -104,7 +104,7 @@
     /* v36.33 (Mod): the first stretch (stops 1 to 3) draws right away, then the rest of the route loads behind it */
     osrm(cs,function(r){ draw(r,false); }); /* v36.46 (Mod): never a partial route: wide view, then the whole route at once, then zoom in */
   }
-  var legKey='',legAt=0,legBusy=false,shownShop='';
+  var legKey='',legAt=0,legBusy=false,shownShop=''; function pale(on){ try{ if(!map||!map.getLayer('rc')) return; map.setPaintProperty('rc','line-color',on?'#a8c0ee':'#0b57d0'); map.setPaintProperty('rc','line-opacity',on?.4:.55); map.setPaintProperty('rl','line-color',on?'#bcd0f6':'#4285f4'); }catch(e){} } /* v36.89 (Mod): once driving, the loop is pale blue and only the leg to the next stop is bright, so the overlap at the start and end of a loop is clear */
   function leg(lng,lat){
     var T=window.cttFollowTarget&&window.cttFollowTarget(); if(!T||!map||legBusy) return;
     var k=T.name; if(k===legKey&&Date.now()-legAt<20000) return; legBusy=true;
@@ -115,7 +115,7 @@
       if(!map.isStyleLoaded()){ legKey=''; return; }
       if(map.getSource('leg')) map.getSource('leg').setData(d); else { map.addSource('leg',{type:'geojson',data:d});
         map.addLayer({id:'legc',type:'line',source:'leg',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0b57d0','line-width':['interpolate',['linear'],['zoom'],10,6,16,13]}});
-        map.addLayer({id:'legl',type:'line',source:'leg',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4285f4','line-width':['interpolate',['linear'],['zoom'],10,4,16,9]}}); }
+        map.addLayer({id:'legl',type:'line',source:'leg',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4285f4','line-width':['interpolate',['linear'],['zoom'],10,4,16,9]}}); } pale(true);
     }).catch(function(){legBusy=false;});
   }
   function aheadHd(lng,lat){ if(legCoords&&legCoords.length>1){ var kx=Math.cos(lat*Math.PI/180)*111320,ky=110540; for(var i=0;i<legCoords.length;i++){ var dx=(legCoords[i][0]-lng)*kx,dy=(legCoords[i][1]-lat)*ky; if(Math.hypot(dx,dy)>25) return (Math.atan2(dx,dy)*180/Math.PI+360)%360; } } return lastHd||0; }
@@ -144,7 +144,7 @@
       info.style.display='flex'; go.style.display='none'; var ib=info.firstChild; ib.firstChild.textContent=mins+' min'; ib.lastChild.textContent=dist(rem)+' \u00B7 '+hh+':'+mi+(eta.getHours()>=12?' PM':' AM'); rc.style.display='block'; }
     if(spdv!=null){ spd.style.display='flex'; spd.firstChild.textContent=Math.round(spdv*2.23694); }
   }
-  function stop(){ if(navEl.classList.contains('ctt-navfull')) fs.onclick(); nav=false;legKey='';shownShop='';reBtn.style.display='none';freeUntil=0;pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
+  function stop(){ if(navEl.classList.contains('ctt-navfull')) fs.onclick(); nav=false;legKey='';shownShop='';pale(false);reBtn.style.display='none';freeUntil=0;pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
   info.lastChild.onclick=function(){ go.onclick(); };
   /* v36.81 (Mod): like Google: touching the map stops the follow camera until you tap Re-center (or double tap) */
  /* v36.58 (Mod): 5 s of no touching goes back to the travel view */
