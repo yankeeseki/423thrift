@@ -20,8 +20,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.98'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.98'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.99'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.99'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -117,7 +117,7 @@
     if(first) return cget().then(function(c){ return c||fresh(); });
     return fresh().catch(function(){ return cget().then(function(c){ if(c) return c; throw new Error('x'); }); });
   }
-  var legKey='',legAt=0,legBusy=false,shownShop=''; function pale(on){ try{ if(!map||!map.getLayer('rc')) return; map.setPaintProperty('rc','line-color',on?'#a8c0ee':'#0b57d0'); map.setPaintProperty('rc','line-opacity',on?.4:.55); map.setPaintProperty('rl','line-color',on?'#bcd0f6':'#4285f4'); }catch(e){} } /* v36.89 (Mod): once driving, the loop is pale blue and only the leg to the next stop is bright, so the overlap at the start and end of a loop is clear */
+  var legKey='',legAt=0,legBusy=false,shownShop=''; function pale(on){ try{ if(!map||!map.getLayer('rc')) return; map.setPaintProperty('rc','line-color',on?'#8fb0ec':'#0b57d0'); map.setPaintProperty('rc','line-opacity',on?.85:.55); map.setPaintProperty('rl','line-color',on?'#aac6f8':'#4285f4'); }catch(e){} } /* v36.89 (Mod): once driving, the loop is pale blue and only the leg to the next stop is bright, so the overlap at the start and end of a loop is clear */
   function leg(lng,lat){
     var T=window.cttFollowTarget&&window.cttFollowTarget(); if(!T||!map||legBusy) return;
     var k=T.name; if(k===legKey&&Date.now()-legAt<20000) return; legBusy=true;
