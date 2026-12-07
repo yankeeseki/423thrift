@@ -16,8 +16,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.15'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.15'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.16'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.16'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -25,6 +25,7 @@
     (m.getStyle().layers||[]).forEach(function(l){
       var id=l.id.toLowerCase(), t=l.type;
       if(t==='symbol'&&/^poi|place_of_worship|religion/.test(id)){ try{ m.setLayoutProperty(l.id,'visibility','none'); }catch(e){} return; } /* v36.7 (Mod): no church crosses or other small place icons */
+      if(t==='symbol'&&l.layout&&l.layout['icon-image']&&!/shield|highway|oneway|road|route/.test(id)){ try{ m.setPaintProperty(l.id,'icon-opacity',0); }catch(e){} } /* v36.16: any other small icon (crosses etc.) is invisible too */
       if(t==='background'){ P(l.id,'background-color','#f1f3f4'); return; }
       if(t==='fill'){
         if(/water/.test(id)) P(l.id,'fill-color','#aadaff');
