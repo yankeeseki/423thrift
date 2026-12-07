@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.68-20261206">
+<meta name="ctt-build" content="v36.69-20261206">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1313,6 +1313,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     .ctt-cta-row.ctt-collapsed .ctt-cta-collapse::after { background: linear-gradient(var(--ink), var(--ink)) center / 12px 2.5px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2.5px 12px no-repeat; }
   }
   .ctt-cta-row.ctt-allclosed #ctt-cta-navrow, .ctt-cta-row.ctt-allclosed #ctt-cta-btn-line2 { display: none !important; } /* v36.56 (Mod) */
+  #ctt-cta-navrow { display: none !important; } /* v36.69 (Mod): the shortcut hints are retired; they live in How This Works */
   .ctt-cta-row.ctt-collapsed #ctt-cta-navrow, .ctt-cta-row.ctt-collapsed .ctt-cta-hint, .ctt-cta-row.ctt-collapsed #ctt-cta-status { display: none !important; }
   .ctt-note-toggle { display: none; } /* shown only on phones, see the max-width:600px block */
   .ctt-loc { display: none; } /* the ' - Red Bank' form of a (parenthetical): shown only on the big button when the phone is sideways */
@@ -3267,7 +3268,11 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
     <p style="font-weight:700; color:var(--ink);">Your Customizable and Automatically Optimized Second-Hand Treasure Map!</p>
     <p><strong>How it works:</strong> Tap Let's Go Thrifting! to build today's plan from wherever you are. Closed shops are set aside automatically, and you can add or remove any shop yourself.</p>
     <p><strong>The route:</strong> A loop through Southside, Rossville, Fort O, Brainerd, East Brainerd, Hamilton Place, Hixson, Red Bank &amp; North Shore, join wherever you are, and it carries you back to your start.</p>
-    <p><strong>The big button:</strong> Once your route is built, that one button runs the whole trip. Tap it when you reach a shop to be pointed to the next one, double-tap it to step back a shop, press and hold it to open driving directions, or draw a &gt; on it in one stroke to reverse the stops still ahead, handy for a change of scenery or to reach shops you previously missed.</p>
+    <p><strong>The big button:</strong> Once your route is built, that one button runs the whole trip.</p>
+    <p style="margin:0 0 4px 12px;"><strong>Tap</strong> when you reach a shop to be pointed to the next one.</p>
+    <p style="margin:0 0 4px 12px;"><strong>Double-tap</strong> to step back a shop.</p>
+    <p style="margin:0 0 4px 12px;"><strong>Press and hold</strong> to open driving directions.</p>
+    <p style="margin:0 0 10px 12px;"><strong>Draw a &gt;</strong> on it in one stroke to reverse the stops still ahead, handy for a change of scenery or to reach shops you previously missed.</p>
     <p><strong>The numbers up top:</strong> Shops left, miles left, time left before your last shop closes, and approximately the time you can spend at each stop in order to hit all the desired shops on your route.</p>
     <p><strong>Bonus shops:</strong> Gold diamonds are bonus shops worth a visit, off the main loop. Tap + Add to Route to bring any of them into today's plan.</p>
     <div class="ctt-howworks-links"><a class="ctt-fullguide-link" href="how-to/">&#128214; Full How-To Guide &rarr;</a><button type="button" class="ctt-homescreen-link">&#128242; Get the Web App</button></div>
@@ -6637,7 +6642,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     var total = activeRoute.filter(function(x) { return !x.isErrand; }).length, doneN = activeRoute.filter(function(x) { return !x.isErrand && visitedStores[x.name]; }).length;
     if (arrive.name === ns[0].name) return 'Tap when you\u2019re done' + (ns[1] ? ' \u00B7 Next: ' + dn(ns[1].name).replace(/\s*\([^)]*\)\s*$/, '') : ' \u00B7 Last stop');
     /* v34.45 (Mod): only on stop 1, say why it's first (the route starts at the closest open shop, unless the person picked the start or reordered) */
-    if (doneN === 0 && !pinnedStartName && !manualOrderNames) return 'Stop 1 of ' + total + ' \u00B7 closest open shop to you';
+    if (doneN === 0 && !pinnedStartName && !manualOrderNames) return 'Stop 1 of ' + total + ' \u00B7 tap when you arrive';
     return 'Stop ' + (doneN + 1) + ' of ' + total + ' \u00B7 tap when you\u2019re done there';
   }
   (function() { try { var mq = window.matchMedia('(orientation: landscape) and (max-height: 520px)'), f = function() { try { setStopLine(); } catch (e) {} }; if (mq.addEventListener) mq.addEventListener('change', f); else if (mq.addListener) mq.addListener(f); } catch (e) {} })();
@@ -9470,6 +9475,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
 })();
 </script>
 <script>/* v36.3 (Mod): the footer always shows the build you are actually on */(function(){try{var m=document.querySelector('meta[name="ctt-build"]'),a=document.querySelector('.ctt-version-link');if(!m||!a)return;var r=/^(v[\d.]+)-(\d{4})(\d{2})(\d{2})$/.exec(m.content);if(!r)return;var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];a.textContent=r[1]+': '+mo[+r[3]-1]+' '+(+r[4])+', '+r[2];}catch(e){}})();</script>
-<script src="/navmap.js?v=36.68"></script>
+<script src="/navmap.js?v=36.69"></script>
 </body>
 </html>
