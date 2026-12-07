@@ -19,8 +19,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.45'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.45'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.46'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.46'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -83,8 +83,7 @@
     var cs=P.map(function(s){return s.lng+','+s.lat}).join(';')+';'+P[0].lng+','+P[0].lat;
     function osrm(c,cb,fail){ fetch('https://router.project-osrm.org/route/v1/driving/'+c+'?overview=full&geometries=geojson&steps=true').then(function(r){return r.json()}).then(function(j){ if(key===k&&j.routes&&j.routes[0]) cb(j.routes[0]); else if(fail) fail(); }).catch(function(){ if(fail) fail(); }); }
     /* v36.33 (Mod): the first stretch (stops 1 to 3) draws right away, then the rest of the route loads behind it */
-    if(P.length>3){ osrm(P.slice(0,3).map(function(s){return s.lng+','+s.lat}).join(';'),function(r1){ draw(r1,true); osrm(cs,function(r2){ draw(r2,false); }); },function(){ osrm(cs,function(r){ draw(r,false); }); }); }
-    else osrm(cs,function(r){ draw(r,false); });
+    osrm(cs,function(r){ draw(r,false); }); /* v36.46 (Mod): never a partial route: wide view, then the whole route at once, then zoom in */
   }
   var legKey='',legAt=0,legBusy=false;
   function leg(lng,lat){
