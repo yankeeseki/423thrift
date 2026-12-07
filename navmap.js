@@ -19,8 +19,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.61'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.61'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.62'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.62'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -81,7 +81,7 @@
       map._cttMk.push(new maplibregl.Marker({element:e}).setLngLat([s.lng,s.lat]).setPopup(new maplibregl.Popup({offset:16}).setText(s.name)).addTo(map));});
     try{ var wb=new maplibregl.LngLatBounds(); P.forEach(function(s){wb.extend([s.lng,s.lat])}); map.fitBounds(wb,{padding:40,duration:0}); }catch(e){} /* v36.39: wide view right away */
     /* v36.59 (Mod): each stop's building is blue and twice as tall */
-    var sbFound={},sbFeats=[];
+    var sbFound={},sbFeats=[]; try{ if(map.getSource('sb')) map.getSource('sb').setData({type:'FeatureCollection',features:[]}); }catch(e){} /* v36.62: start clean so buildings from an earlier route never stay blue */
     function inRing(pt,r){ var c=false; for(var i=0,j=r.length-1;i<r.length;j=i++){ if(((r[i][1]>pt[1])!==(r[j][1]>pt[1]))&&(pt[0]<(r[j][0]-r[i][0])*(pt[1]-r[i][1])/(r[j][1]-r[i][1])+r[i][0])) c=!c; } return c; }
     function inGeom(pt,g){ var polys=g.type==='Polygon'?[g.coordinates]:(g.type==='MultiPolygon'?g.coordinates:[]); return polys.some(function(pl){ return inRing(pt,pl[0]); }); }
     function sbScan(){ try{ if(!map.getSource('openmaptiles')) return; var fs=null,added=false; P.forEach(function(sp){ if(sbFound[sp.name]) return; if(!fs) fs=map.querySourceFeatures('openmaptiles',{sourceLayer:'building'}); for(var i=0;i<fs.length;i++){ if(inGeom([sp.lng,sp.lat],fs[i].geometry)){ sbFound[sp.name]=1; sbFeats.push({type:'Feature',geometry:fs[i].geometry,properties:{h:fs[i].properties.render_height||12,b:fs[i].properties.render_min_height||0}}); added=true; break; } } }); if(!added) return; var data={type:'FeatureCollection',features:sbFeats}; if(map.getSource('sb')) map.getSource('sb').setData(data); else { map.addSource('sb',{type:'geojson',data:data}); map.addLayer({id:'ctt-sb',type:'fill-extrusion',source:'sb',paint:{'fill-extrusion-color':'#1a73e8','fill-extrusion-height':['*',2,['get','h']],'fill-extrusion-base':['get','b'],'fill-extrusion-opacity':0.92}}); } }catch(e){} }
