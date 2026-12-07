@@ -24,6 +24,7 @@
     function P(id,k,v){ try{ m.setPaintProperty(id,k,v); }catch(e){} }
     (m.getStyle().layers||[]).forEach(function(l){
       var id=l.id.toLowerCase(), t=l.type;
+      if(t==='symbol'&&/^poi|place_of_worship|religion/.test(id)){ try{ m.setLayoutProperty(l.id,'visibility','none'); }catch(e){} return; } /* v36.7 (Mod): no church crosses or other small place icons */
       if(t==='background'){ P(l.id,'background-color','#f1f3f4'); return; }
       if(t==='fill'){
         if(/water/.test(id)) P(l.id,'fill-color','#aadaff');
