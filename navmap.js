@@ -13,14 +13,15 @@
   var go=document.createElement('button'); go.id='ctt-navgo'; go.type='button'; go.textContent='Start'; navEl.appendChild(go);
   var info=document.createElement('div'); info.id='ctt-navinfo'; info.style.display='none'; info.innerHTML='<div><b></b><span></span></div><button type="button">Exit</button>'; navEl.appendChild(info);
   var spd=document.createElement('div'); spd.id='ctt-navspd'; spd.style.display='none'; spd.innerHTML='<b>0</b><span>mph</span>'; navEl.appendChild(spd);
+  var reBtn=document.createElement('button'); reBtn.id='ctt-navre'; reBtn.type='button'; reBtn.style.display='none'; reBtn.innerHTML='<span>&#10148;</span> Re-center'; reBtn.onclick=function(){ recenter(); }; navEl.appendChild(reBtn);
   var rc=document.createElement('button'); rc.id='ctt-navrc'; rc.type='button'; rc.setAttribute('aria-label','Exit full screen'); rc.innerHTML='&#9974;'; navEl.appendChild(rc);
   var fs=document.createElement('button'); fs.id='ctt-navfs'; fs.type='button'; fs.setAttribute('aria-label','Full screen'); fs.innerHTML='&#9974;'; navEl.appendChild(fs);
   fs.onclick=function(){ var on=!navEl.classList.contains('ctt-navfull'); navEl.classList.toggle('ctt-navfull',on); if(on) document.body.appendChild(navEl); else col.appendChild(navEl); fs.innerHTML=on?'&#10005;':'&#9974;'; document.documentElement.style.overflow=on?'hidden':''; setTimeout(function(){ if(map) map.resize(); },60); };
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.80'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.80'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.81'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.81'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -61,7 +62,7 @@
   function land(){return LS.matches;}
   function size(){ if(land()) return; navEl.style.cssText='position:absolute;top:0;left:0;width:100%;height:'+loopEl.offsetHeight+'px;z-index:500;'+navEl.style.display.replace(/^/,'display:')+';'; }
   var camBr=null,routeFull=false,camFirst=true,camHold=0,navStart=0,freeUntil=0; /* v36.57 (Mod): looking around pauses the follow camera; after 5 s idle it returns to the travel view */
-  function ensure(p0){ if(map) return; try{ map=new maplibregl.Map({container:navEl,style:'https://tiles.openfreemap.org/styles/liberty',center:p0?[p0.lng,p0.lat]:[-85.31,35.045],zoom:11,attributionControl:{compact:true}}); map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right'); map.on('style.load',function(){ try{ gstyle(map); }catch(e){} }); map.doubleClickZoom.disable(); var lt=0; ['movestart','move','zoomstart','zoom','rotatestart','pitchstart','touchstart','wheel'].forEach(function(ev){ map.on(ev,function(e){ if(e&&e.originalEvent) freeUntil=Date.now()+10000; }); }); map.on('dblclick',function(e){ if(e&&e.preventDefault) e.preventDefault(); lt=Date.now(); recenter(); }); navEl.addEventListener('touchend',function(e){ if(e.touches.length) return; var n=Date.now(); if(n-(navEl._tt||0)<320 && n-lt>600){ lt=n; recenter(); } navEl._tt=n; },{passive:true}); /* v36.29: double tap recenters */ }catch(e){ map=null; } }
+  function ensure(p0){ if(map) return; try{ map=new maplibregl.Map({container:navEl,style:'https://tiles.openfreemap.org/styles/liberty',center:p0?[p0.lng,p0.lat]:[-85.31,35.045],zoom:11,attributionControl:{compact:true}}); map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right'); map.on('style.load',function(){ try{ gstyle(map); }catch(e){} }); map.doubleClickZoom.disable(); var lt=0; ['movestart','move','zoomstart','zoom','rotatestart','pitchstart','touchstart','wheel'].forEach(function(ev){ map.on(ev,function(e){ if(e&&e.originalEvent) if(nav){ freeUntil=1e15; reBtn.style.display='block'; } }); }); map.on('dblclick',function(e){ if(e&&e.preventDefault) e.preventDefault(); lt=Date.now(); recenter(); }); navEl.addEventListener('touchend',function(e){ if(e.touches.length) return; var n=Date.now(); if(n-(navEl._tt||0)<320 && n-lt>600){ lt=n; recenter(); } navEl._tt=n; },{passive:true}); /* v36.29: double tap recenters */ }catch(e){ map=null; } }
   function build(){
     var R0=window.cttNavRoute; ensure(R0&&R0.points&&R0.points[0]);
     var R=window.cttNavRoute; if(!R||!R.points||R.points.length<2) return;
@@ -143,11 +144,11 @@
       info.style.display='flex'; go.style.display='none'; var ib=info.firstChild; ib.firstChild.textContent=mins+' min'; ib.lastChild.textContent=dist(rem)+' \u00B7 '+hh+':'+mi+(eta.getHours()>=12?' PM':' AM'); rc.style.display='block'; }
     if(spdv!=null){ spd.style.display='flex'; spd.firstChild.textContent=Math.round(spdv*2.23694); }
   }
-  function stop(){ if(navEl.classList.contains('ctt-navfull')) fs.onclick(); nav=false;legKey='';shownShop='';pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
+  function stop(){ if(navEl.classList.contains('ctt-navfull')) fs.onclick(); nav=false;legKey='';shownShop='';reBtn.style.display='none';freeUntil=0;pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
   info.lastChild.onclick=function(){ go.onclick(); };
-  var fingers=0; navEl.addEventListener('touchstart',function(e){ fingers=e.touches.length; if(nav&&freeUntil===0&&fingers) freeUntil=0; },{passive:true}); navEl.addEventListener('touchmove',function(){ if(nav) freeUntil=Date.now()+10000; },{passive:true}); navEl.addEventListener('touchend',function(e){ fingers=e.touches.length; if(nav&&freeUntil) freeUntil=Date.now()+10000; },{passive:true});
-  setInterval(function(){ if(nav&&freeUntil&&!fingers&&Date.now()>freeUntil){ recenter(); } },500); /* v36.80 (Mod): looking around is yours for 10 seconds after your last touch, and never while a finger is down */ /* v36.58 (Mod): 5 s of no touching goes back to the travel view */
-  function recenter(){ freeUntil=0; camBr=null; if(nav){ camFirst=false; camHold=0; } if(lastPos&&map) map.easeTo({center:lastPos,bearing:lastHd||0,pitch:45,zoom:17,duration:500}); }
+  /* v36.81 (Mod): like Google: touching the map stops the follow camera until you tap Re-center (or double tap) */
+ /* v36.58 (Mod): 5 s of no touching goes back to the travel view */
+  function recenter(){ freeUntil=0; reBtn.style.display='none'; camBr=null; if(nav){ camFirst=false; camHold=0; } if(lastPos&&map) map.easeTo({center:lastPos,bearing:lastHd||0,pitch:45,zoom:17,duration:500}); }
   rc.onclick=function(){ var f=loopEl.querySelector('.ctt-full-toggle'); if(f) f.click(); }; /* v36.29 (Mod): the circle is the full-screen button (exits); double tap recenters */
   go.onclick=function(){ if(nav){stop();return;} if(!navigator.geolocation||!map) return; nav=true; camFirst=true; navStart=Date.now(); if(map._cttYou){ map._cttYou.remove(); map._cttYou=null; }pill.style.display='none';go.textContent='Stop';
     watch=navigator.geolocation.watchPosition(function(p){setPos(p.coords.longitude,p.coords.latitude,p.coords.heading,p.coords.speed);},function(){},{enableHighAccuracy:true}); };
