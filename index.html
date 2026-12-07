@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.21-20261206">
+<meta name="ctt-build" content="v36.22-20261206">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -3484,7 +3484,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 </section>
       <p class="ctt-version"><a href="/updates/" class="ctt-version-link">v34.90: December 5, 2026</a></p>
       <p class="ctt-footer">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener" style="color:inherit;">Thrifty Flea</a></p>
-      <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
+      <p class="ctt-footer">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit;">OpenStreetMap</a> contributors, <a href="https://carto.com/attributions" target="_blank" rel="noopener" style="color:inherit;">CARTO</a> &middot; <a href="https://leafletjs.com/" target="_blank" rel="noopener" style="color:inherit;">Leaflet</a></p>
       <p class="ctt-footer">&copy; 2026 Chattanooga Thrift Trail. All rights reserved.</p>
 <section class="ctt-seo ctt-seo-about" aria-label="About the Chattanooga Thrift Trail">
 <h2>Chattanooga thrift stores, vintage shops &amp; antique shops</h2>
@@ -4856,7 +4856,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
   })();
 
   // Map credit (OpenStreetMap) lives in the page footer. The +/- zoom buttons are back (v13.1).
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, detectRetina: true, /* v36.21 (Mod): sharper tiles, so the pink road-number boxes and other map symbols draw small */ attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' }).addTo(map);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 20, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>' }).addTo(map); /* v36.22 (Mod): CARTO Voyager tiles: no pink road-number boxes or church crosses */
 
   // The map's height now stretches to match the location list (no more
   // fixed pixel height), so Leaflet needs a nudge to recalculate its size
@@ -9436,6 +9436,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
 })();
 </script>
 <script>/* v36.3 (Mod): the footer always shows the build you are actually on */(function(){try{var m=document.querySelector('meta[name="ctt-build"]'),a=document.querySelector('.ctt-version-link');if(!m||!a)return;var r=/^(v[\d.]+)-(\d{4})(\d{2})(\d{2})$/.exec(m.content);if(!r)return;var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];a.textContent=r[1]+': '+mo[+r[3]-1]+' '+(+r[4])+', '+r[2];}catch(e){}})();</script>
-<script src="/navmap.js?v=36.21"></script>
+<script src="/navmap.js?v=36.22"></script>
 </body>
 </html>

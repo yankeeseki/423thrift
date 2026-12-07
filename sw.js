@@ -93,7 +93,7 @@ self.addEventListener('fetch', function(e) {
     e.respondWith(networkFirstFast(req, req.url, req, 3500, false));
     return;
   }
-  if (/(^|\.)tile\.openstreetmap\.org$/.test(url.hostname)) {
+  if (/(^|\.)(tile\.openstreetmap\.org|basemaps\.cartocdn\.com)$/.test(url.hostname)) {
     e.respondWith(staleWhileRevalidate(req, TILE_CACHE, MAX_TILES));
     return;
   }
