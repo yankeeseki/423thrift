@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.42-20261206">
+<meta name="ctt-build" content="v36.43-20261206">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2045,6 +2045,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-l .ctt-fi-arr.l, :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-r .ctt-fi-arr.r { display: block; }
   :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-l { padding-left: 78px; padding-right: 12px; } :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-r { padding-left: 12px; padding-right: 78px; } /* v34.57 (Mod): only the arrow side is reserved; the text shifts away from the arrow instead of being forced to the center */
   :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { flex-direction: row; gap: 10px; } #ctt-map:not(.ctt-map-full) .ctt-follow-info { right: auto !important; left: 50% !important; transform: translateX(-50%); width: fit-content; max-width: calc(100% - 16px); } #ctt-map .ctt-fi-2 { order: 0; flex: 0 1 auto !important; } #ctt-map .ctt-fi-1 { order: 1; } /* v36.23 (Mod): street, distance, arrows; the bar is only as wide as its content */ :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { font-size: 24px !important; line-height: 1.05 !important; white-space: nowrap !important; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { flex: none; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-2 { flex: 1 1 0; min-width: 0; font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; color: var(--ink); font-weight: 600; } /* v36.4 (Mod): big distance, small road text */
+  @keyframes cttBarIn { from { opacity: 0; } to { opacity: 1; } } #ctt-map .ctt-follow-info:not([hidden]):not(.ctt-nodelay) { animation: cttBarIn .5s ease 2.5s both; } /* v36.43 (Mod): a short pause on the whole route before the turn text comes in */
   @keyframes cttArrowFlash { from { opacity: 1; } to { opacity: .1; } }
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-2 { font-size: 12px; color: #6b6252; line-height: 1.25; }
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-2:empty { display: none; }
@@ -7942,7 +7943,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       var tg = target();
       if (!tg) { info.hidden = true; return; }
       prefetchLegs();
-      info.hidden = false;
+      info.classList.remove('ctt-nodelay'); info.hidden = false;
       var straight = meters(lat, lng, tg.lat, tg.lng), nm = dn(tg.name);
       if (straight < 60) { setArrow(''); l1.textContent = 'Arrived at ' + nm; l2.textContent = ''; return; }
       if (!rt || rt.key !== tg.name) { setArrow(''); rt = null; fetchRoute(lat, lng, tg); l1.textContent = 'Finding the way to ' + nm + '…'; l2.textContent = ''; return; }
@@ -7966,7 +7967,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       try { if (wake) { wake.release(); wake = null; } } catch (e) {}
       zoomed = false; rt = null; paint();
       try { window.dispatchEvent(new CustomEvent('ctt-follow', { detail: { on: false } })); } catch (e) {} /* v35.2: not travelling -> Loop view */
-      if (msg) { l1.textContent = msg; l2.textContent = ''; info.hidden = false; setTimeout(function() { if (watchId === null) info.hidden = true; }, 5000); }
+      if (msg) { l1.textContent = msg; l2.textContent = ''; info.classList.add('ctt-nodelay'); info.hidden = false; setTimeout(function() { if (watchId === null) info.hidden = true; }, 5000); }
     }
     window.cttFollowTarget = function() { return target(); }; /* v35.2 (Mod): Navigate view reads the current shop */
     function start() {
@@ -9463,6 +9464,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
 })();
 </script>
 <script>/* v36.3 (Mod): the footer always shows the build you are actually on */(function(){try{var m=document.querySelector('meta[name="ctt-build"]'),a=document.querySelector('.ctt-version-link');if(!m||!a)return;var r=/^(v[\d.]+)-(\d{4})(\d{2})(\d{2})$/.exec(m.content);if(!r)return;var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];a.textContent=r[1]+': '+mo[+r[3]-1]+' '+(+r[4])+', '+r[2];}catch(e){}})();</script>
-<script src="/navmap.js?v=36.42"></script>
+<script src="/navmap.js?v=36.43"></script>
 </body>
 </html>
