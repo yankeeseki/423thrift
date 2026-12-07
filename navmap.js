@@ -16,8 +16,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.12'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.12'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.13'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.13'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -127,9 +127,8 @@
   function setView(v){ var b=pill.querySelector('[data-v='+v+']'); if(b) pill.onclick({target:b}); }
   window.addEventListener('ctt-follow',function(e){
     if(e.detail&&e.detail.on){ setView('nav'); var t=0,iv=setInterval(function(){ if(map||++t>40){clearInterval(iv); if(map&&!nav) go.onclick();} },250); }
-    else { stop(); setView('nav'); } /* v36.12 (Mod): Navigate is the home screen; stopping returns to it */
+    else { setView('loop'); }
   });
-  setTimeout(function(){ if(!land()) setView('nav'); },400); /* v36.12 (Mod): Navigate is the default screen */
   window.addEventListener('resize',function(){ if(navEl.style.display!=='none'){size(); if(map) map.resize();} });
 
   /* v35.2 (Mod): sideways phones never show the Loop: whenever the map goes full screen there, it is the Navigate view */
