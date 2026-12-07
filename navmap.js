@@ -20,8 +20,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.92'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.92'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.93'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.93'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -100,15 +100,28 @@
     function sbScan(){ try{ var nowT=Date.now(); if(nowT-(map._cttSbT||0)<2000) return; map._cttSbT=nowT; if(!map.getSource('openmaptiles')) return; var fs=null,added=false; var vb=map.getBounds().toArray(); ((window.cttAllShops&&window.cttAllShops())||P).forEach(function(sp){ if(sbFound[sp.name]) return; if(sp.lng<vb[0][0]-0.01||sp.lng>vb[1][0]+0.01||sp.lat<vb[0][1]-0.01||sp.lat>vb[1][1]+0.01) return; if(!fs) fs=map.querySourceFeatures('openmaptiles',{sourceLayer:'building'}); var pg=pickPoly([sp.lng,sp.lat],fs); if(pg){ sbFound[sp.name]=1; sbFeats.push({type:'Feature',geometry:boxify(pg.g),properties:{c:sp.coffee?1:(sp.errand?2:0),h:pg.props.render_height||12,b:pg.props.render_min_height||0}}); added=true; } }); if(!added) return; var data={type:'FeatureCollection',features:sbFeats}; if(map.getSource('sb')) map.getSource('sb').setData(data); else { map.addSource('sb',{type:'geojson',data:data}); map.addLayer({id:'ctt-sb',type:'fill-extrusion',source:'sb',paint:{'fill-extrusion-color':['case',['==',['get','c'],1],'#6f4e37',['==',['get','c'],2],'#f28c28','#1a73e8'],'fill-extrusion-height':30,'fill-extrusion-base':0,'fill-extrusion-opacity':0.92}}); } }catch(e){} }
     if(!map._cttSbOn){ map._cttSbOn=1; map.on('idle',function(){ if(map._cttSbScan) map._cttSbScan(); }); map.on('moveend',function(){ if(map._cttSbScan) map._cttSbScan(); }); } map._cttSbScan=sbScan;
     var cs=P.map(function(s){return s.lng+','+s.lat}).join(';')+';'+P[0].lng+','+P[0].lat;
-    function osrm(c,cb,fail){ fetch('https://router.project-osrm.org/route/v1/driving/'+c+'?overview=full&geometries=geojson&steps=true').then(function(r){return r.json()}).then(function(j){ if(key===k&&j.routes&&j.routes[0]) cb(j.routes[0]); else if(fail) fail(); }).catch(function(){ if(fail) fail(); }); }
+    function osrm(c,cb,fail){ routeGet(c,c,true).then(function(j){ if(key===k&&j.routes&&j.routes[0]) cb(j.routes[0]); else if(fail) fail(); }).catch(function(){ if(fail) fail(); }); }
     /* v36.33 (Mod): the first stretch (stops 1 to 3) draws right away, then the rest of the route loads behind it */
     osrm(cs,function(r){ draw(r,false); }); /* v36.46 (Mod): never a partial route: wide view, then the whole route at once, then zoom in */
+  }
+  var offT=0,rerT=0;
+  /* v36.93 (Mod): routes save on the phone, a second free service backs up the first, and leaving the route fetches a new one */
+  function routeGet(path,ck,first){
+    var hs=['https://router.project-osrm.org/route/v1/driving/','https://routing.openstreetmap.de/routed-car/route/v1/driving/'],q='?overview=full&geometries=geojson&steps=true';
+    ck=location.origin+'/__route/'+ck;
+    function cget(){ try{ return window.caches?caches.open('ctt-routes').then(function(c){return c.match(ck)}).then(function(r){return r?r.json():null}).catch(function(){return null}):Promise.resolve(null); }catch(e){ return Promise.resolve(null); } }
+    function cput(j){ try{ if(window.caches) caches.open('ctt-routes').then(function(c){ c.put(ck,new Response(JSON.stringify(j))); }).catch(function(){}); }catch(e){} }
+    function net(i){ if(i>=hs.length) return Promise.reject(new Error('x')); var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){ if(ctl) ctl.abort(); },8000);
+      return fetch(hs[i]+path+q,ctl?{signal:ctl.signal}:{}).then(function(r){ clearTimeout(t); if(!r.ok) throw new Error('x'); return r.json(); }).then(function(j){ if(!j.routes||!j.routes[0]) throw new Error('x'); return j; }).catch(function(){ clearTimeout(t); return net(i+1); }); }
+    function fresh(){ return net(0).then(function(j){ cput(j); return j; }); }
+    if(first) return cget().then(function(c){ return c||fresh(); });
+    return fresh().catch(function(){ return cget().then(function(c){ if(c) return c; throw new Error('x'); }); });
   }
   var legKey='',legAt=0,legBusy=false,shownShop=''; function pale(on){ try{ if(!map||!map.getLayer('rc')) return; map.setPaintProperty('rc','line-color',on?'#a8c0ee':'#0b57d0'); map.setPaintProperty('rc','line-opacity',on?.4:.55); map.setPaintProperty('rl','line-color',on?'#bcd0f6':'#4285f4'); }catch(e){} } /* v36.89 (Mod): once driving, the loop is pale blue and only the leg to the next stop is bright, so the overlap at the start and end of a loop is clear */
   function leg(lng,lat){
     var T=window.cttFollowTarget&&window.cttFollowTarget(); if(!T||!map||legBusy) return;
     var k=T.name; if(k===legKey&&Date.now()-legAt<20000) return; legBusy=true;
-    fetch('https://router.project-osrm.org/route/v1/driving/'+lng+','+lat+';'+T.lng+','+T.lat+'?overview=full&geometries=geojson&steps=true').then(function(r){return r.json()}).then(function(j){
+    routeGet(lng+','+lat+';'+T.lng+','+T.lat,lng.toFixed(3)+','+lat.toFixed(3)+';'+T.lng+','+T.lat,false).then(function(j){
       legBusy=false; var r=j.routes&&j.routes[0]; if(!r) return; legKey=k; legAt=Date.now(); if(k!==shownShop){ shownShop=k; var em=bar.querySelector('em'); if(em){ em.textContent=String(k).replace(/ \([^)]*\)$/,''); em.classList.add('on'); clearTimeout(em._t); em._t=setTimeout(function(){ em.classList.remove('on'); },3000); } } /* v36.74 (Mod): the shop we are headed to shows in the banner for 3 seconds */
       legCoords=r.geometry.coordinates; legDur=r.duration; legDist=r.distance; steps=[]; r.legs.forEach(function(l){l.steps.forEach(function(s){steps.push(s)})});
       var d={type:'Feature',geometry:r.geometry};
@@ -123,7 +136,7 @@
     for(var i=0;i+1<legCoords.length;i++){ var a=legCoords[i],b=legCoords[i+1], ax=(a[0]-lng)*kx, ay=(a[1]-lat)*ky, bx=(b[0]-lng)*kx, by=(b[1]-lat)*ky, dx=bx-ax, dy=by-ay, L=dx*dx+dy*dy, t=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0, px=ax+t*dx, py=ay+t*dy, d=Math.hypot(px,py);
       if(d<best){ best=d; out={lng:lng+px/kx,lat:lat+py/ky,d:d,hd:(Math.atan2(dx,dy)*180/Math.PI+360)%360}; } }
     return out&&out.d<45?out:null; }
-  function setPos(lng,lat,hd,spdv){ leg(lng,lat); var sn=snap(lng,lat); if(sn){ lng=sn.lng; lat=sn.lat; if(hd==null||isNaN(hd)||(spdv!=null&&spdv<1)) hd=sn.hd; else { var df=Math.abs(((hd-sn.hd+540)%360)-180); if(df>60) hd=sn.hd; } }
+  function setPos(lng,lat,hd,spdv){ var sn=snap(lng,lat); if(legCoords&&!sn){ if(!offT) offT=Date.now(); else if(Date.now()-offT>5000&&Date.now()-rerT>10000){ legAt=0; rerT=Date.now(); offT=0; } } else offT=0; leg(lng,lat); if(sn){ lng=sn.lng; lat=sn.lat; if(hd==null||isNaN(hd)||(spdv!=null&&spdv<1)) hd=sn.hd; else { var df=Math.abs(((hd-sn.hd+540)%360)-180); if(df>60) hd=sn.hd; } }
     var ci=null; /* v35.9 (Mod): custom emoji scrapped for now, red arrow only (was: window.cttCustomIcon&&window.cttCustomIcon()) */ if(me&&me._ci!==ci){ me.remove(); me=null; }
     if(!me){var w=document.createElement('div');
       var core=ci?'<div style="position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid #d93025;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.45)">'+ci+'</div>':'';
