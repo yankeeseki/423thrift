@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.47-20261206">
+<meta name="ctt-build" content="v36.48-20261206">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2095,7 +2095,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   @media (max-width: 600px) and (orientation: portrait) { #ctt-map.ctt-labels-off .ctt-hl .ctt-map-label { display: none !important; } } /* v23.9 (Mod): upright phones: Names Off means no names at all, even for the selected shop (elsewhere the selected shop still shows its name) */
   #ctt-map .ctt-hl .ctt-map-label { z-index: 5; font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.4); }
   .ctt-num-icon, .ctt-bonus-icon { transition: transform .15s ease; }
-.ctt-next .ctt-num-icon { background: #d93025 !important; } /* v36.34 (Mod) */
+.ctt-next .ctt-num-icon { background: #d93025 !important; } #ctt-map .ctt-next .ctt-num-icon { transform: scale(.9); box-shadow: 0 0 0 3px #fff, 0 0 0 5px #d93025, 0 2px 6px rgba(0,0,0,.5); } /* v36.48: the next stop is bigger with a white and red ring, so it never blends with rust-colored curated shops */ /* v36.34 (Mod) */
   .ctt-hl .ctt-num-icon { transform: scale(1.55); box-shadow: 0 0 0 4px rgba(181,80,47,0.35), 0 2px 6px rgba(0,0,0,0.5); }
   .ctt-hl .ctt-bonus-icon { transform: rotate(45deg) scale(1.5); }
   .ctt-hl > div:first-child { transform-origin: center; }
@@ -9464,6 +9464,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
 })();
 </script>
 <script>/* v36.3 (Mod): the footer always shows the build you are actually on */(function(){try{var m=document.querySelector('meta[name="ctt-build"]'),a=document.querySelector('.ctt-version-link');if(!m||!a)return;var r=/^(v[\d.]+)-(\d{4})(\d{2})(\d{2})$/.exec(m.content);if(!r)return;var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];a.textContent=r[1]+': '+mo[+r[3]-1]+' '+(+r[4])+', '+r[2];}catch(e){}})();</script>
-<script src="/navmap.js?v=36.47"></script>
+<script src="/navmap.js?v=36.48"></script>
 </body>
 </html>
