@@ -6,7 +6,7 @@
   pill.innerHTML='<button type="button" class="on" data-v="loop">Route</button><button type="button" data-v="nav">Navigate</button>';
   pill.firstChild.style.display='none'; pill.firstChild.className=''; col.appendChild(pill); /* v36.4: the pill shows only the view you are not on */
   var navEl=document.createElement('div'); navEl.id='ctt-navmap'; navEl.style.display='none'; col.appendChild(navEl);
-  var bar=document.createElement('div'); bar.id='ctt-navbar'; bar.style.display='none'; bar.innerHTML='<i></i><div><b></b><span></span></div>'; navEl.appendChild(bar);
+  var bar=document.createElement('div'); bar.id='ctt-navbar'; bar.style.display='none'; bar.innerHTML='<i></i><div><b></b><span></span></div><em></em>'; navEl.appendChild(bar);
   (function(){ var y0=null,t=null; /* v36.37 (Mod): swipe the green banner up and it hides for 3 seconds, then slides back down */
     bar.addEventListener('touchstart',function(e){ y0=e.touches[0].clientY; },{passive:true});
     bar.addEventListener('touchend',function(e){ if(y0==null) return; var dy=e.changedTouches[0].clientY-y0; y0=null; if(dy<-24){ bar.classList.add('ctt-navbar-away'); clearTimeout(t); t=setTimeout(function(){ bar.classList.remove('ctt-navbar-away'); },3000); } },{passive:true}); })();
@@ -19,8 +19,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.73'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.73'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.74'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.74'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -100,12 +100,12 @@
     /* v36.33 (Mod): the first stretch (stops 1 to 3) draws right away, then the rest of the route loads behind it */
     osrm(cs,function(r){ draw(r,false); }); /* v36.46 (Mod): never a partial route: wide view, then the whole route at once, then zoom in */
   }
-  var legKey='',legAt=0,legBusy=false;
+  var legKey='',legAt=0,legBusy=false,shownShop='';
   function leg(lng,lat){
     var T=window.cttFollowTarget&&window.cttFollowTarget(); if(!T||!map||legBusy) return;
     var k=T.name; if(k===legKey&&Date.now()-legAt<20000) return; legBusy=true;
     fetch('https://router.project-osrm.org/route/v1/driving/'+lng+','+lat+';'+T.lng+','+T.lat+'?overview=full&geometries=geojson&steps=true').then(function(r){return r.json()}).then(function(j){
-      legBusy=false; var r=j.routes&&j.routes[0]; if(!r) return; legKey=k; legAt=Date.now();
+      legBusy=false; var r=j.routes&&j.routes[0]; if(!r) return; legKey=k; legAt=Date.now(); if(k!==shownShop){ shownShop=k; var em=bar.querySelector('em'); if(em){ em.textContent=String(k).replace(/ \([^)]*\)$/,''); em.classList.add('on'); clearTimeout(em._t); em._t=setTimeout(function(){ em.classList.remove('on'); },3000); } } /* v36.74 (Mod): the shop we are headed to shows in the banner for 3 seconds */
       legCoords=r.geometry.coordinates; legDur=r.duration; legDist=r.distance; steps=[]; r.legs.forEach(function(l){l.steps.forEach(function(s){steps.push(s)})});
       var d={type:'Feature',geometry:r.geometry};
       if(!map.isStyleLoaded()){ legKey=''; return; }
@@ -140,7 +140,7 @@
       info.style.display='flex'; go.style.display='none'; var ib=info.firstChild; ib.firstChild.textContent=mins+' min'; ib.lastChild.textContent=dist(rem)+' \u00B7 '+hh+':'+mi+(eta.getHours()>=12?' PM':' AM'); rc.style.display='block'; }
     if(spdv!=null){ spd.style.display='flex'; spd.firstChild.textContent=Math.round(spdv*2.23694); }
   }
-  function stop(){ if(navEl.classList.contains('ctt-navfull')) fs.onclick(); nav=false;legKey='';pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
+  function stop(){ if(navEl.classList.contains('ctt-navfull')) fs.onclick(); nav=false;legKey='';shownShop='';pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
   info.lastChild.onclick=function(){ go.onclick(); };
   setInterval(function(){ if(nav&&freeUntil&&Date.now()>freeUntil){ recenter(); } },500); /* v36.58 (Mod): 5 s of no touching goes back to the travel view */
   function recenter(){ freeUntil=0; camBr=null; if(nav){ camFirst=false; camHold=0; } if(lastPos&&map) map.easeTo({center:lastPos,bearing:lastHd||0,pitch:45,zoom:17,duration:500}); }
