@@ -119,6 +119,7 @@
     watch=navigator.geolocation.watchPosition(function(p){setPos(p.coords.longitude,p.coords.latitude,p.coords.heading,p.coords.speed);},function(){},{enableHighAccuracy:true}); };
   pill.onclick=function(e){ var v=e.target.getAttribute&&e.target.getAttribute('data-v'); if(!v) return;
     [].forEach.call(pill.children,function(b){var me=b.getAttribute('data-v')===v;b.className=me?'on':'';b.style.display=me?'none':'';});
+    col.classList.toggle('ctt-nav-view',v==='nav');
     if(v==='loop'){ stop(); navEl.style.display='none'; return; }
     navEl.style.display='block'; size();
     load().then(function(){ build(); if(map) map.resize(); }); };

@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.7-20261206">
+<meta name="ctt-build" content="v36.8-20261206">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -3129,6 +3129,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 #ctt-navmap .maplibregl-ctrl-top-right { top: 6px; }
 @media (orientation: landscape) and (max-height: 520px) { #ctt-viewpill { display: none !important; } }
 #ctt-navmap .maplibregl-ctrl-attrib { background: transparent !important; box-shadow: none !important; margin: 0 !important; min-height: 0 !important; } #ctt-navmap .maplibregl-ctrl-attrib-button { width: 9px !important; height: 9px !important; background-size: 7px !important; opacity: .4; } #ctt-navmap .maplibregl-ctrl-attrib.maplibregl-compact { padding: 0 !important; min-height: 9px !important; } #ctt-navmap .maplibregl-ctrl-attrib-inner { font-size: 9px; background: rgba(255,255,255,.9); border-radius: 6px; padding: 1px 4px; }
+@media not all and (orientation: landscape) and (max-height: 520px) { .ctt-nav-view .ctt-full-toggle { display: none !important; } } /* v36.8 (Mod): only one full-screen button in the Navigate view */
 #ctt-navfs { position: absolute; right: 10px; top: 112px; z-index: 5; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #202124; color: #fff; font-size: 20px; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
 #ctt-navmap.ctt-navfull { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 2147483000 !important; }
 @media (orientation: landscape) and (max-height: 520px) { #ctt-navfs { display: none; } }
