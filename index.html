@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.1-20261206">
+<meta name="ctt-build" content="v36.2-20261206">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -3136,6 +3136,10 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 #ctt-navback { position: absolute; left: 10px; bottom: 66px; z-index: 5; border: 0; border-radius: 20px; padding: 8px 14px; background: #fff; color: #202124; font: 700 13px 'Libre Franklin', sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
 #ctt-navmap:not(.ctt-navfull) #ctt-navbar { padding: 3px 10px; border-radius: 10px; gap: 8px; top: 6px; } #ctt-navmap:not(.ctt-navfull) #ctt-navbar i { font-size: 20px; width: 24px; } #ctt-navmap:not(.ctt-navfull) #ctt-navbar div { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex: 1 1 auto; overflow: hidden; } #ctt-navmap:not(.ctt-navfull) #ctt-navbar { flex-wrap: nowrap; line-height: 1.15; } #ctt-navmap:not(.ctt-navfull) #ctt-navbar b { font-size: 15px; white-space: nowrap; } #ctt-navmap:not(.ctt-navfull) #ctt-navbar span { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (orientation: landscape) and (max-height: 520px) { #ctt-navmap #ctt-navbar { padding: 8px 14px !important; } #ctt-navmap #ctt-navbar b { font-size: 24px !important; } #ctt-navmap #ctt-navbar div { display: block !important; } #ctt-navfs, #ctt-navback { display: none; } }
+/* v36.2 (Mod): the turn bar on the small home-screen map is ONE thin line; Navigate view is opaque and hides the Loop controls under it */
+#ctt-map:not(.ctt-map-full) .ctt-follow-info { height: 30px !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; } #ctt-map:not(.ctt-map-full) .ctt-fi-1 { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; font-size: 15px !important; line-height: 30px !important; }
+#ctt-navmap { background: #f1f3f4; }
+.ctt-nav-on #ctt-map .ctt-follow-info, .ctt-nav-on #ctt-map .leaflet-control-container { display: none !important; }
 #ctt-navx { display: none; } @media (orientation: landscape) and (max-height: 520px) { #ctt-navx { display: block; position: absolute; right: 8px; top: 8px; bottom: auto; z-index: 5; background: #fff; color: #333; border: 0; border-radius: 22px; padding: 10px 16px; font: 700 14px 'Libre Franklin', sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.35); } #ctt-navbar { right: 110px; } }
 #ctt-navbar { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 5; display: none; align-items: center; gap: 12px; background: #0e5f55; color: #fff; border-radius: 14px; padding: 8px 14px; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
 #ctt-navbar i { font-style: normal; font-size: 38px; line-height: 1; width: 44px; text-align: center; }
@@ -9430,6 +9434,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
   } catch (e) {}
 })();
 </script>
-<script src="/navmap.js?v=36.1"></script>
+<script src="/navmap.js?v=36.2"></script>
 </body>
 </html>

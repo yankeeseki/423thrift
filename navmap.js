@@ -1,4 +1,4 @@
-/* v36.1 (Mod): Navigate view. Free vector map (MapLibre + OpenFreeMap); the Loop view (Leaflet) stays the default. */
+/* v36.2 (Mod): Navigate view. Free vector map (MapLibre + OpenFreeMap); the Loop view (Leaflet) stays the default. */
 (function(){
   var loopEl=document.getElementById('ctt-map'); if(!loopEl) return;
   var col=loopEl.parentNode; col.style.position='relative';
@@ -21,8 +21,8 @@
   var camStarted=false,legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.1'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.1'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.2'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.2'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -60,7 +60,7 @@
     return 'Turn '+d+(s.name?' onto '+s.name:'');}
   var LS=window.matchMedia('(orientation: landscape) and (max-height: 520px)');
   function land(){return LS.matches;}
-  function size(){ if(land()) return; var st=navEl.style; if(navEl.classList.contains('ctt-navfull')) return; st.position='absolute'; st.top='0'; st.left='0'; st.width='100%'; st.height=loopEl.offsetHeight+'px'; st.zIndex='500'; }
+  function size(){ if(land()) return; var st=navEl.style; if(navEl.classList.contains('ctt-navfull')) return; st.position='absolute'; st.top='0'; st.left='0'; st.width='100%'; st.height=loopEl.offsetHeight+'px'; st.zIndex='5000'; }
   function build(){
     var R=window.cttNavRoute; if(!R||!R.points||R.points.length<2) return;
     var k=R.points.map(function(p){return p.name}).join('|'); if(map&&k===key) return; key=k;
@@ -74,7 +74,7 @@
         var b=new maplibregl.LngLatBounds(); route.geometry.coordinates.forEach(function(p){b.extend(p)}); map.fitBounds(b,{padding:40,duration:0}); }
       if(map.isStyleLoaded()) add(); else { var tries=0,iv=setInterval(function(){ if(map.isStyleLoaded()||++tries>80){ clearInterval(iv); if(map.isStyleLoaded()) add(); } },150); } /* v35.2: map.loaded() stays false while tiles load, so the blue line was never added */
     }
-    if(!map){ map=new maplibregl.Map({container:navEl,style:'https://tiles.openfreemap.org/styles/liberty',center:[P[0].lng,P[0].lat],zoom:11,attributionControl:{compact:true}}); map.on('style.load',function(){ try{ gstyle(map); }catch(e){} try{ extras(); }catch(e){ console.error(e); } }); }
+    if(!map){ map=new maplibregl.Map({container:navEl,style:'https://tiles.openfreemap.org/styles/liberty',center:[P[0].lng,P[0].lat],zoom:11,attributionControl:{compact:true}}); map.on('error',function(e){ (window.cttNavErrors=window.cttNavErrors||[]).push(String(e&&e.error&&e.error.message||e)); }); map.on('style.load',function(){ try{ gstyle(map); }catch(e){} try{ extras(); }catch(e){ console.error(e); } }); }
     (map._cttMk||[]).forEach(function(m){m.remove()}); map._cttMk=[];
     P.forEach(function(s,i){var e=document.createElement('div');e.className='ctt-navpin';e.textContent=s.coffee?'':i+1-P.slice(0,i).filter(function(q){return q.coffee}).length;e.style.background=s.coffee?'#8a6d4b':(CATC[s.category]||'#4a5a3a');
       map._cttMk.push(new maplibregl.Marker({element:e}).setLngLat([s.lng,s.lat]).setPopup(new maplibregl.Popup({offset:16}).setText(s.name)).addTo(map));});
@@ -125,8 +125,8 @@
     watch=navigator.geolocation.watchPosition(function(p){setPos(p.coords.longitude,p.coords.latitude,p.coords.heading,p.coords.speed);},function(){},{enableHighAccuracy:true}); };
   pill.onclick=function(e){ var v=e.target.getAttribute&&e.target.getAttribute('data-v'); if(!v) return;
     [].forEach.call(pill.children,function(b){b.className=b.getAttribute('data-v')===v?'on':''});
-    if(v==='loop'){ stop(); navEl.style.display='none'; return; }
-    navEl.style.display='block'; size();
+    if(v==='loop'){ stop(); navEl.style.display='none'; col.classList.remove('ctt-nav-on'); return; }
+    navEl.style.display='block'; size(); col.classList.add('ctt-nav-on');
     load().then(function(){ build(); if(map) map.resize(); }); };
   function setView(v){ var b=pill.querySelector('[data-v='+v+']'); if(b) pill.onclick({target:b}); }
   window.addEventListener('ctt-follow',function(e){
