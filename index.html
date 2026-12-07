@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.16-20261206">
+<meta name="ctt-build" content="v36.17-20261206">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2044,7 +2044,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr.l { left: 15px; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr.r { right: 15px; }
   :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-l .ctt-fi-arr.l, :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-r .ctt-fi-arr.r { display: block; }
   :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-l { padding-left: 78px; padding-right: 12px; } :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-r { padding-left: 12px; padding-right: 78px; } /* v34.57 (Mod): only the arrow side is reserved; the text shifts away from the arrow instead of being forced to the center */
-  :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { flex-direction: column; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { font-size: 24px !important; line-height: 1.05 !important; white-space: nowrap !important; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-2 { font-size: 11px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; } /* v36.4 (Mod): big distance, small road text */
+  :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { flex-direction: row; gap: 10px; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { font-size: 24px !important; line-height: 1.05 !important; white-space: nowrap !important; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { flex: none; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-2 { flex: 1 1 0; min-width: 0; font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; color: var(--ink); font-weight: 600; } /* v36.4 (Mod): big distance, small road text */
   @keyframes cttArrowFlash { from { opacity: 1; } to { opacity: .1; } }
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-2 { font-size: 12px; color: #6b6252; line-height: 1.25; }
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-2:empty { display: none; }
@@ -7868,6 +7868,14 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       var dd = dir(m); if (/^(Left|Right|Sharp)/.test(dd)) return 'Turn ' + dd.charAt(0).toLowerCase() + dd.slice(1) + (nm ? ' onto ' + nm : ''); /* v35.1 (Mod): 'Turn left onto Main St' so the road is always named */
       return dd + (nm ? ' onto ' + nm : '');
     }
+    function shortText(st) { /* v36.17 (Mod): shorthand, the arrows already say left or right */
+      var t = turnText(st).replace(/^(Turn |Bear |Keep )?(sharp |slight )?(left|right)( onto | on )?/i, '').replace(/^(Head out on|Continue straight onto|Continue straight on|Continue straight)\s*/i, '').replace(/^Roundabout, exit\s*/i, 'Rdbt ').replace(/^Exit on\s*/i, 'Exit ').replace(/^(Merge|Ramp) on\s*/i, '$1 ');
+      var ab = { Street: 'St', Avenue: 'Ave', Boulevard: 'Blvd', Road: 'Rd', Drive: 'Dr', Highway: 'Hwy', Parkway: 'Pkwy', Lane: 'Ln', Court: 'Ct', Circle: 'Cir', Place: 'Pl', Terrace: 'Ter', Trail: 'Trl', Expressway: 'Expy', Freeway: 'Fwy', Pike: 'Pk', Mountain: 'Mtn', Martin: 'Martin', Luther: 'Luther', King: 'King' };
+      t = t.replace(/\b(Street|Avenue|Boulevard|Road|Drive|Highway|Parkway|Lane|Court|Circle|Place|Terrace|Trail|Expressway|Freeway|Mountain)\b/g, function(w) { return ab[w]; }).replace(/\bMartin Luther King\b/g, 'MLK').replace(/\b(Saint)\b/g, 'St');
+      if (t === 'Straight') t = '';
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    }
+    function fitL2() { var sz = 15; l2.style.fontSize = sz + 'px'; if (!l2.clientWidth) return; while (l2.scrollWidth > l2.clientWidth && sz > 8) { sz--; l2.style.fontSize = sz + 'px'; } }
     function target() { return dirTarget(); } /* same shop the big button points to and Directions use */
     function fetchRoute(lat, lng, tg) {
       if (inflight) return; inflight = true; lastFetch = Date.now();
@@ -7922,7 +7930,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       var mins = rt.dist ? Math.max(1, Math.round(rt.dur / 60 * Math.min(1, rem / rt.dist))) : 0;
       window.cttNavInfo = { key: tg.name, mi: rem / 1609.34, mins: mins, t: Date.now() };
       var um = up.maneuver || {}, umm = um.modifier || ''; setArrow(um.type === 'arrive' || um.type === 'depart' || umm.indexOf('uturn') >= 0 ? '' : umm.indexOf('left') >= 0 ? 'l' : umm.indexOf('right') >= 0 ? 'r' : '');
-      l1.textContent = distText(dm); l2.textContent = turnText(up); /* v36.4 (Mod): big distance, small one-line road text under it */
+      l1.textContent = distText(dm); l2.textContent = shortText(up); fitL2(); /* v36.17 (Mod): big distance, then short road text on the same line, auto-sized */
     }
     function getWake() { try { if (navigator.wakeLock && watchId !== null && !document.hidden) navigator.wakeLock.request('screen').then(function(l) { wake = l; }).catch(function() {}); } catch (e) {} }
     function stop(msg) {
@@ -9426,6 +9434,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
 })();
 </script>
 <script>/* v36.3 (Mod): the footer always shows the build you are actually on */(function(){try{var m=document.querySelector('meta[name="ctt-build"]'),a=document.querySelector('.ctt-version-link');if(!m||!a)return;var r=/^(v[\d.]+)-(\d{4})(\d{2})(\d{2})$/.exec(m.content);if(!r)return;var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];a.textContent=r[1]+': '+mo[+r[3]-1]+' '+(+r[4])+', '+r[2];}catch(e){}})();</script>
-<script src="/navmap.js?v=36.16"></script>
+<script src="/navmap.js?v=36.17"></script>
 </body>
 </html>
