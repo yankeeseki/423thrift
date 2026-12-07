@@ -60,8 +60,8 @@
   var LS=window.matchMedia('(orientation: landscape) and (max-height: 520px)');
   function land(){return LS.matches;}
   function size(){ if(land()) return; navEl.style.cssText='position:absolute;top:0;left:0;width:100%;height:'+loopEl.offsetHeight+'px;z-index:500;'+navEl.style.display.replace(/^/,'display:')+';'; }
-  var routeFull=false,camFirst=true,camHold=0,navStart=0;
-  function ensure(p0){ if(map) return; try{ map=new maplibregl.Map({container:navEl,style:'https://tiles.openfreemap.org/styles/liberty',center:p0?[p0.lng,p0.lat]:[-85.31,35.045],zoom:11,attributionControl:{compact:true}}); map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right'); map.on('style.load',function(){ try{ gstyle(map); }catch(e){} }); map.doubleClickZoom.disable(); var lt=0; map.on('dblclick',function(e){ if(e&&e.preventDefault) e.preventDefault(); lt=Date.now(); recenter(); }); navEl.addEventListener('touchend',function(e){ if(e.touches.length) return; var n=Date.now(); if(n-(navEl._tt||0)<320 && n-lt>600){ lt=n; recenter(); } navEl._tt=n; },{passive:true}); /* v36.29: double tap recenters */ }catch(e){ map=null; } }
+  var routeFull=false,camFirst=true,camHold=0,navStart=0,freeUntil=0; /* v36.57 (Mod): looking around pauses the follow camera for 10 s */
+  function ensure(p0){ if(map) return; try{ map=new maplibregl.Map({container:navEl,style:'https://tiles.openfreemap.org/styles/liberty',center:p0?[p0.lng,p0.lat]:[-85.31,35.045],zoom:11,attributionControl:{compact:true}}); map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right'); map.on('style.load',function(){ try{ gstyle(map); }catch(e){} }); map.doubleClickZoom.disable(); var lt=0; ['movestart','move','zoomstart','zoom','rotatestart','pitchstart','touchstart','wheel'].forEach(function(ev){ map.on(ev,function(e){ if(e&&e.originalEvent) freeUntil=Date.now()+10000; }); }); map.on('dblclick',function(e){ if(e&&e.preventDefault) e.preventDefault(); lt=Date.now(); recenter(); }); navEl.addEventListener('touchend',function(e){ if(e.touches.length) return; var n=Date.now(); if(n-(navEl._tt||0)<320 && n-lt>600){ lt=n; recenter(); } navEl._tt=n; },{passive:true}); /* v36.29: double tap recenters */ }catch(e){ map=null; } }
   function build(){
     var R0=window.cttNavRoute; ensure(R0&&R0.points&&R0.points[0]);
     var R=window.cttNavRoute; if(!R||!R.points||R.points.length<2) return;
@@ -114,7 +114,7 @@
     me.setLngLat([lng,lat]); if(hd!=null&&!isNaN(hd)) me.setRotation(hd);
     if(nav&&camFirst&&!legCoords&&Date.now()-navStart<9000){ /* v36.50: wait for the road ahead, so the zoom and the turn behind you are ONE move */ }
     else if(nav){ if(camFirst){ camFirst=false; camHold=Date.now()+3700; map.flyTo({center:[lng,lat],bearing:hd2,pitch:45,zoom:17,duration:3600,curve:1.6,essential:true}); } /* v36.44 (Mod): a smooth swoop from the wide view down into the 45 degree drive view */
-      else if(Date.now()>camHold) map.easeTo({center:[lng,lat],bearing:hd2,pitch:45,zoom:17,duration:600,essential:true}); }
+      else if(Date.now()>camHold&&Date.now()>freeUntil) map.easeTo({center:[lng,lat],bearing:hd2,pitch:45,zoom:17,duration:600,essential:true}); }
     var best=-1,bd=1e9; steps.forEach(function(s,i){var p=s.maneuver.location,d=Math.hypot((p[0]-lng)*91,(p[1]-lat)*111); if(i>0&&d<bd&&d>0.03){bd=d;best=i;}});
     lastPos=[lng,lat]; if(hd!=null&&!isNaN(hd)) lastHd=hd;
     if(best>-1){ var st=steps[best],mm=st.maneuver||{},md=mm.modifier||'',ty=mm.type;
@@ -127,7 +127,7 @@
   }
   function stop(){ if(navEl.classList.contains('ctt-navfull')) fs.onclick(); nav=false;legKey='';pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
   info.lastChild.onclick=function(){ go.onclick(); };
-  function recenter(){ if(lastPos&&map) map.easeTo({center:lastPos,bearing:lastHd||0,pitch:45,zoom:17,duration:500}); }
+  function recenter(){ freeUntil=0; if(lastPos&&map) map.easeTo({center:lastPos,bearing:lastHd||0,pitch:45,zoom:17,duration:500}); }
   rc.onclick=function(){ var f=loopEl.querySelector('.ctt-full-toggle'); if(f) f.click(); }; /* v36.29 (Mod): the circle is the full-screen button (exits); double tap recenters */
   go.onclick=function(){ if(nav){stop();return;} if(!navigator.geolocation||!map) return; nav=true; camFirst=true; navStart=Date.now(); if(map._cttYou){ map._cttYou.remove(); map._cttYou=null; }pill.style.display='none';go.textContent='Stop';
     watch=navigator.geolocation.watchPosition(function(p){setPos(p.coords.longitude,p.coords.latitude,p.coords.heading,p.coords.speed);},function(){},{enableHighAccuracy:true}); };
