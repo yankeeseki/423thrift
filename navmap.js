@@ -20,8 +20,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.100'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.100'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.101'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.101'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -146,9 +146,9 @@
     for(var i=0;i+1<legCoords.length;i++){ var a=legCoords[i],b=legCoords[i+1], ax=(a[0]-lng)*kx, ay=(a[1]-lat)*ky, bx=(b[0]-lng)*kx, by=(b[1]-lat)*ky, dx=bx-ax, dy=by-ay, L=dx*dx+dy*dy, t=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0, px=ax+t*dx, py=ay+t*dy, d=Math.hypot(px,py);
       if(d<best){ best=d; out={lng:lng+px/kx,lat:lat+py/ky,d:d,hd:(Math.atan2(dx,dy)*180/Math.PI+360)%360}; } }
     return out&&out.d<45?out:null; }
-  var arrHold=0,arrT=0,arrDone='';
+  var arrHold=0,arrT=0,arrDone='',arrTm=0;
   function arrive(lng,lat,spdv){ try{ var T=window.cttFollowTarget&&window.cttFollowTarget(); if(!T||T.errand&&0) return; var d=Math.hypot((T.lng-lng)*Math.cos(lat*Math.PI/180)*111320,(T.lat-lat)*110540);
-      if(d<=18.3&&spdv!=null&&spdv*2.23694<=1&&arrDone!==T.name){ if(!arrT) arrT=Date.now(); else if(Date.now()-arrT>2000){ arrDone=T.name; arrT=0; arrHold=Date.now()+4500; var nm=String(T.name).replace(/ \([^)]*\)$/,''); bar.style.display='flex'; bar.firstChild.textContent='\u2691'; bar.children[1].firstChild.textContent='Arrived'; bar.children[1].lastChild.textContent=nm+((window.cttArriveHours&&window.cttArriveHours(T.name))?' \u00B7 '+window.cttArriveHours(T.name):''); setTimeout(function(){ if(window.cttArrive) window.cttArrive(); legKey=''; legAt=0; },4500); } } else if(d>18.3||spdv==null||spdv*2.23694>1) arrT=0; }catch(e){} } /* v36.96 (Mod): within 60 feet and stopped: Arrived, shop name and hours, then the next leg starts */
+      if(d<=18.3&&spdv!=null&&spdv*2.23694<=1&&arrDone!==T.name){ if(!arrT) arrT=Date.now(); else if(Date.now()-arrT>2000){ arrDone=T.name; arrT=0; arrHold=Date.now()+6000; var nm=String(T.name).replace(/ \([^)]*\)$/,''); bar.style.display='flex'; bar.firstChild.textContent='\u2691'; bar.children[1].firstChild.textContent='Arrived'; bar.children[1].lastChild.textContent=nm+((window.cttArriveHours&&window.cttArriveHours(T.name))?' \u00B7 '+window.cttArriveHours(T.name):''); var sk=bar.querySelector('.ctt-navskip'); if(!sk){ sk=document.createElement('button'); sk.type='button'; sk.className='ctt-navskip'; sk.textContent='Skip'; sk.style.cssText='pointer-events:auto;flex:none;font-weight:700;font-size:16px;line-height:1;padding:10px 16px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff'; bar.appendChild(sk); } sk.style.display='block'; sk.onclick=function(e){ e.stopPropagation(); clearTimeout(arrTm); arrHold=0; sk.style.display='none'; if(window.cttSkip) window.cttSkip(); legKey=''; legAt=0; }; clearTimeout(arrTm); arrTm=setTimeout(function(){ sk.style.display='none'; if(window.cttArrive) window.cttArrive(); legKey=''; legAt=0; },6000); } } else if(d>18.3||spdv==null||spdv*2.23694>1) arrT=0; }catch(e){} } /* v36.96 (Mod): within 60 feet and stopped: Arrived, shop name and hours, then the next leg starts */
   function setPos(lng,lat,hd,spdv){ arrive(lng,lat,spdv); var sn=snap(lng,lat); if(legCoords&&!sn){ if(!offT) offT=Date.now(); else if(Date.now()-offT>5000&&Date.now()-rerT>10000){ legAt=0; rerT=Date.now(); offT=0; } } else offT=0; leg(lng,lat); if(sn){ lng=sn.lng; lat=sn.lat; if(hd==null||isNaN(hd)||(spdv!=null&&spdv<1)) hd=sn.hd; else { var df=Math.abs(((hd-sn.hd+540)%360)-180); if(df>60) hd=sn.hd; } }
     var ci=null; /* v35.9 (Mod): custom emoji scrapped for now, red arrow only (was: window.cttCustomIcon&&window.cttCustomIcon()) */ if(me&&me._ci!==ci){ me.remove(); me=null; }
     if(!me){var w=document.createElement('div');

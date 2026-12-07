@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.100-20261207">
+<meta name="ctt-build" content="v36.101-20261207">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -8002,6 +8002,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       if (msg) { l1.textContent = msg; l2.textContent = ''; info.classList.add('ctt-nodelay'); info.hidden = false; setTimeout(function() { if (watchId === null) info.hidden = true; }, 5000); }
     }
     window.cttArriveHours = function(n) { try { var l = locationsByName[n]; return l && l.hours ? getOpenStatus(l.hours).text : ''; } catch (e) { return ''; } }; /* v36.96 (Mod): arrival moment reads the shop hours */
+    window.cttSkip = function() { try { var t = dirTarget(); if (!t) return; var c = cfCardFor(t.name), b = c && c.querySelector('.ctt-toggle-btn'); if (b) b.click(); } catch (e) {} }; /* v36.101 (Mod): Skip on the arrival banner takes this shop off today's route */
     window.cttArrive = function() { try { var t = dirTarget(); if (!t) return; var c = cfCardFor(t.name), cb = c && c.querySelector('.ctt-visited-checkbox'); if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change')); } } catch (e) {} }; /* v36.96 (Mod): arriving marks the stop visited and the next leg starts */
     window.cttFollowTarget = function() { return target(); }; /* v35.2 (Mod): Navigate view reads the current shop */
     function start() {
@@ -9498,6 +9499,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
 })();
 </script>
 <script>/* v36.3 (Mod): the footer always shows the build you are actually on */(function(){try{var m=document.querySelector('meta[name="ctt-build"]'),a=document.querySelector('.ctt-version-link');if(!m||!a)return;var r=/^(v[\d.]+)-(\d{4})(\d{2})(\d{2})$/.exec(m.content);if(!r)return;var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];a.textContent=r[1]+': '+mo[+r[3]-1]+' '+(+r[4])+', '+r[2];}catch(e){}})();</script>
-<script src="/navmap.js?v=36.100"></script>
+<script src="/navmap.js?v=36.101"></script>
 </body>
 </html>
