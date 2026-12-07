@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.25-20261206">
+<meta name="ctt-build" content="v36.26-20261206">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2044,7 +2044,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr.l { left: 15px; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr.r { right: 15px; }
   :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-l .ctt-fi-arr.l, :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-r .ctt-fi-arr.r { display: block; }
   :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-l { padding-left: 78px; padding-right: 12px; } :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-r { padding-left: 12px; padding-right: 78px; } /* v34.57 (Mod): only the arrow side is reserved; the text shifts away from the arrow instead of being forced to the center */
-  :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { flex-direction: row; gap: 10px; } #ctt-map:not(.ctt-map-full) .ctt-follow-info { right: auto !important; width: fit-content; max-width: calc(100% - 16px); } #ctt-map .ctt-fi-2 { order: 0; flex: 0 1 auto !important; } #ctt-map .ctt-fi-1 { order: 1; } /* v36.23 (Mod): street, distance, arrows; the bar is only as wide as its content */ :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { font-size: 24px !important; line-height: 1.05 !important; white-space: nowrap !important; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { flex: none; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-2 { flex: 1 1 0; min-width: 0; font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; color: var(--ink); font-weight: 600; } /* v36.4 (Mod): big distance, small road text */
+  :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { flex-direction: row; gap: 10px; } #ctt-map:not(.ctt-map-full) .ctt-follow-info { right: auto !important; left: 50% !important; transform: translateX(-50%); width: fit-content; max-width: calc(100% - 16px); } #ctt-map .ctt-fi-2 { order: 0; flex: 0 1 auto !important; } #ctt-map .ctt-fi-1 { order: 1; } /* v36.23 (Mod): street, distance, arrows; the bar is only as wide as its content */ :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { font-size: 24px !important; line-height: 1.05 !important; white-space: nowrap !important; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { flex: none; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-2 { flex: 1 1 0; min-width: 0; font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; color: var(--ink); font-weight: 600; } /* v36.4 (Mod): big distance, small road text */
   @keyframes cttArrowFlash { from { opacity: 1; } to { opacity: .1; } }
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-2 { font-size: 12px; color: #6b6252; line-height: 1.25; }
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-2:empty { display: none; }
@@ -7877,7 +7877,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       if (t === 'Straight') t = '';
       return t.charAt(0).toUpperCase() + t.slice(1);
     }
-    function fitL2() { var sz = 15; l2.style.fontSize = sz + 'px'; if (!l2.clientWidth) return; while (l2.scrollWidth > l2.clientWidth && sz > 8) { sz--; l2.style.fontSize = sz + 'px'; } }
+    function fitL2() { var sz = Math.round(parseFloat(getComputedStyle(l1).fontSize)) || 24; l2.style.fontSize = sz + 'px'; /* v36.26 (Mod): road text starts as big as the distance and only shrinks to fit */ if (!l2.clientWidth) return; while (l2.scrollWidth > l2.clientWidth && sz > 8) { sz--; l2.style.fontSize = sz + 'px'; } }
     function target() { return dirTarget(); } /* same shop the big button points to and Directions use */
     function fetchRoute(lat, lng, tg) {
       if (inflight) return; inflight = true; lastFetch = Date.now();
@@ -9436,6 +9436,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
 })();
 </script>
 <script>/* v36.3 (Mod): the footer always shows the build you are actually on */(function(){try{var m=document.querySelector('meta[name="ctt-build"]'),a=document.querySelector('.ctt-version-link');if(!m||!a)return;var r=/^(v[\d.]+)-(\d{4})(\d{2})(\d{2})$/.exec(m.content);if(!r)return;var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];a.textContent=r[1]+': '+mo[+r[3]-1]+' '+(+r[4])+', '+r[2];}catch(e){}})();</script>
-<script src="/navmap.js?v=36.25"></script>
+<script src="/navmap.js?v=36.26"></script>
 </body>
 </html>
