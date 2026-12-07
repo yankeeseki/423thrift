@@ -20,8 +20,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.97'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.97'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.98'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.98'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -147,7 +147,7 @@
       me=new maplibregl.Marker({element:w.firstChild,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([lng,lat]).addTo(map); me._ci=ci;}
     var hd2=((hd!=null&&!isNaN(hd))&&!(spdv==null||spdv<1.5))?hd:aheadHd(lng,lat); if(hd2!=null) hd=hd2; /* v36.49: standing still or no heading: point down the road to the next stop */ /* v36.47 (Mod): always the view from behind, pointed down the road */
     me.setLngLat([lng,lat]); if(hd!=null&&!isNaN(hd)) me.setRotation(hd);
-    if(nav&&camFirst&&!legCoords&&Date.now()-navStart<1500){ /* v36.50: wait for the road ahead, so the zoom and the turn behind you are ONE move */ }
+    if(nav&&camFirst&&!legCoords&&Date.now()-navStart<3000){ /* v36.50: wait for the road ahead, so the zoom and the turn behind you are ONE move */ }
     else if(nav){ if(camFirst){ camFirst=false; camHold=Date.now()+3700; map.flyTo({center:[lng,lat],bearing:hd2,pitch:45,zoom:17,duration:3600,curve:1.6,essential:true}); } /* v36.44 (Mod): a smooth swoop from the wide view down into the 45 degree drive view */
       else if(Date.now()>camHold&&Date.now()>freeUntil) { var cb=map.getBearing(),df=((hd2-cb+540)%360)-180; if(Math.abs(df)>14) camBr=hd2; else if(camBr==null) camBr=cb; map.easeTo({center:[lng,lat],bearing:camBr,duration:900,easing:function(t){return t;},essential:true}); } } /* v36.71 (Mod): following only moves the center (and turns at real corners); it no longer resets your zoom and tilt every second */
     var best=-1,bd=1e9; steps.forEach(function(s,i){var p=s.maneuver.location,d=Math.hypot((p[0]-lng)*91,(p[1]-lat)*111); if(i>0&&d<bd&&d>0.03){bd=d;best=i;}});
