@@ -8,6 +8,7 @@ var SHELL_CACHE = VERSION + '-shell';
 var RUNTIME_CACHE = VERSION + '-runtime';
 var TILE_CACHE = VERSION + '-tiles';
 var MAX_TILES = 400;
+var OFM_CACHE = VERSION + '-ofm';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.ico'];
 var RUNTIME_HOSTS = ['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
 
@@ -95,6 +96,11 @@ self.addEventListener('fetch', function(e) {
   }
   if (/(^|\.)(tile\.openstreetmap\.org|basemaps\.cartocdn\.com)$/.test(url.hostname)) {
     e.respondWith(staleWhileRevalidate(req, TILE_CACHE, MAX_TILES));
+    return;
+  }
+  if (url.hostname === 'tiles.openfreemap.org') { /* v36.100 (Mod): Navigate map tiles, fonts and sprites are saved on the phone; the style and tile list stay network first */
+    var live = /\/styles\//.test(url.pathname) || /\/planet\/?$/.test(url.pathname) || /\/planet\/[^\/]+\/?$/.test(url.pathname);
+    e.respondWith(live ? caches.open(OFM_CACHE).then(function(c) { return fetch(req).then(function(r) { if (r && r.ok) c.put(req, r.clone()); return r; }).catch(function() { return c.match(req).then(function(h) { return h || Response.error(); }); }); }) : caches.open(OFM_CACHE).then(function(c) { return c.match(req, { ignoreVary: true }).then(function(h) { if (h) return h; return fetch(req).then(function(r) { if (r && r.ok) { c.put(req, r.clone()).then(function() { trim(OFM_CACHE, 4000); }); } return r; }); }); }));
     return;
   }
   if (RUNTIME_HOSTS.indexOf(url.hostname) !== -1) {

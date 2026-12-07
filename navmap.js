@@ -20,8 +20,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.99'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.99'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.100'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.100'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -102,7 +102,7 @@
     var cs=P.map(function(s){return s.lng+','+s.lat}).join(';')+';'+P[0].lng+','+P[0].lat;
     function osrm(c,cb,fail){ routeGet(c,c,true).then(function(j){ if(key===k&&j.routes&&j.routes[0]) cb(j.routes[0]); else if(fail) fail(); }).catch(function(){ if(fail) fail(); }); }
     /* v36.33 (Mod): the first stretch (stops 1 to 3) draws right away, then the rest of the route loads behind it */
-    osrm(cs,function(r){ draw(r,false); }); /* v36.46 (Mod): never a partial route: wide view, then the whole route at once, then zoom in */
+    osrm(cs,function(r){ draw(r,false); try{ tilePre(r.geometry.coordinates,cs,0); }catch(e){} }); /* v36.46 (Mod): never a partial route: wide view, then the whole route at once, then zoom in */
   }
   var offT=0,rerT=0;
   /* v36.93 (Mod): routes save on the phone, a second free service backs up the first, and leaving the route fetches a new one */
@@ -117,6 +117,16 @@
     if(first) return cget().then(function(c){ return c||fresh(); });
     return fresh().catch(function(){ return cget().then(function(c){ if(c) return c; throw new Error('x'); }); });
   }
+  /* v36.100 (Mod): the map tiles along the route are saved on the phone so the map works with no signal */
+  function tilePre(co,sig,tries){ try{ if(!window.caches||!map||!co||co.length<2) return; var hh=0; for(var q=0;q<sig.length;q++) hh=(hh*31+sig.charCodeAt(q))|0; var nk='ctt-tiles-'+hh; try{ if(localStorage.getItem(nk)) return; }catch(e){}
+    var cn=navigator.connection; if(cn&&(cn.saveData||/2g/.test(cn.effectiveType||''))) return;
+    var src=map.getSource('openmaptiles'), tpl=src&&src.tiles&&src.tiles[0]; if(!tpl){ if(tries<10) setTimeout(function(){ tilePre(co,sig,tries+1); },3000); return; }
+    var set={},list=[]; function add(z,x,y){ var n=1<<z; if(x<0||y<0||x>=n||y>=n) return; var u=tpl.replace('{z}',z).replace('{x}',x).replace('{y}',y); if(!set[u]){ set[u]=1; list.push(u); } }
+    function tx(lng,z){ return Math.floor((lng+180)/360*(1<<z)); } function ty(lat,z){ var r=lat*Math.PI/180; return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*(1<<z)); }
+    var pts=[]; for(var i=0;i<co.length;i++){ pts.push(co[i]); if(i+1<co.length){ var dx=(co[i+1][0]-co[i][0])*91000,dy=(co[i+1][1]-co[i][1])*111000,L=Math.hypot(dx,dy); for(var m=1;m<Math.floor(L/600);m++) pts.push([co[i][0]+(co[i+1][0]-co[i][0])*m*600/L,co[i][1]+(co[i+1][1]-co[i][1])*m*600/L]); } }
+    [10,11,12,13,14].forEach(function(z){ var r=z>=13?1:0; pts.forEach(function(p){ var x=tx(p[0],z),y=ty(p[1],z); for(var a=-r;a<=r;a++) for(var b=-r;b<=r;b++) add(z,x+a,y+b); }); });
+    list=list.slice(0,1800); caches.open('ctt-v3-ofm').then(function(c){ var at=0,fin=0; function next(){ if(at>=list.length){ if(++fin===4){ try{ localStorage.setItem(nk,'1'); }catch(e){} } return; } var u=list[at++]; c.match(u,{ignoreVary:true}).then(function(h){ if(h) return; return fetch(u).then(function(r){ if(r&&r.ok) return c.put(u,r); }); }).catch(function(){}).then(next); } for(var w=0;w<4;w++) next(); });
+  }catch(e){} }
   var legKey='',legAt=0,legBusy=false,shownShop=''; function pale(on){ try{ if(!map||!map.getLayer('rc')) return; map.setPaintProperty('rc','line-color',on?'#8fb0ec':'#0b57d0'); map.setPaintProperty('rc','line-opacity',on?.85:.55); map.setPaintProperty('rl','line-color',on?'#aac6f8':'#4285f4'); }catch(e){} } /* v36.89 (Mod): once driving, the loop is pale blue and only the leg to the next stop is bright, so the overlap at the start and end of a loop is clear */
   function leg(lng,lat){
     var T=window.cttFollowTarget&&window.cttFollowTarget(); if(!T||!map||legBusy) return;
