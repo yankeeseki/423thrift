@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.18-20261206">
+<meta name="ctt-build" content="v36.19-20261206">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -4534,6 +4534,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     if (keepZoomOnce) { keepZoomOnce = false; return; }
     map.invalidateSize();
     var pts = stops.map(function(s) { return [s.lat, s.lng]; });
+    if (pts.length === 1) { map.setView(pts[0], 13); return; } /* v36.19 (Mod): all shops closed, only you on the map: show the area, not street level (no church crosses) */
     var fi = document.querySelector('#ctt-map .ctt-follow-info'), topPad = 20, side = 20;
     try { if (fi && !fi.hidden && fi.offsetHeight) topPad = Math.max(20, 8 + fi.offsetHeight + 10); } catch (e) {}
     try { if (topPad < 38 && localStorage.getItem('ctt-has-located') === '1' && !(fi && fi.parentNode && fi.parentNode.classList.contains('ctt-cta-row')) && !(window.matchMedia && window.matchMedia('(min-width: 781px) and (min-height: 521px)').matches)) topPad = (window.matchMedia && window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches) ? 38 : 46; } catch (e) {} /* v34.3 / v34.17: room for the turn bar that appears once location is on */
@@ -9436,6 +9437,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
 })();
 </script>
 <script>/* v36.3 (Mod): the footer always shows the build you are actually on */(function(){try{var m=document.querySelector('meta[name="ctt-build"]'),a=document.querySelector('.ctt-version-link');if(!m||!a)return;var r=/^(v[\d.]+)-(\d{4})(\d{2})(\d{2})$/.exec(m.content);if(!r)return;var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];a.textContent=r[1]+': '+mo[+r[3]-1]+' '+(+r[4])+', '+r[2];}catch(e){}})();</script>
-<script src="/navmap.js?v=36.18"></script>
+<script src="/navmap.js?v=36.19"></script>
 </body>
 </html>
