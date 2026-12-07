@@ -20,8 +20,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.87'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.87'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.88'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.88'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -138,7 +138,7 @@
     lastPos=[lng,lat]; if(hd!=null&&!isNaN(hd)) lastHd=hd;
     if(best>-1){ var st=steps[best],mm=st.maneuver||{},md=mm.modifier||'',ty=mm.type;
       var ar=ty==='arrive'?'\u2691':/uturn/.test(md)?'\u21B6':/sharp left/.test(md)?'\u2196':/sharp right/.test(md)?'\u2197':/slight left/.test(md)?'\u2196':/slight right/.test(md)?'\u2197':/left/.test(md)?'\u2190':/right/.test(md)?'\u2192':'\u2191';
-      bar.style.display='flex'; bar.firstChild.textContent=ar; bar.lastChild.firstChild.textContent=dist(bd*1000); bar.lastChild.lastChild.textContent=txt(st).replace(/^Turn (left|right) onto /,'').replace(/^(Head|Continue)[^]*? on /,'').replace(/^Turn /,'');
+      bar.style.display='flex'; bar.firstChild.textContent=ar; bar.children[1].firstChild.textContent=dist(bd*1000); bar.children[1].lastChild.textContent=txt(st).replace(/^Turn (left|right) onto /,'').replace(/^(Head|Continue)[^]*? on /,'').replace(/^Turn /,'');
       var rem=bd*1000; for(var q=best;q<steps.length;q++) rem+=steps[q].distance||0;
       var mins=legDist?Math.max(1,Math.round(legDur/60*Math.min(1,rem/legDist))):0, eta=new Date(Date.now()+mins*60000), hh=eta.getHours()%12||12, mi=('0'+eta.getMinutes()).slice(-2);
       info.style.display='flex'; go.style.display='none'; var ib=info.firstChild; ib.firstChild.textContent=mins+' min'; ib.lastChild.textContent=dist(rem)+' \u00B7 '+hh+':'+mi+(eta.getHours()>=12?' PM':' AM'); rc.style.display='block'; }
