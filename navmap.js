@@ -20,8 +20,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.95'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.95'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.96'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.96'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -136,7 +136,10 @@
     for(var i=0;i+1<legCoords.length;i++){ var a=legCoords[i],b=legCoords[i+1], ax=(a[0]-lng)*kx, ay=(a[1]-lat)*ky, bx=(b[0]-lng)*kx, by=(b[1]-lat)*ky, dx=bx-ax, dy=by-ay, L=dx*dx+dy*dy, t=L?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/L)):0, px=ax+t*dx, py=ay+t*dy, d=Math.hypot(px,py);
       if(d<best){ best=d; out={lng:lng+px/kx,lat:lat+py/ky,d:d,hd:(Math.atan2(dx,dy)*180/Math.PI+360)%360}; } }
     return out&&out.d<45?out:null; }
-  function setPos(lng,lat,hd,spdv){ var sn=snap(lng,lat); if(legCoords&&!sn){ if(!offT) offT=Date.now(); else if(Date.now()-offT>5000&&Date.now()-rerT>10000){ legAt=0; rerT=Date.now(); offT=0; } } else offT=0; leg(lng,lat); if(sn){ lng=sn.lng; lat=sn.lat; if(hd==null||isNaN(hd)||(spdv!=null&&spdv<1)) hd=sn.hd; else { var df=Math.abs(((hd-sn.hd+540)%360)-180); if(df>60) hd=sn.hd; } }
+  var arrHold=0,arrT=0,arrDone='';
+  function arrive(lng,lat,spdv){ try{ var T=window.cttFollowTarget&&window.cttFollowTarget(); if(!T||T.errand&&0) return; var d=Math.hypot((T.lng-lng)*Math.cos(lat*Math.PI/180)*111320,(T.lat-lat)*110540);
+      if(d<=18.3&&spdv!=null&&spdv*2.23694<=1&&arrDone!==T.name){ if(!arrT) arrT=Date.now(); else if(Date.now()-arrT>2000){ arrDone=T.name; arrT=0; arrHold=Date.now()+4500; var nm=String(T.name).replace(/ \([^)]*\)$/,''); bar.style.display='flex'; bar.firstChild.textContent='\u2691'; bar.children[1].firstChild.textContent='Arrived'; bar.children[1].lastChild.textContent=nm+((window.cttArriveHours&&window.cttArriveHours(T.name))?' \u00B7 '+window.cttArriveHours(T.name):''); setTimeout(function(){ if(window.cttArrive) window.cttArrive(); legKey=''; legAt=0; },4500); } } else if(d>18.3||spdv==null||spdv*2.23694>1) arrT=0; }catch(e){} } /* v36.96 (Mod): within 60 feet and stopped: Arrived, shop name and hours, then the next leg starts */
+  function setPos(lng,lat,hd,spdv){ arrive(lng,lat,spdv); var sn=snap(lng,lat); if(legCoords&&!sn){ if(!offT) offT=Date.now(); else if(Date.now()-offT>5000&&Date.now()-rerT>10000){ legAt=0; rerT=Date.now(); offT=0; } } else offT=0; leg(lng,lat); if(sn){ lng=sn.lng; lat=sn.lat; if(hd==null||isNaN(hd)||(spdv!=null&&spdv<1)) hd=sn.hd; else { var df=Math.abs(((hd-sn.hd+540)%360)-180); if(df>60) hd=sn.hd; } }
     var ci=null; /* v35.9 (Mod): custom emoji scrapped for now, red arrow only (was: window.cttCustomIcon&&window.cttCustomIcon()) */ if(me&&me._ci!==ci){ me.remove(); me=null; }
     if(!me){var w=document.createElement('div');
       var core=ci?'<div style="position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid #d93025;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.45)">'+ci+'</div>':'';
@@ -151,13 +154,13 @@
     lastPos=[lng,lat]; if(hd!=null&&!isNaN(hd)) lastHd=hd;
     if(best>-1){ var st=steps[best],mm=st.maneuver||{},md=mm.modifier||'',ty=mm.type;
       var ar=ty==='arrive'?'\u2691':/uturn/.test(md)?'\u21B6':/sharp left/.test(md)?'\u2196':/sharp right/.test(md)?'\u2197':/slight left/.test(md)?'\u2196':/slight right/.test(md)?'\u2197':/left/.test(md)?'\u2190':/right/.test(md)?'\u2192':'\u2191';
-      bar.style.display='flex'; bar.firstChild.textContent=ar; bar.children[1].firstChild.textContent=dist(bd*1000); bar.children[1].lastChild.textContent=txt(st).replace(/^Turn (left|right) onto /,'').replace(/^(Head|Continue)[^]*? on /,'').replace(/^Turn /,'');
+      if(Date.now()>arrHold){ bar.style.display='flex'; bar.firstChild.textContent=ar; bar.children[1].firstChild.textContent=dist(bd*1000); bar.children[1].lastChild.textContent=txt(st).replace(/^Turn (left|right) onto /,'').replace(/^(Head|Continue)[^]*? on /,'').replace(/^Turn /,''); }
       var rem=bd*1000; for(var q=best;q<steps.length;q++) rem+=steps[q].distance||0;
       var mins=legDist?Math.max(1,Math.round(legDur/60*Math.min(1,rem/legDist))):0, eta=new Date(Date.now()+mins*60000), hh=eta.getHours()%12||12, mi=('0'+eta.getMinutes()).slice(-2);
       info.style.display='flex'; go.style.display='none'; var ib=info.firstChild; ib.firstChild.textContent=mins+' min'; ib.lastChild.textContent=dist(rem)+' \u00B7 '+hh+':'+mi+(eta.getHours()>=12?' PM':' AM'); rc.style.display='block'; }
     if(spdv!=null){ spd.style.display='flex'; spd.firstChild.textContent=Math.round(spdv*2.23694); }
   }
-  function stop(){ window.cttNavOn=false; if(navEl.classList.contains('ctt-navfull')) fs.onclick(); nav=false;legKey='';shownShop='';pale(false);reBtn.style.display='none';freeUntil=0;pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
+  function stop(){ arrDone=''; arrT=0; window.cttNavOn=false; if(navEl.classList.contains('ctt-navfull')) fs.onclick(); nav=false;legKey='';shownShop='';pale(false);reBtn.style.display='none';freeUntil=0;pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
   info.lastChild.onclick=function(){ go.onclick(); };
   /* v36.81 (Mod): like Google: touching the map stops the follow camera until you tap Re-center (or double tap) */
  /* v36.58 (Mod): 5 s of no touching goes back to the travel view */
