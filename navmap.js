@@ -4,7 +4,7 @@
   var col=loopEl.parentNode; col.style.position='relative';
   var pill=document.createElement('div'); pill.id='ctt-viewpill';
   pill.innerHTML='<button type="button" class="on" data-v="loop">Loop</button><button type="button" data-v="nav">Navigate</button>';
-  col.appendChild(pill);
+  pill.firstChild.style.display='none'; pill.firstChild.className=''; col.appendChild(pill); /* v36.4: the pill shows only the view you are not on */
   var navEl=document.createElement('div'); navEl.id='ctt-navmap'; navEl.style.display='none'; col.appendChild(navEl);
   var bar=document.createElement('div'); bar.id='ctt-navbar'; bar.style.display='none'; bar.innerHTML='<i></i><div><b></b><span></span></div>'; navEl.appendChild(bar);
   var go=document.createElement('button'); go.id='ctt-navgo'; go.type='button'; go.textContent='Start'; navEl.appendChild(go);
@@ -127,7 +127,7 @@
   go.onclick=function(){ if(nav){stop();return;} if(!navigator.geolocation||!map) return; nav=true;pill.style.display='none';go.textContent='Stop';
     watch=navigator.geolocation.watchPosition(function(p){setPos(p.coords.longitude,p.coords.latitude,p.coords.heading,p.coords.speed);},function(){},{enableHighAccuracy:true}); };
   pill.onclick=function(e){ var v=e.target.getAttribute&&e.target.getAttribute('data-v'); if(!v) return;
-    [].forEach.call(pill.children,function(b){b.className=b.getAttribute('data-v')===v?'on':''});
+    [].forEach.call(pill.children,function(b){var me=b.getAttribute('data-v')===v;b.className=me?'on':'';b.style.display=me?'none':'';});
     if(v==='loop'){ stop(); navEl.style.display='none'; return; }
     navEl.style.display='block'; size();
     load().then(function(){ build(); if(map) map.resize(); }); };

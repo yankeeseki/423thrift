@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.4-20261206">
+<meta name="ctt-build" content="v36.5-20261206">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2044,6 +2044,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr.l { left: 15px; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-arr.r { right: 15px; }
   :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-l .ctt-fi-arr.l, :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-r .ctt-fi-arr.r { display: block; }
   :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-l { padding-left: 78px; padding-right: 12px; } :is(#ctt-map, .ctt-cta-row) .ctt-follow-info.turn-r { padding-left: 12px; padding-right: 78px; } /* v34.57 (Mod): only the arrow side is reserved; the text shifts away from the arrow instead of being forced to the center */
+  :is(#ctt-map, .ctt-cta-row) .ctt-follow-info { flex-direction: column; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-1 { font-size: 24px !important; line-height: 1.05 !important; white-space: nowrap !important; } :is(#ctt-map, .ctt-cta-row) .ctt-fi-2 { font-size: 11px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; } /* v36.4 (Mod): big distance, small road text */
   @keyframes cttArrowFlash { from { opacity: 1; } to { opacity: .1; } }
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-2 { font-size: 12px; color: #6b6252; line-height: 1.25; }
   :is(#ctt-map, .ctt-cta-row) .ctt-fi-2:empty { display: none; }
@@ -7921,8 +7922,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       var mins = rt.dist ? Math.max(1, Math.round(rt.dur / 60 * Math.min(1, rem / rt.dist))) : 0;
       window.cttNavInfo = { key: tg.name, mi: rem / 1609.34, mins: mins, t: Date.now() };
       var um = up.maneuver || {}, umm = um.modifier || ''; setArrow(um.type === 'arrive' || um.type === 'depart' || umm.indexOf('uturn') >= 0 ? '' : umm.indexOf('left') >= 0 ? 'l' : umm.indexOf('right') >= 0 ? 'r' : '');
-      l1.textContent = up.maneuver && up.maneuver.type === 'arrive' ? distText(dm) + ' · Arrive' : distText(dm) + ' · ' + turnText(up);
-      l2.textContent = '';
+      l1.textContent = distText(dm); l2.textContent = turnText(up); /* v36.4 (Mod): big distance, small one-line road text under it */
     }
     function getWake() { try { if (navigator.wakeLock && watchId !== null && !document.hidden) navigator.wakeLock.request('screen').then(function(l) { wake = l; }).catch(function() {}); } catch (e) {} }
     function stop(msg) {
