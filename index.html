@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.123-20261207">
+<meta name="ctt-build" content="v36.124-20261207">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1912,6 +1912,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-tag-name { font-weight: 700; font-size: 15px; line-height: 1.25; color: var(--rust); text-transform: uppercase; letter-spacing: 0.01em; }
   .ctt-tag-name-link { color: inherit; text-decoration: none; cursor: pointer; }
   .ctt-tag-name-link:hover { text-decoration: underline; }
+  .ctt-tier { font-size: 13px; line-height: 1; cursor: default; }
   .ctt-tag-link-inline {
     font-weight: 400; font-size: 12px; color: var(--rust);
     text-decoration: none; border-bottom: 1px solid var(--rust); margin-left: 4px;
@@ -5477,6 +5478,8 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     }).join('') + '</div>';
   }
   function moreInfoHref(store) { var sl = String(store.name).toLowerCase().replace(/&amp;/g, '&').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); return store.xregion ? '/beyond/shops/' : '/shops/#' + sl; }
+  var CTT_TIER = { "Vinterest (Hixson)": 'g', "Vinterest (Southside)": 'g', "Chattanooga Room in the Inn Thrift Store": 'g', "Ladies of Charity Thrift": 's', "Creative ReSupply": 's', "St. Timothy's Thrift Shop": 's' }; /* v36.124 (Mod): Trail Friend (silver, form filled) and Trail Partner (gold, form plus poster posted); update by hand */
+  function tierBadge(store) { var t = store && CTT_TIER[store.name]; return t ? ' <span class="ctt-tier" title="' + (t === 'g' ? 'Trail Partner' : 'Trail Friend') + '" aria-label="' + (t === 'g' ? 'Trail Partner' : 'Trail Friend') + '">' + (t === 'g' ? '\uD83E\uDD47' : '\uD83E\uDD48') + '</span>' : ''; }
   function cardTitle(store) { /* v31.9 (Mod): card titles drop 'Store' and a trailing 'Antiques', and drop a (Area) that the address line already shows. */
     var n = dn(store.name).replace(/East Brainerd/g, 'E.Brainerd').replace(/\s+Store(?=\s*\(|$)/, '').replace(/\s+Antiques(?=\s*\(|$)/, '');
     var addr = cttSuiteCity(store.address || '').toLowerCase();
@@ -5519,7 +5522,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       '<div class="ctt-tag-row">' + photoCol + '<div class="ctt-tag-info">' +
       '<div class="ctt-tag-top">' +
         '<div class="ctt-tag-name"><span class="ctt-tag-num' + (onRoute ? (isFeaturedToday(store) ? (String(label).replace(/<[^>]*>/g,'').length > 1 ? ' star two' : ' star') : '') : (store.xregion && !beyondPicked(store) ? ' diamond beyond' : ' diamond')) + '">' + (onRoute ? label : '<span class="ctt-tag-num-inner">' + label + '</span>') + '</span>' +
-          '<a class="ctt-tag-name-link ctt-moreinfo" href="' + moreInfoHref(store) + '">' + cttParen(cardTitle(store)) + '</a>' + /* v23.5 (Mod): list view shows E.Brainerd; v34.30 (Mod): the title opens the shop's Shops & Charities popup */
+          '<a class="ctt-tag-name-link ctt-moreinfo" href="' + moreInfoHref(store) + '">' + cttParen(cardTitle(store)) + '</a>' + tierBadge(store) + /* v23.5 (Mod): list view shows E.Brainerd; v34.30 (Mod): the title opens the shop's Shops & Charities popup */
         '</div>' + visitedHtml +
       '</div>' +
       (function() { var parts = (onRoute ? opensInHtml(store) : '') + dealsHtml(store.name); return parts ? '<div class="ctt-statusrow">' + parts + '</div>' : ''; })() + /* v33.16 (Mod): Featured Shop, Opens in and the deal share one line (they only drop to a second line when they cannot fit) */
@@ -9501,6 +9504,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
 })();
 </script>
 <script>/* v36.3 (Mod): the footer always shows the build you are actually on */(function(){try{var m=document.querySelector('meta[name="ctt-build"]'),a=document.querySelector('.ctt-version-link');if(!m||!a)return;var r=/^(v[\d.]+)-(\d{4})(\d{2})(\d{2})$/.exec(m.content);if(!r)return;var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];a.textContent=r[1]+': '+mo[+r[3]-1]+' '+(+r[4])+', '+r[2];}catch(e){}})();</script>
-<script src="/navmap.js?v=36.123"></script>
+<script src="/navmap.js?v=36.124"></script>
 </body>
 </html>
