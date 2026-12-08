@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.118-20261207">
+<meta name="ctt-build" content="v36.119-20261207">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -3496,7 +3496,7 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
   <div class="ctt-bottom-row">
 
     <div class="ctt-bottom-right">
-      <nav class="ctt-footnav" aria-label="Site links"><a class="ctt-disclaimer-toggle" id="ctt-shops-open" href="shops/">Shops &amp; Charities</a><a class="ctt-disclaimer-toggle" id="ctt-xshops-open" href="/beyond/shops/">Neighboring Town Shops</a><a class="ctt-disclaimer-toggle" id="ctt-cal-open" href="calendar/">Community Calendar</a><a class="ctt-disclaimer-toggle" id="ctt-news-open" href="news/">Trail News</a><a class="ctt-disclaimer-toggle" id="ctt-itemsearch-open" href="itemsearch/">ThriftiVision</a><a class="ctt-disclaimer-toggle" id="ctt-gi-open" href="#get-involved" style="display:none">Get in Touch</a><a class="ctt-disclaimer-toggle" id="ctt-blog-open" href="blog/">Blog</a><a class="ctt-disclaimer-toggle" id="ctt-enablers-open" href="enablers/" style="display:none">Enablers</a><a class="ctt-disclaimer-toggle" id="ctt-arcade-open" href="arcade/">Arcade</a><a class="ctt-disclaimer-toggle" id="ctt-ig-open" href="https://www.instagram.com/chattanoogathrifttrail/" target="_blank" rel="noopener">Instagram</a><button class="ctt-feedback-link-btn" id="ctt-feedback-toggle" style="display:none" tabindex="-1" aria-hidden="true">Send Feedback</button><a class="ctt-disclaimer-toggle" id="ctt-team-open" href="team/">Meet the Team</a><a class="ctt-disclaimer-toggle" id="ctt-mgr-open" href="shops/update/">Shop Managers</a><a class="ctt-disclaimer-toggle" id="ctt-booths-open" href="vendors/">Booth &amp; Space Openings</a><a class="ctt-disclaimer-toggle" id="ctt-vmh-open" href="vendor-must-haves/">Vendors</a><button class="ctt-disclaimer-toggle" id="ctt-disclaimer-toggle">Disclaimer</button><button class="ctt-disclaimer-toggle" id="ctt-fullreset-open" type="button">Reset</button></nav>
+      <nav class="ctt-footnav" aria-label="Site links"><a class="ctt-disclaimer-toggle" id="ctt-shops-open" href="shops/">Shops &amp; Charities</a><a class="ctt-disclaimer-toggle" id="ctt-xshops-open" href="/beyond/shops/">Neighboring Town Shops</a><a class="ctt-disclaimer-toggle" id="ctt-cal-open" href="calendar/">Community Calendar</a><a class="ctt-disclaimer-toggle" id="ctt-news-open" href="news/">Trail News</a><a class="ctt-disclaimer-toggle" id="ctt-itemsearch-open" href="itemsearch/">ThriftiVision</a><a class="ctt-disclaimer-toggle" id="ctt-gi-open" href="#get-involved" style="display:none">Get in Touch</a><a class="ctt-disclaimer-toggle" id="ctt-blog-open" href="blog/">Blog</a><a class="ctt-disclaimer-toggle" id="ctt-enablers-open" href="enablers/" style="display:none">Enablers</a><a class="ctt-disclaimer-toggle" id="ctt-arcade-open" href="arcade/">Arcade</a><a class="ctt-disclaimer-toggle" id="ctt-ig-open" href="https://www.instagram.com/chattanoogathrifttrail/" target="_blank" rel="noopener">Instagram</a><button class="ctt-feedback-link-btn" id="ctt-feedback-toggle" style="display:none" tabindex="-1" aria-hidden="true">Send Feedback</button><a class="ctt-disclaimer-toggle" id="ctt-team-open" href="team/">Meet the Team</a><a class="ctt-disclaimer-toggle" id="ctt-mgr-open" href="shops/update/">Shop Managers</a><a class="ctt-disclaimer-toggle" id="ctt-booths-open" href="vendors/">Booth &amp; Space Openings</a><button class="ctt-disclaimer-toggle" id="ctt-disclaimer-toggle">Disclaimer</button><button class="ctt-disclaimer-toggle" id="ctt-fullreset-open" type="button">Reset</button></nav>
     <div class="ctt-tip-section">
       <span class="ctt-tip-label">Enjoying the trail?</span>
       <a class="ctt-tip-btn" href="https://venmo.com/derekp13" target="_blank" rel="noopener">Tip via Venmo</a>
@@ -8282,7 +8282,6 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       var boothEl = document.getElementById('ctt-booths-open'); if (boothEl) list.push({ label: '\uD83C\uDFF7\uFE0F ' + boothEl.textContent.trim(), el: boothEl, scroll: false });
       var tips = document.querySelectorAll('.ctt-tip-btn:not(.ctt-ls-tip)');
       if (tips.length) { list.push({ heading: 'Enjoying the trail?' }); Array.prototype.forEach.call(tips, function(t) { list.push({ label: (/venmo/i.test(t.textContent) ? '💸 ' : '💵 ') + t.textContent.trim(), el: t, scroll: false }); }); }
-      var vmhEl = document.getElementById('ctt-vmh-open'); if (vmhEl) list.push({ label: '\uD83E\uDDF0 ' + vmhEl.textContent.trim(), el: vmhEl, scroll: false });
       return list;
     }
     function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
@@ -9502,6 +9501,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
 })();
 </script>
 <script>/* v36.3 (Mod): the footer always shows the build you are actually on */(function(){try{var m=document.querySelector('meta[name="ctt-build"]'),a=document.querySelector('.ctt-version-link');if(!m||!a)return;var r=/^(v[\d.]+)-(\d{4})(\d{2})(\d{2})$/.exec(m.content);if(!r)return;var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];a.textContent=r[1]+': '+mo[+r[3]-1]+' '+(+r[4])+', '+r[2];}catch(e){}})();</script>
-<script src="/navmap.js?v=36.118"></script>
+<script src="/navmap.js?v=36.119"></script>
 </body>
 </html>
