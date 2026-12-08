@@ -160,12 +160,14 @@ azs.addEventListener('submit',function(e){e.preventDefault();var q=document.getE
 /* vendor-products.json maps a card title to an Amazon ASIN, like {"Tape gun":"B0XXXXXXXX"}. Cards with an ASIN show Amazon's product photo and link straight to the product. */
 try{fetch('/vendor-products.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(m){
   document.querySelectorAll('.pc').forEach(function(c){
-    var t=c.querySelector('h3').textContent,a=m&&m[t]; if(!a||!/^[A-Z0-9]{10}$/.test(a))return;
+    var t=c.querySelector('h3').textContent,a=m&&m[t]; if(!a)return;
+    var img=null,asin=a; if(typeof a==='object'){img=a.img;asin=a.asin;} if(!/^[A-Z0-9]{10}$/.test(asin||''))return;
+    if(img&&!/^https:\/\/(m\.media-amazon\.com|images-na\.ssl-images-amazon\.com|ws-na\.amazon-adsystem\.com)\//.test(img))img=null;
     var tag=encodeURIComponent(AMAZON_TAG);
     var pic=c.querySelector('.pic'),im=document.createElement('img');
-    im.alt=t;im.loading='lazy';im.src='https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN='+a+'&Format=_SL250_&ID=AsinImage&MarketPlace=US&ServiceVersion=20070822&WS=1&tag='+tag;
+    im.alt=t;im.loading='lazy';im.src=img||('https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN='+asin+'&Format=_SL250_&ID=AsinImage&MarketPlace=US&ServiceVersion=20070822&WS=1&tag='+tag);
     im.onload=function(){pic.textContent='';pic.appendChild(im);};
-    var b=c.querySelector('.buy'); b.href='https://www.amazon.com/dp/'+a+'?tag='+tag; b.removeAttribute('data-q');
+    var b=c.querySelector('.buy'); b.href='https://www.amazon.com/dp/'+asin+'?tag='+tag; b.removeAttribute('data-q');
   });
 }).catch(function(){});}catch(e){}
 document.querySelectorAll('a[data-q]').forEach(function(a){
