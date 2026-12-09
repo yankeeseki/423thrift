@@ -1,15 +1,15 @@
-/* v36.156 (Mod): quiet background download. The home page loads first. Once it is idle, the Trail keeps saving map tiles on the phone in rings, starting with the area around you (or today's route) and working outward, so the maps open fast and keep working when the signal drops. It paces itself by how fast the connection is. */
+/* v36.157 (Mod): quiet background download. The home page loads first. Once it is idle, the Trail keeps saving map tiles on the phone in rings, starting with the area around you (or today's route) and working outward, so the maps open fast and keep working when the signal drops. It paces itself by how fast the connection is. */
 (function () {
   'use strict';
   if (!window.caches || !window.fetch || window.__cttBg) return;
-  window.__cttBg = 1;
+  window.__cttBg = 1; window.cttBgP = 0; window.cttBgProgress = function () { return window.cttBgP; }; /* 0 to 1; Navigate's loading dots wait for 0.6 */
   var RASTER = 'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5m6d_1_a27585634ae9025282af4bb3';
   var TILE_CACHE = 'ctt-v3-tiles', OFM_CACHE = 'ctt-v3-ofm';
   var DONE_KEY = 'ctt-bg-done', WEEK = 7 * 24 * 3600 * 1000;
   var lastInput = 0;
   ['touchstart', 'touchmove', 'wheel', 'keydown', 'pointerdown'].forEach(function (ev) { window.addEventListener(ev, function () { lastInput = Date.now(); }, { passive: true, capture: true }); });
 
-  try { var d0 = parseInt(localStorage.getItem(DONE_KEY) || '0', 10); if (d0 && Date.now() - d0 < WEEK) return; } catch (e) {}
+  try { var d0 = parseInt(localStorage.getItem(DONE_KEY) || '0', 10); if (d0 && Date.now() - d0 < WEEK) { window.cttBgP = 1; return; } } catch (e) {}
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 
   function tx(lng, z) { return Math.floor((lng + 180) / 360 * (1 << z)); }
@@ -70,7 +70,7 @@
 
   function run(tiles) {
     var vTpl = null, queue = [], stop = false;
-    function finish() { try { localStorage.setItem(DONE_KEY, String(Date.now())); } catch (e) {} }
+    function finish() { window.cttBgP = 1; try { localStorage.setItem(DONE_KEY, String(Date.now())); } catch (e) {} }
     // Navigate map extras first (style, sprites, fonts) and the vector tile address
     var fetchStyle = fetch('https://tiles.openfreemap.org/planet', { mode: 'cors' }).then(function (r) { return r.json(); }).then(function (j) { vTpl = j && j.tiles && j.tiles[0]; }).catch(function () {});
     var extras = ['https://tiles.openfreemap.org/styles/liberty'];
@@ -102,7 +102,7 @@
     function nextTask() {
       if (ei < extras.length) { var u = extras[ei++]; return save(OFM_CACHE, u); }
       if (idx >= tiles.length) return null;
-      var t = tiles[idx++];
+      var t = tiles[idx++]; window.cttBgP = Math.max(window.cttBgP, idx / tiles.length);
       // vector tile for Navigate, raster tile for the home map
       var jobs = [];
       if (vTpl && t.z <= 14) jobs.push(save(OFM_CACHE, vTpl.replace('{z}', t.z).replace('{x}', t.x).replace('{y}', t.y)));
@@ -124,7 +124,7 @@
     Promise.all([fetchStyle, fetchSprite]).then(function () {
       var tick = function () {
         if (stop) return;
-        spaceOk().then(function (ok) { if (!ok) { stop = true; return; } pump(); });
+        spaceOk().then(function (ok) { if (!ok) { stop = true; window.cttBgP = 1; return; } pump(); });
       };
       tick(); setInterval(function () { if (!stop && !inflight) tick(); }, 5000);
     });
