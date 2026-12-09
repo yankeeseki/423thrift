@@ -1,0 +1,135 @@
+/* v36.150 (Mod): quiet background download. The home page loads first. Once it is idle, the Trail keeps saving map tiles on the phone in rings, starting with the area around you (or today's route) and working outward, so the maps open fast and keep working when the signal drops. It paces itself by how fast the connection is. */
+(function () {
+  'use strict';
+  if (!window.caches || !window.fetch || window.__cttBg) return;
+  window.__cttBg = 1;
+  var RASTER = 'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5m6d_1_a27585634ae9025282af4bb3';
+  var TILE_CACHE = 'ctt-v3-tiles', OFM_CACHE = 'ctt-v3-ofm';
+  var DONE_KEY = 'ctt-bg-done', WEEK = 7 * 24 * 3600 * 1000;
+  var lastInput = 0;
+  ['touchstart', 'touchmove', 'wheel', 'keydown', 'pointerdown'].forEach(function (ev) { window.addEventListener(ev, function () { lastInput = Date.now(); }, { passive: true, capture: true }); });
+
+  try { var d0 = parseInt(localStorage.getItem(DONE_KEY) || '0', 10); if (d0 && Date.now() - d0 < WEEK) return; } catch (e) {}
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+
+  function tx(lng, z) { return Math.floor((lng + 180) / 360 * (1 << z)); }
+  function ty(lat, z) { var r = lat * Math.PI / 180; return Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * (1 << z)); }
+  function lngOf(x, z) { return x / (1 << z) * 360 - 180; }
+  function latOf(y, z) { var n = Math.PI - 2 * Math.PI * y / (1 << z); return 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))); }
+  function km(la1, lo1, la2, lo2) { var dx = (lo2 - lo1) * 91.2, dy = (la2 - la1) * 111; return Math.sqrt(dx * dx + dy * dy); }
+
+  function whenIdle(fn) { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 4000 }); else setTimeout(fn, 1500); }
+  function start() {
+    var data = null; try { data = window.cttBgData && window.cttBgData(); } catch (e) {}
+    var all = (data && data.all || []).filter(function (s) { return typeof s.lat === 'number' && typeof s.lng === 'number'; });
+    if (!all.length) { setTimeout(start, 4000); return; }
+    var south = 90, north = -90, west = 180, east = -180;
+    all.forEach(function (s) { south = Math.min(south, s.lat); north = Math.max(north, s.lat); west = Math.min(west, s.lng); east = Math.max(east, s.lng); });
+    south -= 0.06; north += 0.06; west -= 0.08; east += 0.08;
+    var route = (data.route || []).filter(function (s) { return typeof s.lat === 'number'; });
+    function begin(center) {
+      var tasks = build(center, route, { south: south, north: north, west: west, east: east });
+      run(tasks);
+    }
+    var fallback = { lat: 35.0456, lng: -85.3097 };
+    if (route.length) fallback = { lat: route[0].lat, lng: route[0].lng };
+    try {
+      if (navigator.permissions && navigator.geolocation) {
+        navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
+          if (p.state === 'granted') navigator.geolocation.getCurrentPosition(function (pos) { begin({ lat: pos.coords.latitude, lng: pos.coords.longitude }); }, function () { begin(fallback); }, { maximumAge: 600000, timeout: 8000 });
+          else begin(fallback);
+        }).catch(function () { begin(fallback); });
+      } else begin(fallback);
+    } catch (e) { begin(fallback); }
+  }
+
+  var MAXR = { 8: 1e9, 9: 1e9, 10: 1e9, 11: 1e9, 12: 90, 13: 40, 14: 20, 15: 6, 16: 2 };
+  var ZORD = { 14: 0, 13: 1, 12: 2, 15: 3, 11: 4, 10: 5, 16: 6, 9: 7, 8: 8 };
+  var RINGS = [3, 8, 16, 32, 64, 1e9];
+
+  function build(center, route, bb) {
+    var list = [];
+    function effDist(la, lo) {
+      var d = km(center.lat, center.lng, la, lo);
+      for (var i = 0; i < route.length; i++) { var r = km(route[i].lat, route[i].lng, la, lo) + 1.5; if (r < d) d = r; }
+      return d;
+    }
+    Object.keys(MAXR).forEach(function (zs) {
+      var z = +zs, n = 1 << z, x0 = Math.max(0, tx(bb.west, z)), x1 = Math.min(n - 1, tx(bb.east, z)), y0 = Math.max(0, ty(bb.north, z)), y1 = Math.min(n - 1, ty(bb.south, z));
+      for (var x = x0; x <= x1; x++) for (var y = y0; y <= y1; y++) {
+        var d = effDist(latOf(y + 0.5, z), lngOf(x + 0.5, z));
+        if (d > MAXR[z]) continue;
+        var ring = 0; while (ring < RINGS.length - 1 && d > RINGS[ring]) ring++;
+        var key = ring * 1000 + ZORD[z] * 100 + Math.min(99, d);
+        list.push({ z: z, x: x, y: y, k: key });
+      }
+    });
+    list.sort(function (a, b) { return a.k - b.k; });
+    return list.slice(0, 9000);
+  }
+
+  function run(tiles) {
+    var vTpl = null, queue = [], stop = false;
+    function finish() { try { localStorage.setItem(DONE_KEY, String(Date.now())); } catch (e) {} }
+    // Navigate map extras first (style, sprites, fonts) and the vector tile address
+    var fetchStyle = fetch('https://tiles.openfreemap.org/planet', { mode: 'cors' }).then(function (r) { return r.json(); }).then(function (j) { vTpl = j && j.tiles && j.tiles[0]; }).catch(function () {});
+    var extras = ['https://tiles.openfreemap.org/styles/liberty'];
+    var fonts = ['Noto%20Sans%20Regular', 'Noto%20Sans%20Bold', 'Noto%20Sans%20Italic'], ranges = ['0-255', '256-511', '8192-8447'];
+    fonts.forEach(function (f) { ranges.forEach(function (r) { extras.push('https://tiles.openfreemap.org/fonts/' + f + '/' + r + '.pbf'); }); });
+    var fetchSprite = fetch('https://tiles.openfreemap.org/styles/liberty', { mode: 'cors' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && typeof j.sprite === 'string') ['.json', '.png', '@2x.json', '@2x.png'].forEach(function (x) { extras.push(j.sprite + x); });
+    }).catch(function () {});
+    var conc = 3, ewma = 600, inflight = 0, idx = 0, ei = 0, missed = 0, rasterOk = true, spaceChecked = 0;
+    function pace() { if (ewma > 2500) conc = 1; else if (ewma > 1200) conc = 2; else if (ewma > 500) conc = 4; else conc = 8; }
+    function spaceOk() {
+      if (Date.now() - spaceChecked < 20000) return Promise.resolve(true);
+      spaceChecked = Date.now();
+      if (!navigator.storage || !navigator.storage.estimate) return Promise.resolve(true);
+      return navigator.storage.estimate().then(function (e) { return !e.quota || (e.quota - e.usage) > 60 * 1024 * 1024; }).catch(function () { return true; });
+    }
+    function save(cacheName, url) {
+      return caches.open(cacheName).then(function (c) {
+        return c.match(url, { ignoreVary: true }).then(function (hit) {
+          if (hit) return;
+          var t0 = Date.now();
+          return fetch(url, { mode: 'cors' }).then(function (r) {
+            ewma = ewma * 0.8 + (Date.now() - t0) * 0.2;
+            if (r && r.ok) return c.put(url, r);
+          });
+        });
+      });
+    }
+    function nextTask() {
+      if (ei < extras.length) { var u = extras[ei++]; return save(OFM_CACHE, u); }
+      if (idx >= tiles.length) return null;
+      var t = tiles[idx++];
+      // vector tile for Navigate, raster tile for the home map
+      var jobs = [];
+      if (vTpl && t.z <= 14) jobs.push(save(OFM_CACHE, vTpl.replace('{z}', t.z).replace('{x}', t.x).replace('{y}', t.y)));
+      if (rasterOk && t.z >= 8) jobs.push(save(TILE_CACHE, RASTER.replace('{z}', t.z).replace('{x}', t.x).replace('{y}', t.y)).catch(function (e) { if (++missed > 25 && /Failed to fetch|NetworkError|Load failed/.test(String(e))) rasterOk = false; throw e; }));
+      return Promise.all(jobs.map(function (p) { return p.catch(function () {}); }));
+    }
+    function pump() {
+      if (stop) return;
+      if (document.querySelector('#ctt-navmap.ctt-navfull')) { setTimeout(pump, 4000); return; } // never compete with Full Screen driving
+      if (Date.now() - lastInput < 1200) { setTimeout(pump, 800); return; } // stay out of the way while you scroll or tap
+      pace();
+      while (inflight < conc) {
+        var p = nextTask();
+        if (!p) { if (!inflight) { stop = true; finish(); } return; }
+        inflight++;
+        p.catch(function () {}).then(function () { inflight--; setTimeout(pump, 15); });
+      }
+    }
+    Promise.all([fetchStyle, fetchSprite]).then(function () {
+      var tick = function () {
+        if (stop) return;
+        spaceOk().then(function (ok) { if (!ok) { stop = true; return; } pump(); });
+      };
+      tick(); setInterval(function () { if (!stop && !inflight) tick(); }, 5000);
+    });
+  }
+
+  function go() { setTimeout(function () { whenIdle(start); }, 2500); }
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
