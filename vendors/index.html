@@ -96,7 +96,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12px;color:var
 <h2 id="openings">Open right now</h2>
 <div id="list"></div>
 <h2 id="post">Post an opening</h2>
-<div class="scope-note"><p class="scope-line"><strong>Storefront shops only,</strong> near the existing Trail and within approx. 20 miles &amp; 20 minutes of downtown Chattanooga.</p><p class="scope-welcome">Have a booth, rack or case open? Tell us the details and we&rsquo;ll review it and add it to this page. Once the space is filled, please email us at <a href="mailto:423thrift@gmail.com?subject=Space%20filled">423thrift@gmail.com</a> so we can take it down.</p></div>
+<div class="scope-note"><p class="scope-line"><strong>Storefront shops welcome,</strong> in Chattanooga and the nearby towns around the Trail.</p><p class="scope-welcome">Have a booth, rack or case open? Tell us the details and we&rsquo;ll review it and add it to this page. Once the space is filled, please email us at <a href="mailto:423thrift@gmail.com?subject=Space%20filled">423thrift@gmail.com</a> so we can take it down.</p></div>
 <form class="mf" id="mf" novalidate>
 <div class="hp"><label>Leave this empty <input type="text" id="mf-hp" tabindex="-1" autocomplete="off"></label></div>
 <fieldset><legend>About you</legend>
@@ -127,7 +127,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12px;color:var
 <label for="mf-note">Anything else vendors should know?</label><textarea id="mf-note" placeholder="Foot traffic, rules, what sells best, move-in details..."></textarea>
 </fieldset>
 <p class="hint" style="margin-top:16px"><strong>When it&rsquo;s filled:</strong> please email <a href="mailto:423thrift@gmail.com?subject=Space%20filled">423thrift@gmail.com</a> so we can take your opening down.</p>
-<label class="confirm" for="mf-confirm"><input type="checkbox" id="mf-confirm"> <span>I confirm that my shop has a storefront and is within approx. 20 miles &amp; 20 minutes of downtown Chattanooga.</span></label>
+<label class="confirm" for="mf-confirm"><input type="checkbox" id="mf-confirm"> <span>I confirm that my shop has a storefront.</span></label>
 <div class="st" id="mf-st" role="status"></div>
 <button type="submit" id="mf-send">Submit</button>
 </form>
@@ -153,7 +153,7 @@ f.addEventListener('submit',function(e){
   if(!shop||!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){bad('Please add the shop name, your name and a valid email.');return;}
   if(!v('mf-size')||!v('mf-rent')){bad('Please add the size and the monthly rent.');return;}
   var link=v('mf-link'); if(link&&!/^https?:\/\//i.test(link)){bad('Please start the link with https://');return;}
-  if(!document.getElementById('mf-confirm').checked){bad('Please tick the box to confirm your shop has a storefront and is within approx. 20 miles & 20 minutes of downtown Chattanooga.');return;}
+  if(!document.getElementById('mf-confirm').checked){bad('Please tick the box to confirm your shop has a storefront.');return;}
   var data={access_key:KEY,subject:'Thrift Trail: Vendor opening ('+shop+')',from_name:'Chattanooga Thrift Trail',name:name,email:email,
     shop:shop,confirmed_storefront_within_20_miles:'Yes',role:r('role'),space_type:r('stype'),size:v('mf-size'),spaces_open:v('mf-count'),available:v('mf-avail'),included:v('mf-inc'),
     monthly_rent:v('mf-rent'),other_monthly_fees:v('mf-fees'),commission:v('mf-comm'),credit_card_fee:v('mf-cc'),lease_terms:v('mf-lease'),

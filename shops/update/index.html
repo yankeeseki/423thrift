@@ -85,7 +85,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12px;color:var
 .wrap{max-width:760px!important}.medals{margin:0 0 16px;text-align:center}.medals h2{font-size:20px;margin:0 0 8px;border:0;color:var(--rust)}.medal-row{display:flex;flex-wrap:wrap;gap:10px}.medal{flex:1 1 260px;box-sizing:border-box;padding:12px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:12px}.medal h3{font-size:16px;margin:0 0 4px;color:var(--ink)}.medal p{font-family:system-ui,sans-serif;font-size:14px;line-height:1.4;margin:0}.extras{font:700 13px 'Libre Franklin',system-ui,sans-serif;color:var(--olive);margin:18px 0 0}
 </style></head><body><div class="topbar"><a class="sitetitle" href="/"><picture><source media="(max-width: 600px)" srcset="/ctt-title-stacked.webp"><img class="ctt-title-img" src="/ctt-title-wide.webp" alt="Chattanooga Thrift Trail" width="1400" height="134" style="display:block;height:auto;max-width:100%"></picture></a><button type="button" class="sm-btn" id="sm-btn" aria-label="Menu" aria-expanded="false" aria-controls="sm-menu"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 6h20M3 13h20M3 20h20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></button><nav class="sm-menu" id="sm-menu" aria-label="Menu" hidden><a href="/">🗺️ Trail Map</a><a href="/shops/">🛍️ Shops &amp; Charities</a><a href="/calendar/">📅 Community Calendar</a><a href="/how-to/">📖 How It Works</a><a href="/blog/">📝 Blog</a><a href="/#ctt-news">📬 Newsletter</a></nav></div><div class="wrap">
 <h1>Update Your Shop Listing</h1>
-<div class="scope-note"><p class="scope-welcome">Welcome, shop owners and staff! Share your shop&rsquo;s details below and we&rsquo;ll review them before updating your listing. Leave blank anything you&rsquo;re not sure about, and update at least once a year so shoppers always see your latest hours and details.</p><p class="scope-line"><strong>Storefront shops only,</strong> near the existing Trail and within approx. 20 miles &amp; 20 minutes of downtown Chattanooga.</p></div>
+<div class="scope-note"><p class="scope-welcome">Welcome, shop owners and staff! Share your shop&rsquo;s details below and we&rsquo;ll review them before updating your listing. Leave blank anything you&rsquo;re not sure about, and update at least once a year so shoppers always see your latest hours and details.</p><p class="scope-line"><strong>Storefront shops welcome,</strong> in Chattanooga and the nearby towns around the Trail.</p></div>
 <p class="gi" style="margin:0 0 14px"><a href="/blog/shop-managers-guide-chattanooga-thrift-trail/">📋 New here? Read the Shop Manager&rsquo;s Guide</a></p>
 <div class="medals" id="medals"><h2>Earn a Trail medal</h2><div class="medal-row"><div class="medal"><h3>&#129352; Trail Friend</h3><p>Fill out the form below. Once you hit submit, you&rsquo;ll get your first reward!</p></div><div class="medal"><h3>&#129351; Trail Partner</h3><p>Fill out the form and post our Trail poster in your shop.<br>Once it&rsquo;s up, shoot us a quick note and we&rsquo;ll be thrilled to bump you up to Partner!</p></div></div></div>
 <form class="mf" id="mf" novalidate>
@@ -113,7 +113,7 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12px;color:var
 <p class="extras">Optional extras</p>
 <label class="optin" id="featured" for="mf-featured"><input type="checkbox" id="mf-featured"> <span>I&rsquo;d like to learn how my shop can become a featured shop.</span></label>
 <label class="optin" for="mf-card"><input type="checkbox" id="mf-card"> <span>I&rsquo;d be interested in participating in a special future &ldquo;Chattanooga Thrift Trail&rdquo; discount card.</span></label>
-<label class="confirm" for="mf-confirm"><input type="checkbox" id="mf-confirm"> <span>I confirm that my shop has a storefront and is within approx. 20 miles &amp; 20 minutes of downtown Chattanooga.</span></label>
+<label class="confirm" for="mf-confirm"><input type="checkbox" id="mf-confirm"> <span>I confirm that my shop has a storefront.</span></label>
 <div class="st" id="mf-st" role="status"></div>
 <button type="submit" id="mf-send">Send My Shop&rsquo;s Info</button>
 </form>
@@ -130,7 +130,7 @@ f.addEventListener('submit',function(e){
   if(v('mf-hp'))return;
   var shop=v('mf-shop'),name=v('mf-name'),email=v('mf-email');
   if(!shop||!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){st.style.color='#ae4c2c';st.textContent='Please add the shop name, your name and a valid email.';return;}
-  if(!document.getElementById('mf-confirm').checked){st.style.color='#ae4c2c';st.textContent='Please tick the box to confirm your shop has a storefront and is within approx. 20 miles & 20 minutes of downtown Chattanooga.';return;}
+  if(!document.getElementById('mf-confirm').checked){st.style.color='#ae4c2c';st.textContent='Please tick the box to confirm your shop has a storefront.';return;}
   var pay=[].map.call(f.querySelectorAll('input[name=pay]:checked'),function(c){return c.value;}).join(', ');
   function r(n){var x=f.querySelector('input[name='+n+']:checked');return x?x.value:'';}
   function c(n){return [].map.call(f.querySelectorAll('input[name='+n+']:checked'),function(x){return x.value;}).join(', ');}
