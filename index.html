@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.124-20261207">
+<meta name="ctt-build" content="v36.125-20261207">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1912,7 +1912,13 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-tag-name { font-weight: 700; font-size: 15px; line-height: 1.25; color: var(--rust); text-transform: uppercase; letter-spacing: 0.01em; }
   .ctt-tag-name-link { color: inherit; text-decoration: none; cursor: pointer; }
   .ctt-tag-name-link:hover { text-decoration: underline; }
-  .ctt-tier { font-size: 13px; line-height: 1; cursor: default; }
+  .ctt-tier { font-size: 13px; line-height: 1; cursor: pointer; background: none; border: 0; padding: 0 2px; margin: 0; font-family: inherit; vertical-align: baseline; }
+  #ctt-tier-pop { position: fixed; inset: 0; z-index: 100000; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .ctt-tier-card { position: relative; width: 100%; max-width: 340px; box-sizing: border-box; padding: 18px 18px 16px; background: var(--card, #fbf6ea); color: var(--ink, #2b2b2b); border: 1px solid var(--line, #d9cfb8); border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.3); text-transform: none; text-align: center; }
+  .ctt-tier-card h3 { margin: 0 0 6px; font-size: 18px; color: var(--rust, #a0482f); }
+  .ctt-tier-card p { margin: 0 0 10px; font-size: 14px; line-height: 1.4; }
+  .ctt-tier-card a { font-size: 13px; font-weight: 700; color: var(--rust, #a0482f); }
+  .ctt-tier-x { position: absolute; top: 4px; right: 8px; background: none; border: 0; font-size: 24px; line-height: 1; cursor: pointer; color: inherit; }
   .ctt-tag-link-inline {
     font-weight: 400; font-size: 12px; color: var(--rust);
     text-decoration: none; border-bottom: 1px solid var(--rust); margin-left: 4px;
@@ -5478,8 +5484,21 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     }).join('') + '</div>';
   }
   function moreInfoHref(store) { var sl = String(store.name).toLowerCase().replace(/&amp;/g, '&').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); return store.xregion ? '/beyond/shops/' : '/shops/#' + sl; }
-  var CTT_TIER = { "Vinterest (Hixson)": 'g', "Vinterest (Southside)": 'g', "Chattanooga Room in the Inn Thrift Store": 'g', "Ladies of Charity Thrift": 's', "Creative ReSupply": 's', "St. Timothy's Thrift Shop": 's' }; /* v36.124 (Mod): Trail Friend (silver, form filled) and Trail Partner (gold, form plus poster posted); update by hand */
-  function tierBadge(store) { var t = store && CTT_TIER[store.name]; return t ? ' <span class="ctt-tier" title="' + (t === 'g' ? 'Trail Partner' : 'Trail Friend') + '" aria-label="' + (t === 'g' ? 'Trail Partner' : 'Trail Friend') + '">' + (t === 'g' ? '\uD83E\uDD47' : '\uD83E\uDD48') + '</span>' : ''; }
+  var CTT_TIER = { "Vinterest (Hixson)": 'g', "Vinterest (Southside)": 'g', "Chattanooga Room in the Inn Thrift Store": 'g', "Ladies of Charity Thrift": 's', "Creative ReSupply": 's', "St. Timothy's Thrift Shop": 's' }; /* v36.125 (Mod): Trail Friend (silver, form filled) and Trail Partner (gold, form plus poster posted); update by hand */
+  function tierBadge(store) { var t = store && CTT_TIER[store.name]; return t ? ' <button type="button" class="ctt-tier" data-tier="' + t + '" title="' + (t === 'g' ? 'Trail Partner' : 'Trail Friend') + '" aria-label="' + (t === 'g' ? 'Trail Partner' : 'Trail Friend') + ', tap to learn more">' + (t === 'g' ? '\uD83E\uDD47' : '\uD83E\uDD48') + '</button>' : ''; }
+  (function() { /* v36.125 (Mod): tapping a medal opens a short friendly note */
+    var TXT = { g: ['\uD83E\uDD47 Trail Partner', 'This shop has teamed up with the Chattanooga Thrift Trail and posted our Trail poster in the shop. Thanks for helping shoppers find local treasure!'], s: ['\uD83E\uDD48 Trail Friend', 'This shop has teamed up with the Chattanooga Thrift Trail. Thanks for helping shoppers find local treasure!'] };
+    function close() { var o = document.getElementById('ctt-tier-pop'); if (o) o.remove(); }
+    document.addEventListener('click', function(e) {
+      var b = e.target.closest && e.target.closest('.ctt-tier'); if (!b) return;
+      e.preventDefault(); e.stopPropagation(); close();
+      var t = TXT[b.getAttribute('data-tier')] || TXT.s, o = document.createElement('div'); o.id = 'ctt-tier-pop';
+      o.innerHTML = '<div class="ctt-tier-card" role="dialog" aria-label="' + t[0] + '"><button type="button" class="ctt-tier-x" aria-label="Close">&times;</button><h3>' + t[0] + '</h3><p>' + t[1] + '</p><a href="/shops/update/">Shop manager? Join in</a></div>';
+      o.addEventListener('click', function(ev) { if (ev.target === o || ev.target.className === 'ctt-tier-x') close(); });
+      document.body.appendChild(o);
+    }, true);
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close(); });
+  })();
   function cardTitle(store) { /* v31.9 (Mod): card titles drop 'Store' and a trailing 'Antiques', and drop a (Area) that the address line already shows. */
     var n = dn(store.name).replace(/East Brainerd/g, 'E.Brainerd').replace(/\s+Store(?=\s*\(|$)/, '').replace(/\s+Antiques(?=\s*\(|$)/, '');
     var addr = cttSuiteCity(store.address || '').toLowerCase();
@@ -9504,6 +9523,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
 })();
 </script>
 <script>/* v36.3 (Mod): the footer always shows the build you are actually on */(function(){try{var m=document.querySelector('meta[name="ctt-build"]'),a=document.querySelector('.ctt-version-link');if(!m||!a)return;var r=/^(v[\d.]+)-(\d{4})(\d{2})(\d{2})$/.exec(m.content);if(!r)return;var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];a.textContent=r[1]+': '+mo[+r[3]-1]+' '+(+r[4])+', '+r[2];}catch(e){}})();</script>
-<script src="/navmap.js?v=36.124"></script>
+<script src="/navmap.js?v=36.125"></script>
 </body>
 </html>
