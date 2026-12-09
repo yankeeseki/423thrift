@@ -1,4 +1,4 @@
-/* v36.159 (Mod): quiet background download. The home page loads first. Once it is idle, the Trail keeps saving map tiles on the phone in rings, starting with the area around you (or today's route) and working outward, so the maps open fast and keep working when the signal drops. It paces itself by how fast the connection is. */
+/* v36.160 (Mod): quiet background download. The home page loads first. Once it is idle, the Trail keeps saving map tiles on the phone in rings, starting with the area around you (or today's route) and working outward, so the maps open fast and keep working when the signal drops. It paces itself by how fast the connection is. */
 (function () {
   'use strict';
   if (!window.caches || !window.fetch || window.__cttBg) return;
