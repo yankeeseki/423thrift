@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.125-20261207">
+<meta name="ctt-build" content="v36.126-20261207">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -5484,16 +5484,16 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     }).join('') + '</div>';
   }
   function moreInfoHref(store) { var sl = String(store.name).toLowerCase().replace(/&amp;/g, '&').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); return store.xregion ? '/beyond/shops/' : '/shops/#' + sl; }
-  var CTT_TIER = { "Vinterest (Hixson)": 'g', "Vinterest (Southside)": 'g', "Chattanooga Room in the Inn Thrift Store": 'g', "Ladies of Charity Thrift": 's', "Creative ReSupply": 's', "St. Timothy's Thrift Shop": 's' }; /* v36.125 (Mod): Trail Friend (silver, form filled) and Trail Partner (gold, form plus poster posted); update by hand */
+  var CTT_TIER = { "Vinterest (Hixson)": 'g', "Vinterest (Southside)": 'g', "Chattanooga Room in the Inn Thrift Store": 'g', "Ladies of Charity Thrift": 's', "Creative ReSupply": 's', "St. Timothy's Thrift Shop": 's' }; /* v36.126 (Mod): Trail Friend (silver, form filled) and Trail Partner (gold, form plus poster posted); update by hand */
   function tierBadge(store) { var t = store && CTT_TIER[store.name]; return t ? ' <button type="button" class="ctt-tier" data-tier="' + t + '" title="' + (t === 'g' ? 'Trail Partner' : 'Trail Friend') + '" aria-label="' + (t === 'g' ? 'Trail Partner' : 'Trail Friend') + ', tap to learn more">' + (t === 'g' ? '\uD83E\uDD47' : '\uD83E\uDD48') + '</button>' : ''; }
-  (function() { /* v36.125 (Mod): tapping a medal opens a short friendly note */
-    var TXT = { g: ['\uD83E\uDD47 Trail Partner', 'This shop has teamed up with the Chattanooga Thrift Trail and posted our Trail poster in the shop. Thanks for helping shoppers find local treasure!'], s: ['\uD83E\uDD48 Trail Friend', 'This shop has teamed up with the Chattanooga Thrift Trail. Thanks for helping shoppers find local treasure!'] };
+  (function() { /* v36.126 (Mod): tapping a medal opens a short friendly note */
+    var TXT = { g: ['\uD83E\uDD47 Trail Partner', 'Trail Friends and Trail Partners are shops that have teamed up with the Chattanooga Thrift Trail. They help us keep hours and deals current, so your day on the Trail goes smoothly.'], s: ['\uD83E\uDD48 Trail Friend', 'Trail Friends and Trail Partners are shops that have teamed up with the Chattanooga Thrift Trail. They help us keep hours and deals current, so your day on the Trail goes smoothly.'] };
     function close() { var o = document.getElementById('ctt-tier-pop'); if (o) o.remove(); }
     document.addEventListener('click', function(e) {
       var b = e.target.closest && e.target.closest('.ctt-tier'); if (!b) return;
       e.preventDefault(); e.stopPropagation(); close();
       var t = TXT[b.getAttribute('data-tier')] || TXT.s, o = document.createElement('div'); o.id = 'ctt-tier-pop';
-      o.innerHTML = '<div class="ctt-tier-card" role="dialog" aria-label="' + t[0] + '"><button type="button" class="ctt-tier-x" aria-label="Close">&times;</button><h3>' + t[0] + '</h3><p>' + t[1] + '</p><a href="/shops/update/">Shop manager? Join in</a></div>';
+      o.innerHTML = '<div class="ctt-tier-card" role="dialog" aria-label="' + t[0] + '"><button type="button" class="ctt-tier-x" aria-label="Close">&times;</button><h3>' + t[0] + '</h3><p>' + t[1] + '</p><a href="/shops/update/">Own or manage a shop? Join in and get your medal</a></div>';
       o.addEventListener('click', function(ev) { if (ev.target === o || ev.target.className === 'ctt-tier-x') close(); });
       document.body.appendChild(o);
     }, true);
@@ -9523,6 +9523,6 @@ window.cttFootFix=fix;window.addEventListener('resize',fix);window.addEventListe
 })();
 </script>
 <script>/* v36.3 (Mod): the footer always shows the build you are actually on */(function(){try{var m=document.querySelector('meta[name="ctt-build"]'),a=document.querySelector('.ctt-version-link');if(!m||!a)return;var r=/^(v[\d.]+)-(\d{4})(\d{2})(\d{2})$/.exec(m.content);if(!r)return;var mo=['January','February','March','April','May','June','July','August','September','October','November','December'];a.textContent=r[1]+': '+mo[+r[3]-1]+' '+(+r[4])+', '+r[2];}catch(e){}})();</script>
-<script src="/navmap.js?v=36.125"></script>
+<script src="/navmap.js?v=36.126"></script>
 </body>
 </html>
