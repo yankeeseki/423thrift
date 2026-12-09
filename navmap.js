@@ -20,8 +20,8 @@
   var legCoords=null,legDur=0,legDist=0,lastPos=null,lastHd=0;
   var map=null,loaded=false,key='',steps=[],nav=false,me=null,watch=null,mlReady=null;
   function load(){ if(mlReady) return mlReady; mlReady=new Promise(function(ok,bad){
-    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.135'; document.head.appendChild(l);
-    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.135'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
+    var l=document.createElement('link'); l.rel='stylesheet'; l.href='/navmap/maplibre-gl.css?v=36.136'; document.head.appendChild(l);
+    var s=document.createElement('script'); s.src='/navmap/maplibre-gl.js?v=36.136'; s.onload=ok; s.onerror=bad; document.head.appendChild(s);}); return mlReady; }
 
   /* v35.3 (Mod): Google-Maps-like colours + 3D buildings, applied on top of the OpenFreeMap Liberty style by layer name */
   function gstyle(m){
@@ -148,7 +148,7 @@
     return out&&out.d<45?out:null; }
   var tstEl=null,tstTm=0;
   function say(t){ try{ if(!tstEl){ tstEl=document.createElement('div'); tstEl.style.cssText='position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:9;max-width:88%;padding:10px 16px;border-radius:999px;background:rgba(32,33,36,.92);color:#fff;font:600 15px/1.2 system-ui,sans-serif;text-align:center;pointer-events:none;transition:opacity .4s;opacity:0'; navEl.appendChild(tstEl); } tstEl.textContent=t; tstEl.style.opacity='1'; clearTimeout(tstTm); tstTm=setTimeout(function(){ tstEl.style.opacity='0'; },3200); }catch(e){} }
-  function nextNm(){ var n=window.cttFollowTarget&&window.cttFollowTarget(); return n&&n.name?String(n.name).replace(/ \([^)]*\)$/,''):''; } /* v36.135 (Mod): casual pop-ups for what happens by itself */
+  function nextNm(){ var n=window.cttFollowTarget&&window.cttFollowTarget(); return n&&n.name?String(n.name).replace(/ \([^)]*\)$/,''):''; } /* v36.136 (Mod): casual pop-ups for what happens by itself */
   var arrHold=0,arrT=0,arrDone='',arrTm=0;
   function arrive(lng,lat,spdv){ try{ var T=window.cttFollowTarget&&window.cttFollowTarget(); if(!T||T.errand&&0) return; var d=Math.hypot((T.lng-lng)*Math.cos(lat*Math.PI/180)*111320,(T.lat-lat)*110540);
       if(d<=18.3&&spdv!=null&&spdv*2.23694<=1&&arrDone!==T.name){ if(!arrT) arrT=Date.now(); else if(Date.now()-arrT>2000){ arrDone=T.name; arrT=0; arrHold=Date.now()+6000; var nm=String(T.name).replace(/ \([^)]*\)$/,''); bar.style.display='flex'; bar.firstChild.textContent='\u2691'; bar.children[1].firstChild.textContent='Arrived'; bar.children[1].lastChild.textContent=nm+((window.cttArriveHours&&window.cttArriveHours(T.name))?' \u00B7 '+window.cttArriveHours(T.name):''); var sk=bar.querySelector('.ctt-navskip'); if(!sk){ sk=document.createElement('button'); sk.type='button'; sk.className='ctt-navskip'; sk.textContent='Skip'; sk.style.cssText='pointer-events:auto;flex:none;font-weight:700;font-size:16px;line-height:1;padding:10px 16px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff'; bar.appendChild(sk); } sk.style.display='block'; sk.onclick=function(e){ e.stopPropagation(); clearTimeout(arrTm); arrHold=0; sk.style.display='none'; var sn0=nm; if(window.cttSkip) window.cttSkip(); legKey=''; legAt=0; setTimeout(function(){ var x=nextNm(); say('No worries, skipping '+sn0+(x?'. We\'re ready to move to '+x+' when you are.':'.')); },700); }; clearTimeout(arrTm); arrTm=setTimeout(function(){ sk.style.display='none'; if(window.cttArrive) window.cttArrive(); legKey=''; legAt=0; setTimeout(function(){ var x=nextNm(); say(x?'Checked in, have fun! We\'re ready to move to '+x+' when you are.':'Checked in, have fun! That\'s the last stop.'); },700); },6000); } } else if(d>18.3||spdv==null||spdv*2.23694>1) arrT=0; }catch(e){} } /* v36.96 (Mod): within 60 feet and stopped: Arrived, shop name and hours, then the next leg starts */
