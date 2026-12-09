@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.144-20261207">
+<meta name="ctt-build" content="v36.145-20261207">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -1571,7 +1571,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   @media (max-width: 380px) { .ctt-offroute-head .ctt-offroute-toggle { font-size: 17px; } .ctt-offroute-head .ctt-offroute-note { font-size: 10.5px; } }
   @media (max-width: 340px) { .ctt-offroute-head .ctt-offroute-toggle { font-size: 16px; } .ctt-offroute-head .ctt-offroute-note { font-size: 10px; } }
   .ctt-offroute-note { font-family: 'Libre Franklin', sans-serif; font-size: 12px; font-weight: 400; color: #6b6252; text-align: right; }
-  #ctt-offroute-list { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; /* v36.144: the forced GPU layer (v34.97) left blank gaps while scrolling on iPhone, so it is gone */ margin-top: 10px; display: flex; flex-direction: column; gap: 9px; max-height: 900px; overflow-y: auto; padding-right: 0; scrollbar-width: none; scrollbar-color: var(--olive) var(--paper); }
+  #ctt-offroute-list { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; /* v36.145: the forced GPU layer (v34.97) left blank gaps while scrolling on iPhone, so it is gone */ margin-top: 10px; display: flex; flex-direction: column; gap: 9px; max-height: 900px; overflow-y: auto; padding-right: 0; scrollbar-width: none; scrollbar-color: var(--olive) var(--paper); }
   .ctt-schedule-row {
     display: flex;
     align-items: center;
@@ -5208,7 +5208,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     var ticking = false;
     function update() {
       ticking = false;
-      /* v36.144: read offsets (no layout thrash), binary search, and only touch the map when the top card changes */
+      /* v36.145: read offsets (no layout thrash), binary search, and only touch the map when the top card changes */
       var st = box.scrollTop + 20, cards = box.children, lo = 0, hi = cards.length - 1, found = null;
       while (lo < hi) { var mid = (lo + hi) >> 1, c = cards[mid]; if (c.offsetTop - cards[0].offsetTop + c.offsetHeight > st) hi = mid; else lo = mid + 1; }
       if (cards[lo]) found = cards[lo].getAttribute('data-shop');
@@ -5487,9 +5487,9 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     }).join('') + '</div>';
   }
   function moreInfoHref(store) { var sl = String(store.name).toLowerCase().replace(/&amp;/g, '&').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); return store.xregion ? '/beyond/shops/' : '/shops/#' + sl; }
-  var CTT_TIER = { "Vinterest (Hixson)": 'g', "Vinterest (Southside)": 'g', "Chattanooga Room in the Inn Thrift Store": 'g', "Ladies of Charity Thrift": 's', "Creative ReSupply": 's', "St. Timothy's Thrift Shop": 's' }; /* v36.144 (Mod): Trail Friend (silver, form filled) and Trail Partner (gold, form plus poster posted); update by hand */
+  var CTT_TIER = { "Vinterest (Hixson)": 'g', "Vinterest (Southside)": 'g', "Chattanooga Room in the Inn Thrift Store": 'g', "Ladies of Charity Thrift": 's', "Creative ReSupply": 's', "St. Timothy's Thrift Shop": 's' }; /* v36.145 (Mod): Trail Friend (silver, form filled) and Trail Partner (gold, form plus poster posted); update by hand */
   function tierBadge(store) { var t = store && CTT_TIER[store.name]; return t ? ' <button type="button" class="ctt-tier" data-tier="' + t + '" title="' + (t === 'g' ? 'Trail Partner' : 'Trail Friend') + '" aria-label="' + (t === 'g' ? 'Trail Partner' : 'Trail Friend') + ', tap to learn more">' + (t === 'g' ? '\uD83E\uDD47' : '\uD83E\uDD48') + '</button>' : ''; }
-  (function() { /* v36.144 (Mod): tapping a medal opens a short friendly note */
+  (function() { /* v36.145 (Mod): tapping a medal opens a short friendly note */
     var TXT = { g: ['\uD83E\uDD47 Trail Partner', 'Trail Friends and Trail Partners are shops that have teamed up with the Chattanooga Thrift Trail. They help us keep hours and deals current, so your day on the Trail goes smoothly.'], s: ['\uD83E\uDD48 Trail Friend', 'Trail Friends and Trail Partners are shops that have teamed up with the Chattanooga Thrift Trail. They help us keep hours and deals current, so your day on the Trail goes smoothly.'] };
     function close() { var o = document.getElementById('ctt-tier-pop'); if (o) o.remove(); }
     document.addEventListener('click', function(e) {
