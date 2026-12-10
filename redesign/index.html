@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3EBDD">
+<title>Chattanooga Thrift Trail | Redesign Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F3EBDD; --paper:#FBF6EC; --rust:#A94D2F; --rust-d:#8C3E24; --gold:#D49A35; --teal:#293F44; --sage:#7F8C5E; --sage-l:#DDE3CC; --ink:#2B2A28; --mute:#6D675C;
+  --r:18px; --r-s:12px;
+  --sh:0 6px 18px rgba(41,63,68,.14); --sh-s:0 2px 8px rgba(41,63,68,.10);
+  --head:'Archivo Black',system-ui,sans-serif; --body:'Libre Franklin',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);overflow-x:hidden}
+body{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--cream);padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:6px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-family:var(--head);color:var(--rust);font-size:20px;line-height:1;letter-spacing:.2px;white-space:nowrap;margin:0}
+.logo small{display:block;font-size:11px;letter-spacing:2.4px;color:var(--teal);margin-top:3px}
+.tag{margin:5px 0 0;font-size:11.5px;color:var(--mute);font-weight:500}
+.tag b{color:var(--ink)}
+.burger{width:44px;height:44px;border-radius:14px;display:grid;place-content:center;gap:5px;background:var(--paper);box-shadow:var(--sh-s)}
+.burger i{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--rust);transition:.25s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px;background:var(--teal);color:var(--cream);border-radius:14px;padding:9px 14px;margin-top:8px;box-shadow:var(--sh-s)}
+.stat{text-align:center;line-height:1.1}
+.stat b{display:block;font-family:var(--head);font-size:16px;color:var(--gold);font-weight:400;white-space:nowrap}
+.stat span{font-size:10px;letter-spacing:.8px;text-transform:uppercase;opacity:.85}
+
+/* map */
+.mapbox{position:relative;margin-top:10px;border-radius:22px;overflow:hidden;box-shadow:var(--sh);background:#EADFC8;height:min(70vh,590px);min-height:460px;transition:height .45s cubic-bezier(.3,.8,.3,1)}
+.mapbox.small{height:150px;min-height:0}
+.mapbox.small .sheet{display:none}
+#world{position:absolute;left:0;top:0;width:400px;height:560px;transform-origin:0 0;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+#world svg{display:block;width:400px;height:560px;overflow:visible}
+.mapbtn{position:absolute;top:10px;z-index:5;height:38px;padding:0 13px;border-radius:12px;background:rgba(251,246,236,.94);box-shadow:var(--sh-s);font-weight:700;font-size:13px;color:var(--teal);display:flex;align-items:center;gap:6px}
+#mapToggle{right:10px}
+#overview{left:10px}
+.mk{cursor:pointer}
+.mk circle.dot{stroke:#fff;stroke-width:2.2}
+.mk text{font-family:var(--body);font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk.done circle.dot{fill:var(--sage)}
+.mk.todo circle.dot{fill:var(--teal)}
+.mk.cur circle.dot{fill:var(--rust)}
+.pulse{fill:var(--rust);opacity:.28;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.7);opacity:.5}100%{transform:scale(2.1);opacity:0}}
+.lab{font-family:var(--body);font-weight:700;font-size:12px;pointer-events:none}
+.lab rect{fill:var(--paper);stroke:rgba(41,63,68,.18)}
+.lab text{fill:var(--teal);text-anchor:middle;dominant-baseline:central;font-size:11.5px;font-weight:700}
+
+/* floating nav card */
+.sheet{position:absolute;left:10px;right:10px;bottom:10px;z-index:6;background:var(--paper);border-radius:22px;box-shadow:0 10px 28px rgba(41,63,68,.28);padding:6px 14px 14px;touch-action:pan-x}
+.grab{display:block;width:100%;height:22px;position:relative}
+.grab::after{content:"";position:absolute;left:50%;top:8px;width:42px;height:5px;border-radius:3px;background:rgba(41,63,68,.25);transform:translateX(-50%)}
+.kick{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--sage)}
+.open{display:inline-flex;align-items:center;gap:5px;font-size:11px;letter-spacing:.6px;font-weight:700;color:#3C6A2E;background:var(--sage-l);padding:4px 9px;border-radius:99px}
+.open::before{content:"";width:6px;height:6px;border-radius:50%;background:#4E8A3A}
+.open.closed{color:#8A2F1C;background:#F2D9D0}.open.closed::before{background:#B4472B}
+.sname{font-family:var(--head);font-size:20px;line-height:1.1;color:var(--teal);margin:5px 0 2px;text-transform:uppercase}
+.addr{font-size:13.5px;color:var(--mute);margin:0}
+.meta{display:flex;align-items:center;gap:8px;margin:6px 0 10px;font-size:14px;font-weight:600}
+.meta .dot{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.go{width:100%;min-height:52px;border-radius:16px;background:var(--rust);color:#fff;font-family:var(--head);font-size:16px;letter-spacing:.8px;box-shadow:0 4px 0 var(--rust-d);display:flex;align-items:center;justify-content:center;gap:9px;text-transform:uppercase}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 var(--rust-d)}
+.under{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:12.5px;font-weight:600}
+.link{color:var(--teal);text-decoration:underline;text-underline-offset:3px;padding:6px 2px;min-height:32px}
+.peek{display:none;margin-top:10px;border-top:1px dashed rgba(41,63,68,.25);padding-top:8px}
+.sheet.up .peek{display:block}
+.peek .row{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13.5px;font-weight:600;color:var(--teal)}
+.peek .row em{margin-left:auto;font-style:normal;color:var(--mute);font-weight:500;font-size:12.5px}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;font-weight:700;display:grid;place-content:center}
+
+/* controls */
+.sec{margin-top:16px}
+.ctl{display:flex;gap:8px;align-items:center}
+.seg{display:flex;background:var(--paper);border-radius:14px;padding:3px;box-shadow:var(--sh-s);flex:none}
+.seg button{min-height:40px;padding:0 15px;border-radius:11px;font-weight:700;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--rust);color:#fff}
+.search{flex:1;min-width:0;position:relative}
+.search input{width:100%;height:46px;border:0;border-radius:14px;background:var(--paper);box-shadow:var(--sh-s);padding:0 12px 0 38px;font:inherit;font-size:15px;color:var(--ink);outline:none}
+.search input:focus{box-shadow:0 0 0 2px var(--gold)}
+.search svg{position:absolute;left:12px;top:14px;width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2.2;stroke-linecap:round}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:36px;padding:0 13px;border-radius:99px;background:var(--paper);box-shadow:var(--sh-s);font-size:13px;font-weight:700;color:var(--teal)}
+.chip[aria-pressed=true]{background:var(--teal);color:var(--cream)}
+.filterbtn{flex:none;height:46px;width:46px;border-radius:14px;background:var(--paper);box-shadow:var(--sh-s);display:grid;place-content:center;position:relative}
+.filterbtn svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:2.2;stroke-linecap:round}
+.filterbtn[aria-expanded=true]{background:var(--teal)}.filterbtn[aria-expanded=true] svg{stroke:var(--cream)}
+.chips[hidden]{display:none}
+
+.feat{display:flex;align-items:center;gap:11px;background:linear-gradient(135deg,var(--gold),#E4B25A);border-radius:var(--r);padding:11px 14px;box-shadow:var(--sh-s);color:var(--teal);width:100%;text-align:left}
+.feat .star{flex:none;width:38px;height:38px;border-radius:50%;background:var(--teal);color:var(--gold);display:grid;place-content:center;font-size:18px}
+.feat small{display:block;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;opacity:.8}
+.feat b{font-family:var(--head);font-weight:400;font-size:16px;line-height:1.15}
+details.how{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh-s);padding:0 14px}
+details.how summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--rust);list-style:none;cursor:pointer}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::after{content:"+";font-size:22px;line-height:1}
+details.how[open] summary::after{content:"\2212"}
+details.how ol{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.5;color:var(--ink)}
+
+h2{font-family:var(--head);font-weight:400;font-size:19px;color:var(--teal);margin:0}
+.listhead{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 8px}
+.listhead span{font-size:12.5px;color:var(--mute);font-weight:600}
+
+/* shop cards */
+.card{background:var(--paper);border-radius:var(--r);box-shadow:var(--sh-s);margin-bottom:10px;overflow:hidden;border:2px solid transparent;transition:border-color .2s}
+.card.cur{border-color:var(--rust)}
+.card.done{opacity:.62}
+.ctop{display:flex;gap:11px;padding:12px 13px;align-items:center;width:100%;text-align:left}
+.cbody{flex:1;min-width:0}
+.cname{font-family:var(--head);font-size:16px;line-height:1.15;color:var(--teal);margin:0 0 2px}
+.cadd{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmeta{display:flex;flex-wrap:wrap;gap:6px 9px;align-items:center;margin-top:6px;font-size:12.5px;font-weight:600}
+.chev{flex:none;width:20px;height:20px;stroke:var(--mute);fill:none;stroke-width:2.4;stroke-linecap:round;transition:transform .25s}
+.card.exp .chev{transform:rotate(180deg)}
+.cnum{flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:14px;display:grid;place-content:center}
+.card.cur .cnum{background:var(--rust)}.card.done .cnum{background:var(--sage)}
+.cmore{display:none;padding:0 13px 13px}
+.card.exp .cmore{display:block}
+.cmore p{margin:0 0 8px;font-size:13.5px;line-height:1.45}
+.cmore dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px;font-size:13px}
+.cmore dt{color:var(--mute);font-weight:600}.cmore dd{margin:0;font-weight:600}
+.acts{display:flex;gap:8px}
+.acts button{flex:1;min-height:46px;border-radius:13px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px}
+.a-nav{background:var(--rust);color:#fff}
+.a-info{background:var(--cream);color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.empty{text-align:center;color:var(--mute);padding:26px 10px;font-weight:600}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(41,63,68,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(82vw,320px);background:var(--paper);z-index:41;transform:translateX(105%);transition:transform .3s cubic-bezier(.3,.8,.3,1);padding:calc(18px + env(safe-area-inset-top,0px)) 20px 20px;box-shadow:-10px 0 30px rgba(0,0,0,.2);display:flex;flex-direction:column}
+body.menu .scrim{opacity:1;pointer-events:auto}
+body.menu .drawer{transform:none}
+.drawer a{display:flex;align-items:center;min-height:52px;font-family:var(--head);font-size:18px;color:var(--teal);text-decoration:none;border-bottom:1px dashed rgba(41,63,68,.22)}
+.drawer .x{align-self:flex-end;width:44px;height:44px;border-radius:14px;background:var(--cream);font-size:22px;color:var(--rust);margin-bottom:10px}
+.drawer p{margin-top:auto;font-size:12px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--teal);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="hrow">
+    <h1 class="logo">Chattanooga<small>THRIFT TRAIL</small></h1>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+  <p class="tag"><b>Optimize Your Thrift Experience.</b> More Junk in Your Trunk.</p>
+</header>
+
+<main class="wrap">
+  <div class="stats" aria-label="Route statistics">
+    <div class="stat"><b>21</b><span>shops</span></div>
+    <div class="stat"><b>53</b><span>miles</span></div>
+    <div class="stat"><b>11h 27m</b><span>total</span></div>
+    <div class="stat"><b>28</b><span>min/shop</span></div>
+  </div>
+
+  <section class="mapbox" id="mapbox" aria-label="Route map">
+    <button class="mapbtn" id="overview" aria-label="Show whole route">Whole route</button>
+    <button class="mapbtn" id="mapToggle" aria-expanded="true">Hide map</button>
+    <div id="world"></div>
+    <div class="sheet" id="sheet">
+      <button class="grab" id="grab" aria-label="Show more of the route"></button>
+      <div class="kick"><span id="kick">STOP 1 OF 21</span><span class="open" id="openpill">OPEN UNTIL 8 PM</span></div>
+      <div class="sname" id="sname">Goodwill East Ridge</div>
+      <p class="addr" id="saddr">3715 Ringgold Road</p>
+      <div class="meta"><span id="sdist">4.1 miles</span><i class="dot"></i><span id="stime">8 min drive</span></div>
+      <button class="go" id="go"><span id="gotxt">Head to Goodwill</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="under"><button class="link" id="arrived">I'm here, next stop</button><button class="link" id="more">Swipe up for the route</button></div>
+      <div class="peek" id="peek"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Route day"><button id="bToday" aria-pressed="true">Today</button><button id="bLater" aria-pressed="false">Later</button></div>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search"></label>
+      <button class="filterbtn" id="fbtn" aria-label="Filter shops" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
+    </div>
+    <div class="chips" id="chips" hidden>
+      <button class="chip" data-f="open" aria-pressed="false">Open now</button>
+      <button class="chip" data-f="Thrift" aria-pressed="false">Thrift</button>
+      <button class="chip" data-f="Vintage" aria-pressed="false">Vintage</button>
+      <button class="chip" data-f="Antiques" aria-pressed="false">Antiques</button>
+      <button class="chip" data-f="Curated" aria-pressed="false">Curated</button>
+    </div>
+  </section>
+
+  <section class="sec"><button class="feat" id="feat"><span class="star">&#9733;</span><span><small>Featured Shop of the Day</small><b>Ladies of Charity Thrift</b></span></button></section>
+
+  <section class="sec"><details class="how"><summary>How It Works</summary>
+    <ol><li>Pick Today or Later and the Trail builds your route.</li><li>Tap the big orange button to head to your first shop.</li><li>Tap I'm here when you arrive and the next stop appears.</li><li>Tap any shop to see hours, payment and what it carries.</li></ol></details></section>
+
+  <div class="listhead"><h2 id="lh">Your Route</h2><span id="lc"></span></div>
+  <div id="list"></div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+  <button class="x" id="closeMenu" aria-label="Close menu">&times;</button>
+  <a href="/">Trail Map</a><a href="/shops/">Shops</a><a href="/how-to/">How To</a><a href="/news/">Trail News</a><a href="/calendar/">Calendar</a><a href="/blog/">Blog</a>
+  <p>Test page. Sample data only.</p>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var W=400,H=560;
+  // sample shops: x,y on the 400x560 map, miles to reach, minutes, hours
+  var TODAY=[
+    ["Goodwill East Ridge","3715 Ringgold Road","Thrift",4.1,8,20,"Mon-Sat 9-8, Sun 11-6","Cash, cards, tap to pay","Big racks, a good book wall and weekly color tag sales.",52,470],
+    ["America's Thrift","5310 Brainerd Road","Thrift",2.2,5,21,"Daily 9-9","Cash, cards","Furniture and housewares downstairs.",82,430],
+    ["Room in the Inn","3910 Brainerd Road","Thrift",1.4,4,18,"Mon-Sat 10-6","Cash, cards","Small shop with a steady stream of donated vintage glass.",118,388],
+    ["Nifty Thrifty","2214 Rossville Blvd","Vintage",3.0,7,18,"Tue-Sat 10-6","Cash, cards, Venmo","Mid-century finds and a record bin by the door.",160,350],
+    ["Hunts Thrift","1805 Dodds Avenue","Thrift",1.9,5,19,"Mon-Sat 9-7","Cash, cards","Clothing heavy, fresh stock daily.",208,372],
+    ["Vinterest","401 E 11th Street","Vintage",2.6,6,18,"Wed-Sun 11-6","Cash, cards, tap to pay","Curated vintage clothing and decor.",246,326],
+    ["Chambliss Center Thrift","1001 Hixson Pike","Thrift",3.3,8,20,"Mon-Sat 9-6","Cash, cards","Proceeds help local kids and families.",290,282],
+    ["Archive","1306 Market Street","Curated",1.2,4,17,"Thu-Sun 11-6","Cards, tap to pay","Tight edit of designer and workwear.",318,238],
+    ["Electric Crocodile","Cherokee Blvd","Curated",2.8,7,19,"Daily 11-7","Cash, cards, tap to pay, Venmo","Vintage, vinyl and oddities.",286,198],
+    ["Lookout Mountain Thrift","Scenic Highway","Thrift",3.7,9,18,"Mon-Sat 10-5","Cash, cards","Quiet shop with great housewares.",244,160],
+    ["Friends & Family","Hixson Pike","Thrift",2.4,6,18,"Mon-Sat 10-6","Cash, cards","Racks sorted by color.",196,128],
+    ["Ladies of Charity Thrift","Ringgold Road","Thrift",4.0,9,17,"Mon-Sat 9-5","Cash, cards","Featured today. Great linen section.",150,104],
+    ["Goodwill Hixson","5510 Highway 153","Thrift",3.1,7,20,"Mon-Sat 9-8","Cash, cards, tap to pay","New arrivals fill the floor each morning.",112,150],
+    ["Salvation Army","1600 Rossville Ave","Thrift",2.2,6,19,"Mon-Sat 9-6","Cash, cards","Lots of furniture.",78,196],
+    ["The Thrifty Flea","Market Street","Antiques",2.9,7,18,"Daily 10-6","Cash, cards","Booths with antiques and collectibles.",54,246],
+    ["Habitat ReStore","Riverside Drive","Thrift",1.8,5,17,"Mon-Sat 9-5","Cash, cards","Building supplies, doors and lighting.",70,300],
+    ["Treasure Chest","Highway 58","Antiques",3.4,8,18,"Tue-Sat 10-5","Cash","Estate sale overflow.",102,338],
+    ["Second Chance","Brainerd Road","Thrift",2.0,5,19,"Mon-Sat 9-7","Cash, cards","Great toy aisle.",142,300],
+    ["Rescued Treasures","Dodds Avenue","Vintage",1.6,4,18,"Wed-Sat 11-6","Cash, cards, Venmo","Painted furniture and signs.",180,264],
+    ["Bargain Barn","East Ridge","Thrift",2.7,6,19,"Mon-Sat 9-7","Cash, cards","Huge shoe wall.",224,236],
+    ["Goodwill Outlet","Amnicola Highway","Thrift",3.5,8,20,"Mon-Sat 9-7","Cash, cards","Priced by the pound.",262,220]
+  ];
+  var LATER=TODAY.slice(5,16).concat(TODAY.slice(0,5));
+  var state={day:"today",cur:0,sel:0,filter:null,openOnly:false,q:"",up:false,small:false};
+  var shops=TODAY;
+  function $(i){return document.getElementById(i)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove("on")},2200)}
+  function openInfo(s){var c=s[5];var closed=(c<=17&&state.day==="later");return {closed:closed,txt:closed?"CLOSED NOW":"OPEN UNTIL "+(c>12?c-12:c)+" PM"}}
+
+  // ---- map drawing ----
+  function drawMap(){
+    var pts=shops.map(function(s){return[s[9],s[10]]});
+    var d="M"+pts[0][0]+" "+pts[0][1];
+    for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;d+=" Q"+(a[0]+(i%2?14:-14))+" "+my+" "+b[0]+" "+b[1]}
+    var svg='<svg viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
+    '<defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#D9CBAE" stroke-width=".6"/></pattern></defs>'+
+    '<rect x="-600" y="-600" width="1600" height="1760" fill="#EFE5CF"/><rect x="-600" y="-600" width="1600" height="1760" fill="url(#g)"/>'+
+    '<path d="M-600 40 L-10 120 C60 90 90 150 150 180 S260 300 300 360 S380 460 420 470 L1000 500 L1000 600 L420 520 C360 520 300 440 240 380 S110 220 50 190 S-10 170 -10 170 L-600 190Z" fill="#B9D2CE"/>'+
+    '<path d="M-10 120 C60 90 90 150 150 180 S260 300 300 360 S380 460 420 470" fill="none" stroke="#9FBFBA" stroke-width="2"/>'+
+    '<path d="M-600 40 L40 40 C120 70 140 20 230 50 S330 20 400 70 L1000 70 L1000 -600 L-600 -600Z" fill="#D8DFC0"/><path d="M-600 500 L0 500 C70 470 110 540 200 520 S330 540 400 500 L1000 500 L1000 1160 L-600 1160Z" fill="#D8DFC0"/>'+
+    '<g stroke="#FBF6EC" stroke-width="7" fill="none" stroke-linecap="round"><path d="M0 300 L400 240"/><path d="M120 0 L170 560"/><path d="M0 420 L400 380"/><path d="M270 0 L300 560"/><path d="M0 90 L400 150"/></g>'+
+    '<g stroke="#E2D4B6" stroke-width="3" fill="none"><path d="M0 200 L400 180"/><path d="M60 0 L40 560"/><path d="M220 0 L240 560"/><path d="M340 0 L350 560"/><path d="M0 500 L400 470"/><path d="M0 340 L400 330"/></g>'+
+    '<g font-family="Archivo Black,sans-serif" font-size="13" fill="#8FA7A3" letter-spacing="3"><text x="20" y="75" transform="rotate(-12 20 75)">TENNESSEE RIVER</text></g>'+
+    '<g font-family="Archivo Black,sans-serif" font-size="14" fill="#C9B88F" letter-spacing="4"><text x="150" y="530">CHATTANOOGA</text></g>'+
+    '<path id="routeUnder" d="'+d+'" fill="none" stroke="#FBF6EC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path id="routeLine" d="'+d+'" fill="none" stroke="#A94D2F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9"/>'+
+    '<g id="marks"></g></svg>';
+    $("world").innerHTML=svg;
+  }
+  var k=1.0;
+  function drawMarks(scale){
+    var g=document.getElementById("marks");if(!g)return;
+    var out="";
+    shops.forEach(function(s,i){
+      var cls=i<state.cur?"done":i===state.cur?"cur":"todo";
+      var r=i===state.cur?15:12;
+      var inv=1.1/scale;
+      out+='<g class="mk '+cls+'" data-i="'+i+'" transform="translate('+s[9]+' '+s[10]+') scale('+inv+')">'+
+        (i===state.cur?'<circle class="pulse" r="'+r+'"/>':'')+
+        '<circle class="dot" r="'+r+'"/><text font-size="'+(i===state.cur?14:12)+'">'+(i<state.cur?"&#10003;":(i+1))+'</text>'+
+        (i===state.sel||i===state.cur?label(s[0].split(" ").slice(0,2).join(" "),r):'')+'</g>';
+    });
+    g.innerHTML=out;
+  }
+  function label(t,r){var w=Math.max(54,t.length*6.9+16);return '<g class="lab" transform="translate(0 '+(-(r+17))+')"><rect x="'+(-w/2)+'" y="-12" width="'+w+'" height="24" rx="12"/><text>'+esc(t)+'</text></g>'}
+  function frame(){
+    var box=$("mapbox"),bw=box.clientWidth,bh=box.clientHeight,sc,x,y,cx=bw/2,cy;
+    if(state.overview){
+      var xs=shops.map(function(s){return s[9]}),ys=shops.map(function(s){return s[10]});
+      var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
+      var availH=state.small?bh-30:bh*0.52;
+      sc=Math.min((bw-50)/(x1-x0+30),availH/(y1-y0+50));x=(x0+x1)/2;y=(y0+y1)/2;cy=state.small?bh/2:bh*0.30;
+    }else{
+      sc=Math.max(bw/W,bh/H)*(state.small?1.0:1.0)*(state.small?1.5:1.55);x=shops[state.sel][9];y=shops[state.sel][10];cy=state.small?bh/2:bh*0.33;
+    }
+    $("world").style.transform="translate("+(cx-sc*x)+"px,"+(cy-sc*y)+"px) scale("+sc+")";
+    drawMarks(sc);
+  }
+
+  // ---- card / sheet ----
+  function renderSheet(){
+    var s=shops[state.sel],o=openInfo(s);
+    var first=s[0].split(" ")[0];
+    $("kick").textContent=(state.sel===state.cur?"STOP ":"SHOP ")+(state.sel+1)+" OF "+shops.length;
+    $("sname").textContent=s[0];$("saddr").textContent=s[1];
+    $("sdist").textContent=s[3].toFixed(1)+" miles";$("stime").textContent=s[4]+" min drive";
+    var p=$("openpill");p.textContent=o.txt;p.className="open"+(o.closed?" closed":"");
+    $("gotxt").textContent="Head to "+first.replace(/[,.]$/,"");
+    var pk="";
+    for(var i=state.sel+1;i<Math.min(state.sel+4,shops.length);i++){pk+='<div class="row" data-i="'+i+'"><span class="num">'+(i+1)+'</span>'+esc(shops[i][0])+'<em>'+shops[i][3].toFixed(1)+' mi</em></div>'}
+    $("peek").innerHTML=pk+'<button class="link" id="seeall">See the full list</button>';
+    $("sheet").classList.toggle("up",state.up);
+    $("more").textContent=state.up?"Show less":"Swipe up for the route";
+  }
+
+  // ---- list ----
+  function match(s,i){
+    if(state.q&&(s[0]+" "+s[1]).toLowerCase().indexOf(state.q)<0)return false;
+    if(state.filter&&s[2]!==state.filter)return false;
+    if(state.openOnly&&openInfo(s).closed)return false;
+    return true;
+  }
+  function renderList(){
+    var h="",n=0;
+    shops.forEach(function(s,i){
+      if(!match(s,i))return;n++;
+      var o=openInfo(s),cls="card"+(i===state.cur?" cur":"")+(i<state.cur?" done":"")+(state.exp===i?" exp":"");
+      h+='<article class="'+cls+'" data-i="'+i+'"><button class="ctop" data-t="'+i+'" aria-expanded="'+(state.exp===i)+'"><span class="cnum">'+(i<state.cur?"&#10003;":(i+1))+'</span><span class="cbody"><div class="cname">'+esc(s[0])+'</div><div class="cadd">'+esc(s[1])+'</div><div class="cmeta"><span>'+s[3].toFixed(1)+' mi</span><span>'+s[4]+' min</span><span class="open'+(o.closed?" closed":"")+'">'+(o.closed?"CLOSED":"OPEN")+'</span></div></span>'+
+      '<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>'+
+      '<div class="cmore"><p>'+esc(s[8])+'</p><dl><dt>Hours</dt><dd>'+esc(s[6])+'</dd><dt>Payment</dt><dd>'+esc(s[7])+'</dd><dt>Type</dt><dd>'+esc(s[2])+'</dd></dl><div class="acts"><button class="a-nav" data-nav="'+i+'">Navigate</button><button class="a-info" data-sel="'+i+'">Show on map</button></div></div></article>';
+    });
+    $("list").innerHTML=n?h:'<div class="empty">No shops match. Try clearing the search or filters.</div>';
+    $("lh").textContent=state.day==="today"?"Your Route":"Later Route";
+    $("lc").textContent=n+" of "+shops.length+" shops";
+  }
+  function refresh(){renderSheet();renderList();frame()}
+  function select(i,scroll){state.sel=i;state.overview=false;refresh();if(scroll)$("mapbox").scrollIntoView({behavior:"smooth",block:"start"})}
+
+  // ---- events ----
+  $("go").onclick=function(){toast("Opening directions to "+shops[state.sel][0])};
+  $("arrived").onclick=function(){if(state.cur<shops.length-1){state.cur++;state.sel=state.cur;state.overview=false;refresh();toast("Next stop: "+shops[state.cur][0])}else toast("That was the last stop")};
+  function toggleUp(){state.up=!state.up;renderSheet()}
+  $("grab").onclick=toggleUp;$("more").onclick=toggleUp;
+  var ty0=null;
+  $("sheet").addEventListener("touchstart",function(e){ty0=e.touches[0].clientY},{passive:true});
+  $("sheet").addEventListener("touchend",function(e){if(ty0==null)return;var dy=e.changedTouches[0].clientY-ty0;ty0=null;if(dy<-30&&!state.up){state.up=true;renderSheet()}else if(dy>30&&state.up){state.up=false;renderSheet()}},{passive:true});
+  $("peek").addEventListener("click",function(e){var r=e.target.closest(".row");if(r)select(+r.getAttribute("data-i"));if(e.target.id==="seeall")$("list").scrollIntoView({behavior:"smooth"})});
+  $("world").addEventListener("click",function(e){var m=e.target.closest(".mk");if(m)select(+m.getAttribute("data-i"))});
+  $("overview").onclick=function(){state.overview=true;state.sel=state.cur;frame()};
+  $("mapToggle").onclick=function(){state.small=!state.small;$("mapbox").classList.toggle("small",state.small);this.textContent=state.small?"Show map":"Hide map";this.setAttribute("aria-expanded",!state.small);setTimeout(frame,60);frame()};
+  function setDay(d){state.day=d;shops=d==="today"?TODAY:LATER;state.cur=0;state.sel=0;state.exp=null;state.overview=false;$("bToday").setAttribute("aria-pressed",d==="today");$("bLater").setAttribute("aria-pressed",d==="later");drawMap();refresh();toast(d==="today"?"Today's route":"Later route: tomorrow's loop")}
+  $("bToday").onclick=function(){setDay("today")};$("bLater").onclick=function(){setDay("later")};
+  $("q").addEventListener("input",function(){state.q=this.value.trim().toLowerCase();renderList()});
+  $("fbtn").onclick=function(){var c=$("chips"),on=c.hidden;c.hidden=!on;this.setAttribute("aria-expanded",on)};
+  $("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;var f=b.getAttribute("data-f"),on=b.getAttribute("aria-pressed")!=="true";
+    [].forEach.call($("chips").children,function(c){c.setAttribute("aria-pressed","false")});
+    state.filter=null;state.openOnly=false;
+    if(on){b.setAttribute("aria-pressed","true");if(f==="open")state.openOnly=true;else state.filter=f}
+    renderList()});
+  $("list").addEventListener("click",function(e){
+    var nv=e.target.closest("[data-nav]");if(nv){var i=+nv.getAttribute("data-nav");state.cur=i;select(i,true);toast("Opening directions to "+shops[i][0]);return}
+    var sl=e.target.closest("[data-sel]");if(sl){select(+sl.getAttribute("data-sel"),true);return}
+    var t=e.target.closest("[data-t]");if(t){var i2=+t.getAttribute("data-t");state.exp=state.exp===i2?null:i2;renderList()}});
+  $("feat").onclick=function(){var i=shops.findIndex(function(s){return s[0].indexOf("Ladies of Charity")===0});if(i>=0){select(i,true);toast("Featured Shop of the Day")}};
+  function menu(on){document.body.classList.toggle("menu",on);$("burger").setAttribute("aria-expanded",on)}
+  $("burger").onclick=function(){menu(!document.body.classList.contains("menu"))};
+  $("scrim").onclick=function(){menu(false)};$("closeMenu").onclick=function(){menu(false)};
+  window.addEventListener("resize",frame);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(frame);
+
+  state.overview=false;state.exp=null;
+  drawMap();refresh();
+})();
+</script>
+</body>
+</html>
