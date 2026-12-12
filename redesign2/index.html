@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3EBDD">
+<title>Chattanooga Thrift Trail | Three Section Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F3EBDD;--paper:#FBF6EC;--rust:#A94D2F;--rust-d:#8C3E24;--gold:#D49A35;--gold-d:#B97F1F;--teal:#293F44;--teal-d:#1E3135;--sage:#7F8C5E;--sage-l:#DDE3CC;--ink:#2B2A28;--mute:#6D675C;
+--head:'Archivo Black',system-ui,sans-serif;--body:'Libre Franklin',system-ui,sans-serif;--sh:0 8px 22px rgba(41,63,68,.18);--sh-s:0 2px 8px rgba(41,63,68,.12)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--cream);color:var(--ink);font-family:var(--body);overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#home{position:fixed;inset:0;display:grid;grid-template-rows:repeat(3,1fr);gap:10px;padding:max(10px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+.slot{position:relative;min-height:0}
+.pane{position:absolute;inset:0;border-radius:26px;overflow:hidden;color:#fff;box-shadow:var(--sh);cursor:pointer;text-align:left;transition:top .55s cubic-bezier(.2,.8,.2,1),left .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),border-radius .55s cubic-bezier(.2,.8,.2,1)}
+.pane:active:not(.open){transform:scale(.985)}
+.pane.fly{position:fixed;inset:auto;z-index:20}
+.pane.open{cursor:default}
+#p-build{background:var(--gold);color:var(--teal)}
+#p-nav{background:var(--teal)}
+#p-more{background:var(--rust)}
+/* home faces */
+.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px 22px;transition:opacity .25s}
+.pane.open .face{opacity:0;pointer-events:none}
+.face h2{font-family:var(--head);font-weight:400;font-size:clamp(34px,10.5vw,52px);line-height:.95;margin:0;text-transform:uppercase;letter-spacing:.5px}
+.face p{margin:6px 0 0;font-size:14px;font-weight:600;opacity:.85}
+.face svg{position:absolute;right:-6px;top:50%;transform:translateY(-58%);width:min(52%,230px);height:auto;opacity:.95}
+.num{position:absolute;left:22px;top:16px;font-family:var(--head);font-size:13px;letter-spacing:2px;opacity:.7}
+/* open content */
+.inner{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s .25s;background:var(--cream);color:var(--ink)}
+.pane.open .inner{opacity:1;pointer-events:auto}
+.bar{flex:none;display:flex;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top,0px)) 14px 10px;color:#fff}
+#p-build .bar{background:var(--gold);color:var(--teal)}
+#p-nav .bar{background:var(--teal)}
+#p-more .bar{background:var(--rust)}
+.bar h3{margin:0;font-family:var(--head);font-weight:400;font-size:22px;text-transform:uppercase;flex:1;letter-spacing:.4px}
+.x{flex:none;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-content:center;font-size:26px;line-height:1}
+#p-build .x{background:rgba(41,63,68,.14)}
+.body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px calc(24px + env(safe-area-inset-bottom,0px))}
+/* build */
+.lbl{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--mute);margin:16px 2px 8px}
+.lbl:first-child{margin-top:2px}
+.seg{display:flex;background:var(--paper);border-radius:14px;padding:3px;box-shadow:var(--sh-s)}
+.seg button{flex:1;min-height:42px;border-radius:11px;font-weight:700;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--rust);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 15px;border-radius:99px;background:var(--paper);box-shadow:var(--sh-s);font-weight:700;font-size:14px;color:var(--teal)}
+.chip[aria-pressed=true]{background:var(--teal);color:var(--cream)}
+.row{display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-radius:14px;box-shadow:var(--sh-s);padding:0 14px;min-height:50px;font-weight:600;font-size:15px;width:100%}
+.sw{width:46px;height:28px;border-radius:99px;background:#CFC6B2;position:relative;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.row[aria-pressed=true] .sw{background:var(--sage)}.row[aria-pressed=true] .sw::after{left:21px}
+.shop{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--paper);border-radius:14px;box-shadow:var(--sh-s);padding:10px 12px;margin-bottom:8px;min-height:58px}
+.shop .cb{flex:none;width:26px;height:26px;border-radius:8px;border:2.5px solid var(--teal);display:grid;place-content:center;color:#fff;font-size:15px;font-weight:700}
+.shop[aria-pressed=true] .cb{background:var(--teal)}
+.shop b{display:block;font-family:var(--head);font-weight:400;font-size:15px;color:var(--teal);line-height:1.15}
+.shop small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.shop .tp{margin-left:auto;font-size:11px;font-weight:700;color:var(--sage);letter-spacing:.8px;text-transform:uppercase;flex:none}
+.shop[aria-pressed=false]{opacity:.55}
+.dock{flex:none;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--cream);box-shadow:0 -6px 16px rgba(41,63,68,.12)}
+.sum{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--teal);margin-bottom:8px;padding:0 4px}
+.big{width:100%;min-height:54px;border-radius:16px;background:var(--rust);color:#fff;font-family:var(--head);font-size:16px;letter-spacing:.8px;text-transform:uppercase;box-shadow:0 4px 0 var(--rust-d);display:flex;align-items:center;justify-content:center;gap:9px}
+.big:active{transform:translateY(2px);box-shadow:0 2px 0 var(--rust-d)}
+/* navigate */
+#navbody{position:relative;flex:1;min-height:0;overflow:hidden;background:#EADFC8}
+#world{position:absolute;left:0;top:0;width:400px;height:560px;transform-origin:0 0;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+#world svg{display:block;width:400px;height:560px;overflow:visible}
+.mk{cursor:pointer}.mk circle.dot{stroke:#fff;stroke-width:2.2}.mk text{font-family:var(--body);font-weight:700;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk.done circle.dot{fill:var(--sage)}.mk.todo circle.dot{fill:var(--teal)}.mk.cur circle.dot{fill:var(--rust)}
+.pulse{fill:var(--rust);opacity:.28;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.7);opacity:.5}100%{transform:scale(2.1);opacity:0}}
+.lab rect{fill:var(--paper);stroke:rgba(41,63,68,.18)}.lab text{fill:var(--teal);text-anchor:middle;dominant-baseline:central;font-size:11.5px;font-weight:700;font-family:var(--body)}
+.mbtn{position:absolute;top:10px;right:10px;z-index:5;height:40px;padding:0 14px;border-radius:12px;background:rgba(251,246,236,.95);box-shadow:var(--sh-s);font-weight:700;font-size:13px;color:var(--teal)}
+.sheet{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--paper);border-radius:22px;box-shadow:0 10px 28px rgba(41,63,68,.3);padding:12px 14px 14px}
+.kick{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--sage)}
+.open-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;letter-spacing:.6px;font-weight:700;color:#3C6A2E;background:var(--sage-l);padding:4px 9px;border-radius:99px}
+.open-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#4E8A3A}
+.sname{font-family:var(--head);font-size:20px;line-height:1.1;color:var(--teal);margin:5px 0 2px;text-transform:uppercase}
+.addr{font-size:13.5px;color:var(--mute);margin:0}
+.meta{display:flex;align-items:center;gap:8px;margin:6px 0 10px;font-size:14px;font-weight:600}
+.meta i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.under{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;font-weight:600}
+.link{color:var(--teal);text-decoration:underline;text-underline-offset:3px;padding:6px 2px;min-height:34px}
+/* more */
+.big-link{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:62px;padding:0 18px;margin-bottom:10px;border-radius:18px;background:var(--paper);box-shadow:var(--sh-s);font-family:var(--head);font-size:18px;color:var(--teal);text-decoration:none;text-transform:uppercase}
+.big-link span{font-family:var(--body);font-size:13px;font-weight:600;color:var(--mute);text-transform:none;margin-left:10px;text-align:right}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--teal);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="home">
+  <div class="slot"><div class="pane" id="p-build" role="button" tabindex="0" aria-label="Build your trail">
+    <div class="face"><span class="num">01</span>
+      <svg viewBox="0 0 200 150" fill="none" stroke="#293F44" stroke-width="7" stroke-linecap="round"><path d="M20 40h160M20 75h160M20 110h160"/><circle cx="62" cy="40" r="15" fill="#FBF6EC"/><circle cx="130" cy="75" r="15" fill="#FBF6EC"/><circle cx="88" cy="110" r="15" fill="#FBF6EC"/></svg>
+      <h2>Build</h2><p>Pick your shops and your day</p></div>
+    <div class="inner">
+      <div class="bar"><h3>Build Your Trail</h3><button class="x" data-close aria-label="Close">&times;</button></div>
+      <div class="body" id="buildBody"></div>
+      <div class="dock"><div class="sum"><span id="sumShops"></span><span id="sumMi"></span><span id="sumTime"></span></div><button class="big" id="buildGo">Build my route</button></div>
+    </div></div></div>
+  <div class="slot"><div class="pane" id="p-nav" role="button" tabindex="0" aria-label="Navigate">
+    <div class="face"><span class="num">02</span>
+      <svg viewBox="0 0 200 150" fill="none" stroke="#F3EBDD" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 120C45 120 40 70 75 70S100 120 130 100 150 40 185 30" stroke-dasharray="1 13"/><circle cx="15" cy="120" r="12" fill="#A94D2F" stroke="#F3EBDD"/><circle cx="75" cy="70" r="12" fill="#D49A35" stroke="#F3EBDD"/><circle cx="130" cy="100" r="12" fill="#D49A35" stroke="#F3EBDD"/><circle cx="185" cy="30" r="12" fill="#D49A35" stroke="#F3EBDD"/></svg>
+      <h2>Navigate</h2><p>Your route, stop by stop</p></div>
+    <div class="inner">
+      <div class="bar"><h3>Navigate</h3><button class="x" data-close aria-label="Close">&times;</button></div>
+      <div id="navbody"><div id="world"></div><button class="mbtn" id="whole">Whole route</button>
+        <div class="sheet"><div class="kick"><span id="kick"></span><span class="open-pill" id="pill"></span></div>
+          <div class="sname" id="sname"></div><p class="addr" id="saddr"></p>
+          <div class="meta"><span id="sdist"></span><i></i><span id="stime"></span></div>
+          <button class="big" id="go"><span id="gotxt"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <div class="under"><button class="link" id="arrived">I'm here, next stop</button><button class="link" id="prev">Previous stop</button></div></div></div>
+    </div></div></div>
+  <div class="slot"><div class="pane" id="p-more" role="button" tabindex="0" aria-label="More">
+    <div class="face"><span class="num">03</span>
+      <svg viewBox="0 0 200 150" fill="#F3EBDD"><circle cx="45" cy="75" r="20"/><circle cx="100" cy="75" r="20"/><circle cx="155" cy="75" r="20"/></svg>
+      <h2>More</h2><p>Shops, news, blog and help</p></div>
+    <div class="inner">
+      <div class="bar"><h3>More</h3><button class="x" data-close aria-label="Close">&times;</button></div>
+      <div class="body">
+        <a class="big-link" href="/shops/">Shops &amp; Charities<span>Every shop</span></a>
+        <a class="big-link" href="/news/">Trail News<span>What's new</span></a>
+        <a class="big-link" href="/blog/">Blog<span>Thrifting tips</span></a>
+        <a class="big-link" href="/calendar/">Calendar<span>Sales and events</span></a>
+        <a class="big-link" href="/how-to/">How To<span>Quick guides</span></a>
+        <a class="big-link" href="/itemsearch/">ThriftiVision<span>Look up a find</span></a>
+        <a class="big-link" href="/team/">Our Team<span>Who we are</span></a>
+        <button class="big" id="shareBtn" style="margin-top:8px">Share the Trail</button>
+      </div>
+    </div></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var W=400,H=560;
+  // name, address, type, miles, drive min, close hour, x, y, closedNow
+  var ALL=[
+    ["Goodwill East Ridge","3715 Ringgold Road","Thrift",4.1,8,20,52,470,0],["America's Thrift","5310 Brainerd Road","Thrift",2.2,5,21,82,430,0],
+    ["Room in the Inn","3910 Brainerd Road","Thrift",1.4,4,18,118,388,0],["Nifty Thrifty","2214 Rossville Blvd","Vintage",3.0,7,18,160,350,0],
+    ["Hunts Thrift","1805 Dodds Avenue","Thrift",1.9,5,19,208,372,0],["Vinterest","401 E 11th Street","Vintage",2.6,6,18,246,326,1],
+    ["Chambliss Center Thrift","1001 Hixson Pike","Thrift",3.3,8,20,290,282,0],["Archive","1306 Market Street","Curated",1.2,4,17,318,238,0],
+    ["Electric Crocodile","Cherokee Blvd","Curated",2.8,7,19,286,198,0],["Lookout Mountain Thrift","Scenic Highway","Thrift",3.7,9,18,244,160,0],
+    ["Friends & Family","Hixson Pike","Thrift",2.4,6,18,196,128,0],["Ladies of Charity Thrift","Ringgold Road","Thrift",4.0,9,17,150,104,1],
+    ["Goodwill Hixson","5510 Highway 153","Thrift",3.1,7,20,112,150,0],["Salvation Army","1600 Rossville Ave","Thrift",2.2,6,19,78,196,0],
+    ["The Thrifty Flea","Market Street","Antiques",2.9,7,18,54,246,0],["Habitat ReStore","Riverside Drive","Thrift",1.8,5,17,70,300,0],
+    ["Treasure Chest","Highway 58","Antiques",3.4,8,18,102,338,0],["Rescued Treasures","Dodds Avenue","Vintage",1.6,4,18,180,264,0]
+  ];
+  ALL.forEach(function(s){s[7]-=110});
+  var S={day:"today",types:{Thrift:1,Vintage:1,Antiques:1,Curated:1},skipClosed:false,picked:ALL.map(function(){return 1}),route:ALL.slice(),cur:0,sel:0,overview:false};
+  function $(i){return document.getElementById(i)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove("on")},2200)}
+
+  // ---------- open / close with animation ----------
+  var openPane=null;
+  function slotRect(p){return p.parentNode.getBoundingClientRect()}
+  function openIt(p){
+    if(openPane||p.classList.contains("open"))return;
+    openPane=p;var r=slotRect(p);
+    p.classList.add("fly");p.style.top=r.top+"px";p.style.left=r.left+"px";p.style.width=r.width+"px";p.style.height=r.height+"px";
+    void p.offsetWidth;
+    p.classList.add("open");
+    p.style.top="0px";p.style.left="0px";p.style.width="100vw";p.style.height=window.innerHeight+"px";p.style.borderRadius="0px";
+    if(p.id==="p-nav"){setTimeout(frame,60);setTimeout(frame,640)}
+    if(p.id==="p-build")renderBuild();
+  }
+  function closeIt(){
+    var p=openPane;if(!p)return;
+    var r=slotRect(p);p.classList.remove("open");
+    p.style.top=r.top+"px";p.style.left=r.left+"px";p.style.width=r.width+"px";p.style.height=r.height+"px";p.style.borderRadius="26px";
+    var done=false;function fin(){if(done)return;done=true;p.classList.remove("fly");p.style.top=p.style.left=p.style.width=p.style.height=p.style.borderRadius="";openPane=null}
+    p.addEventListener("transitionend",function h(e){if(e.propertyName==="height"){p.removeEventListener("transitionend",h);fin()}});setTimeout(fin,800);
+  }
+  ["p-build","p-nav","p-more"].forEach(function(id){var p=$(id);
+    p.addEventListener("click",function(e){if(e.target.closest("[data-close]")){closeIt();return}if(e.target.closest(".face")&&!p.classList.contains("open"))openIt(p)});
+    p.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&!p.classList.contains("open")){e.preventDefault();openIt(p)}});
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeIt()});
+  window.addEventListener("resize",function(){if(openPane){openPane.style.height=window.innerHeight+"px";if(openPane.id==="p-nav")frame()}});
+
+  // ---------- build ----------
+  function visible(s){return S.types[s[2]]&&!(S.skipClosed&&s[8])}
+  function renderBuild(){
+    var h='<div class="lbl">When</div><div class="seg"><button data-day="today" aria-pressed="'+(S.day==="today")+'">Today</button><button data-day="later" aria-pressed="'+(S.day==="later")+'">Later</button></div>';
+    h+='<div class="lbl">Kinds of shops</div><div class="chips">'+["Thrift","Vintage","Antiques","Curated"].map(function(t){return '<button class="chip" data-type="'+t+'" aria-pressed="'+(!!S.types[t])+'">'+t+'</button>'}).join("")+'</div>';
+    h+='<div class="lbl">Options</div><button class="row" data-skip aria-pressed="'+S.skipClosed+'">Skip shops that are closed<span class="sw"></span></button>';
+    h+='<div class="lbl">Your shops</div>';
+    ALL.forEach(function(s,i){if(!visible(s))return;h+='<button class="shop" data-i="'+i+'" aria-pressed="'+(!!S.picked[i])+'"><span class="cb">'+(S.picked[i]?"&#10003;":"")+'</span><span><b>'+esc(s[0])+'</b><small>'+esc(s[1])+'</small></span><span class="tp">'+s[2]+'</span></button>'});
+    var y=$("buildBody").scrollTop;$("buildBody").innerHTML=h;$("buildBody").scrollTop=y;sum();
+  }
+  function chosen(){return ALL.filter(function(s,i){return S.picked[i]&&visible(s)})}
+  function sum(){var c=chosen(),mi=c.reduce(function(a,s){return a+s[3]},0),mn=c.reduce(function(a,s){return a+s[4]+20},0);
+    $("sumShops").textContent=c.length+" shops";$("sumMi").textContent=Math.round(mi)+" miles";$("sumTime").textContent=Math.floor(mn/60)+" h "+(mn%60)+" min";
+    $("buildGo").disabled=!c.length;$("buildGo").style.opacity=c.length?1:.45}
+  $("buildBody").addEventListener("click",function(e){var t;
+    if(t=e.target.closest("[data-day]")){S.day=t.getAttribute("data-day");renderBuild();return}
+    if(t=e.target.closest("[data-type]")){var k=t.getAttribute("data-type");S.types[k]=S.types[k]?0:1;renderBuild();return}
+    if(e.target.closest("[data-skip]")){S.skipClosed=!S.skipClosed;renderBuild();return}
+    if(t=e.target.closest("[data-i]")){var i=+t.getAttribute("data-i");S.picked[i]=S.picked[i]?0:1;renderBuild()}});
+  $("buildGo").onclick=function(){var c=chosen();if(!c.length)return;S.route=c;S.cur=0;S.sel=0;S.overview=false;
+    var b=$("p-build"),n=$("p-nav");openPane=null;
+    // shrink build, then open navigate
+    var r=slotRect(b);b.classList.remove("open");b.style.top=r.top+"px";b.style.left=r.left+"px";b.style.width=r.width+"px";b.style.height=r.height+"px";b.style.borderRadius="26px";
+    setTimeout(function(){b.classList.remove("fly");b.style.top=b.style.left=b.style.width=b.style.height=b.style.borderRadius="";drawMap();refreshNav();openIt(n)},520)};
+
+  // ---------- navigate ----------
+  function drawMap(){
+    var pts=S.route.map(function(s){return[s[6],s[7]]});var d="M"+pts[0][0]+" "+pts[0][1];
+    for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i];d+=" Q"+(a[0]+(i%2?14:-14))+" "+((a[1]+b[1])/2)+" "+b[0]+" "+b[1]}
+    $("world").innerHTML='<svg viewBox="0 0 400 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><pattern id="g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#D9CBAE" stroke-width=".6"/></pattern></defs>'+
+    '<rect x="-600" y="-600" width="1600" height="1760" fill="#EFE5CF"/><rect x="-600" y="-600" width="1600" height="1760" fill="url(#g)"/>'+
+    '<path d="M-600 40 L-10 120 C60 90 90 150 150 180 S260 300 300 360 S380 460 420 470 L1000 500 L1000 600 L420 520 C360 520 300 440 240 380 S110 220 50 190 S-10 170 -10 170 L-600 190Z" fill="#B9D2CE"/>'+
+    '<path d="M-600 40 L40 40 C120 70 140 20 230 50 S330 20 400 70 L1000 70 L1000 -600 L-600 -600Z" fill="#D8DFC0"/><path d="M-600 500 L0 500 C70 470 110 540 200 520 S330 540 400 500 L1000 500 L1000 1160 L-600 1160Z" fill="#D8DFC0"/>'+
+    '<g stroke="#FBF6EC" stroke-width="7" fill="none" stroke-linecap="round"><path d="M-100 300 L500 240"/><path d="M120 -100 L170 660"/><path d="M-100 420 L500 380"/><path d="M270 -100 L300 660"/><path d="M-100 90 L500 150"/></g>'+
+    '<g stroke="#E2D4B6" stroke-width="3" fill="none"><path d="M-100 200 L500 180"/><path d="M60 -100 L40 660"/><path d="M220 -100 L240 660"/><path d="M340 -100 L350 660"/><path d="M-100 500 L500 470"/><path d="M-100 340 L500 330"/></g>'+
+    '<text x="20" y="75" transform="rotate(-12 20 75)" font-family="Archivo Black,sans-serif" font-size="13" fill="#8FA7A3" letter-spacing="3">TENNESSEE RIVER</text>'+
+    '<path d="'+d+'" fill="none" stroke="#FBF6EC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d+'" fill="none" stroke="#A94D2F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9"/><g id="marks"></g></svg>';
+  }
+  function label(t,r){var w=Math.max(54,t.length*6.9+16);return '<g class="lab" transform="translate(0 '+(-(r+17))+')"><rect x="'+(-w/2)+'" y="-12" width="'+w+'" height="24" rx="12"/><text>'+esc(t)+'</text></g>'}
+  function marks(sc){var g=document.getElementById("marks");if(!g)return;var o="";
+    S.route.forEach(function(s,i){var cls=i<S.cur?"done":i===S.cur?"cur":"todo",r=i===S.cur?15:12;
+      o+='<g class="mk '+cls+'" data-i="'+i+'" transform="translate('+s[6]+' '+s[7]+') scale('+(1.1/sc)+')">'+(i===S.cur?'<circle class="pulse" r="'+r+'"/>':'')+'<circle class="dot" r="'+r+'"/><text font-size="'+(i===S.cur?14:12)+'">'+(i<S.cur?"&#10003;":(i+1))+'</text>'+((i===S.sel||i===S.cur)?label(s[0].split(" ").slice(0,2).join(" "),r):'')+'</g>'});
+    g.innerHTML=o}
+  function frame(){var box=$("navbody"),bw=box.clientWidth,bh=box.clientHeight;if(!bw||!S.route.length)return;var sc,x,y,cy,cx=bw/2;
+    if(S.overview){var xs=S.route.map(function(s){return s[6]}),ys=S.route.map(function(s){return s[7]});var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
+      sc=Math.min((bw-50)/(x1-x0+30),bh*0.46/(y1-y0+50));x=(x0+x1)/2;y=(y0+y1)/2;cy=bh*0.28}
+    else{sc=Math.max(bw/W,bh/H)*1.55;x=S.route[S.sel][6];y=S.route[S.sel][7];cy=bh*0.34}
+    $("world").style.transform="translate("+(cx-sc*x)+"px,"+(cy-sc*y)+"px) scale("+sc+")";marks(sc)}
+  function refreshNav(){var s=S.route[S.sel],n=S.route.length;
+    $("kick").textContent=(S.sel===S.cur?"STOP ":"SHOP ")+(S.sel+1)+" OF "+n;$("sname").textContent=s[0];$("saddr").textContent=s[1];
+    $("sdist").textContent=s[3].toFixed(1)+" miles";$("stime").textContent=s[4]+" min drive";
+    var p=$("pill");p.textContent="OPEN UNTIL "+(s[5]>12?s[5]-12:s[5])+" PM";
+    $("gotxt").textContent="Head to "+s[0].split(" ")[0];frame()}
+  $("world").addEventListener("click",function(e){var m=e.target.closest(".mk");if(m){S.sel=+m.getAttribute("data-i");S.overview=false;refreshNav()}});
+  $("whole").onclick=function(){S.overview=!S.overview;this.textContent=S.overview?"Zoom to stop":"Whole route";if(!S.overview)S.sel=S.cur;refreshNav()};
+  $("go").onclick=function(){toast("Opening directions to "+S.route[S.sel][0])};
+  $("arrived").onclick=function(){if(S.cur<S.route.length-1){S.cur++;S.sel=S.cur;S.overview=false;refreshNav();toast("Next stop: "+S.route[S.cur][0])}else toast("That was the last stop")};
+  $("prev").onclick=function(){if(S.cur>0){S.cur--;S.sel=S.cur;S.overview=false;refreshNav()}};
+  // ---------- more ----------
+  $("shareBtn").onclick=function(){var u="https://423thrift.com/";if(navigator.share)navigator.share({title:"Chattanooga Thrift Trail",url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast("Link copied")})};
+  drawMap();refreshNav();
+})();
+</script>
+</body>
+</html>
