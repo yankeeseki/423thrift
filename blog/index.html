@@ -77,4 +77,5 @@ show();
 })();</script><script>/* Every post card ends with a "Read more" style link. Cards that do not already have one (for example a brand-new post added to the list) get one automatically, so nothing needs to be added by hand. */
 (function(){var V=['Read More','Learn More','Keep Reading','Continue Reading','See the Full Story','Get the Details','Find Out More','Dive In'];
 [].forEach.call(document.querySelectorAll('#list .card'),function(c,i){if(c.querySelector('.readmore'))return;var a=c.querySelector('h2 a');if(!a)return;var p=document.createElement('p');p.className='readmore';var l=document.createElement('a');l.href=a.getAttribute('href');l.innerHTML=V[i%V.length]+' &rarr;';p.appendChild(l);c.appendChild(p);});})();</script>
-<p class="sm-foot">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener">Thrifty Flea</a></p><script src="/menu.js" defer></script></body></html>
+<p class="sm-foot">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener">Thrifty Flea</a></p><script src="/menu.js" defer></script><script src="/share.js" defer></script>
+</body></html>
