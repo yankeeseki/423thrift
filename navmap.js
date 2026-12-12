@@ -147,13 +147,13 @@
       if(d<best){ best=d; out={lng:lng+px/kx,lat:lat+py/ky,d:d,hd:(Math.atan2(dx,dy)*180/Math.PI+360)%360}; } }
     return out&&out.d<45?out:null; }
   var tstEl=null,tstTm=0;
-  /* v36.165 (Mod): Full Screen opens with three bouncing dots for about five seconds so it is clear something is loading */
+  /* v36.166 (Mod): Full Screen opens with three bouncing dots for about five seconds so it is clear something is loading */
   window.cttDots=dots; function dotsOff(){ try{ var d=document.getElementById('ctt-dots'); if(!d) return; d.style.opacity='0'; setTimeout(function(){ if(d.parentNode) d.remove(); },450); }catch(e){} }
   window.cttDotsOff=dotsOff;
   function dots(host,persist){ try{ if(!document.getElementById('ctt-dots-css')){ var st=document.createElement('style'); st.id='ctt-dots-css'; st.textContent='@keyframes cttdot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-7px);opacity:1}}#ctt-dots{position:absolute;left:50%;top:10%;transform:translateX(-50%);z-index:1500;display:flex;gap:7px;padding:14px 18px;border-radius:999px;background:rgba(32,33,36,.92);pointer-events:none;transition:opacity .4s}#ctt-dots i{width:9px;height:9px;border-radius:50%;background:#fff;display:block;animation:cttdot 1.1s infinite ease-in-out}#ctt-dots i:nth-child(2){animation-delay:.16s}#ctt-dots i:nth-child(3){animation-delay:.32s}'; document.head.appendChild(st); }
     var old=document.getElementById('ctt-dots'); if(old) old.remove(); var d=document.createElement('div'); d.id='ctt-dots'; d.setAttribute('aria-hidden','true'); d.innerHTML='<i></i><i></i><i></i>'; (host||navEl).appendChild(d); setTimeout(function(){ if(d.parentNode) dotsOff(); },persist?30000:5000); }catch(e){} }
   function say(t){ try{ if(!tstEl){ tstEl=document.createElement('div'); tstEl.style.cssText='position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:9;max-width:88%;padding:10px 16px;border-radius:999px;background:rgba(32,33,36,.92);color:#fff;font:600 15px/1.2 system-ui,sans-serif;text-align:center;pointer-events:none;transition:opacity .4s;opacity:0'; navEl.appendChild(tstEl); } tstEl.textContent=t; tstEl.style.opacity='1'; clearTimeout(tstTm); tstTm=setTimeout(function(){ tstEl.style.opacity='0'; },3200); }catch(e){} }
-  function nextNm(){ var n=window.cttFollowTarget&&window.cttFollowTarget(); return n&&n.name?String(n.name).replace(/ \([^)]*\)$/,''):''; } /* v36.165 (Mod): casual pop-ups for what happens by itself */
+  function nextNm(){ var n=window.cttFollowTarget&&window.cttFollowTarget(); return n&&n.name?String(n.name).replace(/ \([^)]*\)$/,''):''; } /* v36.166 (Mod): casual pop-ups for what happens by itself */
   var arrHold=0,arrT=0,arrDone='',arrTm=0;
   function arrive(lng,lat,spdv){ try{ var T=window.cttFollowTarget&&window.cttFollowTarget(); if(!T||T.errand&&0) return; var d=Math.hypot((T.lng-lng)*Math.cos(lat*Math.PI/180)*111320,(T.lat-lat)*110540);
       if(d<=18.3&&spdv!=null&&spdv*2.23694<=1&&arrDone!==T.name){ if(!arrT) arrT=Date.now(); else if(Date.now()-arrT>2000){ arrDone=T.name; arrT=0; arrHold=Date.now()+6000; var nm=String(T.name).replace(/ \([^)]*\)$/,''); bar.style.display='flex'; bar.firstChild.textContent='\u2691'; bar.children[1].firstChild.textContent='Arrived'; bar.children[1].lastChild.textContent=nm+((window.cttArriveHours&&window.cttArriveHours(T.name))?' \u00B7 '+window.cttArriveHours(T.name):''); var sk=bar.querySelector('.ctt-navskip'); if(!sk){ sk=document.createElement('button'); sk.type='button'; sk.className='ctt-navskip'; sk.textContent='Skip'; sk.style.cssText='pointer-events:auto;flex:none;font-weight:700;font-size:16px;line-height:1;padding:10px 16px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff'; bar.appendChild(sk); } sk.style.display='block'; sk.onclick=function(e){ e.stopPropagation(); clearTimeout(arrTm); arrHold=0; sk.style.display='none'; var sn0=nm; if(window.cttSkip) window.cttSkip(); legKey=''; legAt=0; setTimeout(function(){ var x=nextNm(); say('No worries, skipping '+sn0+(x?'. We\'re ready to move to '+x+' when you are.':'.')); },700); }; clearTimeout(arrTm); arrTm=setTimeout(function(){ sk.style.display='none'; if(window.cttArrive) window.cttArrive(); legKey=''; legAt=0; setTimeout(function(){ var x=nextNm(); say(x?'Checked in, have fun! We\'re ready to move to '+x+' when you are.':'Checked in, have fun! That\'s the last stop.'); },700); },6000); } } else if(d>18.3||spdv==null||spdv*2.23694>1) arrT=0; }catch(e){} } /* v36.96 (Mod): within 60 feet and stopped: Arrived, shop name and hours, then the next leg starts */
@@ -165,7 +165,7 @@
       me=new maplibregl.Marker({element:w.firstChild,rotationAlignment:'map',pitchAlignment:'map'}).setLngLat([lng,lat]).addTo(map); me._ci=ci;}
     var hd2=((hd!=null&&!isNaN(hd))&&!(spdv==null||spdv<1.5))?hd:aheadHd(lng,lat); if(hd2!=null) hd=hd2; /* v36.49: standing still or no heading: point down the road to the next stop */ /* v36.47 (Mod): always the view from behind, pointed down the road */
     me.setLngLat([lng,lat]); if(hd!=null&&!isNaN(hd)) me.setRotation(hd);
-    if(nav&&camFirst&&(Date.now()-navStart<2800||(!legCoords&&Date.now()-navStart<3000)||((window.cttBgProgress?window.cttBgProgress():1)<0.6&&Date.now()-navStart<20000))){ /* v36.165 (Mod): hold the zoom (and the loading dots) until the background download is at least 60% done, 20 s at most */ /* v36.50: wait for the road ahead, so the zoom and the turn behind you are ONE move */ }
+    if(nav&&camFirst&&(Date.now()-navStart<2800||(!legCoords&&Date.now()-navStart<3000)||((window.cttBgProgress?window.cttBgProgress():1)<0.6&&Date.now()-navStart<20000))){ /* v36.166 (Mod): hold the zoom (and the loading dots) until the background download is at least 60% done, 20 s at most */ /* v36.50: wait for the road ahead, so the zoom and the turn behind you are ONE move */ }
     else if(nav){ if(camFirst){ camFirst=false; dotsOff(); camHold=Date.now()+3700; map.flyTo({center:[lng,lat],bearing:hd2,pitch:45,zoom:17,duration:3600,curve:1.6,essential:true}); } /* v36.44 (Mod): a smooth swoop from the wide view down into the 45 degree drive view */
       else if(Date.now()>camHold&&Date.now()>freeUntil) { var cb=map.getBearing(),df=((hd2-cb+540)%360)-180; if(Math.abs(df)>14) camBr=hd2; else if(camBr==null) camBr=cb; map.easeTo({center:[lng,lat],bearing:camBr,duration:900,easing:function(t){return t;},essential:true}); } } /* v36.71 (Mod): following only moves the center (and turns at real corners); it no longer resets your zoom and tilt every second */
     var best=-1,bd=1e9; steps.forEach(function(s,i){var p=s.maneuver.location,d=Math.hypot((p[0]-lng)*91,(p[1]-lat)*111); if(i>0&&d<bd&&d>0.03){bd=d;best=i;}});
@@ -178,14 +178,29 @@
       info.style.display='flex'; go.style.display='none'; var ib=info.firstChild; ib.firstChild.textContent=mins+' min'; ib.lastChild.textContent=dist(rem)+' \u00B7 '+hh+':'+mi+(eta.getHours()>=12?' PM':' AM'); rc.style.display='block'; }
     if(spdv!=null){ spd.style.display='flex'; spd.firstChild.textContent=Math.round(spdv*2.23694); }
   }
-  function stop(){ dotsOff(); arrDone=''; arrT=0; window.cttNavOn=false; if(navEl.classList.contains('ctt-navfull')) fs.onclick(); nav=false;legKey='';shownShop='';pale(false);reBtn.style.display='none';freeUntil=0;pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
+  function stop(){ clearInterval(wdT); dotsOff(); arrDone=''; arrT=0; window.cttNavOn=false; if(navEl.classList.contains('ctt-navfull')) fs.onclick(); nav=false;legKey='';shownShop='';pale(false);reBtn.style.display='none';freeUntil=0;pill.style.display='';bar.style.display='none';info.style.display='none';spd.style.display='none';rc.style.display='none';go.style.display='';go.textContent='Start';if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null;} if(map) map.easeTo({pitch:0,bearing:0,duration:500});}
   info.lastChild.onclick=function(){ go.onclick(); };
   /* v36.81 (Mod): like Google: touching the map stops the follow camera until you tap Re-center (or double tap) */
  /* v36.58 (Mod): 5 s of no touching goes back to the travel view */
   function recenter(){ freeUntil=0; reBtn.style.display='none'; camBr=null; if(nav){ camFirst=false; camHold=0; } if(lastPos&&map) map.easeTo({center:lastPos,bearing:lastHd||0,pitch:45,zoom:17,duration:500}); }
   rc.onclick=function(){ var f=loopEl.querySelector('.ctt-full-toggle'); if(f) f.click(); }; /* v36.29 (Mod): the circle is the full-screen button (exits); double tap recenters */
   go.onclick=function(){ if(nav){stop();return;} if(!navigator.geolocation||!map) return; nav=true; dots(navEl,1); window.cttNavOn=true; camFirst=true; navStart=Date.now(); if(map._cttYou){ map._cttYou.remove(); map._cttYou=null; }pill.style.display='none';go.textContent='Stop';
-    watch=navigator.geolocation.watchPosition(function(p){setPos(p.coords.longitude,p.coords.latitude,p.coords.heading,p.coords.speed);},function(){},{enableHighAccuracy:true}); };
+    okFix=null; rejN=0; lastGot=Date.now(); startWatch(); };
+  /* v36.166 (Mod): holding your place while driving. Poor or jumpy fixes (weak GPS, cell-tower guesses) no longer move the pin or the nearest shop; a stalled iPhone location watch restarts itself. */
+  var okFix=null,rejN=0,lastGot=0,wdT=0;
+  function goodFix(p){ var c=p.coords,acc=c.accuracy==null?30:c.accuracy,now=Date.now(); if(!okFix) return acc<=250||now-lastGot>6000;
+    var dt=Math.max(0.5,(now-okFix.t)/1000),d=Math.hypot((c.longitude-okFix.lng)*Math.cos(c.latitude*Math.PI/180)*111320,(c.latitude-okFix.lat)*110540);
+    if(acc>120&&dt<8) return false; /* vague fix while we have a recent good one */
+    if(d>Math.max(80,70*dt)&&acc>25&&rejN<3){ rejN++; return false; } /* an impossible jump: ignore it, unless it keeps happening */
+    return true; }
+  function onFix(p){ lastGot=Date.now(); if(!goodFix(p)) return; rejN=0; okFix={lng:p.coords.longitude,lat:p.coords.latitude,t:Date.now()};
+    setPos(p.coords.longitude,p.coords.latitude,p.coords.heading,p.coords.speed);
+    try{ if(window.cttFollowFix&&Date.now()-(onFix._t||0)>2000){ onFix._t=Date.now(); window.cttFollowFix(p.coords.latitude,p.coords.longitude); } }catch(e){} }
+  function startWatch(){ if(watch!=null){ try{navigator.geolocation.clearWatch(watch);}catch(e){} watch=null; }
+    watch=navigator.geolocation.watchPosition(onFix,function(err){ if(err&&err.code===1&&nav){ } },{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+    clearInterval(wdT); wdT=setInterval(function(){ if(!nav){ clearInterval(wdT); return; } if(Date.now()-lastGot>12000){ lastGot=Date.now(); startWatch(); } },4000); }
+  document.addEventListener('visibilitychange',function(){ if(nav&&!document.hidden&&Date.now()-lastGot>5000) startWatch(); });
+  
   pill.onclick=function(e){ var v=e.target.getAttribute&&e.target.getAttribute('data-v'); if(!v) return;
     [].forEach.call(pill.children,function(b){var me=b.getAttribute('data-v')===v;b.className=me?'on':'';b.style.display=me?'none':'';});
     col.classList.toggle('ctt-nav-view',v==='nav');
