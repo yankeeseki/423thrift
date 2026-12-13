@@ -174,11 +174,11 @@
   .topbar a.sitetitle::after { content:'Chattanooga Thrift Trail'; }
   .topbar a.sitetitle:hover { text-decoration:none; }
   html body .topbar .tiv-home{position:absolute;left:2px;top:0;width:50px;height:46px;display:flex;align-items:center;justify-content:center;z-index:2}
-  #tbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 84px 1fr;background:#2f5d50;padding-bottom:env(safe-area-inset-bottom,0px)}
+  #tbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 84px 1fr;background:#2f5d50;padding-bottom:calc(env(safe-area-inset-bottom,0px)*.2)}
   #tbar a{display:flex;align-items:center;justify-content:center;height:57.6px;color:#fff;text-decoration:none}
   #tbar a:nth-child(2){border-left:1px solid #ffffff55;border-right:1px solid #ffffff55}
   #tbar svg{display:block;margin:0 auto}
-  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px)) !important}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px)*.2) !important}
   .topbar .sm-btn, .sitehead .sm-btn, .sm-btn:hover, .sm-btn[aria-expanded=true] { color:#fff !important; }
   .card { border:1.5px solid #e3d8bd; border-radius:16px; box-shadow:none; background:#fff; }
   .btn { border-radius:14px; font-weight:800; letter-spacing:.01em; padding:15px 16px; }
