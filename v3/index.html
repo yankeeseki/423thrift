@@ -42,6 +42,7 @@ body.v1nav #turn{display:none!important}
 .sheet{position:fixed;inset:0;z-index:2000;background:#fbf7ee;transform:translateY(100%);transition:transform .3s ease;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 .sheet.open{transform:none}
 .sheet::before{content:"";position:absolute;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#2f5d50;z-index:3}
+.shdr{flex:none;display:flex;align-items:center;justify-content:center;padding:8px 12px;background:#2f5d50;color:#fff;font-size:17px;letter-spacing:.06em;font-weight:800;white-space:nowrap;cursor:pointer}
 .sheet .top{display:flex;align-items:center;gap:8px;padding:6px 10px}
 .sheet .x{background:none;border:0;font-size:28px;line-height:1;padding:2px 10px;color:#2f5d50}
 .sheet .body{flex:1;overflow-y:auto;padding:4px 12px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -150,7 +151,7 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
  <div id="bar"><button id="bBuild" aria-label="Build your trail"><svg width="24.7" height="22" viewBox="0 0.3 24 21.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="#2f5d50"/><circle cx="19.4" cy="16.3" r="2" fill="#2f5d50"/><circle cx="4.6" cy="16.3" r="2" fill="#2f5d50"/></svg></button><a href="/v3/itemsearch/" aria-label="ThriftiVision"><svg width="33" height="22" viewBox="0 4 24 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></a><button id="bMore" aria-label="Menu"><svg width="34.8" height="19.9" viewBox="0 5.15 24 13.7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
 </div>
 
-<div class="sheet" id="build"><div class="top">
+<div class="sheet" id="build"><div class="shdr" data-close="build">CHATTANOOGA THRIFT TRAIL</div><div class="top">
  <div class="seg" id="tl"><button data-m="today" class="on">TODAY</button><button data-m="later">LATER &#9662;</button></div><input id="q" placeholder="Search shops"></div>
  <div class="body"><div class="lt" id="lt"><input type="date" id="ld"><input type="time" id="lti" value="09:00" min="07:00" max="19:00"><button id="lsh">Share This Day</button><span id="lms"></span></div><button class="fh" id="fh"><span>FILTER</span><span><b id="fn"></b> <span id="fc">&#9652;</span></span></button>
  <div class="fb open" id="fb"><div class="seg" id="fm" style="margin-bottom:6px"><button data-f="qs" class="on" style="flex:1">QUICK START</button><button data-f="cu" style="flex:1">CUSTOMIZE</button></div>
@@ -158,7 +159,7 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
  <div id="fcu" hidden><h4>1. WHAT YOU WANT</h4><div id="cats"></div><h4>2. NEIGHBORHOOD</h4><div id="hoods"></div><div id="cities" hidden></div><h4>3. COFFEE &amp; ERRANDS</h4><div><button class="pill" data-addstop="1">+ Add a Stop</button></div></div></div>
  <div id="cards"></div></div><div class="mbar"><button class="mb1" aria-label="Build your trail"><svg width="24.7" height="22" viewBox="0 0.3 24 21.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="#2f5d50"/><circle cx="19.4" cy="16.3" r="2" fill="#2f5d50"/><circle cx="4.6" cy="16.3" r="2" fill="#2f5d50"/></svg></button><a href="/v3/itemsearch/" aria-label="ThriftiVision"><svg width="33" height="22" viewBox="0 4 24 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></a><button class="mb3" aria-label="Menu"><svg width="34.8" height="19.9" viewBox="0 5.15 24 13.7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div>
 
-<div class="sheet" id="more">
+<div class="sheet" id="more"><div class="shdr" data-close="more">CHATTANOOGA THRIFT TRAIL</div>
  <div class="body" style="padding-top:12px;padding-bottom:14px"><div class="tiles">
   <button id="tAcct">Account</button><button id="tDaily">Daily Report</button>
   <a href="/shops/">Shops</a><a href="/how-to/">How It Works</a>
