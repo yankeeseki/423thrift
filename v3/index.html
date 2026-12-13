@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-height:0;overflow:hidden;opacity:0;margin:0;padding:0 10px;background:#efe5cc;border-radius:12px;transition:max-height .3s ease,opacity .25s,margin .3s,padding .3s}.lt.open{max-height:150px;opacity:1;margin:6px 0;padding:10px}.lt input{border:2px solid #cdbf9f;border-radius:10px;padding:7px 8px;font:inherit;background:#fff;min-width:0}.lt button{border:2px solid #2f5d50;background:#fff;color:#2f5d50;border-radius:18px;padding:6px 12px;font-weight:800;font-size:13px}.lt span{font-size:12px;color:#2f5d50;font-weight:700}
 .fh{display:flex;justify-content:space-between;align-items:center;width:100%;background:#efe5cc;border:0;border-radius:10px;padding:9px 12px;font-weight:800;letter-spacing:.06em;margin:8px 0}
 .fb{display:none}.fb.open{display:block}
-.fb h4{margin:8px 0 5px;font-size:11px;letter-spacing:.1em;color:#7a6a4a}
+.fb{text-align:center}#qs,#cats,#hoods,#cities{text-align:center}.fb .pill{margin:0 4px 8px}.fb h4{margin:8px 0 5px;font-size:11px;letter-spacing:.1em;color:#7a6a4a}
 .card{display:flex;gap:8px;background:#fff;border:1px solid #e3d8bd;border-radius:12px;padding:9px;margin:8px 0;align-items:center}
 .card .n{flex:none;background:#d4572b;color:#fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
 .card .m{flex:1;min-width:0}
@@ -96,7 +96,7 @@ input.t,textarea.t{width:100%;border:2px solid #cdbf9f;border-radius:10px;paddin
  <div class="body"><div class="lt" id="lt"><input type="date" id="ld"><input type="time" id="lti" value="09:00" min="07:00" max="19:00"><button id="lsh">Share This Day</button><span id="lms"></span></div><button class="fh" id="fh"><span>FILTER</span><span><b id="fn"></b> <span id="fc">&#9652;</span></span></button>
  <div class="fb open" id="fb"><div class="seg" id="fm" style="margin-bottom:6px"><button data-f="qs" class="on" style="flex:1">QUICK START</button><button data-f="cu" style="flex:1">CUSTOMIZE</button></div>
  <div id="fqs"><div id="qs"></div></div>
- <div id="fcu" hidden><h4>1. WHAT YOU WANT</h4><div id="cats"></div><h4>2. NEIGHBORHOOD</h4><div id="hoods"></div><div id="cities" hidden></div><div id="exs" style="margin-top:6px"></div></div></div>
+ <div id="fcu" hidden><h4>1. WHAT YOU WANT</h4><div id="cats"></div><h4>2. NEIGHBORHOOD</h4><div id="hoods"></div><div id="cities" hidden></div></div></div>
  <div id="cards"></div></div></div>
 
 <div class="sheet" id="more"><div class="top"><button class="x" data-close="more" aria-label="Close">&#8963;</button></div>
@@ -312,7 +312,7 @@ $('cards').addEventListener('click',function(e){var b=e.target.closest('button')
  else if(a==='up'&&i>0){o[i]=o[i-1];o[i-1]=s;refresh(true)}
  else if(a==='dn'&&i<o.length-1){o[i]=o[i+1];o[i+1]=s;refresh(true)}});
 function pills(id,items,key){$(id).innerHTML=items.map(function(x){return'<button class="pill" data-k="'+key+'" data-v="'+esc(x[1])+'">'+esc(x[0])+'</button>'}).join('')}
-pills('qs',QS,'qs');pills('cats',CATS,'cats');pills('hoods',HOODS.map(function(h){return[h,h]}),'hoods');pills('exs',[['Closed','closed']],'ex');
+pills('qs',QS,'qs');pills('cats',CATS,'cats');pills('hoods',HOODS.map(function(h){return[h,h]}),'hoods');$('hoods').insertAdjacentHTML('beforeend','<button class="pill" data-k="ex" data-v="closed">Closed</button>');
 (function(){var m={};shops.forEach(function(x){if(inMore(x))m[x.a]=1});pills('cities',Object.keys(m).sort().map(function(c){return[c,c]}),'cities');$('cities').insertAdjacentHTML('afterbegin','<h4>CITIES</h4>')})();
 function syncF(){[].forEach.call($('fb').querySelectorAll('.pill'),function(p){var k=p.dataset.k,v=p.dataset.v;p.classList.toggle('on',k==='qs'?st.qs===v:!!st[k][v])});
  $('fqs').hidden=st.fm!=='qs';$('fcu').hidden=st.fm!=='cu';[].forEach.call($('fm').children,function(b){b.classList.toggle('on',b.dataset.f===st.fm)});$('cities').hidden=!st.hoods.More}
