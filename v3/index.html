@@ -55,7 +55,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .cl.o{color:#1b8a6b}
 .card .dl{font-size:12px;color:#8a5a00;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .info{border:1px solid #2f5d50;background:#fff;color:#2f5d50;border-radius:8px;font-size:11px;font-weight:800;padding:2px 8px;margin-top:3px}
-.card{flex-wrap:wrap}.card .dl{flex:1 1 100%;white-space:normal}
+.card{flex-wrap:wrap}.card .sr{display:flex;flex-wrap:wrap;column-gap:10px}.card .dl{white-space:normal}
 .card .g{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:2px}
 .card .g button small{display:block;font-size:10px;font-weight:700;line-height:1.1;margin-top:2px;color:#5a4c33}.card .g button{height:52px;border:1px solid #cdbf9f;border-radius:10px;background:#f6efdc;font-size:17px;padding:0}
 .card .g svg{display:block;margin:auto;width:16px;height:16px}
@@ -375,7 +375,7 @@ function tb(n){var t=TIER[n];return t?'<button class="tier" data-a="tier" data-t
 function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
  st.order.forEach(function(s,i){if(q&&s.n.toLowerCase().indexOf(q)<0)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0],op=(st.open==null?st.order[0].n:st.open)===s.n;
   h+='<div class="card" data-i="'+i+'"><div class="n">'+(i+1)+'</div><div class="m"><div class="nm">'+esc(s.n)+tb(s.n)+(V.benefit[s.n]?'<span class="heart" title="Supports a charity">♥</span>':'')+'</div><div class="ad">'+esc((s.ad||'').replace(/,? (TN|GA|Tennessee|Georgia)[ ,]*\d*$/,''))+'</div>'+
-  (sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">TODAY: '+esc(dl)+'</div>':'')+'</div>'+
+  '<div class="sr">'+(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">'+esc(dl)+'</div>':'')+'</div></div>'+
   (op?'<div class="g"><button data-a="go" aria-label="Start Here">▶<small>Start Here</small></button><button data-a="up" aria-label="Move Up">▲<small>Move Up</small></button><button data-a="dn" aria-label="Move Down">▼<small>Move Down</small></button><button data-a="rm" aria-label="Remove">'+MINUS+'<small>Remove</small></button></div>':'')+'</div>'});
  h=h||'<p class="small">No shops match. Try another filter.</p>';
  $('fn').textContent=st.order.length+' shops';
@@ -385,7 +385,7 @@ function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
   more.forEach(function(x){var sx=status(x,now);h+='<div class="card sp" data-n="'+esc(x.n)+'"><div class="m"><div class="nm">'+esc(x.n)+tb(x.n)+(V.benefit[x.n]?'<span class="heart">\u2665</span>':'')+'</div><div class="ad">'+esc((x.ad||'').replace(/,? (TN|GA)[ ,]*\d*$/,''))+'</div>'+(st.removed[x.n]?'<div class="cl">Removed</div>':(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':''))+'</div><div class="g" style="grid-template-columns:46px"><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'})}
  h+='<h3 class="sec" style="margin-top:18px">SPECIALTY SECONDHAND</h3>';
  SPEC.forEach(function(n){var s=byName[n];if(!s)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0];
-  h+='<div class="card sp" data-n="'+esc(n)+'"><div class="m"><div class="nm">'+esc(s.n)+tb(s.n)+'</div><div class="ad">'+esc(s.bd||'')+' \u00B7 '+esc((s.ad||'').replace(/,? (TN|GA)[ ,]*\d*$/,''))+'</div>'+(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">TODAY: '+esc(dl)+'</div>':'')+'</div><div class="g"><button data-a="go" aria-label="Navigate">\u25B6</button><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'});
+  h+='<div class="card sp" data-n="'+esc(n)+'"><div class="m"><div class="nm">'+esc(s.n)+tb(s.n)+'</div><div class="ad">'+esc(s.bd||'')+' \u00B7 '+esc((s.ad||'').replace(/,? (TN|GA)[ ,]*\d*$/,''))+'</div>'+(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">'+esc(dl)+'</div>':'')+'</div><div class="g"><button data-a="go" aria-label="Navigate">\u25B6</button><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'});
  $('cards').innerHTML=h}
 function showInfo(s){var sx=status(s,today()),ds=dealsFor(s.n,today());modal('<h2>'+esc(s.n)+'<button data-mc>×</button></h2><p class="small">'+esc(s.ad||'')+'</p><p class="small">'+esc(dec(s.h||''))+'</p>'+(s.note?'<p class="small">'+esc(s.note)+'</p>':'')+(V.benefit[s.n]?'<p class="small"><span class="heart">♥</span> '+esc(V.benefit[s.n])+'</p>':'')+ds.map(function(d){return'<p class="small"><b>Deal:</b> '+esc(d)+'</p>'}).join('')+'<a class="lnk" href="/shops/#'+s.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'">Learn More</a>')}
 $('cards').addEventListener('click',function(e){var b=e.target.closest('button');if(!b){var cc=e.target.closest('.card');if(cc&&e.target.closest('.nm')){var ss=cc.classList.contains('sp')?byName[cc.dataset.n]:st.order[+cc.dataset.i];if(ss){showInfo(ss);return}}if(cc&&!cc.classList.contains('sp')&&cc.dataset.i!=null){var nm=st.order[+cc.dataset.i].n,cur=st.open==null?st.order[0].n:st.open;st.open=cur===nm?'-':nm;renderCards()}return}var c=b.closest('.card'),i=+c.dataset.i,a=b.dataset.a,o=st.order,s=o[i];
