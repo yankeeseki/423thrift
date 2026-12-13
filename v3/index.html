@@ -177,7 +177,7 @@ function hav(a,b,c,d){var R=3958.8,p=Math.PI/180,x=Math.sin((c-a)*p/2),y=Math.si
 function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 /* ---------- data ---------- */
-V.shops.push({n:'Four Bridges Outfitters',a:'North Shore',c:'Curated Shop',la:35.0622,lo:-85.3084,ad:'315 N Market St, Chattanooga, TN 37405',h:'Mon-Fri 10-6',u:'',note:'Outdoor gear on consignment, new and used, on the North Shore.',x:0,bn:1,bd:'Outdoor Gear Consignment',gt:0});
+V.shops.push({n:'Four Bridges Outfitters',a:'North Shore',c:'Curated Shop',la:35.0622,lo:-85.3084,ad:'315 N Market St, Chattanooga, TN 37405',h:'Mon-Fri 10-6',u:'',note:'Outdoor gear on consignment, new and used, on the North Shore.',x:0,bn:1,bd:'Used Outdoor Gear',gt:0});
 var SPEC=['Overstock Warehouse','Creative ReSupply','I-75 Flea Market','Four Bridges Outfitters'];
 var shops=V.shops.filter(function(s){return !s.gt});
 var byName={};V.shops.forEach(function(s){byName[s.n]=s});
