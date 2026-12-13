@@ -50,6 +50,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .m{flex:1;min-width:0}
 .card .nm{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .ad{font-size:12px;color:#6b5e45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .tier{background:none;border:0;padding:0 3px;font-size:14px;line-height:1}
 .card .cl{font-size:12px;font-weight:700;color:#b3361a}
 .card .cl.o{color:#1b8a6b}
 .card .dl{font-size:12px;color:#8a5a00;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -325,9 +326,11 @@ function startWatch(){if(!navigator.geolocation)return;if(wid!=null)navigator.ge
  lastGot=Date.now();if(!wd)wd=setInterval(function(){if(Date.now()-lastGot>12000)startWatch()},4000)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)startWatch()});
 /* ---------- build sheet ---------- */
+var TIER={"Crocbuster Video": "s", "Electric Crocodile (N. Shore)": "s", "Electric Crocodile (Southside)": "s", "Vinterest (Hixson)": "g", "Vinterest (Southside)": "g", "Chattanooga Room in the Inn Thrift Store": "g", "Ladies of Charity Thrift": "s", "Creative ReSupply": "s", "St. Timothy's Thrift Shop": "s"};
+function tb(n){var t=TIER[n];return t?'<button class="tier" data-a="tier" data-t="'+t+'" aria-label="'+(t==='g'?'Trail Partner':'Trail Friend')+'">'+(t==='g'?'\uD83E\uDD47':'\uD83E\uDD48')+'</button>':''}
 function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
  st.order.forEach(function(s,i){if(q&&s.n.toLowerCase().indexOf(q)<0)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0],op=(st.open==null?st.order[0].n:st.open)===s.n;
-  h+='<div class="card" data-i="'+i+'"><div class="n">'+(i+1)+'</div><div class="m"><div class="nm">'+esc(s.n)+(V.benefit[s.n]?'<span class="heart" title="Supports a charity">♥</span>':'')+'</div><div class="ad">'+esc((s.ad||'').replace(/, Chattanooga, TN.*$/,'').replace(/, TN \d+$/,''))+'</div>'+
+  h+='<div class="card" data-i="'+i+'"><div class="n">'+(i+1)+'</div><div class="m"><div class="nm">'+esc(s.n)+tb(s.n)+(V.benefit[s.n]?'<span class="heart" title="Supports a charity">♥</span>':'')+'</div><div class="ad">'+esc((s.ad||'').replace(/, Chattanooga, TN.*$/,'').replace(/, TN \d+$/,''))+'</div>'+
   (sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">TODAY: '+esc(dl)+'</div>':'')+'<button class="info" data-a="info">INFO</button></div>'+
   (op?'<div class="g"><button data-a="go" aria-label="Navigate">▶</button><button data-a="rm" aria-label="Remove">'+MINUS+'</button><button data-a="up" aria-label="Up">▲</button><button data-a="dn" aria-label="Down">▼</button></div>':'')+'</div>'});
  h=h||'<p class="small">No shops match. Try another filter.</p>';
@@ -335,12 +338,13 @@ function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
  var onr={};st.order.forEach(function(x){onr[x.n]=1});
  var more=shops.filter(function(x){return SPEC.indexOf(x.n)<0&&!inMore(x)&&!onr[x.n]&&!st.visited[x.n]}).sort(function(a,b){return (st.removed[b.n]?1:0)-(st.removed[a.n]?1:0)});
  if(more.length){h+='<h3 class="sec" style="margin-top:18px">ADD MORE SHOPS</h3>';
-  more.forEach(function(x){var sx=status(x,now);h+='<div class="card sp" data-n="'+esc(x.n)+'"><div class="m"><div class="nm">'+esc(x.n)+(V.benefit[x.n]?'<span class="heart">\u2665</span>':'')+'</div><div class="ad">'+esc((x.ad||'').replace(/, TN \d+$/,''))+'</div>'+(st.removed[x.n]?'<div class="cl">Removed</div>':(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':''))+'<button class="info" data-a="info">INFO</button></div><div class="g" style="grid-template-columns:46px"><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'})}
+  more.forEach(function(x){var sx=status(x,now);h+='<div class="card sp" data-n="'+esc(x.n)+'"><div class="m"><div class="nm">'+esc(x.n)+tb(x.n)+(V.benefit[x.n]?'<span class="heart">\u2665</span>':'')+'</div><div class="ad">'+esc((x.ad||'').replace(/, TN \d+$/,''))+'</div>'+(st.removed[x.n]?'<div class="cl">Removed</div>':(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':''))+'<button class="info" data-a="info">INFO</button></div><div class="g" style="grid-template-columns:46px"><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'})}
  h+='<h3 class="sec" style="margin-top:18px">SPECIALTY SECONDHAND</h3>';
  SPEC.forEach(function(n){var s=byName[n];if(!s)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0];
-  h+='<div class="card sp" data-n="'+esc(n)+'"><div class="m"><div class="nm">'+esc(s.n)+'</div><div class="ad">'+esc(s.bd||'')+' \u00B7 '+esc((s.ad||'').replace(/, (Chattanooga|East Ridge|Rossville), (TN|GA).*$/,''))+'</div>'+(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">TODAY: '+esc(dl)+'</div>':'')+'<button class="info" data-a="info">INFO</button></div><div class="g"><button data-a="go" aria-label="Navigate">\u25B6</button><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'});
+  h+='<div class="card sp" data-n="'+esc(n)+'"><div class="m"><div class="nm">'+esc(s.n)+tb(s.n)+'</div><div class="ad">'+esc(s.bd||'')+' \u00B7 '+esc((s.ad||'').replace(/, (Chattanooga|East Ridge|Rossville), (TN|GA).*$/,''))+'</div>'+(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">TODAY: '+esc(dl)+'</div>':'')+'<button class="info" data-a="info">INFO</button></div><div class="g"><button data-a="go" aria-label="Navigate">\u25B6</button><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'});
  $('cards').innerHTML=h}
 $('cards').addEventListener('click',function(e){var b=e.target.closest('button');if(!b){var cc=e.target.closest('.card');if(cc&&!cc.classList.contains('sp')&&cc.dataset.i!=null){var nm=st.order[+cc.dataset.i].n,cur=st.open==null?st.order[0].n:st.open;st.open=cur===nm?'-':nm;renderCards()}return}var c=b.closest('.card'),i=+c.dataset.i,a=b.dataset.a,o=st.order,s=o[i];
+ if(a==='tier'){var g=b.dataset.t==='g';modal('<h2>'+(g?'\uD83E\uDD47 Trail Partner':'\uD83E\uDD48 Trail Friend')+'<button data-mc>\u00D7</button></h2><p class="small">Trail Friends and Trail Partners are shops that have teamed up with the Chattanooga Thrift Trail. They help us keep hours and deals current, so your day on the Trail goes smoothly.</p>');return}
  if(c.classList.contains('sp')){s=byName[c.dataset.n];i=o.indexOf(s);if(a==='add'){if(i<0){delete st.removed[s.n];o.push(s);refresh(true);b.textContent='\u2713'}return}if(a==='go'){if(i>=0)o.splice(i,1);o.unshift(s);st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh();follow=true;setTimeout(cam,400);return}}
  if(a==='info'){var sx=status(s,today()),ds=dealsFor(s.n,today());modal('<h2>'+esc(s.n)+'<button data-mc>×</button></h2><p class="small">'+esc(s.ad||'')+'</p><p class="small">'+esc(dec(s.h||''))+'</p>'+(s.note?'<p class="small">'+esc(s.note)+'</p>':'')+(V.benefit[s.n]?'<p class="small"><span class="heart">♥</span> '+esc(V.benefit[s.n])+'</p>':'')+ds.map(function(d){return'<p class="small"><b>Deal:</b> '+esc(d)+'</p>'}).join('')+(s.u?'<a class="lnk" target="_blank" rel="noopener" href="'+esc(s.u)+'">Learn More</a>':''));return}
  if(a==='go'){o.splice(i,1);o.unshift(s);st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh();follow=true;setTimeout(cam,400)}
