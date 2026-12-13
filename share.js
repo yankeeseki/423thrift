@@ -1,4 +1,4 @@
-/* v36.168 (Mod): Share This Page near the bottom of most pages, just above the footer, where someone has finished reading. */
+/* v36.169 (Mod): Share This Page near the bottom of most pages, just above the footer, where someone has finished reading. */
 (function () {
   var p = location.pathname.replace(/\/index\.html$/, '/');
   if (p === '/' || /^\/(redesign|maptest|v10\.55|v11\.1|arcade|itemsearch|join|enablers|jasontummy67|shops\/update|updates|navmap|thrift-trail-icons)(\/|$)/.test(p)) return;
