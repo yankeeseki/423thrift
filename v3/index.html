@@ -402,6 +402,15 @@ function startWatch(){if(!navigator.geolocation)return;if(wid!=null)navigator.ge
  lastGot=Date.now();if(!wd)wd=setInterval(function(){if(Date.now()-lastGot>12000)startWatch()},4000)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)startWatch()});
 function heal(){reqBusy=false;lastReq=null;try{map.resize()}catch(e){}try{startWatch()}catch(e){}try{refresh()}catch(e){}}
+/* black box: remembers recent errors and page stalls so a stuck-tap report can say what was wrong */
+var BB={err:[],gap:0,last:Date.now(),sent:0,t0:Date.now()};
+window.addEventListener('error',function(e){BB.err.push(String(e.message||'').slice(0,120)+'@'+String(e.lineno||''));if(BB.err.length>8)BB.err.shift()});
+window.addEventListener('unhandledrejection',function(e){BB.err.push('rej:'+String(e.reason&&e.reason.message||e.reason||'').slice(0,100));if(BB.err.length>8)BB.err.shift()});
+setInterval(function(){var n=Date.now(),g=n-BB.last-500;if(g>BB.gap)BB.gap=g;BB.last=n},500);
+function descEl(e){var o=[];while(e&&o.length<4){o.push((e.tagName||'')+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).join('.'):''));e=e.parentElement}return o.join(' < ')}
+function stuckReport(x,y,side,sh){if(BB.sent)return;BB.sent=1;try{
+ var info={tap:Math.round(x)+','+Math.round(y)+' side '+side+' sheet '+(sh||'none'),hit:descEl(document.elementFromPoint(x,y)),open:[].map.call(document.querySelectorAll('.sheet.open,.modal.open'),function(e){return e.id}).join(','),nav:String(!!nav),online:String(navigator.onLine),vis:document.visibilityState,age:Math.round((Date.now()-BB.t0)/1000)+'s',maxStallMs:String(BB.gap),styleReady:String(styleReady),errors:BB.err.join(' | ')||'none',ua:navigator.userAgent.slice(0,90)};
+ post('Thrift Trail V3 stuck-tap report',info,function(){})}catch(e){}}
 /* bottom bar safety net: if a tap on the three bar buttons produces no click (stuck overlay, half-working page), run the action anyway */
 (function(){var lastClick=0,tT=0;
  window.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.mbar,#bar'))lastClick=Date.now()},true);
@@ -410,7 +419,7 @@ function heal(){reqBusy=false;lastReq=null;try{map.resize()}catch(e){}try{startW
   if(t.clientY<r.top||t.clientY>r.bottom+40||t.clientX<0||t.clientX>r.right)return;
   if($('md').classList.contains('open')||document.body.classList.contains('v1nav'))return;
   var side=t.clientX<(r.width-84)/2?'l':t.clientX>(r.width+84)/2?'r':'m',t0=Date.now();clearTimeout(tT);
-  tT=setTimeout(function(){if(lastClick>=t0-30)return;barAct(o.sheet,side)},380)},{capture:true,passive:true});
+  tT=setTimeout(function(){if(lastClick>=t0-30)return;stuckReport(t.clientX,t.clientY,side,o.sheet);barAct(o.sheet,side)},380)},{capture:true,passive:true});
  function barAct(sh,side){try{
   if(side==='m'){location.href='/v3/itemsearch/';return}
   if(sh==='build'){closeSheet('build');if(side==='r')openSheet('more')}
