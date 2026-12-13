@@ -216,8 +216,8 @@
   <div class="card" id="tiv">
     <h2>ThriftiVision</h2>
     <img id="preview" alt="Your photo">
-    <div class="btnrow" id="tivbtns"><button type="button" class="btn tiv" id="snap">&#128247; Take or Choose a Photo</button><button type="button" class="btn tiv alt" id="retry" hidden>&#8635; Try Again</button></div>
-    <input type="file" id="file" accept="image/*">
+    <div class="btnrow" id="tivbtns"><button type="button" class="btn tiv" id="snap">&#128247; Take Photo</button><button type="button" class="btn tiv alt" id="lib">&#128444; Library</button><button type="button" class="btn tiv alt" id="retry" hidden>&#8635; Try Again</button></div>
+    <input type="file" id="file" accept="image/*" capture="environment"><input type="file" id="file2" accept="image/*">
     <p class="status" id="status" role="status" aria-live="polite"></p>
     <div id="results">
       <label for="q">We think it is this. Add accurate details.</label>
@@ -446,6 +446,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
 
   [['lens','tiv_google_search'],['ebaycam','tiv_ebay_search'],['sold','tiv_ebay_sold']].forEach(function (x) { var el = $(x[0]); if (el) el.addEventListener('click', function () { cttTrack(x[1]); }); });
   snap.addEventListener('click', function () { fileEl.value = ''; fileEl.click(); });
+  $('lib').addEventListener('click', function () { $('file2').value = ''; $('file2').click(); });
   $('retry').addEventListener('click', function () { if (!lastName && q.value) lastName = q.value; readPhoto(true); }); /* v27.1 (Mod): Try Again reads the same photo again and tells the reader the first name was wrong */
 
   // Shrink the photo before sending: smaller upload, faster answer, and it stays well under the free limits.
@@ -478,17 +479,18 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
     } else viaImg();
   }
 
-  fileEl.addEventListener('change', function () {
-    var f = fileEl.files && fileEl.files[0]; if (!f) return;
+  function onPick(ev) {
+    var inp = ev.target, f = inp.files && inp.files[0]; if (!f) return;
     setRes(false); setStatus('');
     shrink(f, function (err, dataUrl) {
       if (err) { photo = ''; refresh(); setStatus('That photo would not open. Try another.', true); return; }
       photo = dataUrl; preview.src = dataUrl; preview.style.display = 'block'; document.documentElement.classList.add('tiv-photo');
-      snap.innerHTML = '&#128247; New Photo'; $('retry').hidden = false; $("tivbtns").className = 'btnrow wide';
+      snap.innerHTML = "&#128247; New Photo"; $('retry').hidden = false; $("tivbtns").className = 'btnrow wide';
       refresh();
       readPhoto(); // reads the photo right away
     });
-  });
+  }
+  fileEl.addEventListener('change', onPick); $('file2').addEventListener('change', onPick);
 
   var lastName = '';
   function readPhoto(again) {
