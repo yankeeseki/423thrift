@@ -21,6 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #turn .nx{font-weight:800;font-size:15.6px;letter-spacing:.03em;text-transform:uppercase;text-align:right;line-height:1.1;max-width:42vw;word-break:normal}
 #mapw{position:relative;flex:1 1 0;min-height:0}
 #map{position:absolute;inset:0}
+#nmb{position:absolute;right:8px;bottom:10px;z-index:501;background:#fff;color:#2f5d50;border:2px solid #2f5d50;border-radius:16px;padding:5px 11px;font-weight:800;font-size:12px;box-shadow:0 2px 6px #0004}#mapw.names #nmb{background:#2f5d50;color:#fff}.num{position:relative}.num .lb{display:none;position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);white-space:nowrap;font:800 11px system-ui;color:#1a1a1a;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff;pointer-events:none}#mapw.names .num .lb{display:block}
 #etar{position:absolute;left:0;right:0;bottom:10px;z-index:500;display:flex;justify-content:center;align-items:center;gap:8px;pointer-events:none}#etar>*{pointer-events:auto}#etar [hidden]{display:none}#gob{background:#1b8a6b;color:#fff;border:3px solid #fff;border-radius:22px;font-weight:900;letter-spacing:.08em;padding:6px 18px;font-size:18px;box-shadow:0 2px 8px #0004}#gob.stop{background:#b3361a}
 #eta{background:#fff;border-radius:20px;padding:6px 14px;font-weight:800;font-size:16.8px;box-shadow:0 2px 8px #0004;white-space:nowrap}
 #stats{text-align:center;padding:6px 8px;font-size:13px;font-weight:700;background:#fff;border-top:1px solid #e6dcc6;white-space:nowrap}
@@ -135,7 +136,7 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
 <div id="app">
  <div id="hdr"><h1>CHATTANOOGA THRIFT TRAIL</h1><button id="ham" aria-label="Menu">&#9776;</button></div>
  <div id="turn"><div class="l"><span class="arr" id="tarr">&#8593;</span><div><div class="dist" id="tdist">Getting your location</div><div class="st" id="tst"></div></div></div><div class="nx" id="tnext"></div></div>
- <div id="mapw"><div class="ctt-map-col" id="cttcol"><div id="ctt-map"><button class="ctt-full-toggle" id="cttxit" aria-label="Exit" style="display:none"></button></div></div><div id="map"></div><div id="spd" hidden><b>0</b><span>mph</span></div><button id="rec" hidden>&#10148; Re-center</button><div id="etar"><button id="gob">GO</button><div id="eta" hidden></div></div></div>
+ <div id="mapw"><div class="ctt-map-col" id="cttcol"><div id="ctt-map"><button class="ctt-full-toggle" id="cttxit" aria-label="Exit" style="display:none"></button></div></div><div id="map"></div><div id="spd" hidden><b>0</b><span>mph</span></div><button id="rec" hidden>&#10148; Re-center</button><button id="nmb" type="button">NAMES</button><div id="etar"><button id="gob">GO</button><div id="eta" hidden></div></div></div>
  <div id="stats"></div>
  <div id="bar"><button id="bBuild">BUILD</button><a href="/itemsearch/" aria-label="ThriftiVision"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></a><button id="bMore">MORE</button></div>
 </div>
@@ -312,7 +313,7 @@ function navCam(hd){if(Date.now()<camHold||Date.now()<freeUntil||!st.pos)return;
 $('rec').onclick=function(){freeUntil=0;$('rec').hidden=true;camBr=null;if(lastPos)map.easeTo({center:lastPos,bearing:lastHd||0,pitch:tilted?45:0,zoom:17,duration:500})};
 function cam(){if(!follow||!st.pos||!st.order.length||nav)return;var o=st.order[0];var b=new maplibregl.LngLatBounds([st.pos.lng,st.pos.lat],[st.pos.lng,st.pos.lat]);b.extend([o.lo,o.la]);map.fitBounds(b,{padding:60,maxZoom:17,duration:700})}
 function drawMap(){mk.forEach(function(m){m.remove()});mk=[];var pts=[];
- st.order.forEach(function(s,i){var el=document.createElement('div');el.className='num'+(i===0?' nx':'')+(s.cf?' cf':'');el.textContent=s.cf?'\u2615':i+1;mk.push(new maplibregl.Marker({element:el}).setLngLat([s.lo,s.la]).addTo(map));pts.push([s.lo,s.la])});
+ st.order.forEach(function(s,i){var el=document.createElement('div');el.className='num'+(i===0?' nx':'')+(s.cf?' cf':'');el.textContent=s.cf?'\u2615':i+1;var lb=document.createElement('span');lb.className='lb';lb.textContent=s.n;el.appendChild(lb);mk.push(new maplibregl.Marker({element:el}).setLngLat([s.lo,s.la]).addTo(map));pts.push([s.lo,s.la])});
  var lp=st.route?st.route.map(function(c){return[c[1],c[0]]}):[];/* only the real road route is drawn, never straight lines */
  if(styleReady){var data={type:'Feature',geometry:{type:'LineString',coordinates:lp.length>1?lp:[]}};
   if(map.getSource('r'))map.getSource('r').setData(data);else{map.addSource('r',{type:'geojson',data:data});map.addLayer({id:'rl',type:'line',source:'r',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0b57d0','line-width':['interpolate',['linear'],['zoom'],10,4,16,10],'line-opacity':.7}})}}
@@ -589,6 +590,7 @@ var ez=document.createElement('div');ez.style.cssText='position:fixed;top:0;left
 /* ---------- go ---------- */
 window.addEventListener('resize',function(){map.invalidateSize()});window.addEventListener('load',function(){map.invalidateSize()});setTimeout(function(){map.invalidateSize()},300);
 (function(){var q=new URLSearchParams(location.search),d=q.get('date');if(d){$('ld').value=d;if(q.get('time'))$('lti').value=q.get('time');var rm=q.get('removed');if(rm)rm.split('|').forEach(function(n){st.removed[n]=1});st.mode='later';ld.on=true;$('lt').classList.add('open');[].forEach.call($('tl').children,function(x){x.classList.toggle('on',x.dataset.m==='later')})}})();
+(function(){var on=false;try{on=localStorage.getItem('v3-names')==='1'}catch(e){}var w=$('mapw');w.classList.toggle('names',on);$('nmb').onclick=function(){on=!on;w.classList.toggle('names',on);try{localStorage.setItem('v3-names',on?'1':'0')}catch(e){}}})();
 rebuild();startWatch();loadPh();
 window.__v3=st;
 })();
