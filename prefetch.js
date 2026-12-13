@@ -79,6 +79,7 @@
     var fetchSprite = fetch('https://tiles.openfreemap.org/styles/liberty', { mode: 'cors' }).then(function (r) { return r.json(); }).then(function (j) {
       if (j && typeof j.sprite === 'string') ['.json', '.png', '@2x.json', '@2x.png'].forEach(function (x) { extras.push(j.sprite + x); });
     }).catch(function () {});
+    var appFiles = (window.cttBgFiles || []).slice(), ai = 0, retry = [], rounds = 0;
     var conc = 3, ewma = 600, inflight = 0, idx = 0, ei = 0, missed = 0, rasterOk = true, spaceChecked = 0;
     function pace() { if (ewma > 2500) conc = 1; else if (ewma > 1200) conc = 2; else if (ewma > 500) conc = 4; else conc = 8; }
     function spaceOk() {
@@ -87,25 +88,30 @@
       if (!navigator.storage || !navigator.storage.estimate) return Promise.resolve(true);
       return navigator.storage.estimate().then(function (e) { return !e.quota || (e.quota - e.usage) > 60 * 1024 * 1024; }).catch(function () { return true; });
     }
-    function save(cacheName, url) {
+    function save(cacheName, url, force) {
       return caches.open(cacheName).then(function (c) {
         return c.match(url, { ignoreVary: true }).then(function (hit) {
-          if (hit) return;
+          if (hit && !force) return;
           var t0 = Date.now();
           return fetch(url, { mode: 'cors' }).then(function (r) {
             ewma = ewma * 0.8 + (Date.now() - t0) * 0.2;
             if (r && r.ok) return c.put(url, r);
+            throw new Error('http ' + (r && r.status));
           });
         });
       });
     }
+    function track(job, redo) { return job.catch(function () { retry.push(redo); }); }
     function nextTask() {
-      if (ei < extras.length) { var u = extras[ei++]; return save(OFM_CACHE, u); }
+      if (ai < appFiles.length) { var af = appFiles[ai++]; return track(save('ctt-v3-shell', af, true), function () { appFiles.push(af); }); }
+      if (ei < extras.length) { var u = extras[ei++]; return track(save(OFM_CACHE, u), function () { extras.push(u); }); }
+      if (idx >= tiles.length && retry.length && !inflight && navigator.onLine !== false) { var rr = retry.splice(0); rr.forEach(function (f) { f(); }); rounds++; return nextTask(); }
+      if (idx >= tiles.length && ei >= extras.length && ai >= appFiles.length) return null;
       if (idx >= tiles.length) return null;
       var t = tiles[idx++]; window.cttBgP = Math.max(window.cttBgP, idx / tiles.length);
       // vector tile for Navigate, raster tile for the home map
       var jobs = [];
-      if (vTpl && t.z <= 14) jobs.push(save(OFM_CACHE, vTpl.replace('{z}', t.z).replace('{x}', t.x).replace('{y}', t.y)));
+      if (vTpl && t.z <= 14) { var vu = vTpl.replace('{z}', t.z).replace('{x}', t.x).replace('{y}', t.y); jobs.push(track(save(OFM_CACHE, vu), function () { extras.push(vu); })); }
       if (rasterOk && t.z >= 8) jobs.push(save(TILE_CACHE, RASTER.replace('{z}', t.z).replace('{x}', t.x).replace('{y}', t.y)).catch(function (e) { if (++missed > 25 && /Failed to fetch|NetworkError|Load failed/.test(String(e))) rasterOk = false; throw e; }));
       return Promise.all(jobs.map(function (p) { return p.catch(function () {}); }));
     }
@@ -115,7 +121,7 @@
       pace();
       while (inflight < conc) {
         var p = nextTask();
-        if (!p) { if (!inflight) { stop = true; finish(); } return; }
+        if (!p) { if (!inflight && !retry.length) { stop = true; finish(); } return; }
         inflight++;
         p.catch(function () {}).then(function () { inflight--; setTimeout(pump, 15); });
       }
@@ -126,6 +132,7 @@
         spaceOk().then(function (ok) { if (!ok) { stop = true; window.cttBgP = 1; return; } pump(); });
       };
       tick(); setInterval(function () { if (!stop && !inflight) tick(); }, 5000);
+      window.addEventListener('online', function () { if (!stop) setTimeout(tick, 500); }); document.addEventListener('visibilitychange', function () { if (!document.hidden && !stop) setTimeout(tick, 500); });
     });
   }
 
