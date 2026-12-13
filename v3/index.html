@@ -60,6 +60,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .g{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:2px}
 .card .g button small{display:block;font-size:10px;font-weight:700;line-height:1.1;margin-top:2px;color:#5a4c33}.card .g button{height:52px;border:1px solid #cdbf9f;border-radius:10px;background:#f6efdc;font-size:17px;padding:0}
 .card .g svg{display:block;margin:auto;width:16px;height:16px}
+.card .adl{display:flex;gap:8px;align-items:baseline}.card .adl span{min-width:0;overflow:hidden;text-overflow:ellipsis}.card .adl .cl{flex:none}
 .card.sp .g[style*="46px"]{flex:none;width:46px;margin:0}.card.sp .g[style*="46px"] button{height:40px}
 .heart{color:#f5b800;margin-left:4px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 -12px 14px;border-top:2px solid #2f5d50}
@@ -383,7 +384,7 @@ function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
  var onr={};st.order.forEach(function(x){onr[x.n]=1});
  var more=shops.filter(function(x){return SPEC.indexOf(x.n)<0&&!inMore(x)&&!onr[x.n]&&!st.visited[x.n]}).sort(function(a,b){return (st.removed[b.n]?1:0)-(st.removed[a.n]?1:0)});
  h+='<h3 class="sec" style="margin-top:18px">ADD MORE SHOPS</h3>'+xcards();if(more.length){
-  more.forEach(function(x){var sx=status(x,now);h+='<div class="card sp" data-n="'+esc(x.n)+'"><div class="m"><div class="nm">'+esc(x.n)+tb(x.n)+(V.benefit[x.n]?'<span class="heart">\u2665</span>':'')+'</div><div class="ad">'+esc((x.ad||'').replace(/,? (TN|GA)[ ,]*\d*$/,''))+'</div>'+(st.removed[x.n]?'<div class="cl">Removed</div>':(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':''))+'</div><div class="g" style="grid-template-columns:46px"><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'})}
+  more.forEach(function(x){var sx=status(x,now);h+='<div class="card sp" data-n="'+esc(x.n)+'"><div class="m"><div class="nm">'+esc(x.n)+tb(x.n)+(V.benefit[x.n]?'<span class="heart">\u2665</span>':'')+'</div><div class="ad adl"><span>'+esc((x.ad||'').replace(/,? (TN|GA)[ ,]*\d*$/,''))+'</span>'+(st.removed[x.n]?'<b class="cl">Removed</b>':(sx.t?'<b class="cl'+(sx.o?' o':'')+'">'+sx.t+'</b>':''))+'</div></div><div class="g" style="grid-template-columns:46px"><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'})}
  h+='<h3 class="sec" style="margin-top:18px">SPECIALTY SECONDHAND</h3>';
  SPEC.forEach(function(n){var s=byName[n];if(!s)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0];
   h+='<div class="card sp" data-n="'+esc(n)+'"><div class="m"><div class="nm">'+esc(s.n)+tb(s.n)+'</div><div class="ad">'+esc(s.bd||'')+' \u00B7 '+esc((s.ad||'').replace(/,? (TN|GA)[ ,]*\d*$/,''))+'</div>'+(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">'+esc(dl)+'</div>':'')+'</div><div class="g"><button data-a="go" aria-label="Navigate">\u25B6</button><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'});
