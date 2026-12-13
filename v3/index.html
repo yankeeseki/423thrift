@@ -401,6 +401,9 @@ function startWatch(){if(!navigator.geolocation)return;if(wid!=null)navigator.ge
  wid=navigator.geolocation.watchPosition(onFix,function(){$('tdist').textContent=st.pos?$('tdist').textContent:'Location is off';if(!st.pos)$('tst').textContent='Turn on location for this site'},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
  lastGot=Date.now();if(!wd)wd=setInterval(function(){if(Date.now()-lastGot>12000)startWatch()},4000)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)startWatch()});
+function heal(){reqBusy=false;lastReq=null;try{map.resize()}catch(e){}try{startWatch()}catch(e){}try{refresh()}catch(e){}}
+window.addEventListener('online',function(){setTimeout(heal,800)});window.addEventListener('pageshow',function(e){if(e.persisted)heal()});
+window.addEventListener('unhandledrejection',function(e){reqBusy=false});
 /* ---------- build sheet ---------- */
 var TIER={"Crocbuster Video": "s", "Electric Crocodile (N. Shore)": "s", "Electric Crocodile (Southside)": "s", "Vinterest (Hixson)": "g", "Vinterest (Southside)": "g", "Chattanooga Room in the Inn Thrift Store": "g", "Ladies of Charity Thrift": "s", "Creative ReSupply": "s", "St. Timothy's Thrift Shop": "s"};
 function tb(n){var t=TIER[n];return t?'<button class="tier" data-a="tier" data-t="'+t+'" aria-label="'+(t==='g'?'Trail Partner':'Trail Friend')+'">'+(t==='g'?'\uD83E\uDD47':'\uD83E\uDD48')+'</button>':''}
