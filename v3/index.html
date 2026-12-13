@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>V3 Test | Chattanooga Thrift Trail</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#fbf7ee;color:#2b2118;font:15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+#hdr{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#2f5d50;color:#fff;overflow:hidden;max-height:56px;transition:max-height .35s,padding .35s,opacity .35s}
+#hdr.gone{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
+#hdr h1{margin:0;font-size:17px;letter-spacing:.06em;font-weight:800;white-space:nowrap}
+#ham{background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:0 4px}
+#turn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1d1d1f;color:#fff;padding:8px 12px;min-height:50px}
+#turn .l{display:flex;align-items:center;gap:10px;min-width:0}
+#turn .arr{font-size:30px;line-height:1;width:34px;text-align:center}
+#turn .dist{font-weight:800;font-size:18px;white-space:nowrap}
+#turn .st{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+#turn .nx{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+#mapw{position:relative;flex:1 1 0;min-height:0}
+#map{position:absolute;inset:0}
+#eta{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:500;background:#fff;border-radius:20px;padding:6px 14px;font-weight:800;font-size:14px;box-shadow:0 2px 8px #0004;white-space:nowrap}
+#stats{text-align:center;padding:6px 8px;font-size:13px;font-weight:700;background:#fff;border-top:1px solid #e6dcc6;white-space:nowrap}
+#bar{display:grid;grid-template-columns:1fr 1fr 70px;background:#2f5d50;padding-bottom:env(safe-area-inset-bottom,0px)}
+#bar button{background:none;border:0;border-right:1px solid #ffffff33;color:#fff;font-weight:800;letter-spacing:.1em;padding:14px 0;font-size:15px}
+#bar a{display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;text-decoration:none}
+.num{background:#d4572b;color:#fff;border:2px solid #fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;box-shadow:0 1px 4px #0006}
+.num.nx{background:#1b8a6b;width:30px;height:30px;font-size:14px}
+.me{width:16px;height:16px;border-radius:50%;background:#2b6cff;border:3px solid #fff;box-shadow:0 0 0 6px #2b6cff33}
+.sheet{position:fixed;inset:0;z-index:2000;background:#fbf7ee;transform:translateY(100%);transition:transform .3s ease;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.sheet.open{transform:none}
+.sheet .top{display:flex;align-items:center;gap:8px;padding:6px 10px}
+.sheet .x{background:none;border:0;font-size:28px;line-height:1;padding:2px 10px;color:#2f5d50}
+.sheet .body{flex:1;overflow-y:auto;padding:4px 12px calc(20px + env(safe-area-inset-bottom,0px))}
+.seg{display:flex;border:2px solid #2f5d50;border-radius:22px;overflow:hidden}
+.seg button{background:#fff;border:0;padding:7px 14px;font-weight:800;font-size:13px;color:#2f5d50}
+.seg button.on{background:#2f5d50;color:#fff}
+#q{flex:1;min-width:0;border:2px solid #cdbf9f;border-radius:22px;padding:8px 14px;font:inherit;background:#fff}
+.pill{display:inline-block;border:2px solid #2f5d50;background:#fff;color:#2f5d50;border-radius:18px;padding:5px 11px;font-weight:700;font-size:13px;margin:0 5px 6px 0}
+.pill.on{background:#2f5d50;color:#fff}
+.fh{display:flex;justify-content:space-between;align-items:center;width:100%;background:#efe5cc;border:0;border-radius:10px;padding:9px 12px;font-weight:800;letter-spacing:.06em;margin:8px 0}
+.fb{display:none}.fb.open{display:block}
+.fb h4{margin:8px 0 5px;font-size:11px;letter-spacing:.1em;color:#7a6a4a}
+.card{display:flex;gap:8px;background:#fff;border:1px solid #e3d8bd;border-radius:12px;padding:9px;margin:8px 0;align-items:center}
+.card .n{flex:none;background:#d4572b;color:#fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.card .m{flex:1;min-width:0}
+.card .nm{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .ad{font-size:12px;color:#6b5e45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .cl{font-size:12px;font-weight:700;color:#b3361a}
+.card .cl.o{color:#1b8a6b}
+.card .dl{font-size:12px;color:#8a5a00;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .info{border:1px solid #2f5d50;background:#fff;color:#2f5d50;border-radius:8px;font-size:11px;font-weight:800;padding:2px 8px;margin-top:3px}
+.card .g{flex:none;display:grid;grid-template-columns:34px 34px;gap:5px}
+.card .g button{height:34px;border:1px solid #cdbf9f;background:#f6efdc;border-radius:8px;font-size:15px;padding:0}
+.heart{color:#f5b800;margin-left:4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.tiles button{background:#2f5d50;color:#fff;border:0;border-radius:12px;padding:20px 8px;font-weight:800;font-size:15px;text-decoration:none;text-align:center}
+.tiles a{background:#2f5d50;color:#fff;border-radius:12px;padding:20px 8px;font-weight:800;font-size:15px;text-decoration:none;text-align:center}
+.tiles .gold{background:#c98a00}
+h3.sec{margin:14px 0 6px;font-size:13px;letter-spacing:.1em;color:#7a6a4a}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:12px;margin-bottom:8px}
+.cal b{color:#7a6a4a;font-size:10px}.cal span{padding:5px 0;border-radius:6px}.cal .hv{background:#f2dfb0}.cal .td{background:#2f5d50;color:#fff;font-weight:800}
+.up{font-size:13px;padding:3px 0}.up b{display:inline-block;min-width:64px;color:#2f5d50}
+input.t,textarea.t{width:100%;border:2px solid #cdbf9f;border-radius:10px;padding:10px;font:inherit;background:#fff;margin:4px 0}
+.go{background:#2f5d50;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:800}
+.foot{text-align:center;font-size:11px;color:#7a6a4a;padding:18px 0 4px}
+.modal{position:fixed;inset:0;z-index:3000;background:#0007;display:none;align-items:flex-end}
+.modal.open{display:flex}
+.modal .in{background:#fbf7ee;border-radius:18px 18px 0 0;width:100%;max-height:88dvh;overflow-y:auto;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px))}
+.modal .in h2{margin:0 0 8px;font-size:19px;display:flex;justify-content:space-between}
+.modal .in h2 button{background:none;border:0;font-size:26px;line-height:1}
+.modal a.lnk{display:block;background:#fff;border:1px solid #e3d8bd;border-radius:10px;padding:11px;margin:6px 0;color:#2f5d50;font-weight:800;text-decoration:none}
+.small{font-size:13px;color:#4a3f2d}
+</style></head><body>
+<div id="app">
+ <div id="hdr"><h1>CHATTANOOGA THRIFT TRAIL</h1><button id="ham" aria-label="Menu">&#9776;</button></div>
+ <div id="turn"><div class="l"><span class="arr" id="tarr">&#8593;</span><div><div class="dist" id="tdist">Getting your location</div><div class="st" id="tst"></div></div></div><div class="nx" id="tnext"></div></div>
+ <div id="mapw"><div id="map"></div><div id="eta" hidden></div></div>
+ <div id="stats"></div>
+ <div id="bar"><button id="bBuild">BUILD</button><button id="bMore">MORE</button><a href="/itemsearch/" aria-label="ThriftiVision">&#128065;</a></div>
+</div>
+
+<div class="sheet" id="build"><div class="top"><button class="x" data-close="build" aria-label="Close">&#8964;</button>
+ <div class="seg" id="tl"><button data-m="today" class="on">TODAY</button><button data-m="later">LATER</button></div><input id="q" placeholder="Search shops"></div>
+ <div class="body"><button class="fh" id="fh"><span>FILTER</span><span id="fc">&#9662;</span></button>
+ <div class="fb" id="fb"><h4>QUICK START</h4><div id="qs"></div><h4>CATEGORY</h4><div id="cats"></div><h4>NEIGHBORHOOD</h4><div id="hoods"></div></div>
+ <div id="cards"></div></div></div>
+
+<div class="sheet" id="more"><div class="top"><button class="x" data-close="more" aria-label="Close">&#8964;</button></div>
+ <div class="body"><div class="tiles">
+  <button id="tAcct">Account</button><button id="tDaily">Daily Report</button>
+  <a href="/shops/">Shops</a><a href="/how-to/">How It Works</a>
+  <button id="tContact">Contact</button><a href="/news/">News</a>
+  <button id="tRet" class="gold">Retailers</button><button id="tShare">Save &amp; Share</button></div>
+  <h3 class="sec">COMMUNITY CALENDAR</h3><div id="calw"></div><div id="upl"></div>
+  <h3 class="sec">NEWSLETTER</h3><div style="display:flex;gap:8px"><input class="t" id="nle" type="email" placeholder="Email" style="margin:0"><button class="go" id="nls">SIGN UP</button></div><div class="small" id="nlm"></div>
+  <div class="foot" id="foot"></div></div></div>
+
+<div class="modal" id="md"><div class="in" id="mdi"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+var V=window.V3,$=function(i){return document.getElementById(i)};
+var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function dec(s){var t=document.createElement('textarea');t.innerHTML=s||'';return t.value}
+function hav(a,b,c,d){var R=3958.8,p=Math.PI/180,x=Math.sin((c-a)*p/2),y=Math.sin((d-b)*p/2);return 2*R*Math.asin(Math.sqrt(x*x+Math.cos(a*p)*Math.cos(c*p)*y*y))}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* ---------- data ---------- */
+var shops=V.shops.filter(function(s){return !s.x&&!s.b});
+var byName={};V.shops.forEach(function(s){byName[s.n]=s});
+function hoodOf(s){var a=s.a,ad=s.ad||'';
+ if(/North Shore/i.test(a))return'Northshore';if(/Southside/i.test(a))return'Southside';if(/Highland Park/i.test(a))return'Highland Park';
+ if(/East Ridge/i.test(a))return'East Ridge';if(/Brainerd|Hamilton Place/i.test(a))return'Brainerd & Hamilton Place';
+ if(/Hixson/i.test(a))return'Hixson';if(/Red Bank/i.test(a))return'Redbank';if(/Fort Oglethorpe/i.test(a))return'Fort O';if(/Ooltewah/i.test(a))return'Ooltewah';
+ if(/Hwy 58|Highway 58|TN-58|Hwy\. 58/i.test(ad))return'Hwy 58';return'More'}
+var HOODS=['Northshore','Southside','Highland Park','East Ridge','Brainerd & Hamilton Place','Hwy 58','Hixson','Redbank','Fort O','Ooltewah','More'];
+var CATS=[['Thrift','Thrift Store'],['Vintage','Curated Shop'],['Antiques','Antique Mall']];
+var QS=[['Scenic City Loop','scenic'],['Lookout Loop','lookout'],['North Chatt Loop','north'],['Vintage (+Antiques)','vint']];
+/* ---------- hours ---------- */
+function hrsToday(s,now){var h=dec(s.h||''),d=now.getDay(),res=null;
+ h.split('·').forEach(function(seg){seg=seg.trim();var m=/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:-(Sun|Mon|Tue|Wed|Thu|Fri|Sat))?\s+(.*)$/.exec(seg);if(!m)return;
+  var a=DAYS.indexOf(m[1]),b=m[2]?DAYS.indexOf(m[2]):a,hit=a<=b?(d>=a&&d<=b):(d>=a||d<=b);if(!hit)return;
+  if(/closed/i.test(m[3])){res={closed:true};return}
+  var t=/(\d{1,2})(?::(\d\d))?\s*(?:am|pm)?\s*-\s*(\d{1,2})(?::(\d\d))?/i.exec(m[3]);if(!t)return;
+  var o=+t[1]+(t[2]?t[2]/60:0),c=+t[3]+(t[4]?t[4]/60:0);if(o<7)o+=12;if(c<=12&&c<o)c+=12;res={o:o,c:c}});
+ return res}
+function status(s,now){var r=hrsToday(s,now);if(!r)return{t:'',o:true};if(r.closed)return{t:'Closed today',o:false,x:true};
+ var n=now.getHours()+now.getMinutes()/60;
+ if(n<r.o)return{t:'Opens '+fh(r.o),o:false};if(n>=r.c)return{t:'Closed',o:false};
+ var left=Math.round((r.c-n)*60);if(left<=90)return{t:'Closing in '+(left>=60?Math.floor(left/60)+':'+('0'+left%60).slice(-2):':'+('0'+left).slice(-2)),o:true};return{t:'Open till '+fh(r.c),o:true}}
+function fh(x){var h=Math.floor(x),m=Math.round((x-h)*60),ap=h>=12?'pm':'am';h=h%12||12;return h+(m?':'+('0'+m).slice(-2):'')+ap}
+/* ---------- deals ---------- */
+function dealsFor(name,now){var d=V.details[name];if(!d||!d.s)return[];var is=iso(now),dn=DAYS[now.getDay()],out=[];
+ dec(d.s).split(' · ').forEach(function(seg){var u=/\[until (\d{4}-\d{2}-\d{2})\]\s*$/.exec(seg);if(u&&u[1]<is)return;seg=seg.replace(/\s*\[until [\d-]+\]\s*$/,'');
+  var k=seg.indexOf(': '),lab=k>0?seg.slice(0,k):'',txt=k>0?seg.slice(k+2):seg;
+  if(lab&&!/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat|Daily)/.test(lab)){lab='';txt=seg}
+  if(lab&&lab.indexOf(dn)<0&&!/^Daily/.test(lab))return;if(/^(1st|2nd|3rd|4th|Last)/.test(lab))return;
+  out.push(txt.charAt(0).toUpperCase()+txt.slice(1))});return out}
+/* ---------- state ---------- */
+var st={mode:'today',cats:{},hoods:{},qs:null,q:'',order:[],removed:{},visited:{},pos:null,route:null,steps:null,legStart:null};
+function today(){return new Date()}
+function pool(){var now=today(),L=null;
+ if(st.qs==='scenic')L=V.scenic;else if(st.qs==='lookout')L=V.lookout;else if(st.qs==='north')L=V.north;
+ var p=shops.filter(function(s){
+  if(L&&L.indexOf(s.n)<0)return false;
+  if(st.qs==='vint'&&s.c==='Thrift Store')return false;
+  var cs=Object.keys(st.cats).filter(function(k){return st.cats[k]});if(cs.length&&cs.indexOf(s.c)<0)return false;
+  var hs=Object.keys(st.hoods).filter(function(k){return st.hoods[k]});if(hs.length&&hs.indexOf(hoodOf(s))<0)return false;
+  if(st.mode==='today'&&status(s,now).x)return false;
+  if(st.removed[s.n]||st.visited[s.n])return false;return true});
+ if(!L&&!st.qs&&!Object.keys(st.cats).some(function(k){return st.cats[k]})&&!Object.keys(st.hoods).some(function(k){return st.hoods[k]}))p=p.filter(function(s){return V.scenic.indexOf(s.n)>=0});
+ return p}
+function nn(list,from){var out=[],rest=list.slice(),cur=from||{la:35.0456,lo:-85.3097};
+ while(rest.length){var bi=0,bd=1e9;rest.forEach(function(s,i){var d=hav(cur.la,cur.lo,s.la,s.lo);if(d<bd){bd=d;bi=i}});cur=rest.splice(bi,1)[0];out.push(cur)}return out}
+function rebuild(){var p=pool();st.order=nn(p,st.pos?{la:st.pos.lat,lo:st.pos.lng}:null);refresh(true)}
+/* ---------- map ---------- */
+var map=L.map('map',{zoomControl:false,attributionControl:false}).setView([35.0456,-85.3097],12);
+L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
+var mk=[],line=null,meM=null,fitted=false;
+function drawMap(){mk.forEach(function(m){map.removeLayer(m)});mk=[];if(line){map.removeLayer(line);line=null}
+ var pts=[];st.order.forEach(function(s,i){var m=L.marker([s.la,s.lo],{icon:L.divIcon({className:'',html:'<div class="num'+(i===0?' nx':'')+'">'+(i+1)+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);mk.push(m);pts.push([s.la,s.lo])});
+ var lp=st.route||(function(){var a=st.pos?[[st.pos.lat,st.pos.lng]]:[];return a.concat(pts)})();
+ if(lp.length>1)line=L.polyline(lp,{color:'#2b6cff',weight:5,opacity:.75}).addTo(map);
+ if(!fitted&&pts.length){var b=L.latLngBounds(pts);if(st.pos)b.extend([st.pos.lat,st.pos.lng]);map.fitBounds(b,{padding:[24,24]});fitted=true}}
+/* ---------- stats / turn bar ---------- */
+function fmtD(mi){return mi<0.1?Math.max(10,Math.round(mi*5280/10)*10)+' ft':(mi<10?mi.toFixed(1):Math.round(mi))+' mi'}
+function clock(d){var h=d.getHours(),m=d.getMinutes();return(h%12||12)+':'+('0'+m).slice(-2)+(h>=12?'pm':'am')}
+var ARR={'left':'←','right':'→','slight left':'↖','slight right':'↗','sharp left':'↙','sharp right':'↘','uturn':'↩','straight':'↑'};
+function stats(){var o=st.order,n=o.length;if(!n){$('stats').textContent='No shops selected';$('tnext').textContent='';$('eta').hidden=true;return}
+ var mi=0,prev=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null;o.forEach(function(s){if(prev)mi+=hav(prev.la,prev.lo,s.la,s.lo)*1.3;prev=s});
+ var dmi=st.total?st.total.mi:mi,dmin=st.total?st.total.min:dmi/25*60;var tot=dmin+8*n;
+ $('stats').textContent=n+' shops · '+Math.round(dmi)+' miles · '+Math.floor(tot/60)+'h '+Math.round(tot%60)+'m · '+Math.round(tot/n)+' min/shop';
+ $('tnext').textContent=o[0].n;
+ if(st.pos){var d1=st.leg?st.leg.mi:hav(st.pos.lat,st.pos.lng,o[0].la,o[0].lo)*1.3,m1=st.leg?st.leg.min:d1/25*60;
+  $('eta').hidden=false;$('eta').textContent=Math.max(1,Math.round(m1))+' min  '+d1.toFixed(1)+' mi  '+clock(new Date(Date.now()+m1*60000))}else $('eta').hidden=true}
+function turn(){var o=st.order;if(!o.length){$('tdist').textContent='Pick some shops';$('tst').textContent='';$('tarr').textContent='•';return}
+ if(!st.pos){$('tdist').textContent='Waiting for location';$('tst').textContent='Allow location to navigate';$('tarr').textContent='•';return}
+ var dd=hav(st.pos.lat,st.pos.lng,o[0].la,o[0].lo);
+ if(dd<0.05){arrive();return}
+ if(st.steps&&st.steps.length){var best=0,bd=1e9;st.steps.forEach(function(s,i){s.g.forEach(function(c){var d=hav(st.pos.lat,st.pos.lng,c[1],c[0]);if(d<bd){bd=d;best=i}})});
+  var cur=st.steps[best],nx=st.steps[Math.min(best+1,st.steps.length-1)],m=nx.m,mod=m.modifier||'';
+  var end=cur.g[cur.g.length-1],rem=hav(st.pos.lat,st.pos.lng,end[1],end[0]);
+  $('tarr').textContent=m.type==='arrive'?'⚑':(m.type==='uturn'||mod==='uturn'?ARR.uturn:(ARR[mod]||ARR.straight));
+  $('tdist').textContent=fmtD(rem);$('tst').textContent=nx.n||cur.n||'';return}
+ $('tarr').textContent='↑';$('tdist').textContent=fmtD(dd*1.3);$('tst').textContent='Head to '+o[0].n}
+function arrive(){var s=st.order[0];st.visited[s.n]=1;st.route=null;st.steps=null;st.leg=null;rebuild()}
+/* ---------- routing ---------- */
+var lastReq=null,reqBusy=false;
+function osrm(){if(reqBusy||!st.order.length||!st.pos)return;
+ var pts=[[st.pos.lng,st.pos.lat]].concat(st.order.slice(0,24).map(function(s){return[s.lo,s.la]}));
+ var url='https://router.project-osrm.org/route/v1/driving/'+pts.map(function(p){return p.join(',')}).join(';')+'?overview=full&geometries=geojson&steps=true';
+ reqBusy=true;lastReq={la:st.pos.lat,lo:st.pos.lng,t:Date.now(),k:st.order.map(function(s){return s.n}).join('|')};
+ fetch(url).then(function(r){return r.json()}).then(function(j){reqBusy=false;if(!j||!j.routes||!j.routes[0])return;var r=j.routes[0];
+  st.route=r.geometry.coordinates.map(function(c){return[c[1],c[0]]});st.total={mi:r.distance/1609.34,min:r.duration/60};
+  var l0=r.legs[0];st.leg={mi:l0.distance/1609.34,min:l0.duration/60};
+  st.steps=l0.steps.map(function(s){return{g:s.geometry.coordinates,m:s.maneuver,n:s.name||''}});drawMap();stats();turn()}).catch(function(){reqBusy=false})}
+function maybeRoute(){if(!st.pos||!st.order.length)return;var k=st.order.map(function(s){return s.n}).join('|');
+ if(!lastReq||lastReq.k!==k||hav(lastReq.la,lastReq.lo,st.pos.lat,st.pos.lng)>0.15||Date.now()-lastReq.t>60000)osrm()}
+function refresh(redraw){if(redraw){st.route=null;st.steps=null;st.leg=null;st.total=null;lastReq=null}drawMap();stats();turn();renderCards();maybeRoute()}
+/* ---------- location ---------- */
+var okFix=null,rej=0,lastGot=0,wid=null,wd=null,lastRoutePos=0;
+function good(p){var c=p.coords,t=Date.now();if(okFix&&c.accuracy>120&&t-okFix.t<8000)return false;
+ if(okFix&&c.accuracy>25&&rej<3){var dt=Math.max(1,(t-okFix.t)/1000),jump=hav(okFix.la,okFix.lo,c.latitude,c.longitude)*1609.34;if(jump>Math.max(80,70*dt)){rej++;return false}}
+ rej=0;okFix={la:c.latitude,lo:c.longitude,t:t};return true}
+function onFix(p){lastGot=Date.now();if(!good(p))return;var first=!st.pos;st.pos={lat:p.coords.latitude,lng:p.coords.longitude};
+ if(!meM)meM=L.marker([st.pos.lat,st.pos.lng],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[16,16],iconAnchor:[8,8]}),zIndexOffset:1000}).addTo(map);else meM.setLatLng([st.pos.lat,st.pos.lng]);
+ if(first){rebuild();fitted=false;drawMap()}else{ if(Date.now()-lastRoutePos>1500){lastRoutePos=Date.now();turn();stats();maybeRoute()} }}
+function startWatch(){if(!navigator.geolocation)return;if(wid!=null)navigator.geolocation.clearWatch(wid);
+ wid=navigator.geolocation.watchPosition(onFix,function(){$('tdist').textContent=st.pos?$('tdist').textContent:'Location is off';if(!st.pos)$('tst').textContent='Turn on location for this site'},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+ lastGot=Date.now();if(!wd)wd=setInterval(function(){if(Date.now()-lastGot>12000)startWatch()},4000)}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)startWatch()});
+/* ---------- build sheet ---------- */
+function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
+ st.order.forEach(function(s,i){if(q&&s.n.toLowerCase().indexOf(q)<0)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0];
+  h+='<div class="card" data-i="'+i+'"><div class="n">'+(i+1)+'</div><div class="m"><div class="nm">'+esc(s.n)+(V.benefit[s.n]?'<span class="heart" title="Supports a charity">♥</span>':'')+'</div><div class="ad">'+esc((s.ad||'').replace(/, Chattanooga, TN.*$/,'').replace(/, TN \d+$/,''))+'</div>'+
+  (sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">TODAY: '+esc(dl)+'</div>':'')+'<button class="info" data-a="info">INFO</button></div>'+
+  '<div class="g"><button data-a="go" aria-label="Navigate">▶</button><button data-a="rm" aria-label="Remove">−</button><button data-a="up" aria-label="Up">▲</button><button data-a="dn" aria-label="Down">▼</button></div></div>'});
+ $('cards').innerHTML=h||'<p class="small">No shops match. Try another filter.</p>'}
+$('cards').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.closest('.card'),i=+c.dataset.i,a=b.dataset.a,o=st.order,s=o[i];
+ if(a==='info'){var sx=status(s,today()),ds=dealsFor(s.n,today());modal('<h2>'+esc(s.n)+'<button data-mc>×</button></h2><p class="small">'+esc(s.ad||'')+'</p><p class="small">'+esc(dec(s.h||''))+'</p>'+(s.note?'<p class="small">'+esc(s.note)+'</p>':'')+(V.benefit[s.n]?'<p class="small"><span class="heart">♥</span> '+esc(V.benefit[s.n])+'</p>':'')+ds.map(function(d){return'<p class="small"><b>Deal:</b> '+esc(d)+'</p>'}).join('')+(s.u?'<a class="lnk" target="_blank" rel="noopener" href="'+esc(s.u)+'">Learn More</a>':''));return}
+ if(a==='go'){o.splice(i,1);o.unshift(s);st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh()}
+ else if(a==='rm'){st.removed[s.n]=1;o.splice(i,1);refresh(true)}
+ else if(a==='up'&&i>0){o[i]=o[i-1];o[i-1]=s;refresh(true)}
+ else if(a==='dn'&&i<o.length-1){o[i]=o[i+1];o[i+1]=s;refresh(true)}});
+function pills(id,items,key){$(id).innerHTML=items.map(function(x){return'<button class="pill" data-k="'+key+'" data-v="'+esc(x[1])+'">'+esc(x[0])+'</button>'}).join('')}
+pills('qs',QS,'qs');pills('cats',CATS,'cats');pills('hoods',HOODS.map(function(h){return[h,h]}),'hoods');
+$('fb').addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b)return;var k=b.dataset.k,v=b.dataset.v;
+ if(k==='qs'){st.qs=st.qs===v?null:v;st.cats={};st.hoods={}}else{st[k][v]=!st[k][v];st.qs=null}
+ [].forEach.call($('fb').querySelectorAll('.pill'),function(p){var kk=p.dataset.k,vv=p.dataset.v;p.classList.toggle('on',kk==='qs'?st.qs===vv:!!st[kk][vv])});
+ st.removed={};rebuild()});
+$('fh').onclick=function(){var o=$('fb').classList.toggle('open');$('fc').innerHTML=o?'&#9652;':'&#9662;'};
+$('tl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;[].forEach.call($('tl').children,function(x){x.classList.toggle('on',x===b)});rebuild()});
+$('q').addEventListener('input',function(){st.q=this.value;renderCards()});
+/* ---------- sheets / modal ---------- */
+function openSheet(id){$(id).classList.add('open')}function closeSheet(id){$(id).classList.remove('open');setTimeout(function(){map.invalidateSize()},350)}
+document.addEventListener('click',function(e){var c=e.target.closest('[data-close]');if(c)closeSheet(c.dataset.close);if(e.target.closest('[data-mc]')||e.target===$('md'))$('md').classList.remove('open')});
+function modal(h){$('mdi').innerHTML=h;$('md').classList.add('open')}
+$('bBuild').onclick=function(){renderCards();openSheet('build')};$('bMore').onclick=$('ham').onclick=function(){openSheet('more')};
+/* ---------- daily report ---------- */
+function dayInfo(d){var x=V.daily[iso(d)]||{hd:'',ft:''};var lines=(x.hd||'').split('\n').map(function(l){return l.trim()}).filter(function(l){return l.length>12&&l!=='×'});
+ return{title:(lines[0]||'').replace(/^Today is\s*/i,'').replace(/!$/,''),fun:lines[1]||'',ft:(x.ft||'').replace(/[★]/g,'').replace(/^\s*Featured Shop of the Day:\s*/,'').trim()}}
+function sales(){var now=today(),all=[];Object.keys(V.details).forEach(function(n){if(!byName[n]||byName[n].b)return;var s=byName[n];if(status(s,now).x)return;dealsFor(n,now).forEach(function(d){var p=/(\d+)\s*%/.exec(d);all.push({n:n,d:d,p:p?+p[1]:0})})});
+ all.sort(function(a,b){return b.p-a.p});var seen={},out=[];all.forEach(function(x){if(seen[x.n]||out.length>=6)return;seen[x.n]=1;out.push(x)});return out}
+function daily(){var i=dayInfo(today()),sl=sales();modal('<h2>Daily Report<button data-mc>×</button></h2>'+(i.title?'<h3 class="sec">TODAY</h3><p style="margin:2px 0;font-weight:800">'+esc(i.title)+'</p>'+(i.fun?'<p class="small" style="margin:4px 0">'+esc(i.fun)+'</p>':''):'')+(i.ft?'<h3 class="sec">FEATURED SHOP OF THE DAY</h3><p style="margin:2px 0;font-weight:800">'+esc(i.ft)+'</p>':'')+
+ '<h3 class="sec">BEST SALES TODAY</h3>'+(sl.length?sl.map(function(x){return'<p class="small" style="margin:5px 0"><b>'+esc(x.n)+'</b><br>'+esc(x.d)+'</p>'}).join(''):'<p class="small">No sales posted today.</p>')+'<button class="go" data-mc style="width:100%;margin-top:12px">Close</button>')}
+$('tDaily').onclick=daily;
+try{var k=new Date().toDateString();if(localStorage.getItem('v3-daily')!==k){localStorage.setItem('v3-daily',k);setTimeout(daily,900)}}catch(e){setTimeout(daily,900)}
+/* ---------- more: calendar, newsletter, tiles ---------- */
+(function(){var n=new Date(),y=n.getFullYear(),m=n.getMonth(),f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),h='<div class="cal">'+DAYS.map(function(d){return'<b>'+d[0]+'</b>'}).join('');
+ for(var i=0;i<f;i++)h+='<span></span>';for(var d=1;d<=dim;d++){h+='<span class="'+(d===n.getDate()?'td':'')+'">'+d+'</span>'}
+ $('calw').innerHTML='<div style="font-weight:800;margin-bottom:4px">'+MON[m]+' '+y+'</div>'+h+'</div>';
+ var u='';for(var j=0;j<5;j++){var dt=new Date(n.getTime()+j*864e5*(j?2:0)),inf=dayInfo(dt);if(inf.title&&!/^Happy Holidays/.test(inf.title))u+='<div class="up"><b>'+(j?MON[dt.getMonth()].slice(0,3)+' '+dt.getDate():'Today')+'</b>'+esc(inf.title)+'</div>'}$('upl').innerHTML=u})();
+$('nls').onclick=function(){var em=$('nle').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('nlm').textContent='That email does not look right.';return}
+ $('nlm').textContent='Sending...';post('Thrift Trail: newsletter signup (V3 test)',{name:'Newsletter signup',email:em,message:'New newsletter signup from the V3 test page.'},function(ok){$('nlm').textContent=ok?'You are on the list.':'That did not go through. Try again in a moment.'})};
+function post(sub,data,done){var o={access_key:'c1c6f136-31d8-41aa-b9f0-c27e4e92665a',subject:sub,from_name:'Chattanooga Thrift Trail'};for(var k in data)o[k]=data[k];
+ try{fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(j){done(!!(j&&j.success))}).catch(function(){done(false)})}catch(e){done(false)}}
+var ROLES=['Feedback or an idea','Fan of vintage & thrift','Shop manager or staff','Vendor','Charity or nonprofit','Interested in advertising','Blogger, creator or local media','Other'];
+function contact(role,msg){var sel=role||'';modal('<h2>Contact<button data-mc>×</button></h2><div id="cr">'+ROLES.map(function(r){return'<button class="pill'+(r===sel?' on':'')+'" data-r="'+esc(r)+'">'+esc(r)+'</button>'}).join('')+'</div><input class="t" id="cn" placeholder="Your name"><input class="t" id="ce" type="email" placeholder="Email"><textarea class="t" id="cm" rows="4" placeholder="Message">'+esc(msg||'')+'</textarea><div class="small" id="cs"></div><button class="go" id="cg" style="width:100%">Send</button>');
+ $('cr').onclick=function(e){var b=e.target.closest('.pill');if(!b)return;sel=b.dataset.r;[].forEach.call($('cr').children,function(x){x.classList.toggle('on',x===b)})};
+ $('cg').onclick=function(){var em=$('ce').value.trim(),m=$('cm').value.trim();if(!sel){$('cs').textContent='Pick a reason above.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!m){$('cs').textContent='Add your email and a message.';return}
+  $('cs').textContent='Sending...';post('Thrift Trail contact: '+sel,{name:$('cn').value||'(none)',email:em,message:'Reason: '+sel+'\n\n'+m},function(ok){$('cs').textContent=ok?'Sent. Thank you!':'That did not go through. Try again in a moment.'})}}
+$('tContact').onclick=function(){contact()};
+$('tRet').onclick=function(){modal('<h2>Retailers<button data-mc>×</button></h2><p class="small" style="margin:0 0 6px">For shop managers and vendors.</p><h3 class="sec">BOOTH OPENINGS</h3><button class="go" id="rb" style="width:100%">Post or ask about a booth opening</button><h3 class="sec">YOUR SHOP</h3><a class="lnk" href="/shops/update/">Update my shop listing</a><a class="lnk" href="/sponsors/">Become a Featured Shop</a><a class="lnk" href="/vendors/">Vendor supply picks</a>');$('rb').onclick=function(){contact('Vendor','Booth opening: ')}};
+$('tShare').onclick=function(){modal('<h2>Save &amp; Share<button data-mc>×</button></h2><button class="go" id="sh" style="width:100%;margin-bottom:8px">Share the Trail</button><p class="small">Save it to your home screen: in your browser menu, choose Add to Home Screen. It then opens like an app.</p><h3 class="sec">ENJOYING THE TRAIL?</h3><a class="lnk" target="_blank" rel="noopener" href="https://venmo.com/derekp13">Tip via Venmo</a><a class="lnk" target="_blank" rel="noopener" href="https://cash.app/$derekp">Tip via Cash App</a>');
+ $('sh').onclick=function(){var u='https://423thrift.com/';if(navigator.share)navigator.share({title:'Chattanooga Thrift Trail',url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){$('sh').textContent='Link copied'})}};
+$('tAcct').onclick=function(){var a={};try{a=JSON.parse(localStorage.getItem('ctt-account')||'null')||{}}catch(e){}
+ modal('<h2>Account<button data-mc>×</button></h2><input class="t" id="an" placeholder="Name" value="'+esc(a.name||'')+'"><input class="t" id="ae" type="email" placeholder="Email" value="'+esc(a.email||'')+'"><button class="go" id="as" style="width:100%">Save</button>');
+ $('as').onclick=function(){a.name=$('an').value.trim();a.email=$('ae').value.trim();try{localStorage.setItem('ctt-account',JSON.stringify(a))}catch(e){}$('md').classList.remove('open')}};
+fetch('/version.txt').then(function(r){return r.text()}).then(function(t){$('foot').innerHTML='© '+new Date().getFullYear()+' Chattanooga Thrift Trail · '+esc(t.trim().split('-')[0])}).catch(function(){$('foot').innerHTML='© '+new Date().getFullYear()+' Chattanooga Thrift Trail'});
+/* ---------- header auto-hide + pull down ---------- */
+var ht=null;function showHdr(){$('hdr').classList.remove('gone');clearTimeout(ht);ht=setTimeout(hideHdr,5000);setTimeout(function(){map.invalidateSize()},400)}
+function hideHdr(){$('hdr').classList.add('gone');setTimeout(function(){map.invalidateSize()},400)}
+ht=setTimeout(hideHdr,5000);
+var ty=null;function ts(e){ty=e.touches[0].clientY}function tm(e){if(ty!=null&&e.touches[0].clientY-ty>50){ty=null;showHdr();startWatch();lastRoutePos=0;lastReq=null;maybeRoute()}}
+['turn','stats','hdr'].forEach(function(id){$(id).addEventListener('touchstart',ts,{passive:true});$(id).addEventListener('touchmove',tm,{passive:true})});
+var ez=document.createElement('div');ez.style.cssText='position:fixed;top:0;left:0;right:0;height:22px;z-index:1500';ez.addEventListener('touchstart',ts,{passive:true});ez.addEventListener('touchmove',tm,{passive:true});ez.addEventListener('click',showHdr);document.body.appendChild(ez);
+/* ---------- go ---------- */
+rebuild();startWatch();
+window.__v3=st;
+})();
+</script></body></html>
