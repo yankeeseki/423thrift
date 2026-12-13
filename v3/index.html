@@ -293,6 +293,9 @@ function gstyle(m){
       m.addLayer({id:'ctt-3d',type:'fill-extrusion',source:'openmaptiles',minzoom:13,'source-layer':'building',paint:{'fill-extrusion-color':'#dfe1e5','fill-extrusion-height':['coalesce',['get','render_height'],12],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':0.9}}); }catch(e){} }
   }
 var map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[-85.3097,35.0456],zoom:11,attributionControl:{compact:true}});
+/* attribution stays collapsed (tap the i to read it) */
+function colAt(){var e=document.querySelector('#map .maplibregl-ctrl-attrib');if(e)e.classList.remove('maplibregl-compact-show')}
+map.on('load',function(){colAt();setTimeout(colAt,300);setTimeout(colAt,1500)});map.on('resize',colAt);
 map.doubleClickZoom.disable();map.invalidateSize=function(){try{map.resize()}catch(e){}};
 var styleReady=false;map.on('style.load',function(){try{gstyle(map)}catch(e){}styleReady=true;drawMap()});
 var mk=[],meM=null,meMode='',fitted=false,follow=false,nav=false,camFirst=true,camHold=0,freeUntil=0,camBr=null,lastHd=0,lastPos=null,navStart=0,arrHold=0,offT=0,rerT=0;
