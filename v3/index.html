@@ -294,6 +294,9 @@ function gstyle(m){
   }
 var map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[-85.3097,35.0456],zoom:11,attributionControl:{compact:true}});
 /* attribution stays collapsed (tap the i to read it) */
+/* double tap on the map recenters on the whole trail instead of zooming in */
+map.doubleClickZoom.disable();
+map.on('dblclick',function(e){if(e.originalEvent&&e.originalEvent.preventDefault)e.originalEvent.preventDefault();if(nav||!st.order.length)return;var b=new maplibregl.LngLatBounds([st.order[0].lo,st.order[0].la],[st.order[0].lo,st.order[0].la]);st.order.forEach(function(x){b.extend([x.lo,x.la])});if(st.pos)b.extend([st.pos.lng,st.pos.lat]);map.fitBounds(b,{padding:{top:30,bottom:70,left:30,right:30},duration:500,maxZoom:15})});
 function colAt(){var e=document.querySelector('#map .maplibregl-ctrl-attrib');if(e)e.classList.remove('maplibregl-compact-show')}
 map.on('load',function(){colAt();setTimeout(colAt,300);setTimeout(colAt,1500)});map.on('resize',colAt);
 map.doubleClickZoom.disable();map.invalidateSize=function(){try{map.resize()}catch(e){}};
