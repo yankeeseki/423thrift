@@ -63,7 +63,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .g{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:2px}
 .card .g button small{display:block;font-size:10px;font-weight:700;line-height:1.1;margin-top:2px;color:#5a4c33}.card .g button{height:42px;border:1px solid #cdbf9f;border-radius:10px;background:#f6efdc;font-size:17px;padding:0}
 .card .g svg{display:block;margin:auto;width:16px;height:16px}
-.gh{display:flex;align-items:center;gap:8px;width:100%;background:#f6efdc;border:1px solid #e3d8bd;border-radius:12px;padding:12px 14px;margin:8px 0;font:800 13px system-ui;letter-spacing:.08em;color:#4a3f2d;text-align:left}.gh b{background:#2f5d50;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;letter-spacing:0}.gh i{margin-left:auto;font-style:normal;font-size:14px}.card .adl{display:flex;gap:8px;align-items:baseline}.card .adl span{min-width:0;overflow:hidden;text-overflow:ellipsis}.card .adl .cl{flex:none}
+.card.dim{opacity:.6}.gh{display:flex;align-items:center;gap:8px;width:100%;background:#f6efdc;border:1px solid #e3d8bd;border-radius:12px;padding:12px 14px;margin:8px 0;font:800 13px system-ui;letter-spacing:.08em;color:#4a3f2d;text-align:left}.gh b{background:#2f5d50;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;letter-spacing:0}.gh i{margin-left:auto;font-style:normal;font-size:14px}.card .adl{display:flex;gap:8px;align-items:baseline}.card .adl span{min-width:0;overflow:hidden;text-overflow:ellipsis}.card .adl .cl{flex:none}
 .card.sp .g[style*="46px"]{flex:none;width:46px;margin:0}.card.sp .g[style*="46px"] button{height:40px}
 .heart{color:#f5b800;margin-left:4px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 -12px 14px;border-top:2px solid #2f5d50}
@@ -409,10 +409,18 @@ function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
  var onr={};st.order.forEach(function(x){onr[x.n]=1});
  var more=shops.filter(function(x){return SPEC.indexOf(x.n)<0&&!inMore(x)&&!onr[x.n]&&!st.visited[x.n]}).sort(function(a,b){return (st.removed[b.n]?1:0)-(st.removed[a.n]?1:0)});
  h+='<h3 class="sec" style="margin-top:18px">ADD MORE SHOPS</h3>';if(more.length){
-  var spc=function(x,sx){return '<div class="card sp" data-n="'+esc(x.n)+'"><div class="m"><div class="nm">'+esc(sn(x.n))+tb(x.n)+(V.benefit[x.n]?'<span class="heart">\u2665</span>':'')+'</div><div class="ad adl"><span>'+esc((x.ad||'').replace(/,? (TN|GA)[ ,]*\d*$/,''))+'</span>'+(st.removed[x.n]?'<b class="cl">Removed</b>':(sx.t?'<b class="cl'+(sx.o?' o':'')+'">'+sx.t+'</b>':''))+'</div></div><div class="g" style="grid-template-columns:46px"><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'};
-  var G=[['Thrift',[]],['Vintage',[]],['Antiques',[]],['Closed',[]]],gm={};G.forEach(function(g){gm[g[0]]=g[1]});
-  more.forEach(function(x){var sx=status(x,now);if(st.removed[x.n]){h+=spc(x,sx);return}var cl=sx.x||(!sx.o&&sx.t);gm[cl?'Closed':x.c==='Curated Shop'?'Vintage':x.c==='Antique Mall'?'Antiques':'Thrift'].push([x,sx])});
-  G.forEach(function(g){if(!g[1].length)return;var on=st.gx&&st.gx[g[0]];h+='<button class="gh'+(on?' on':'')+'" data-g="'+g[0]+'"><span>'+g[0].toUpperCase()+'</span><b>'+g[1].length+'</b><i>'+(on?'\u25B4':'\u25BE')+'</i></button>';if(on)g[1].forEach(function(e){h+=spc(e[0],e[1])})});}
+  var AREA,CAT;
+  var spc=function(x,sx,f){return '<div class="card sp'+(f===2?' dim':'')+'" data-n="'+esc(x.n)+'"><div class="m"><div class="nm">'+esc(sn(x.n))+tb(x.n)+(V.benefit[x.n]?'<span class="heart">\u2665</span>':'')+'</div><div class="ad adl"><span>'+esc(CAT(x)+' \u00B7 '+AREA(x)+' \u00B7 '+(x.ad||'').split(',')[0])+'</span>'+(st.removed[x.n]?'<b class="cl">Removed</b>':(sx.t?'<b class="cl'+(sx.o?' o':'')+'">'+sx.t+'</b>':''))+'</div></div><div class="g" style="grid-template-columns:46px"><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'};
+  var AREA=function(x){var a=hoodOf(x);return a==='More'?((x.ad||'').split(',').slice(-1)[0].replace(/\s*(TN|GA)\s*\d*$/,'').trim()||'Chattanooga'):a==='Brainerd & Hamilton Place'?'Brainerd':a},CAT=function(x){return x.c==='Curated Shop'?'Vintage':x.c==='Antique Mall'?'Antiques':'Thrift'},
+   fr=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null,ent=[];
+  more.forEach(function(x){var sx=status(x,now);if(st.removed[x.n]){h+=spc(x,sx,1);return}var cl=!!(sx.x||(!sx.o&&sx.t)),best=1e9;
+   for(var q=0;q<=st.order.length;q++){var pv=q?st.order[q-1]:fr,nx=st.order[q]||null,d=(pv?hav(pv.la,pv.lo,x.la,x.lo):0)+(nx?hav(x.la,x.lo,nx.la,nx.lo):0)-(pv&&nx?hav(pv.la,pv.lo,nx.la,nx.lo):0);if(d<best)best=d}
+   ent.push({x:x,sx:sx,cl:cl,d:best})});
+  ent.sort(function(a,b){return (a.cl?1:0)-(b.cl?1:0)||a.d-b.d});
+  var all=st.gx&&st.gx.all,shown=all?ent:ent.slice(0,6);
+  shown.forEach(function(e){h+=spc(e.x,e.sx,e.cl?2:0)});
+  if(ent.length>6)h+='<button class="gh" data-g="all"><span>'+(all?'SHOW LESS':'SHOW '+(ent.length-6)+' MORE')+'</span><i>'+(all?'\u25B4':'\u25BE')+'</i></button>';
+ }
  h+='<h3 class="sec" style="margin-top:18px">SPECIALTY SECONDHAND</h3>';
  SPEC.forEach(function(n){var s=byName[n];if(!s)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0];
   h+='<div class="card sp" data-n="'+esc(n)+'"><div class="m"><div class="nm">'+esc(sn(s.n))+tb(s.n)+'</div><div class="ad">'+esc(s.bd||'')+' \u00B7 '+esc((s.ad||'').replace(/,? (TN|GA)[ ,]*\d*$/,''))+'</div>'+(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">'+esc(dl)+'</div>':'')+'</div><div class="g"><button data-a="go" aria-label="Navigate">\u25B6</button><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'});
