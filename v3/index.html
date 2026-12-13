@@ -148,7 +148,7 @@ function hrsToday(s,now){var h=dec(s.h||''),d=now.getDay(),res=null;
  return res}
 function status(s,now){var r=hrsToday(s,now);if(!r)return{t:'',o:true};if(r.closed)return{t:'Closed today',o:false,x:true};
  var n=now.getHours()+now.getMinutes()/60;
- if(n<r.o)return{t:'Opens '+fh(r.o),o:false};if(n>=r.c)return{t:'Closed',o:false};
+ if(n<r.o){var w=Math.round((r.o-n)*60);return{t:ld.on?'Opens '+fh(r.o):'Opens in '+(w>=60?Math.floor(w/60)+'h '+w%60+'m':w+' min'),o:true,w:true}}if(n>=r.c)return{t:'Closed',o:false};
  var left=Math.round((r.c-n)*60);if(left<=60)return{t:'Closing in '+(left>=60?Math.floor(left/60)+':'+('0'+left%60).slice(-2):':'+('0'+left).slice(-2)),o:true};return{t:'Open till '+fh(r.c),o:true}}
 function fh(x){var h=Math.floor(x),m=Math.round((x-h)*60),ap=h>=12?'pm':'am';h=h%12||12;return h+(m?':'+('0'+m).slice(-2):'')+ap}
 /* ---------- deals ---------- */
