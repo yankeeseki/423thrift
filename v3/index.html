@@ -125,13 +125,12 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
 #ctt-navgo { display: none !important; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5; background: #1a73e8; color: #fff; border: 0; border-radius: 22px; padding: 10px 26px; font: 700 15px 'Libre Franklin', sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.35); cursor: pointer; }
 .ctt-navpin-nm { position: absolute; top: 27px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 12px/1.1 'Libre Franklin', sans-serif; color: #202124; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; pointer-events: none; } /* v36.59 */
 .ctt-navpin { width: 24px; height: 24px; border-radius: 50%; background: #4a5a3a; color: #fff; font: 700 12px/1 sans-serif; display: flex; align-items: center; justify-content: center; border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.35); } /* v36.72 (Mod): no white ring, number centered */
-#ctt-map{display:none;position:fixed;inset:0;z-index:5000;background:#f1f3f4}#ctt-map.ctt-map-full{display:block}
+#cttcol{display:none;position:absolute;inset:0;z-index:600}#cttcol.on{display:block}#ctt-map{position:absolute;inset:0}
 </style></head><body>
 <div id="app">
  <div id="hdr"><h1>CHATTANOOGA THRIFT TRAIL</h1><button id="ham" aria-label="Menu">&#9776;</button></div>
  <div id="turn"><div class="l"><span class="arr" id="tarr">&#8593;</span><div><div class="dist" id="tdist">Getting your location</div><div class="st" id="tst"></div></div></div><div class="nx" id="tnext"></div></div>
- <div class="ctt-map-col" id="cttcol"><div id="ctt-map"><button class="ctt-full-toggle" id="cttxit" aria-label="Exit" style="display:none"></button></div></div>
- <div id="mapw"><div id="map"></div><div id="spd" hidden><b>0</b><span>mph</span></div><button id="rec" hidden>&#10148; Re-center</button><div id="etar"><button id="gob">GO</button><div id="eta" hidden></div></div></div>
+ <div id="mapw"><div class="ctt-map-col" id="cttcol"><div id="ctt-map"><button class="ctt-full-toggle" id="cttxit" aria-label="Exit" style="display:none"></button></div></div><div id="map"></div><div id="spd" hidden><b>0</b><span>mph</span></div><button id="rec" hidden>&#10148; Re-center</button><div id="etar"><button id="gob">GO</button><div id="eta" hidden></div></div></div>
  <div id="stats"></div>
  <div id="bar"><button id="bBuild">BUILD</button><a href="/itemsearch/" aria-label="ThriftiVision"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></a><button id="bMore">MORE</button></div>
 </div>
@@ -425,10 +424,11 @@ var v1Loading=null;
 function loadV1(){if(v1Loading)return v1Loading;v1Loading=new Promise(function(ok,bad){var s=document.createElement('script');s.src='/navmap.js?v=36.169';s.onload=ok;s.onerror=bad;document.head.appendChild(s)});return v1Loading}
 function openV1Nav(){if(!st.order.length)return;
  window.cttNavRoute={points:st.order.map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};
- var host=$('ctt-map');host.classList.add('ctt-map-full');
- loadV1().then(function(){host.classList.remove('ctt-map-full');host.classList.add('ctt-map-full');var n=0,iv=setInterval(function(){var g=document.getElementById('ctt-navmap'),m=g&&g.querySelector('.maplibregl-canvas');n++;
-  if(m||n>40){clearInterval(iv);if(m)setTimeout(function(){window.dispatchEvent(new CustomEvent('ctt-follow',{detail:{on:true}}))},600)}},300)});}
-$('cttxit').onclick=function(){$('ctt-map').classList.remove('ctt-map-full');refresh(true)};
+ $('cttcol').classList.add('on');
+ loadV1().then(function(){var rcb=document.getElementById('ctt-navrc');if(rcb)rcb.innerHTML='&#10005;';var pb=document.querySelector('#ctt-viewpill [data-v=nav]');if(pb)pb.click();var n=0,iv=setInterval(function(){var g=document.getElementById('ctt-navmap'),m=g&&g.querySelector('.maplibregl-canvas');n++;
+  if(m||n>40){clearInterval(iv);if(m)setTimeout(function(){var go=document.getElementById('ctt-navgo');if(go&&go.textContent==='Start')go.click()},600)}},300)});}
+function closeV1Nav(){var lb=document.querySelector('#ctt-viewpill [data-v=loop]');if(lb)lb.click();$('cttcol').classList.remove('on');refresh(true)}
+$('cttxit').onclick=closeV1Nav;
 $('eta').onclick=function(){follow=true;cam()};$('gob').onclick=openV1Nav;
 $('bBuild').onclick=function(){renderCards();openSheet('build')};$('bMore').onclick=$('ham').onclick=function(){openSheet('more')};
 /* ---------- daily report ---------- */
