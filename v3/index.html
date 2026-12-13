@@ -15,10 +15,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 #ham{background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:0 4px}
 #turn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1d1d1f;color:#fff;padding:0 12px;height:58px;overflow:hidden;box-sizing:border-box}
 #turn .nx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#turn .l{display:flex;align-items:center;gap:10px;min-width:0}
-#turn .arr{font-size:30px;line-height:1;width:34px;text-align:center}
-#turn .dist{font-weight:800;font-size:18px;white-space:nowrap}
-#turn .st{font-size:13px;opacity:.85;line-height:1.1;max-width:46vw}
-#turn .nx{font-weight:800;font-size:13px;letter-spacing:.03em;text-transform:uppercase;text-align:right;line-height:1.1;max-width:42vw;word-break:normal}
+#turn .arr{font-size:36px;line-height:1;width:41px;text-align:center}
+#turn .dist{font-weight:800;font-size:21.6px;white-space:nowrap}
+#turn .st{font-size:15.6px;opacity:.85;line-height:1.1;max-width:46vw}
+#turn .nx{font-weight:800;font-size:15.6px;letter-spacing:.03em;text-transform:uppercase;text-align:right;line-height:1.1;max-width:42vw;word-break:normal}
 #mapw{position:relative;flex:1 1 0;min-height:0}
 #map{position:absolute;inset:0}
 #etar{position:absolute;left:0;right:0;bottom:10px;z-index:500;display:flex;justify-content:center;align-items:center;gap:8px;pointer-events:none}#etar>*{pointer-events:auto}#etar [hidden]{display:none}#gob{background:#1b8a6b;color:#fff;border:3px solid #fff;border-radius:22px;font-weight:900;letter-spacing:.08em;padding:6px 18px;font-size:18px;box-shadow:0 2px 8px #0004}#gob.stop{background:#b3361a}
@@ -271,7 +271,7 @@ function drawMap(){mk.forEach(function(m){m.remove()});mk=[];var pts=[];
 function fmtD(mi){return mi<0.1?Math.max(10,Math.round(mi*5280/10)*10)+' ft':(mi<10?mi.toFixed(1):Math.round(mi))+' mi'}
 function clock(d){var h=d.getHours(),m=d.getMinutes();return(h%12||12)+':'+('0'+m).slice(-2)+(h>=12?'pm':'am')}
 var ARR={'left':'←','right':'→','slight left':'↖','slight right':'↗','sharp left':'↙','sharp right':'↘','uturn':'↩','straight':'↑'};
-function fitNx(){var e=$('tnext'),f=13;e.style.fontSize=f+'px';while(f>8&&e.scrollHeight>e.clientHeight+1&&e.clientHeight>0){f-=.5;e.style.fontSize=f+'px'}if(e.scrollHeight>2*f*1.2){}}
+function fitNx(){var e=$('tnext'),f=15.6;e.style.fontSize=f+'px';while(f>8&&e.scrollHeight>e.clientHeight+1&&e.clientHeight>0){f-=.5;e.style.fontSize=f+'px'}if(e.scrollHeight>2*f*1.2){}}
 function stats(){var o=st.order,n=o.length;if(!n){$('stats').textContent='No shops selected';$('tnext').textContent='';$('eta').hidden=true;$('gob').hidden=true;return}
  var mi=0,prev=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null;o.forEach(function(s){if(prev)mi+=hav(prev.la,prev.lo,s.la,s.lo)*1.3;prev=s});{var f0=st.pos?{la:st.pos.lat,lo:st.pos.lng}:o[0];mi+=hav(prev.la,prev.lo,f0.la,f0.lo)*1.3}
  var dmi=st.total?st.total.mi:mi,dmin=st.total?st.total.min:dmi/25*60;var tot=dmin+8*n;
