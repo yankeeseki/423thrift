@@ -256,10 +256,11 @@ function meMk(force){if(!st.pos)return;var mode=nav?'arrow':'icon';if(meM&&meMod
 function setNav(on){nav=on;$('gob').textContent=on?'STOP':'GO';$('gob').classList.toggle('stop',on);meMk(true);
  if(on){follow=true;camFirst=true;freeUntil=0;camBr=null;navStart=Date.now();$('rec').hidden=true;if(!st.route)maybeRoute();navFly()}
  else{follow=false;fitted=false;freeUntil=0;$('rec').hidden=true;$('spd').hidden=true;try{map.easeTo({pitch:0,bearing:0,duration:500})}catch(e){}setTimeout(drawMap,520)}}
-function navFly(){if(!st.pos)return;var hd=aheadHd(st.pos.lng,st.pos.lat);lastHd=hd;camFirst=false;camHold=Date.now()+3700;if(meM)meM.setRotation(hd);map.flyTo({center:[st.pos.lng,st.pos.lat],bearing:hd,pitch:45,zoom:17,duration:3600,curve:1.6,essential:true})}
-function navCam(hd){if(Date.now()<camHold||Date.now()<freeUntil||!st.pos)return;var cb=map.getBearing(),df=((hd-cb+540)%360)-180;if(Math.abs(df)>14)camBr=hd;else if(camBr==null)camBr=cb;map.easeTo({center:[st.pos.lng,st.pos.lat],bearing:camBr,duration:900,easing:function(t){return t},essential:true})}
+function navFly(){if(!st.pos)return;var hd=aheadHd(st.pos.lng,st.pos.lat);lastHd=hd;camFirst=false;camHold=Date.now()+3700;if(meM)meM.setRotation(hd);tilted=false;map.flyTo({center:[st.pos.lng,st.pos.lat],bearing:hd,pitch:0,zoom:17,duration:3600,curve:1.6,essential:true})}
+var tilted=false,lastSpd=0;
+function navCam(hd){if(Date.now()<camHold||Date.now()<freeUntil||!st.pos)return;if(!tilted&&lastSpd>=2.2){tilted=true;map.easeTo({pitch:45,duration:1500,essential:true})}var cb=map.getBearing(),df=((hd-cb+540)%360)-180;if(Math.abs(df)>14)camBr=hd;else if(camBr==null)camBr=cb;map.easeTo({center:[st.pos.lng,st.pos.lat],bearing:camBr,duration:900,easing:function(t){return t},essential:true})}
 ['dragstart','zoomstart','rotatestart','pitchstart'].forEach(function(ev){map.on(ev,function(e){if(e&&e.originalEvent&&nav){freeUntil=1e15;$('rec').hidden=false}})});
-$('rec').onclick=function(){freeUntil=0;$('rec').hidden=true;camBr=null;if(lastPos)map.easeTo({center:lastPos,bearing:lastHd||0,pitch:45,zoom:17,duration:500})};
+$('rec').onclick=function(){freeUntil=0;$('rec').hidden=true;camBr=null;if(lastPos)map.easeTo({center:lastPos,bearing:lastHd||0,pitch:tilted?45:0,zoom:17,duration:500})};
 function cam(){if(!follow||!st.pos||!st.order.length||nav)return;var o=st.order[0];var b=new maplibregl.LngLatBounds([st.pos.lng,st.pos.lat],[st.pos.lng,st.pos.lat]);b.extend([o.lo,o.la]);map.fitBounds(b,{padding:60,maxZoom:17,duration:700})}
 function drawMap(){mk.forEach(function(m){m.remove()});mk=[];var pts=[];
  st.order.forEach(function(s,i){var el=document.createElement('div');el.className='num'+(i===0?' nx':'');el.textContent=i+1;mk.push(new maplibregl.Marker({element:el}).setLngLat([s.lo,s.la]).addTo(map));pts.push([s.lo,s.la])});
@@ -316,7 +317,7 @@ function good(p){var c=p.coords,t=Date.now();if(okFix&&c.accuracy>120&&t-okFix.t
 function onFix(p){lastGot=Date.now();if(!good(p))return;var first=!st.pos,hdw=p.coords.heading,spd=p.coords.speed;st.pos={lat:p.coords.latitude,lng:p.coords.longitude};
  meMk();meM.setLngLat([st.pos.lng,st.pos.lat]);
  if(first){rebuild();fitted=false;meMk();meM.setLngLat([st.pos.lng,st.pos.lat]);if(nav)setNav(true);else{follow=false;drawMap()}}else{var lng=st.pos.lng,lat=st.pos.lat;lastPos=[lng,lat];var hd=(hdw!=null&&!isNaN(hdw)&&spd!=null&&spd>=1.5)?hdw:aheadHd(lng,lat);lastHd=hd;
-  if(nav){if(meM)meM.setRotation(hd);$('spd').hidden=(spd==null);if(spd!=null)$('spd').firstChild.textContent=Math.round(spd*2.23694);navCam(hd);
+  if(nav){if(meM)meM.setRotation(hd);lastSpd=spd||0;$('spd').hidden=(spd==null);if(spd!=null)$('spd').firstChild.textContent=Math.round(spd*2.23694);navCam(hd);
    var nr=nearIdx(lng,lat);if(nr&&nr.m>60){if(!offT)offT=Date.now();else if(Date.now()-offT>5000&&Date.now()-rerT>10000){offT=0;rerT=Date.now();lastReq=null;osrm()}}else offT=0}
   if(Date.now()-lastRoutePos>1500){lastRoutePos=Date.now();turn();stats();maybeRoute();if(follow)cam()} }}
 function startWatch(){if(!navigator.geolocation)return;if(wid!=null)navigator.geolocation.clearWatch(wid);
