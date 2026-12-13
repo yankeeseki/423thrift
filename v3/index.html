@@ -137,7 +137,7 @@ function hoodOf(s){var a=s.a,ad=s.ad||'';
  if(/Hwy 58|Highway 58|TN-58|Hwy\. 58/i.test(ad))return'Hwy 58';return'More'}
 var HOODS=['Northshore','Southside','Highland Park','East Ridge','Brainerd & Hamilton Place','Hwy 58','Hixson','Redbank','Fort O','Ooltewah','More'];
 var CATS=[['Thrift','Thrift Store'],['Vintage','Curated Shop'],['Antiques','Antique Mall']];
-var QS=[['Lookout Loop','lookout'],['Scenic City Loop','scenic'],['North Chatt Loop','north'],['Vintage','vint']];
+var QS=[['Lookout Loop','lookout'],['Scenic City Loop','scenic'],['North Chatt Loop','north'],['Vintage Loop','vint']];
 /* ---------- hours ---------- */
 function hrsToday(s,now){var h=dec(s.h||''),d=now.getDay(),res=null;
  h.split('·').forEach(function(seg){seg=seg.trim();var m=/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:-(Sun|Mon|Tue|Wed|Thu|Fri|Sat))?\s+(.*)$/.exec(seg);if(!m)return;
