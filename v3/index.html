@@ -146,7 +146,7 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
  <div class="body"><div class="lt" id="lt"><input type="date" id="ld"><input type="time" id="lti" value="09:00" min="07:00" max="19:00"><button id="lsh">Share This Day</button><span id="lms"></span></div><button class="fh" id="fh"><span>FILTER</span><span><b id="fn"></b> <span id="fc">&#9652;</span></span></button>
  <div class="fb open" id="fb"><div class="seg" id="fm" style="margin-bottom:6px"><button data-f="qs" class="on" style="flex:1">QUICK START</button><button data-f="cu" style="flex:1">CUSTOMIZE</button></div>
  <div id="fqs"><div id="qs"></div></div>
- <div id="fcu" hidden><h4>1. WHAT YOU WANT</h4><div id="cats"></div><h4>2. NEIGHBORHOOD</h4><div id="hoods"></div><div id="cities" hidden></div></div></div>
+ <div id="fcu" hidden><h4>1. WHAT YOU WANT</h4><div id="cats"></div><h4>2. NEIGHBORHOOD</h4><div id="hoods"></div><div id="cities" hidden></div><h4>3. ADD A STOP</h4><div><button class="pill" data-addstop="1">+ Add a Stop</button></div></div></div>
  <div id="cards"></div></div></div>
 
 <div class="sheet" id="more"><div class="top"><button class="x" data-close="more" aria-label="Close">&#8963;</button></div>
@@ -398,7 +398,7 @@ var ALIAS={"UNIKTINGS!": "Ringgold Antiques", "Goodwill Store E. Brainerd": "Goo
 function nCirc(s,i){var u=PH[s.n];return u?'<div class="n ph" style="background-image:url(&quot;'+u.replace(/"/g,'%22')+'&quot;)"><i>'+(i+1)+'</i></div>':'<div class="n">'+(i+1)+'</div>'}
 function loadPh(){try{fetch('https://firestore.googleapis.com/v1/projects/chattanooga-thrift-trail/databases/(default)/documents:runQuery?key=AIzaSyDSJYyUkpUQuwyZ6E7gNwutNb819BS_sTU',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'reviews'}],where:{fieldFilter:{field:{fieldPath:'photoCategory'},op:'EQUAL',value:{stringValue:'Storefront'}}}}})}).then(function(r){return r.json()}).then(function(rows){var best={};(rows||[]).forEach(function(x){var d=x.document;if(!d||!d.fields)return;var f=d.fields,n=f.storeName&&f.storeName.stringValue,u=f.photoUrl&&f.photoUrl.stringValue;if(!n||!u)return;n=ALIAS.hasOwnProperty(n)?ALIAS[n]:n;var sc=(+(f.upvotes&&f.upvotes.integerValue)||0)-(+(f.downvotes&&f.downvotes.integerValue)||0),t=d.createTime||'';var b=best[n];if(!b||sc>b.sc||(sc===b.sc&&t>b.t))best[n]={sc:sc,t:t,u:u}});Object.keys(best).forEach(function(n){PH[n]=best[n].u});renderCards()}).catch(function(){})}catch(e){}}
 function sn(n){return n==='Chattanooga Room in the Inn Thrift Store'?'Chatt Room at the Inn':n}
-function renderCards(){var h=xcards(),now=today(),q=st.q.toLowerCase();
+function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
  st.order.forEach(function(s,i){if(q&&s.n.toLowerCase().indexOf(q)<0)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0],op=(st.open==null?st.order[0].n:st.open)===s.n;
   h+='<div class="card" data-i="'+i+'">'+nCirc(s,i)+'<div class="m"><div class="nm">'+esc(sn(s.n))+tb(s.n)+(V.benefit[s.n]?'<span class="heart" title="Supports a charity">♥</span>':'')+'</div><div class="ad">'+esc((s.ad||'').replace(/,? (TN|GA|Tennessee|Georgia)[ ,]*\d*$/,''))+'</div>'+
   '<div class="sr">'+(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">'+esc(dl)+'</div>':'')+'</div></div>'+
@@ -422,12 +422,12 @@ $('cards').addEventListener('click',function(e){var b=e.target.closest('button')
  else if(a==='up'&&i>0){o[i]=o[i-1];o[i-1]=s;refresh(true)}
  else if(a==='dn'&&i<o.length-1){o[i]=o[i+1];o[i+1]=s;refresh(true)}});
 function pills(id,items,key){$(id).innerHTML=items.map(function(x){return'<button class="pill" data-k="'+key+'" data-v="'+esc(x[1])+'">'+esc(x[0])+'</button>'}).join('')}
-pills('qs',QS,'qs');pills('cats',CATS,'cats');pills('hoods',HOODS.map(function(h){return[h,h]}),'hoods');$('cats').insertAdjacentHTML('beforeend','<button class="pill" data-k="ex" data-v="closed">Closed</button>');
+pills('qs',QS,'qs');$('qs').insertAdjacentHTML('beforeend','<button class="pill" data-addstop="1">+ Add a Stop</button>');pills('cats',CATS,'cats');pills('hoods',HOODS.map(function(h){return[h,h]}),'hoods');$('cats').insertAdjacentHTML('beforeend','<button class="pill" data-k="ex" data-v="closed">Closed</button>');
 (function(){var m={};shops.forEach(function(x){if(inMore(x))m[x.a]=1});pills('cities',Object.keys(m).sort().map(function(c){return[c,c]}),'cities');$('cities').insertAdjacentHTML('afterbegin','<h4>CITIES</h4>')})();
-function syncF(){[].forEach.call($('fb').querySelectorAll('.pill'),function(p){var k=p.dataset.k,v=p.dataset.v;p.classList.toggle('on',k==='qs'?st.qs===v:!!st[k][v])});
+function syncF(){[].forEach.call($('fb').querySelectorAll('.pill'),function(p){if(p.dataset.addstop)return;var k=p.dataset.k,v=p.dataset.v;p.classList.toggle('on',k==='qs'?st.qs===v:!!st[k][v])});
  $('fqs').hidden=st.fm!=='qs';$('fcu').hidden=st.fm!=='cu';[].forEach.call($('fm').children,function(b){b.classList.toggle('on',b.dataset.f===st.fm)});$('cities').hidden=!st.hoods.More}
 $('fm').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.fm=b.dataset.f;st.removed={};syncF();rebuild()});
-$('fb').addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b)return;var k=b.dataset.k,v=b.dataset.v;if(k==='qs')st.qs=v;else st[k][v]=!st[k][v];st.removed={};syncF();rebuild()});
+$('fb').addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b)return;if(b.dataset.addstop){openOwn();return}var k=b.dataset.k,v=b.dataset.v;if(k==='qs')st.qs=v;else st[k][v]=!st[k][v];st.removed={};syncF();rebuild()});
 $('fh').onclick=function(){var o=$('fb').classList.toggle('open');$('fc').innerHTML=o?'&#9652;':'&#9662;'};
 syncF();
 $('tl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;ld.on=st.mode==='later';if(ld.on&&nav)setNav(false);$('gob').hidden=ld.on;$('lt').classList.toggle('open',ld.on);[].forEach.call($('tl').children,function(x){x.classList.toggle('on',x===b)});rebuild()});
