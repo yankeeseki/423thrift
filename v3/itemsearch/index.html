@@ -179,6 +179,9 @@
   #tbar a:nth-child(2){border-left:1px solid #ffffff55;border-right:1px solid #ffffff55}
   #tbar svg{display:block;margin:0 auto}
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px)*.2) !important}
+  html body .topbar .sm-btn, html body .sm-menu { display:none !important; }
+  html body .topbar { justify-content:center !important; max-height:120px; overflow:hidden; transition:max-height .35s, padding .35s, min-height .35s, opacity .35s; }
+  html body .topbar.gone { max-height:0 !important; min-height:0 !important; padding-top:0 !important; padding-bottom:0 !important; opacity:0; }
   .topbar .sm-btn, .sitehead .sm-btn, .sm-btn:hover, .sm-btn[aria-expanded=true] { color:#fff !important; }
   .card { border:1.5px solid #e3d8bd; border-radius:16px; box-shadow:none; background:#fff; }
   .btn { border-radius:14px; font-weight:800; letter-spacing:.01em; padding:15px 16px; }
@@ -518,6 +521,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
   links();
 })();
 </script>
+<script>setTimeout(function(){var t=document.querySelector(".topbar");if(t)t.classList.add("gone")},15000)</script>
 <script src="/menu.js" defer></script>
 <div id="tbar"><a href="/v3/#build" aria-label="Build your trail"><svg width="24.7" height="22" viewBox="0 0.3 24 21.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="#2f5d50"/><circle cx="19.4" cy="16.3" r="2" fill="#2f5d50"/><circle cx="4.6" cy="16.3" r="2" fill="#2f5d50"/></svg></a><a href="/v3/itemsearch/" aria-label="ThriftiVision"><svg width="33" height="22" viewBox="0 4 24 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></a><a href="/v3/#more" aria-label="Menu"><svg width="34.8" height="19.9" viewBox="0 5.15 24 13.7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></a></div>
 </body>
