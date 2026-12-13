@@ -9,7 +9,7 @@
   var lastInput = 0;
   ['touchstart', 'touchmove', 'wheel', 'keydown', 'pointerdown'].forEach(function (ev) { window.addEventListener(ev, function () { lastInput = Date.now(); }, { passive: true, capture: true }); });
 
-  try { var d0 = parseInt(localStorage.getItem(DONE_KEY) || '0', 10); if (d0 && Date.now() - d0 < WEEK) { window.cttBgP = 1; return; } } catch (e) {}
+  try { var d0 = parseInt(localStorage.getItem(DONE_KEY) || '0', 10); if (d0 && Date.now() - d0 < (window.cttBgFresh || WEEK)) { window.cttBgP = 1; return; } } catch (e) {}
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 
   function tx(lng, z) { return Math.floor((lng + 180) / 360 * (1 << z)); }
