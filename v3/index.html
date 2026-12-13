@@ -23,6 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #map{position:absolute;inset:0}
 #map .maplibregl-ctrl-attrib,#ctt-map .maplibregl-ctrl-attrib,#ctt-navmap .maplibregl-ctrl-attrib{display:none!important}
 #ctt-dots{position:fixed!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;z-index:3000!important}
+@media (min-height:500px){#ctt-navmap #ctt-navinfo,#ctt-navmap #ctt-navrc{bottom:10px!important}#ctt-navmap #ctt-navspd{bottom:78px!important}}
 #nmb{flex:none;width:33px;height:33px;border-radius:50%;background:#fff;color:#2f5d50;border:0;font:italic 800 20px Georgia,serif;line-height:1;padding:0;box-shadow:0 2px 6px #0004}#mapw.names #nmb{background:#2f5d50;color:#fff}.num .lb{display:none;position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);white-space:nowrap;font:800 var(--lf,11px) system-ui;color:#1a1a1a;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff;pointer-events:none}#mapw.names .num .lb{display:block}
 #etar{position:absolute;left:0;right:0;bottom:10px;z-index:500;display:flex;justify-content:center;align-items:center;gap:14px;pointer-events:none}#etar>*{pointer-events:auto}#etar [hidden]{display:none}#gob{background:#1b8a6b;color:#fff;border:0;border-radius:22px;font-weight:900;letter-spacing:.08em;padding:9px 21px;font-size:18px;box-shadow:0 2px 8px #0004}#gob.stop{background:#b3361a}
 #eta{background:#fff;border-radius:20px;padding:6px 14px;font-weight:800;font-size:16.8px;box-shadow:0 2px 8px #0004;white-space:nowrap}
