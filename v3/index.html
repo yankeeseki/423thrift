@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #eta{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:500;background:#fff;border-radius:20px;padding:6px 14px;font-weight:800;font-size:14px;box-shadow:0 2px 8px #0004;white-space:nowrap}
 #stats{text-align:center;padding:6px 8px;font-size:13px;font-weight:700;background:#fff;border-top:1px solid #e6dcc6;white-space:nowrap}
 #bar{display:grid;grid-template-columns:1fr 1fr 70px;background:#2f5d50;padding-bottom:env(safe-area-inset-bottom,0px)}
-#bar button{background:none;border:0;border-right:1px solid #ffffff33;color:#fff;font-weight:800;letter-spacing:.1em;padding:14px 0;font-size:15px}
+#bar button{background:none;border:0;border-right:1px solid #ffffff55;color:#fff;font-weight:800;letter-spacing:.1em;padding:20px 0;font-size:15px}
 #bar a{display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;text-decoration:none}
 .num{background:#d4572b;color:#fff;border:2px solid #fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;box-shadow:0 1px 4px #0006}
 .num.nx{background:#1b8a6b;width:30px;height:30px;font-size:14px}
@@ -52,17 +52,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .cl.o{color:#1b8a6b}
 .card .dl{font-size:12px;color:#8a5a00;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .info{border:1px solid #2f5d50;background:#fff;color:#2f5d50;border-radius:8px;font-size:11px;font-weight:800;padding:2px 8px;margin-top:3px}
-.card .g{flex:none;display:grid;grid-template-columns:34px 34px;gap:5px}
-.card .g button{height:34px;border:1px solid #cdbf9f;background:#f6efdc;border-radius:8px;font-size:15px;padding:0}
+.card{flex-wrap:wrap}.card .dl{flex:1 1 100%;white-space:normal}
+.card .g{flex:none;display:grid;grid-template-columns:46px 46px;border:1px solid #cdbf9f;border-radius:8px;overflow:hidden}
+.card .g button{height:46px;border:0;border-right:1px solid #cdbf9f;border-bottom:1px solid #cdbf9f;background:#f6efdc;font-size:17px;padding:0}
+.card .g button:nth-child(2n){border-right:0}.card .g button:nth-child(n+3){border-bottom:0}
 .heart{color:#f5b800;margin-left:4px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
-.tiles button{background:#2f5d50;color:#fff;border:0;border-radius:12px;padding:20px 8px;font-weight:800;font-size:15px;text-decoration:none;text-align:center}
-.tiles a{background:#2f5d50;color:#fff;border-radius:12px;padding:20px 8px;font-weight:800;font-size:15px;text-decoration:none;text-align:center}
-.tiles .gold{background:#c98a00}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 -12px 14px;border-top:2px solid #2f5d50}
+.tiles button{background:#fbf7ee;color:#2f5d50;border:0;border-right:2px solid #2f5d50;border-bottom:2px solid #2f5d50;border-radius:0;padding:30px 8px;font-weight:800;font-size:15px;text-decoration:none;text-align:center}
+.tiles a{background:#fbf7ee;color:#2f5d50;border-right:2px solid #2f5d50;border-bottom:2px solid #2f5d50;padding:30px 8px;font-weight:800;font-size:15px;text-decoration:none;text-align:center}
+.tiles button:nth-child(2n),.tiles a:nth-child(2n){border-right:0}
 h3.sec{margin:14px 0 6px;font-size:13px;letter-spacing:.1em;color:#7a6a4a}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:12px;margin-bottom:8px}
 .cal b{color:#7a6a4a;font-size:10px}.cal span{padding:5px 0;border-radius:6px}.cal .hv{background:#f2dfb0}.cal .td{background:#2f5d50;color:#fff;font-weight:800}
-.up{font-size:13px;padding:3px 0}.up b{display:inline-block;min-width:64px;color:#2f5d50}
+.calrow{display:flex;gap:14px}.calrow>div{flex:1;min-width:0}
+.nl{display:flex;border:2px solid #2f5d50;border-radius:24px;overflow:hidden;background:#fff}.nl input{flex:1;min-width:0;border:0;padding:12px 14px;font:inherit;background:none;outline:0}.nl button{border:0;background:#2f5d50;color:#fff;font-weight:800;padding:0 16px;letter-spacing:.06em}
+.up{font-size:13px;padding:3px 0}.up b{display:block;color:#2f5d50}.up{padding:5px 0;border-bottom:1px dashed #cdbf9f}
 input.t,textarea.t{width:100%;border:2px solid #cdbf9f;border-radius:10px;padding:10px;font:inherit;background:#fff;margin:4px 0}
 .go{background:#2f5d50;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:800}
 .foot{text-align:center;font-size:11px;color:#7a6a4a;padding:18px 0 4px}
@@ -82,20 +86,20 @@ input.t,textarea.t{width:100%;border:2px solid #cdbf9f;border-radius:10px;paddin
  <div id="bar"><button id="bBuild">BUILD</button><button id="bMore">MORE</button><a href="/itemsearch/" aria-label="ThriftiVision">&#128065;</a></div>
 </div>
 
-<div class="sheet" id="build"><div class="top"><button class="x" data-close="build" aria-label="Close">&#8964;</button>
+<div class="sheet" id="build"><div class="top"><button class="x" data-close="build" aria-label="Close">&#8963;</button>
  <div class="seg" id="tl"><button data-m="today" class="on">TODAY</button><button data-m="later">LATER</button></div><input id="q" placeholder="Search shops"></div>
  <div class="body"><button class="fh" id="fh"><span>FILTER</span><span id="fc">&#9662;</span></button>
  <div class="fb" id="fb"><h4>QUICK START</h4><div id="qs"></div><h4>CATEGORY</h4><div id="cats"></div><h4>NEIGHBORHOOD</h4><div id="hoods"></div></div>
  <div id="cards"></div></div></div>
 
-<div class="sheet" id="more"><div class="top"><button class="x" data-close="more" aria-label="Close">&#8964;</button></div>
+<div class="sheet" id="more"><div class="top"><button class="x" data-close="more" aria-label="Close">&#8963;</button></div>
  <div class="body"><div class="tiles">
   <button id="tAcct">Account</button><button id="tDaily">Daily Report</button>
   <a href="/shops/">Shops</a><a href="/how-to/">How It Works</a>
   <button id="tContact">Contact</button><a href="/news/">News</a>
-  <button id="tRet" class="gold">Retailers</button><button id="tShare">Save &amp; Share</button></div>
-  <h3 class="sec">COMMUNITY CALENDAR</h3><div id="calw"></div><div id="upl"></div>
-  <h3 class="sec">NEWSLETTER</h3><div style="display:flex;gap:8px"><input class="t" id="nle" type="email" placeholder="Email" style="margin:0"><button class="go" id="nls">SIGN UP</button></div><div class="small" id="nlm"></div>
+  <button id="tRet">Retailers</button><button id="tShare">Save &amp; Share</button></div>
+  <h3 class="sec" style="margin-top:6px">COMMUNITY CALENDAR</h3><div class="calrow"><div id="calw"></div><div id="upl"></div></div>
+  <h3 class="sec">NEWSLETTER</h3><div class="nl"><input id="nle" type="email" placeholder="you@email.com"><button id="nls">SIGN UP</button></div><div class="small" id="nlm"></div>
   <div class="foot" id="foot"></div></div></div>
 
 <div class="modal" id="md"><div class="in" id="mdi"></div></div>
@@ -114,7 +118,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 var shops=V.shops.filter(function(s){return !s.x&&!s.b});
 var byName={};V.shops.forEach(function(s){byName[s.n]=s});
 function hoodOf(s){var a=s.a,ad=s.ad||'';
- if(/North Shore/i.test(a))return'Northshore';if(/Southside/i.test(a))return'Southside';if(/Highland Park/i.test(a))return'Highland Park';
+ if(/Hwy 58|Highway 58|TN-58|Hwy\. 58/i.test(ad))return'Hwy 58';
+ if(/North Shore/i.test(a))return'Northshore';if(/Southside/i.test(a))return'Southside';if(/Highland Park|McCallie/i.test(a))return'Highland Park';
  if(/East Ridge/i.test(a))return'East Ridge';if(/Brainerd|Hamilton Place/i.test(a))return'Brainerd & Hamilton Place';
  if(/Hixson/i.test(a))return'Hixson';if(/Red Bank/i.test(a))return'Redbank';if(/Fort Oglethorpe/i.test(a))return'Fort O';if(/Ooltewah/i.test(a))return'Ooltewah';
  if(/Hwy 58|Highway 58|TN-58|Hwy\. 58/i.test(ad))return'Hwy 58';return'More'}
@@ -160,8 +165,11 @@ function nn(list,from){var out=[],rest=list.slice(),cur=from||{la:35.0456,lo:-85
 function rebuild(){var p=pool();st.order=nn(p,st.pos?{la:st.pos.lat,lo:st.pos.lng}:null);refresh(true)}
 /* ---------- map ---------- */
 var map=L.map('map',{zoomControl:false,attributionControl:false}).setView([35.0456,-85.3097],12);
-L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
-var mk=[],line=null,meM=null,fitted=false;
+L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5m6d_1_a27585634ae9025282af4bb3',{maxNativeZoom:18,maxZoom:20}).addTo(map);
+var mk=[],line=null,meM=null,fitted=false,follow=false,ft=null;
+function cam(){if(!follow||!st.pos||!st.order.length)return;var b=L.latLngBounds([[st.pos.lat,st.pos.lng],[st.order[0].la,st.order[0].lo]]);map.fitBounds(b,{padding:[50,50],maxZoom:17,animate:true});}
+map.on('dragstart zoomstart',function(e){if(e.type==='zoomstart'&&!map._userZ)return;if(!follow)return;follow=false;clearTimeout(ft);ft=setTimeout(function(){follow=true;cam()},20000)});
+map.on('touchstart mousedown',function(){map._userZ=1});
 function drawMap(){mk.forEach(function(m){map.removeLayer(m)});mk=[];if(line){map.removeLayer(line);line=null}
  var pts=[];st.order.forEach(function(s,i){var m=L.marker([s.la,s.lo],{icon:L.divIcon({className:'',html:'<div class="num'+(i===0?' nx':'')+'">'+(i+1)+'</div>',iconSize:[30,30],iconAnchor:[15,15]})}).addTo(map);mk.push(m);pts.push([s.la,s.lo])});
  var lp=st.route||(function(){var a=st.pos?[[st.pos.lat,st.pos.lng]]:[];return a.concat(pts)})();
@@ -191,14 +199,19 @@ function turn(){var o=st.order;if(!o.length){$('tdist').textContent='Pick some s
 function arrive(){var s=st.order[0];st.visited[s.n]=1;st.route=null;st.steps=null;st.leg=null;rebuild()}
 /* ---------- routing ---------- */
 var lastReq=null,reqBusy=false;
+var HOSTS=['https://router.project-osrm.org/route/v1/driving/','https://routing.openstreetmap.de/routed-car/route/v1/driving/'];
 function osrm(){if(reqBusy||!st.order.length||!st.pos)return;
  var pts=[[st.pos.lng,st.pos.lat]].concat(st.order.slice(0,24).map(function(s){return[s.lo,s.la]}));
- var url='https://router.project-osrm.org/route/v1/driving/'+pts.map(function(p){return p.join(',')}).join(';')+'?overview=full&geometries=geojson&steps=true';
+ var path=pts.map(function(p){return p.join(',')}).join(';')+'?overview=full&geometries=geojson&steps=true';
  reqBusy=true;lastReq={la:st.pos.lat,lo:st.pos.lng,t:Date.now(),k:st.order.map(function(s){return s.n}).join('|')};
- fetch(url).then(function(r){return r.json()}).then(function(j){reqBusy=false;if(!j||!j.routes||!j.routes[0])return;var r=j.routes[0];
+ function ok(j){if(!j||!j.routes||!j.routes[0])throw 0;var r=j.routes[0];
   st.route=r.geometry.coordinates.map(function(c){return[c[1],c[0]]});st.total={mi:r.distance/1609.34,min:r.duration/60};
   var l0=r.legs[0];st.leg={mi:l0.distance/1609.34,min:l0.duration/60};
-  st.steps=l0.steps.map(function(s){return{g:s.geometry.coordinates,m:s.maneuver,n:s.name||''}});drawMap();stats();turn()}).catch(function(){reqBusy=false})}
+  st.steps=l0.steps.map(function(s){return{g:s.geometry.coordinates,m:s.maneuver,n:s.name||''}});reqBusy=false;drawMap();stats();turn()}
+ function t(i){if(i>=HOSTS.length){reqBusy=false;lastReq.t=Date.now()-45000;return}
+  var c=new AbortController(),to=setTimeout(function(){c.abort()},8000);
+  fetch(HOSTS[i]+path,{signal:c.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(to);ok(j)}).catch(function(){clearTimeout(to);t(i+1)})}
+ t(0)}
 function maybeRoute(){if(!st.pos||!st.order.length)return;var k=st.order.map(function(s){return s.n}).join('|');
  if(!lastReq||lastReq.k!==k||hav(lastReq.la,lastReq.lo,st.pos.lat,st.pos.lng)>0.15||Date.now()-lastReq.t>60000)osrm()}
 function refresh(redraw){if(redraw){st.route=null;st.steps=null;st.leg=null;st.total=null;lastReq=null}drawMap();stats();turn();renderCards();maybeRoute()}
@@ -209,7 +222,7 @@ function good(p){var c=p.coords,t=Date.now();if(okFix&&c.accuracy>120&&t-okFix.t
  rej=0;okFix={la:c.latitude,lo:c.longitude,t:t};return true}
 function onFix(p){lastGot=Date.now();if(!good(p))return;var first=!st.pos;st.pos={lat:p.coords.latitude,lng:p.coords.longitude};
  if(!meM)meM=L.marker([st.pos.lat,st.pos.lng],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[16,16],iconAnchor:[8,8]}),zIndexOffset:1000}).addTo(map);else meM.setLatLng([st.pos.lat,st.pos.lng]);
- if(first){rebuild();fitted=false;drawMap()}else{ if(Date.now()-lastRoutePos>1500){lastRoutePos=Date.now();turn();stats();maybeRoute()} }}
+ if(first){rebuild();fitted=false;follow=false;drawMap()}else{ if(Date.now()-lastRoutePos>1500){lastRoutePos=Date.now();turn();stats();maybeRoute();if(follow)cam()} }}
 function startWatch(){if(!navigator.geolocation)return;if(wid!=null)navigator.geolocation.clearWatch(wid);
  wid=navigator.geolocation.watchPosition(onFix,function(){$('tdist').textContent=st.pos?$('tdist').textContent:'Location is off';if(!st.pos)$('tst').textContent='Turn on location for this site'},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
  lastGot=Date.now();if(!wd)wd=setInterval(function(){if(Date.now()-lastGot>12000)startWatch()},4000)}
@@ -223,7 +236,7 @@ function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
  $('cards').innerHTML=h||'<p class="small">No shops match. Try another filter.</p>'}
 $('cards').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.closest('.card'),i=+c.dataset.i,a=b.dataset.a,o=st.order,s=o[i];
  if(a==='info'){var sx=status(s,today()),ds=dealsFor(s.n,today());modal('<h2>'+esc(s.n)+'<button data-mc>×</button></h2><p class="small">'+esc(s.ad||'')+'</p><p class="small">'+esc(dec(s.h||''))+'</p>'+(s.note?'<p class="small">'+esc(s.note)+'</p>':'')+(V.benefit[s.n]?'<p class="small"><span class="heart">♥</span> '+esc(V.benefit[s.n])+'</p>':'')+ds.map(function(d){return'<p class="small"><b>Deal:</b> '+esc(d)+'</p>'}).join('')+(s.u?'<a class="lnk" target="_blank" rel="noopener" href="'+esc(s.u)+'">Learn More</a>':''));return}
- if(a==='go'){o.splice(i,1);o.unshift(s);st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh()}
+ if(a==='go'){o.splice(i,1);o.unshift(s);st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh();follow=true;setTimeout(cam,400)}
  else if(a==='rm'){st.removed[s.n]=1;o.splice(i,1);refresh(true)}
  else if(a==='up'&&i>0){o[i]=o[i-1];o[i-1]=s;refresh(true)}
  else if(a==='dn'&&i<o.length-1){o[i]=o[i+1];o[i+1]=s;refresh(true)}});
@@ -240,6 +253,7 @@ $('q').addEventListener('input',function(){st.q=this.value;renderCards()});
 function openSheet(id){$(id).classList.add('open')}function closeSheet(id){$(id).classList.remove('open');setTimeout(function(){map.invalidateSize()},350)}
 document.addEventListener('click',function(e){var c=e.target.closest('[data-close]');if(c)closeSheet(c.dataset.close);if(e.target.closest('[data-mc]')||e.target===$('md'))$('md').classList.remove('open')});
 function modal(h){$('mdi').innerHTML=h;$('md').classList.add('open')}
+$('eta').onclick=function(){follow=true;cam()};
 $('bBuild').onclick=function(){renderCards();openSheet('build')};$('bMore').onclick=$('ham').onclick=function(){openSheet('more')};
 /* ---------- daily report ---------- */
 function dayInfo(d){var x=V.daily[iso(d)]||{hd:'',ft:''};var lines=(x.hd||'').split('\n').map(function(l){return l.trim()}).filter(function(l){return l.length>12&&l!=='×'});
@@ -280,6 +294,7 @@ var ty=null;function ts(e){ty=e.touches[0].clientY}function tm(e){if(ty!=null&&e
 ['turn','stats','hdr'].forEach(function(id){$(id).addEventListener('touchstart',ts,{passive:true});$(id).addEventListener('touchmove',tm,{passive:true})});
 var ez=document.createElement('div');ez.style.cssText='position:fixed;top:0;left:0;right:0;height:22px;z-index:1500';ez.addEventListener('touchstart',ts,{passive:true});ez.addEventListener('touchmove',tm,{passive:true});ez.addEventListener('click',showHdr);document.body.appendChild(ez);
 /* ---------- go ---------- */
+window.addEventListener('resize',function(){map.invalidateSize()});window.addEventListener('load',function(){map.invalidateSize()});setTimeout(function(){map.invalidateSize()},300);
 rebuild();startWatch();
 window.__v3=st;
 })();
