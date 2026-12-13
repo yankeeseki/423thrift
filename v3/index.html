@@ -50,6 +50,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .m{flex:1;min-width:0}
 .card .nm{text-decoration:underline;text-underline-offset:2px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .ad{font-size:12px;color:#6b5e45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num.cf{background:#7a4a21;width:28px;height:28px;font-size:14px}.xrow{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e3d8bd;border-radius:10px;padding:10px 12px;margin:8px 0;font:inherit;color:#2b2118}.xrow b{display:block}.xrow span{display:block;font-size:12px;color:#6b5e45}.xic{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.xic button{font-size:20px;padding:4px 8px;border:1px solid #cdbf9f;border-radius:10px;background:#fff}.xic button.on{background:#f6efdc;border-color:#2f5d50}
 .card .tier{background:none;border:0;padding:0 3px;font-size:14px;line-height:1}
 .card .cl{font-size:12px;font-weight:700;color:#b3361a}
 .card .cl.o{color:#1b8a6b}
@@ -157,7 +158,7 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
 <div class="modal" id="md"><div class="in" id="mdi"></div></div>
 
 <script src="/navmap/maplibre-gl.js?v=36.139"></script>
-<script src="data.js"></script>
+<script src="data.js"></script><script src="coffee.js"></script>
 <script>
 (function(){
 var V=window.V3,$=function(i){return document.getElementById(i)};
@@ -257,7 +258,7 @@ function lateOff(list,now,from){var t=now.getHours()+now.getMinutes()/60,worst=n
   if(h&&!h.closed&&t<h.o){var w=h.o-t;if(k>0&&w>ww){ww=w;worst=list[k]}t=h.o}t+=1/3}return worst}
 function rebuild(){var p=pool(),now=today(),from=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null;
  if(!ld.on&&p.length>2){for(var g=0;g<8;g++){var o=lateOff(plan(p,from,now),now,from);if(!o)break;p=p.filter(function(x){return x!==o})}}
- st.order=plan(p,from,now);refresh(true)}
+ st.order=plan(p,from,now);placeX();refresh(true)}
 /* ---------- map (MapLibre, same vector map as the live Navigate view) ---------- */
 function gstyle(m){
     function P(id,k,v){ try{ m.setPaintProperty(id,k,v); }catch(e){} }
@@ -307,8 +308,8 @@ function navCam(hd){if(Date.now()<camHold||Date.now()<freeUntil||!st.pos)return;
 $('rec').onclick=function(){freeUntil=0;$('rec').hidden=true;camBr=null;if(lastPos)map.easeTo({center:lastPos,bearing:lastHd||0,pitch:tilted?45:0,zoom:17,duration:500})};
 function cam(){if(!follow||!st.pos||!st.order.length||nav)return;var o=st.order[0];var b=new maplibregl.LngLatBounds([st.pos.lng,st.pos.lat],[st.pos.lng,st.pos.lat]);b.extend([o.lo,o.la]);map.fitBounds(b,{padding:60,maxZoom:17,duration:700})}
 function drawMap(){mk.forEach(function(m){m.remove()});mk=[];var pts=[];
- st.order.forEach(function(s,i){var el=document.createElement('div');el.className='num'+(i===0?' nx':'');el.textContent=i+1;mk.push(new maplibregl.Marker({element:el}).setLngLat([s.lo,s.la]).addTo(map));pts.push([s.lo,s.la])});
- var lp=st.route?st.route.map(function(c){return[c[1],c[0]]}):(st.pos?[[st.pos.lng,st.pos.lat]]:[]).concat(pts,[st.pos?[st.pos.lng,st.pos.lat]:pts[0]]);
+ st.order.forEach(function(s,i){var el=document.createElement('div');el.className='num'+(i===0?' nx':'')+(s.cf?' cf':'');el.textContent=s.cf?'\u2615':i+1;mk.push(new maplibregl.Marker({element:el}).setLngLat([s.lo,s.la]).addTo(map));pts.push([s.lo,s.la])});
+ var lp=st.route?st.route.map(function(c){return[c[1],c[0]]}):[];/* only the real road route is drawn, never straight lines */
  if(styleReady){var data={type:'Feature',geometry:{type:'LineString',coordinates:lp.length>1?lp:[]}};
   if(map.getSource('r'))map.getSource('r').setData(data);else{map.addSource('r',{type:'geojson',data:data});map.addLayer({id:'rl',type:'line',source:'r',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0b57d0','line-width':['interpolate',['linear'],['zoom'],10,4,16,10],'line-opacity':.7}})}}
  if(!fitted&&pts.length&&!nav){var b=new maplibregl.LngLatBounds(pts[0],pts[0]);pts.forEach(function(q){b.extend(q)});if(st.pos)b.extend([st.pos.lng,st.pos.lat]);map.fitBounds(b,{padding:{top:30,bottom:70,left:30,right:30},duration:0,maxZoom:15});fitted=true}}
@@ -317,10 +318,10 @@ function fmtD(mi){return mi<0.1?Math.max(10,Math.round(mi*5280/10)*10)+' ft':(mi
 function clock(d){var h=d.getHours(),m=d.getMinutes();return(h%12||12)+':'+('0'+m).slice(-2)+(h>=12?'pm':'am')}
 var ARR={'left':'←','right':'→','slight left':'↖','slight right':'↗','sharp left':'↙','sharp right':'↘','uturn':'↩','straight':'↑'};
 function fitNx(){var e=$('tnext'),f=15.6;e.style.fontSize=f+'px';while(f>8&&e.scrollHeight>e.clientHeight+1&&e.clientHeight>0){f-=.5;e.style.fontSize=f+'px'}if(e.scrollHeight>2*f*1.2){}}
-function stats(){var o=st.order,n=o.length;if(!n){$('stats').textContent='No shops selected';$('tnext').textContent='';$('eta').hidden=true;$('gob').hidden=true;return}
+function stats(){var o=st.order,n=o.length,sn=Math.max(1,o.filter(function(x){return !x.ex}).length);if(!n){$('stats').textContent='No shops selected';$('tnext').textContent='';$('eta').hidden=true;$('gob').hidden=true;return}
  var mi=0,prev=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null;o.forEach(function(s){if(prev)mi+=hav(prev.la,prev.lo,s.la,s.lo)*1.3;prev=s});{var f0=st.pos?{la:st.pos.lat,lo:st.pos.lng}:o[0];mi+=hav(prev.la,prev.lo,f0.la,f0.lo)*1.3}
- var dmi=st.total?st.total.mi:mi,dmin=st.total?st.total.min:dmi/25*60;var tot=dmin+8*n;
- $('stats').textContent=n+' shops · '+Math.round(dmi)+' miles · '+Math.floor(tot/60)+'h '+Math.round(tot%60)+'m · '+Math.round(tot/n)+' min/shop';
+ var dmi=st.total?st.total.mi:mi,dmin=st.total?st.total.min:dmi/25*60;var tot=dmin+8*sn;
+ $('stats').textContent=sn+' shops · '+Math.round(dmi)+' miles · '+Math.floor(tot/60)+'h '+Math.round(tot%60)+'m · '+Math.round(tot/sn)+' min/shop';
  $('tnext').textContent=o[0].n;fitNx();
  $('gob').hidden=ld.on||!n;if(ld.on)$('eta').hidden=true;else if(st.pos){var d1=st.leg?st.leg.mi:hav(st.pos.lat,st.pos.lng,o[0].la,o[0].lo)*1.3,m1=st.leg?st.leg.min:d1/25*60;
   $('eta').hidden=false;$('eta').textContent=Math.max(1,Math.round(m1))+' min  '+d1.toFixed(1)+' mi  '+clock(new Date(Date.now()+m1*60000))}else $('eta').hidden=true}
@@ -380,18 +381,18 @@ function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
  $('fn').textContent=st.order.length+' shops';
  var onr={};st.order.forEach(function(x){onr[x.n]=1});
  var more=shops.filter(function(x){return SPEC.indexOf(x.n)<0&&!inMore(x)&&!onr[x.n]&&!st.visited[x.n]}).sort(function(a,b){return (st.removed[b.n]?1:0)-(st.removed[a.n]?1:0)});
- if(more.length){h+='<h3 class="sec" style="margin-top:18px">ADD MORE SHOPS</h3>';
+ h+='<h3 class="sec" style="margin-top:18px">ADD MORE SHOPS</h3>'+xcards();if(more.length){
   more.forEach(function(x){var sx=status(x,now);h+='<div class="card sp" data-n="'+esc(x.n)+'"><div class="m"><div class="nm">'+esc(x.n)+tb(x.n)+(V.benefit[x.n]?'<span class="heart">\u2665</span>':'')+'</div><div class="ad">'+esc((x.ad||'').replace(/,? (TN|GA)[ ,]*\d*$/,''))+'</div>'+(st.removed[x.n]?'<div class="cl">Removed</div>':(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':''))+'</div><div class="g" style="grid-template-columns:46px"><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'})}
  h+='<h3 class="sec" style="margin-top:18px">SPECIALTY SECONDHAND</h3>';
  SPEC.forEach(function(n){var s=byName[n];if(!s)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0];
   h+='<div class="card sp" data-n="'+esc(n)+'"><div class="m"><div class="nm">'+esc(s.n)+tb(s.n)+'</div><div class="ad">'+esc(s.bd||'')+' \u00B7 '+esc((s.ad||'').replace(/,? (TN|GA)[ ,]*\d*$/,''))+'</div>'+(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">'+esc(dl)+'</div>':'')+'</div><div class="g"><button data-a="go" aria-label="Navigate">\u25B6</button><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'});
  $('cards').innerHTML=h}
 function showInfo(s){var sx=status(s,today()),ds=dealsFor(s.n,today());modal('<h2>'+esc(s.n)+'<button data-mc>×</button></h2><p class="small">'+esc(s.ad||'')+'</p><p class="small">'+esc(dec(s.h||''))+'</p>'+(s.note?'<p class="small">'+esc(s.note)+'</p>':'')+(V.benefit[s.n]?'<p class="small"><span class="heart">♥</span> '+esc(V.benefit[s.n])+'</p>':'')+ds.map(function(d){return'<p class="small"><b>Deal:</b> '+esc(d)+'</p>'}).join('')+'<a class="lnk" href="/shops/#'+s.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'">Learn More</a>')}
-$('cards').addEventListener('click',function(e){var b=e.target.closest('button');if(!b){var cc=e.target.closest('.card');if(cc&&e.target.closest('.nm')){var ss=cc.classList.contains('sp')?byName[cc.dataset.n]:st.order[+cc.dataset.i];if(ss){showInfo(ss);return}}if(cc&&!cc.classList.contains('sp')&&cc.dataset.i!=null){var nm=st.order[+cc.dataset.i].n,cur=st.open==null?st.order[0].n:st.open;st.open=cur===nm?'-':nm;renderCards()}return}var c=b.closest('.card'),i=+c.dataset.i,a=b.dataset.a,o=st.order,s=o[i];
+$('cards').addEventListener('click',function(e){var b=e.target.closest('button');if(!b){var cc=e.target.closest('.card');if(cc&&cc.dataset.x){openX(cc.dataset.x);return}if(cc&&e.target.closest('.nm')&&!(st.order[+cc.dataset.i]||{}).ex){var ss=cc.classList.contains('sp')?byName[cc.dataset.n]:st.order[+cc.dataset.i];if(ss){showInfo(ss);return}}if(cc&&!cc.classList.contains('sp')&&cc.dataset.i!=null){var nm=st.order[+cc.dataset.i].n,cur=st.open==null?st.order[0].n:st.open;st.open=cur===nm?'-':nm;renderCards()}return}var c=b.closest('.card'),i=+c.dataset.i,a=b.dataset.a,o=st.order,s=o[i];
  if(a==='tier'){var g=b.dataset.t==='g';modal('<h2>'+(g?'\uD83E\uDD47 Trail Partner':'\uD83E\uDD48 Trail Friend')+'<button data-mc>\u00D7</button></h2><p class="small">Trail Friends and Trail Partners are shops that have teamed up with the Chattanooga Thrift Trail. They help us keep hours and deals current, so your day on the Trail goes smoothly.</p>');return}
  if(c.classList.contains('sp')){s=byName[c.dataset.n];i=o.indexOf(s);if(a==='add'){if(i<0){delete st.removed[s.n];o.push(s);refresh(true);b.textContent='\u2713'}return}if(a==='go'){if(i>=0)o.splice(i,1);o.unshift(s);st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh();follow=true;setTimeout(cam,400);return}}
  if(a==='go'){o.splice(i,1);o.unshift(s);st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh();follow=true;setTimeout(cam,400)}
- else if(a==='rm'){st.removed[s.n]=1;o.splice(i,1);refresh(true)}
+ else if(a==='rm'){if(s.ex)removeX(s);else st.removed[s.n]=1;o.splice(i,1);refresh(true)}
  else if(a==='up'&&i>0){o[i]=o[i-1];o[i-1]=s;refresh(true)}
  else if(a==='dn'&&i<o.length-1){o[i]=o[i+1];o[i+1]=s;refresh(true)}});
 function pills(id,items,key){$(id).innerHTML=items.map(function(x){return'<button class="pill" data-k="'+key+'" data-v="'+esc(x[1])+'">'+esc(x[0])+'</button>'}).join('')}
@@ -412,14 +413,53 @@ function openSheet(id){$(id).classList.add('open')}function closeSheet(id){$(id)
 document.addEventListener('click',function(e){var c=e.target.closest('[data-close]');if(c)closeSheet(c.dataset.close);if(e.target.closest('[data-mc]')||e.target===$('md'))$('md').classList.remove('open')});
 function modal(h){$('mdi').innerHTML=h;$('md').classList.add('open')}
 
+/* ---------- coffee stop and own stops ---------- */
+var ICONS=[['🛒','Shopping'],['🔧','Car'],['🩺','Doctor'],['💊','Pharmacy'],['🏦','Bank'],['⛽','Gas'],['📮','Post office'],['✂️','Haircut'],['🍽️','Food'],['🐾','Pet'],['📍','Other']],XKEY='v3-stops',pickIc=ICONS.length-1,places=null;
+function loadX(){try{var d=JSON.parse(localStorage.getItem(XKEY)||'null');return d&&d.date===iso(new Date())&&Array.isArray(d.items)?d.items:[]}catch(e){return[]}}
+function saveX(){try{localStorage.setItem(XKEY,JSON.stringify({date:iso(new Date()),items:st.xs.filter(function(x){return !x.cf})}))}catch(e){}}
+st.xs=loadX();
+function cheapest(list,x){var from=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null,best=0,bd=1e9;
+ for(var i=0;i<=list.length;i++){var pv=i?list[i-1]:from,nx=list[i]||null,d=(pv?hav(pv.la,pv.lo,x.la,x.lo):0)+(nx?hav(x.la,x.lo,nx.la,nx.lo):0)-(pv&&nx?hav(pv.la,pv.lo,nx.la,nx.lo):0);if(d<bd){bd=d;best=i}}
+ list.splice(best,0,x)}
+function placeX(){st.xs.forEach(function(x){if(x.cf)st.order.unshift(x);else cheapest(st.order,x)})}
+function removeX(s){st.xs=st.xs.filter(function(x){return x!==s&&x.n!==s.n});saveX()}
+function xcards(){return '<div class="card sp" data-x="coffee"><div class="n" style="background:#7a4a21">☕</div><div class="m"><div class="nm" style="text-decoration:none">Add a Coffee Stop</div></div></div><div class="card sp" data-x="own"><div class="n" style="background:#2f5d50">+</div><div class="m"><div class="nm" style="text-decoration:none">Add Your Own Stop</div></div></div>'}
+function cfTier(n){return /Mad Priest/.test(n)?0:/Goodman|Velo|Mean Mug/.test(n)?1:/Sleepyhead/.test(n)?2:/Starbucks/.test(n)?4:3}
+function cfAllow(t){return t===0?1.5:t===4?1.5:t===1?1:t===2?.8:.6}
+function cfOptions(){var o=st.order.filter(function(x){return !x.cf}),now=today();if(!o.length)return[];
+ var a=st.pos?{la:st.pos.lat,lo:st.pos.lng}:o[0],b=st.pos?o[0]:(o[1]||o[0]),d=now.getDay(),h=now.getHours()+now.getMinutes()/60,dab=hav(a.la,a.lo,b.la,b.lo),out=[];
+ (window.V3COFFEE||[]).forEach(function(c){if(/Be Caffeinated/i.test(c.n))return;var sc=c.h&&c.h[d];if(c.h&&(!sc||h>=sc[1]-.25))return;
+  var det=hav(a.la,a.lo,c.la,c.lo)+hav(c.la,c.lo,b.la,b.lo)-dab,t=cfTier(c.n);if(det<=cfAllow(t))out.push({c:c,t:t,det:Math.max(0,det),open:!sc||h>=sc[0],op:sc?sc[0]:0})});
+ out.sort(function(x,y){return x.t-y.t||x.det-y.det});var pick=out.slice(0,3);
+ if(!pick.some(function(x){return x.t===4})){var sb=out.filter(function(x){return x.t===4})[0];if(sb){if(pick.length>=3)pick[2]=sb;else pick.push(sb)}}
+ return pick}
+var cfCur=[];
+function openCoffee(){cfCur=cfOptions();
+ modal('<h2>Add a Coffee Stop<button data-mc>×</button></h2>'+(cfCur.length?cfCur.map(function(x,i){return'<button class="xrow" data-cf="'+i+'"><b>'+esc(x.c.n)+'</b><span>'+esc((x.c.a||'').replace(/, TN \d+$/,''))+' · +'+x.det.toFixed(1)+' mi'+(x.open?'':' · Opens '+fh(x.op))+'</span></button>'}).join(''):'<p class="small">No coffee shops near this part of the route.</p>'))}
+function openOwn(){modal('<h2>Add Your Own Stop<button data-mc>×</button></h2><input class="t" id="xq" placeholder="Where to?" autocomplete="off"><div id="xic" class="xic">'+ICONS.map(function(c,i){return'<button data-ic="'+i+'" class="'+(i===pickIc?'on':'')+'" aria-label="'+c[1]+'">'+c[0]+'</button>'}).join('')+'</div><div id="xsg"></div>');
+ if(!places&&!window.__plBusy){window.__plBusy=1;fetch('/places.json').then(function(r){return r.json()}).then(function(a){places=a}).catch(function(){window.__plBusy=0})}}
+var xsug=[];
+function xsearch(q){q=q.trim().toLowerCase();var el=$('xsg');if(!el)return;xsug=[];if(q.length<2||!places){el.innerHTML='';return}
+ var toks=q.split(/\s+/),c=st.pos?{la:st.pos.lat,lo:st.pos.lng}:{la:35.0456,lo:-85.3097},out=[];
+ places.forEach(function(p){if(!p[1]||/Be Caffeinated/i.test(p[0]))return;var w=p[0].toLowerCase().split(/[^a-z0-9']+/);if(!toks.every(function(t){return w.some(function(x){return x.indexOf(t)===0})}))return;out.push({p:p,d:hav(c.la,c.lo,p[3],p[4])})});
+ out.sort(function(a,b){return a.d-b.d});xsug=out.slice(0,8);
+ el.innerHTML=xsug.map(function(o,i){return'<button class="xrow" data-xi="'+i+'"><b>'+esc(o.p[0])+'</b><span>'+esc(o.p[1]+(o.p[2]?', '+o.p[2]:''))+'</span></button>'}).join('')}
+function openX(k){if(k==='coffee')openCoffee();else openOwn()}
+$('mdi').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cf!=null){var x=cfCur[+b.dataset.cf];if(!x)return;var c=x.c,it={n:c.n,a:'',c:'Coffee',la:c.la,lo:c.lo,ad:c.a,h:'',ex:1,cf:1};st.xs=st.xs.filter(function(y){return !y.cf});st.order=st.order.filter(function(y){return !y.cf});st.xs.push(it);st.order.unshift(it);$('md').classList.remove('open');refresh(true)}
+ else if(b.dataset.ic!=null){pickIc=+b.dataset.ic;[].forEach.call($('xic').children,function(q,i){q.classList.toggle('on',i===pickIc)})}
+ else if(b.dataset.xi!=null){var o=xsug[+b.dataset.xi];if(!o)return;var nm=o.p[0],k=2;while(st.xs.some(function(y){return y.n===nm})||byName[nm])nm=o.p[0]+' '+(k++);
+  var it2={n:nm,a:'',c:'Own',la:o.p[3],lo:o.p[4],ad:o.p[1]+(o.p[2]?', '+o.p[2]:''),h:'',ex:1,ic:ICONS[pickIc][0]};st.xs.push(it2);saveX();cheapest(st.order,it2);$('md').classList.remove('open');refresh(true)}});
+$('mdi').addEventListener('input',function(e){if(e.target.id==='xq')xsearch(e.target.value)});
+
 /* ---------- GO: run the live site's own navigation module (navmap.js) ---------- */
 window.cttNavRoute=null;
 window.cttFollowTarget=function(){var s=st.order[0];return s?{name:s.n,lat:s.la,lng:s.lo}:null};
 window.cttFollowFix=function(){};
 window.cttAllShops=function(){return shops.filter(function(x){return x.la&&x.lo}).map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};
 window.cttArriveHours=function(n){try{var x=byName[n];return x?status(x,today()).t:''}catch(e){return ''}};
-window.cttArrive=function(){var s=st.order[0];if(!s)return;st.visited[s.n]=1;st.order.shift();st.route=null;st.steps=null;st.leg=null;lastReq=null;refresh()};
-window.cttSkip=function(){var s=st.order[0];if(!s)return;st.removed[s.n]=1;st.order.shift();window.cttNavRoute={points:st.order.map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};refresh()};
+window.cttArrive=function(){var s=st.order[0];if(!s)return;if(s.ex)removeX(s);st.visited[s.n]=1;st.order.shift();st.route=null;st.steps=null;st.leg=null;lastReq=null;refresh()};
+window.cttSkip=function(){var s=st.order[0];if(!s)return;if(s.ex)removeX(s);else st.removed[s.n]=1;st.order.shift();window.cttNavRoute={points:st.order.map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};refresh()};
 var v1Loading=null;
 function loadV1(){if(v1Loading)return v1Loading;v1Loading=new Promise(function(ok,bad){var s=document.createElement('script');s.src='/navmap.js?v=36.169';s.onload=ok;s.onerror=bad;document.head.appendChild(s)});return v1Loading}
 function openV1Nav(){if(!st.order.length)return;
