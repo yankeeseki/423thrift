@@ -272,9 +272,11 @@ function lateOff(list,now,from){var t=now.getHours()+now.getMinutes()/60,worst=n
  var h0=list.length?hrsToday(list[0],now):null;if(h0&&!h0.closed&&t<h0.o-.2)t=h0.o-.2;
  for(var k=0;k<list.length;k++){var pv=k?list[k-1]:from;if(pv)t+=hav(pv.la,pv.lo,list[k].la,list[k].lo)/25;var h=hrsToday(list[k],now);
   if(h&&!h.closed&&t<h.o){var w=h.o-t;if(k>0&&w>ww){ww=w;worst=list[k]}t=h.o}t+=1/3}return worst}
-function rebuild(){saveS();var p=pool(),now=today(),from=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null;
+function rebuild(){var p=pool(),now=today(),from=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null;
  if(!ld.on&&p.length>2){for(var g=0;g<8;g++){var o=lateOff(plan(p,from,now),now,from);if(!o)break;p=p.filter(function(x){return x!==o})}}
- st.order=plan(p,from,now);placeX();refresh(true)}
+ st.order=plan(p,from,now);placeX();
+ if(st.pend&&st.pend.length&&!ld.on){var seen={},no=[];st.pend.forEach(function(n){var sh=byName[n]||st.xs.filter(function(x){return x.n===n})[0];if(sh&&!seen[n]&&!st.visited[n]&&!st.removed[n]){seen[n]=1;no.push(sh)}});if(no.length){st.xs.forEach(function(x){if(!x.cf&&!seen[x.n])cheapest(no,x)});st.order.filter(function(x){return x.cf}).forEach(function(x){no.unshift(x)});st.order=no}}
+ refresh(true)}
 /* ---------- map (MapLibre, same vector map as the live Navigate view) ---------- */
 function gstyle(m){
     function P(id,k,v){ try{ m.setPaintProperty(id,k,v); }catch(e){} }
@@ -383,7 +385,7 @@ function osrm(){if(reqBusy||!st.order.length||!st.pos)return;
  t(0)}
 function maybeRoute(){if(ld.on||!st.pos||!st.order.length)return;var k=st.order.map(function(s){return s.n}).join('|');
  if(!lastReq||lastReq.k!==k||hav(lastReq.la,lastReq.lo,st.pos.lat,st.pos.lng)>0.15||Date.now()-lastReq.t>60000)osrm()}
-function refresh(redraw){saveS();if(redraw){st.route=null;st.steps=null;st.leg=null;st.total=null;lastReq=null}[drawMap,stats,turn,renderCards,maybeRoute].forEach(function(f){try{f()}catch(e){}})}
+function refresh(redraw){if(redraw){st.route=null;st.steps=null;st.leg=null;st.total=null;lastReq=null}[drawMap,stats,turn,renderCards,maybeRoute,saveS].forEach(function(f){try{f()}catch(e){}})}
 /* ---------- location ---------- */
 var okFix=null,rej=0,lastGot=0,wid=null,wd=null,lastRoutePos=0;
 function good(p){var c=p.coords,t=Date.now();if(okFix&&c.accuracy>120&&t-okFix.t<8000)return false;
@@ -467,24 +469,24 @@ function showInfo(s){var sx=status(s,today()),ds=dealsFor(s.n,today());modal('<h
 function cIdx(c){var n=c.dataset.n;if(n!=null&&!c.classList.contains('sp')){for(var k=0;k<st.order.length;k++)if(st.order[k].n===n)return k}return +c.dataset.i}
 $('cards').addEventListener('click',function(e){var gb=e.target.closest('.gh');if(gb){st.gx=st.gx||{};st.gx[gb.dataset.g]=!st.gx[gb.dataset.g];renderCards();return}var b=e.target.closest('button');if(!b){var cc=e.target.closest('.card');if(cc&&cc.dataset.x){openX(cc.dataset.x);return}if(cc&&e.target.closest('.nm')&&!(st.order[cIdx(cc)]||{}).ex){var ss=cc.classList.contains('sp')?byName[cc.dataset.n]:st.order[cIdx(cc)];if(ss){showInfo(ss);return}}if(cc&&!cc.classList.contains('sp')&&cc.dataset.i!=null){var nm=(st.order[cIdx(cc)]||{}).n,cur=st.open==null?st.order[0].n:st.open;st.open=cur===nm?'-':nm;renderCards()}return}var c=b.closest('.card'),i=cIdx(c),a=b.dataset.a,o=st.order,s=o[i];
  if(a==='tier'){var g=b.dataset.t==='g';modal('<h2>'+(g?'\uD83E\uDD47 Trail Partner':'\uD83E\uDD48 Trail Friend')+'<button data-mc>\u00D7</button></h2><p class="small">Trail Friends and Trail Partners are shops that have teamed up with the Chattanooga Thrift Trail. They help us keep hours and deals current, so your day on the Trail goes smoothly.</p>');return}
- if(c.classList.contains('sp')){s=byName[c.dataset.n];i=o.indexOf(s);if(a==='add'){if(i<0){delete st.removed[s.n];o.push(s);refresh(true);b.textContent='\u2713'}return}if(a==='go'){if(i>=0)o.splice(i,1);o.unshift(s);st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh();follow=true;setTimeout(cam,400);return}}
- if(a==='go'){o.splice(i,1);o.unshift(s);st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh();follow=true;setTimeout(cam,400)}
- else if(a==='rm'){if(s.ex)removeX(s);else st.removed[s.n]=1;o.splice(i,1);refresh(true)}
- else if(a==='up'&&i>0){o[i]=o[i-1];o[i-1]=s;refresh(true)}
- else if(a==='dn'&&i<o.length-1){o[i]=o[i+1];o[i+1]=s;refresh(true)}});
+ if(c.classList.contains('sp')){s=byName[c.dataset.n];i=o.indexOf(s);if(a==='add'){if(i<0){delete st.removed[s.n];o.push(s);st.pend=[];refresh(true);b.textContent='\u2713'}return}if(a==='go'){if(i>=0)o.splice(i,1);o.unshift(s);st.pend=[];st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh();follow=true;setTimeout(cam,400);return}}
+ if(a==='go'){o.splice(i,1);o.unshift(s);st.pend=[];st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh();follow=true;setTimeout(cam,400)}
+ else if(a==='rm'){if(s.ex)removeX(s);else st.removed[s.n]=1;o.splice(i,1);st.pend=[];refresh(true)}
+ else if(a==='up'&&i>0){o[i]=o[i-1];o[i-1]=s;st.pend=[];refresh(true)}
+ else if(a==='dn'&&i<o.length-1){o[i]=o[i+1];o[i+1]=s;st.pend=[];refresh(true)}});
 function pills(id,items,key){$(id).innerHTML=items.map(function(x){return'<button class="pill" data-k="'+key+'" data-v="'+esc(x[1])+'">'+esc(x[0])+'</button>'}).join('')}
 pills('qs',QS,'qs');$('qs').insertAdjacentHTML('beforeend','<button class="pill" data-addstop="1">+ Add a Stop</button>');pills('cats',CATS,'cats');pills('hoods',HOODS.map(function(h){return[h,h]}),'hoods');$('cats').insertAdjacentHTML('beforeend','<button class="pill" data-k="ex" data-v="closed">Closed</button>');
 (function(){var m={};shops.forEach(function(x){if(inMore(x))m[x.a]=1});pills('cities',Object.keys(m).sort().map(function(c){return[c,c]}),'cities');$('cities').insertAdjacentHTML('afterbegin','<h4>CITIES</h4>')})();
 function syncF(){[].forEach.call($('fb').querySelectorAll('.pill'),function(p){if(p.dataset.addstop)return;var k=p.dataset.k,v=p.dataset.v;p.classList.toggle('on',k==='qs'?st.qs===v:!!st[k][v])});
  $('fqs').hidden=st.fm!=='qs';$('fcu').hidden=st.fm!=='cu';[].forEach.call($('fm').children,function(b){b.classList.toggle('on',b.dataset.f===st.fm)});$('cities').hidden=!st.hoods.More}
-$('fm').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.fm=b.dataset.f;st.removed={};syncF();rebuild()});
-$('fb').addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b)return;if(b.dataset.addstop){openOwn();return}var k=b.dataset.k,v=b.dataset.v;if(k==='qs')st.qs=v;else st[k][v]=!st[k][v];st.removed={};syncF();rebuild()});
+$('fm').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.fm=b.dataset.f;st.removed={};st.pend=null;syncF();rebuild()});
+$('fb').addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b)return;if(b.dataset.addstop){openOwn();return}var k=b.dataset.k,v=b.dataset.v;if(k==='qs')st.qs=v;else st[k][v]=!st[k][v];st.removed={};st.pend=null;syncF();rebuild()});
 $('fh').onclick=function(){var o=$('fb').classList.toggle('open');$('fc').innerHTML=o?'&#9652;':'&#9662;'};
-var SKEY='v3-trail';function saveS(){try{localStorage.setItem(SKEY,JSON.stringify({date:iso(new Date()),fm:st.fm,qs:st.qs,cats:st.cats,hoods:st.hoods,cities:st.cities,ex:st.ex,removed:st.removed,visited:st.visited}))}catch(e){}}
-function loadS(){try{var d=JSON.parse(localStorage.getItem(SKEY)||'null');if(d&&d.date===iso(new Date())){['fm','qs','cats','hoods','cities','ex','removed','visited'].forEach(function(k){if(d[k]!=null)st[k]=d[k]})}}catch(e){}}
+var SKEY='v3-trail';function saveS(){try{if(st.pend&&st.order.length&&!ld.on)st.pend=st.order.filter(function(x){return !x.cf}).map(function(x){return x.n});localStorage.setItem(SKEY,JSON.stringify({date:iso(new Date()),ord:(st.pend&&!ld.on)?st.pend:null,fm:st.fm,qs:st.qs,cats:st.cats,hoods:st.hoods,cities:st.cities,ex:st.ex,removed:st.removed,visited:st.visited}))}catch(e){}}
+function loadS(){try{var d=JSON.parse(localStorage.getItem(SKEY)||'null');if(d&&d.date===iso(new Date())){['fm','qs','cats','hoods','cities','ex','removed','visited'].forEach(function(k){if(d[k]!=null)st[k]=d[k]});if(Array.isArray(d.ord)&&d.ord.length)st.pend=d.ord}}catch(e){}}
 loadS();syncF();
-$('tl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;ld.on=st.mode==='later';if(ld.on&&nav)setNav(false);$('gob').hidden=ld.on;$('lt').classList.toggle('open',ld.on);[].forEach.call($('tl').children,function(x){x.classList.toggle('on',x===b)});rebuild()});
-$('ld').onchange=$('lti').onchange=function(){st.removed={};rebuild()};
+$('tl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;st.pend=null;ld.on=st.mode==='later';if(ld.on&&nav)setNav(false);$('gob').hidden=ld.on;$('lt').classList.toggle('open',ld.on);[].forEach.call($('tl').children,function(x){x.classList.toggle('on',x===b)});rebuild()});
+$('ld').onchange=$('lti').onchange=function(){st.removed={};st.pend=null;rebuild()};
 $('lsh').onclick=function(){var q=new URLSearchParams();q.set('date',$('ld').value);q.set('time',$('lti').value);var rm=Object.keys(st.removed);if(rm.length)q.set('removed',rm.join('|'));var u=location.origin+location.pathname+'?'+q.toString();function ok(){$('lms').textContent='Link copied';setTimeout(function(){$('lms').textContent=''},3000)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok).catch(function(){prompt('',u)});else ok()};
 $('q').addEventListener('input',function(){st.q=this.value;renderCards()});
 /* ---------- sheets / modal ---------- */
