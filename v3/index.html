@@ -55,8 +55,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .dl{font-size:12px;color:#8a5a00;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .info{border:1px solid #2f5d50;background:#fff;color:#2f5d50;border-radius:8px;font-size:11px;font-weight:800;padding:2px 8px;margin-top:3px}
 .card{flex-wrap:wrap}.card .dl{flex:1 1 100%;white-space:normal}
-.card .g{flex:none;display:grid;grid-template-columns:46px 46px;border:1px solid #cdbf9f;border-radius:8px;overflow:hidden}
-.card .g button{height:46px;border:0;border-right:1px solid #cdbf9f;border-bottom:1px solid #cdbf9f;background:#f6efdc;font-size:17px;padding:0}
+.card .g{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #cdbf9f;border-radius:8px;overflow:hidden}
+.card .g button{height:40px;border:0;border-right:1px solid #cdbf9f;border-bottom:1px solid #cdbf9f;background:#f6efdc;font-size:17px;padding:0}
 .card .g button:nth-child(2n){border-right:0}.card .g svg{display:block;margin:auto}.card .g button:nth-child(n+3){border-bottom:0}
 .heart{color:#f5b800;margin-left:4px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 -12px 14px;border-top:2px solid #2f5d50}
@@ -325,10 +325,10 @@ function startWatch(){if(!navigator.geolocation)return;if(wid!=null)navigator.ge
 document.addEventListener('visibilitychange',function(){if(!document.hidden)startWatch()});
 /* ---------- build sheet ---------- */
 function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
- st.order.forEach(function(s,i){if(q&&s.n.toLowerCase().indexOf(q)<0)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0];
+ st.order.forEach(function(s,i){if(q&&s.n.toLowerCase().indexOf(q)<0)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0],op=(st.open==null?st.order[0].n:st.open)===s.n;
   h+='<div class="card" data-i="'+i+'"><div class="n">'+(i+1)+'</div><div class="m"><div class="nm">'+esc(s.n)+(V.benefit[s.n]?'<span class="heart" title="Supports a charity">♥</span>':'')+'</div><div class="ad">'+esc((s.ad||'').replace(/, Chattanooga, TN.*$/,'').replace(/, TN \d+$/,''))+'</div>'+
   (sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">TODAY: '+esc(dl)+'</div>':'')+'<button class="info" data-a="info">INFO</button></div>'+
-  '<div class="g"><button data-a="go" aria-label="Navigate">▶</button><button data-a="rm" aria-label="Remove">'+MINUS+'</button><button data-a="up" aria-label="Up">▲</button><button data-a="dn" aria-label="Down">▼</button></div></div>'});
+  (op?'<div class="g"><button data-a="go" aria-label="Navigate">▶</button><button data-a="rm" aria-label="Remove">'+MINUS+'</button><button data-a="up" aria-label="Up">▲</button><button data-a="dn" aria-label="Down">▼</button></div>':'')+'</div>'});
  h=h||'<p class="small">No shops match. Try another filter.</p>';
  $('fn').textContent=st.order.length+' shops';
  var onr={};st.order.forEach(function(x){onr[x.n]=1});
@@ -339,7 +339,7 @@ function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
  SPEC.forEach(function(n){var s=byName[n];if(!s)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0];
   h+='<div class="card sp" data-n="'+esc(n)+'"><div class="m"><div class="nm">'+esc(s.n)+'</div><div class="ad">'+esc(s.bd||'')+' \u00B7 '+esc((s.ad||'').replace(/, (Chattanooga|East Ridge|Rossville), (TN|GA).*$/,''))+'</div>'+(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">TODAY: '+esc(dl)+'</div>':'')+'<button class="info" data-a="info">INFO</button></div><div class="g"><button data-a="go" aria-label="Navigate">\u25B6</button><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'});
  $('cards').innerHTML=h}
-$('cards').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.closest('.card'),i=+c.dataset.i,a=b.dataset.a,o=st.order,s=o[i];
+$('cards').addEventListener('click',function(e){var b=e.target.closest('button');if(!b){var cc=e.target.closest('.card');if(cc&&!cc.classList.contains('sp')&&cc.dataset.i!=null){var nm=st.order[+cc.dataset.i].n,cur=st.open==null?st.order[0].n:st.open;st.open=cur===nm?'-':nm;renderCards()}return}var c=b.closest('.card'),i=+c.dataset.i,a=b.dataset.a,o=st.order,s=o[i];
  if(c.classList.contains('sp')){s=byName[c.dataset.n];i=o.indexOf(s);if(a==='add'){if(i<0){delete st.removed[s.n];o.push(s);refresh(true);b.textContent='\u2713'}return}if(a==='go'){if(i>=0)o.splice(i,1);o.unshift(s);st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh();follow=true;setTimeout(cam,400);return}}
  if(a==='info'){var sx=status(s,today()),ds=dealsFor(s.n,today());modal('<h2>'+esc(s.n)+'<button data-mc>×</button></h2><p class="small">'+esc(s.ad||'')+'</p><p class="small">'+esc(dec(s.h||''))+'</p>'+(s.note?'<p class="small">'+esc(s.note)+'</p>':'')+(V.benefit[s.n]?'<p class="small"><span class="heart">♥</span> '+esc(V.benefit[s.n])+'</p>':'')+ds.map(function(d){return'<p class="small"><b>Deal:</b> '+esc(d)+'</p>'}).join('')+(s.u?'<a class="lnk" target="_blank" rel="noopener" href="'+esc(s.u)+'">Learn More</a>':''));return}
  if(a==='go'){o.splice(i,1);o.unshift(s);st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh();follow=true;setTimeout(cam,400)}
