@@ -14,14 +14,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 #hdr h1{margin:0;font-size:17px;letter-spacing:.06em;font-weight:800;white-space:nowrap}
 #ham{background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:0 4px}
 #turn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1d1d1f;color:#fff;padding:8px 12px;min-height:50px}
-#turn .l{display:flex;align-items:center;gap:10px;min-width:0}
+#turn .nx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}#turn .l{display:flex;align-items:center;gap:10px;min-width:0}
 #turn .arr{font-size:30px;line-height:1;width:34px;text-align:center}
 #turn .dist{font-weight:800;font-size:18px;white-space:nowrap}
-#turn .st{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
-#turn .nx{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}
+#turn .st{font-size:13px;opacity:.85;line-height:1.1;max-width:46vw}
+#turn .nx{font-weight:800;font-size:13px;letter-spacing:.03em;text-transform:uppercase;text-align:right;line-height:1.1;max-width:42vw;word-break:normal}
 #mapw{position:relative;flex:1 1 0;min-height:0}
 #map{position:absolute;inset:0}
-#eta{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:500;background:#fff;border-radius:20px;padding:6px 14px;font-weight:800;font-size:14px;box-shadow:0 2px 8px #0004;white-space:nowrap}
+#etar{position:absolute;left:0;right:0;bottom:10px;z-index:500;display:flex;justify-content:center;align-items:center;gap:8px;pointer-events:none}#etar>*{pointer-events:auto}#etar [hidden]{display:none}#gob{background:#1b8a6b;color:#fff;border:3px solid #fff;border-radius:22px;font-weight:900;letter-spacing:.08em;padding:6px 18px;font-size:15px;box-shadow:0 2px 8px #0004}#gob.stop{background:#b3361a}
+#eta{background:#fff;border-radius:20px;padding:6px 14px;font-weight:800;font-size:14px;box-shadow:0 2px 8px #0004;white-space:nowrap}
 #stats{text-align:center;padding:6px 8px;font-size:13px;font-weight:700;background:#fff;border-top:1px solid #e6dcc6;white-space:nowrap}
 #bar{display:grid;grid-template-columns:1fr 84px 1fr;background:#2f5d50;padding-bottom:env(safe-area-inset-bottom,0px)}
 #bar button{background:none;border:0;color:#fff;font-weight:800;letter-spacing:.1em;padding:20px 0;font-size:15px}
@@ -40,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #q{flex:1;min-width:0;border:2px solid #cdbf9f;border-radius:22px;padding:8px 14px;font:inherit;background:#fff}
 .pill{display:inline-block;border:2px solid #2f5d50;background:#fff;color:#2f5d50;border-radius:18px;padding:5px 11px;font-weight:700;font-size:13px;margin:0 5px 6px 0}
 .pill.on{background:#2f5d50;color:#fff}
-.lt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.lt input{border:2px solid #cdbf9f;border-radius:10px;padding:7px 8px;font:inherit;background:#fff;min-width:0}.lt button{border:2px solid #2f5d50;background:#fff;color:#2f5d50;border-radius:18px;padding:6px 12px;font-weight:800;font-size:13px}.lt span{font-size:12px;color:#2f5d50;font-weight:700}
+.lt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-height:0;overflow:hidden;opacity:0;margin:0;padding:0 10px;background:#efe5cc;border-radius:12px;transition:max-height .3s ease,opacity .25s,margin .3s,padding .3s}.lt.open{max-height:150px;opacity:1;margin:6px 0;padding:10px}.lt input{border:2px solid #cdbf9f;border-radius:10px;padding:7px 8px;font:inherit;background:#fff;min-width:0}.lt button{border:2px solid #2f5d50;background:#fff;color:#2f5d50;border-radius:18px;padding:6px 12px;font-weight:800;font-size:13px}.lt span{font-size:12px;color:#2f5d50;font-weight:700}
 .fh{display:flex;justify-content:space-between;align-items:center;width:100%;background:#efe5cc;border:0;border-radius:10px;padding:9px 12px;font-weight:800;letter-spacing:.06em;margin:8px 0}
 .fb{display:none}.fb.open{display:block}
 .fb h4{margin:8px 0 5px;font-size:11px;letter-spacing:.1em;color:#7a6a4a}
@@ -56,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card{flex-wrap:wrap}.card .dl{flex:1 1 100%;white-space:normal}
 .card .g{flex:none;display:grid;grid-template-columns:46px 46px;border:1px solid #cdbf9f;border-radius:8px;overflow:hidden}
 .card .g button{height:46px;border:0;border-right:1px solid #cdbf9f;border-bottom:1px solid #cdbf9f;background:#f6efdc;font-size:17px;padding:0}
-.card .g button:nth-child(2n){border-right:0}.card .g button:nth-child(n+3){border-bottom:0}
+.card .g button:nth-child(2n){border-right:0}.card .g svg{display:block;margin:auto}.card .g button:nth-child(n+3){border-bottom:0}
 .heart{color:#f5b800;margin-left:4px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 -12px 14px;border-top:2px solid #2f5d50}
 .tiles button{background:#fbf7ee;color:#2f5d50;border:0;border-right:2px solid #2f5d50;border-bottom:2px solid #2f5d50;border-radius:0;padding:30px 8px;font-weight:800;font-size:15px;text-decoration:none;text-align:center}
@@ -78,19 +79,23 @@ input.t,textarea.t{width:100%;border:2px solid #cdbf9f;border-radius:10px;paddin
 .modal .in h2 button{background:none;border:0;font-size:26px;line-height:1}
 .modal a.lnk{display:block;background:#fff;border:1px solid #e3d8bd;border-radius:10px;padding:11px;margin:6px 0;color:#2f5d50;font-weight:800;text-decoration:none}
 .small{font-size:13px;color:#4a3f2d}
+@media print{#app,.sheet:not(#prt),.modal{display:none!important}html,body{overflow:visible!important;height:auto!important;background:#fff}#prt{position:static!important;transform:none!important;display:block!important;background:#fff}#prt .top{display:none}#prt .body{overflow:visible}}
+.seg button.on{background:#2f5d50;color:#fff}.form label{display:block;font-size:12px;font-weight:700;margin:8px 0 2px;color:#4a3f2d}.form select{width:100%;border:2px solid #cdbf9f;border-radius:10px;padding:10px;font:inherit;background:#fff}
 </style></head><body>
 <div id="app">
  <div id="hdr"><h1>CHATTANOOGA THRIFT TRAIL</h1><button id="ham" aria-label="Menu">&#9776;</button></div>
  <div id="turn"><div class="l"><span class="arr" id="tarr">&#8593;</span><div><div class="dist" id="tdist">Getting your location</div><div class="st" id="tst"></div></div></div><div class="nx" id="tnext"></div></div>
- <div id="mapw"><div id="map"></div><div id="eta" hidden></div></div>
+ <div id="mapw"><div id="map"></div><div id="etar"><button id="gob">GO</button><div id="eta" hidden></div></div></div>
  <div id="stats"></div>
  <div id="bar"><button id="bBuild">BUILD</button><a href="/itemsearch/" aria-label="ThriftiVision"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></a><button id="bMore">MORE</button></div>
 </div>
 
 <div class="sheet" id="build"><div class="top"><button class="x" data-close="build" aria-label="Close">&#8963;</button>
- <div class="seg" id="tl"><button data-m="today" class="on">TODAY</button><button data-m="later">LATER</button></div><input id="q" placeholder="Search shops"></div>
- <div class="body"><div class="lt" id="lt" hidden><input type="date" id="ld"><input type="time" id="lti" value="09:00" min="07:00" max="19:00"><button id="lsh">Share This Day</button><span id="lms"></span></div><button class="fh" id="fh"><span>FILTER</span><span id="fc">&#9662;</span></button>
- <div class="fb" id="fb"><h4>QUICK START</h4><div id="qs"></div><h4>CATEGORY</h4><div id="cats"></div><h4>NEIGHBORHOOD</h4><div id="hoods"></div><h4>MORE</h4><div id="exs"></div></div>
+ <div class="seg" id="tl"><button data-m="today" class="on">TODAY</button><button data-m="later">LATER &#9662;</button></div><input id="q" placeholder="Search shops"></div>
+ <div class="body"><div class="lt" id="lt"><input type="date" id="ld"><input type="time" id="lti" value="09:00" min="07:00" max="19:00"><button id="lsh">Share This Day</button><span id="lms"></span></div><button class="fh" id="fh"><span>FILTER</span><span><b id="fn"></b> <span id="fc">&#9652;</span></span></button>
+ <div class="fb open" id="fb"><div class="seg" id="fm" style="margin-bottom:6px"><button data-f="qs" class="on" style="flex:1">QUICK START</button><button data-f="cu" style="flex:1">CUSTOMIZE</button></div>
+ <div id="fqs"><div id="qs"></div></div>
+ <div id="fcu" hidden><h4>1. WHAT YOU WANT</h4><div id="cats"></div><h4>2. NEIGHBORHOOD</h4><div id="hoods"></div><div id="cities" hidden></div><div id="exs" style="margin-top:6px"></div></div></div>
  <div id="cards"></div></div></div>
 
 <div class="sheet" id="more"><div class="top"><button class="x" data-close="more" aria-label="Close">&#8963;</button></div>
@@ -101,8 +106,9 @@ input.t,textarea.t{width:100%;border:2px solid #cdbf9f;border-radius:10px;paddin
   <button id="tRet">Retailers</button><button id="tShare">Save &amp; Share</button></div>
   <h3 class="sec" style="margin-top:6px">COMMUNITY CALENDAR</h3><div class="calrow"><div id="calw"></div><div id="upl"></div></div>
   <h3 class="sec">NEWSLETTER</h3><div class="nl"><input id="nle" type="email" placeholder="you@email.com"><button id="nls">SIGN UP</button></div><div class="small" id="nlm"></div>
-  <div class="foot" id="foot"></div></div></div>
+  <a class="lnk" target="_blank" rel="noopener" href="https://venmo.com/derekp13" style="display:block;background:#fff;border:1px solid #e3d8bd;border-radius:10px;padding:11px;margin:10px 0 6px;color:#2f5d50;font-weight:800;text-decoration:none;text-align:center">Tip via Venmo</a><a class="lnk" target="_blank" rel="noopener" href="https://cash.app/$derekp" style="display:block;background:#fff;border:1px solid #e3d8bd;border-radius:10px;padding:11px;margin:6px 0;color:#2f5d50;font-weight:800;text-decoration:none;text-align:center">Tip via Cash App</a><div class="foot" id="foot"></div></div></div>
 
+<div class="sheet" id="prt"><div class="top"><button class="x" data-close="prt" aria-label="Close">&#8963;</button><button class="go" id="prgo" style="margin-left:auto">Print</button></div><div class="body" id="prb"></div></div>
 <div class="modal" id="md"><div class="in" id="mdi"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -118,18 +124,19 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 /* ---------- data ---------- */
 V.shops.push({n:'Four Bridges Outfitters',a:'North Shore',c:'Curated Shop',la:35.0622,lo:-85.3084,ad:'315 N Market St, Chattanooga, TN 37405',h:'Mon-Fri 10-6',u:'',note:'Outdoor gear on consignment, new and used, on the North Shore.',x:0,bn:1,bd:'Outdoor Gear Consignment',gt:0});
 var SPEC=['Overstock Warehouse','Creative ReSupply','I-75 Flea Market','Four Bridges Outfitters'];
-var shops=V.shops.filter(function(s){return !s.x&&!s.gt});
+var shops=V.shops.filter(function(s){return !s.gt});
 var byName={};V.shops.forEach(function(s){byName[s.n]=s});
 
 function hoodOf(s){var a=s.a,ad=s.ad||'';
  if(/Hwy 58|Highway 58|TN-58|Hwy\. 58/i.test(ad))return'Hwy 58';
+ if(/Rossville Blvd/i.test(a))return'Southside';
  if(/North Shore/i.test(a))return'Northshore';if(/Southside/i.test(a))return'Southside';if(/Highland Park|McCallie/i.test(a))return'Highland Park';
  if(/East Ridge/i.test(a))return'East Ridge';if(/Brainerd|Hamilton Place/i.test(a))return'Brainerd & Hamilton Place';
  if(/Hixson/i.test(a))return'Hixson';if(/Red Bank/i.test(a))return'Redbank';if(/Fort Oglethorpe/i.test(a))return'Fort O';if(/Ooltewah/i.test(a))return'Ooltewah';
  if(/Hwy 58|Highway 58|TN-58|Hwy\. 58/i.test(ad))return'Hwy 58';return'More'}
 var HOODS=['Northshore','Southside','Highland Park','East Ridge','Brainerd & Hamilton Place','Hwy 58','Hixson','Redbank','Fort O','Ooltewah','More'];
 var CATS=[['Thrift','Thrift Store'],['Vintage','Curated Shop'],['Antiques','Antique Mall']];
-var QS=[['Scenic City Loop','scenic'],['Lookout Loop','lookout'],['North Chatt Loop','north'],['Vintage (+Antiques)','vint']];
+var QS=[['Lookout Loop','lookout'],['Scenic City Loop','scenic'],['North Chatt Loop','north'],['Vintage','vint']];
 /* ---------- hours ---------- */
 function hrsToday(s,now){var h=dec(s.h||''),d=now.getDay(),res=null;
  h.split('·').forEach(function(seg){seg=seg.trim();var m=/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:-(Sun|Mon|Tue|Wed|Thu|Fri|Sat))?\s+(.*)$/.exec(seg);if(!m)return;
@@ -151,22 +158,23 @@ function dealsFor(name,now){var d=V.details[name];if(!d||!d.s)return[];var is=is
   if(lab&&lab.indexOf(dn)<0&&!/^Daily/.test(lab))return;if(/^(1st|2nd|3rd|4th|Last)/.test(lab))return;
   out.push(txt.charAt(0).toUpperCase()+txt.slice(1))});return out}
 /* ---------- state ---------- */
-var st={mode:'today',cats:{},hoods:{},ex:{},qs:null,q:'',order:[],removed:{},visited:{},pos:null,route:null,steps:null,legStart:null};
+var st={mode:'today',fm:'qs',cats:{},hoods:{},cities:{},ex:{},qs:'lookout',q:'',order:[],removed:{},visited:{},pos:null,route:null,steps:null,legStart:null};
+var MINUS='<svg width="20" height="20" viewBox="0 0 20 20"><rect x="2" y="7.5" width="16" height="5" rx="1.5" fill="#2b2118"/></svg>',PLUS='<svg width="20" height="20" viewBox="0 0 20 20"><rect x="2" y="7.5" width="16" height="5" rx="1.5" fill="#2b2118"/><rect x="7.5" y="2" width="5" height="16" rx="1.5" fill="#2b2118"/></svg>';
 var ld={on:false};
 function today(){if(!ld.on)return new Date();var d=$('ld').value.split('-'),t=($('lti').value||'09:00').split(':');return new Date(+d[0],+d[1]-1,+d[2],+t[0],+t[1])}
 (function(){var t=new Date(Date.now()+864e5);$('ld').value=iso(t)})();
-function pool(){var now=today(),L=null,ex=st.ex;
- if(st.qs==='scenic')L=V.scenic;else if(st.qs==='lookout')L=V.lookout;else if(st.qs==='north')L=V.north;
- var cs=Object.keys(st.cats).filter(function(k){return st.cats[k]}),hs=Object.keys(st.hoods).filter(function(k){return st.hoods[k]});
- return shops.filter(function(s){
-  if(L){if(L.indexOf(s.n)<0)return false}
-  else if(s.bd){if(!ex.bonus)return false}
-  else if(s.bn){if(!ex.more&&!cs.length&&!hs.length&&st.qs!=='vint')return false}
-  if(st.qs==='vint'&&s.c==='Thrift Store')return false;
-  if(cs.length&&cs.indexOf(s.c)<0)return false;
-  if(hs.length&&hs.indexOf(hoodOf(s))<0)return false;
-  if(!ex.closed){var sx0=status(s,now);if(sx0.x||(ld.on&&sx0.t==='Closed'))return false;if(st.removed[s.n])return false}
-  if(st.visited[s.n])return false;return true})}
+function inMore(s){return !!s.x||s.a==='Signal Mountain'}
+function keys(o){return Object.keys(o).filter(function(k){return o[k]})}
+function pool(){var now=today(),out;
+ var base=shops.filter(function(s){return SPEC.indexOf(s.n)<0&&!st.removed[s.n]&&!st.visited[s.n]});
+ if(st.fm==='qs'){var L=st.qs==='scenic'?V.scenic:st.qs==='lookout'?V.lookout:st.qs==='north'?V.north:null;
+  out=base.filter(function(s){if(L)return L.indexOf(s.n)>=0;return !inMore(s)&&s.c!=='Thrift Store'})}
+ else{var cs=keys(st.cats),hs=keys(st.hoods),ci=keys(st.cities);
+  out=base.filter(function(s){var m=inMore(s);if(cs.length&&cs.indexOf(s.c)<0)return false;
+   if(hs.length){if(m){if(!st.hoods.More)return false;if(ci.length&&ci.indexOf(s.a)<0)return false}else if(!st.hoods[hoodOf(s)])return false}
+   else if(m)return false;return true})}
+ if(!st.ex.closed)out=out.filter(function(s){var x=status(s,now);return !(x.x||(ld.on&&x.t==='Closed'))});
+ return out}
 function nn(list,from){var out=[],rest=list.slice(),cur=from||{la:35.0456,lo:-85.3097};
  while(rest.length){var bi=0,bd=1e9;rest.forEach(function(s,i){var d=hav(cur.la,cur.lo,s.la,s.lo);if(d<bd){bd=d;bi=i}});cur=rest.splice(bi,1)[0];out.push(cur)}return out}
 function rebuild(){var p=pool();st.order=nn(p,st.pos?{la:st.pos.lat,lo:st.pos.lng}:null);refresh(true)}
@@ -174,7 +182,9 @@ function rebuild(){var p=pool();st.order=nn(p,st.pos?{la:st.pos.lat,lo:st.pos.ln
 var map=L.map('map',{zoomControl:false,attributionControl:false}).setView([35.0456,-85.3097],12);
 L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5m6d_1_a27585634ae9025282af4bb3',{maxNativeZoom:18,maxZoom:20}).addTo(map);
 var mk=[],line=null,meM=null,fitted=false,follow=false,ft=null;
-function cam(){if(!follow||!st.pos||!st.order.length)return;var b=L.latLngBounds([[st.pos.lat,st.pos.lng],[st.order[0].la,st.order[0].lo]]);map.fitBounds(b,{padding:[50,50],maxZoom:17,animate:true});}
+var nav=false;
+function setNav(on){nav=on;$('gob').textContent=on?'STOP':'GO';$('gob').classList.toggle('stop',on);if(on){follow=true;if(st.pos)map.flyTo([st.pos.lat,st.pos.lng],17,{duration:1.1});if(!st.route)maybeRoute()}else{follow=false;fitted=false;drawMap()}}
+function cam(){if(!follow||!st.pos||!st.order.length)return;if(nav){map.setView([st.pos.lat,st.pos.lng],Math.max(map.getZoom(),17),{animate:true});return}var b=L.latLngBounds([[st.pos.lat,st.pos.lng],[st.order[0].la,st.order[0].lo]]);map.fitBounds(b,{padding:[50,50],maxZoom:17,animate:true});}
 map.on('dragstart zoomstart',function(e){if(e.type==='zoomstart'&&!map._userZ)return;if(!follow)return;follow=false;clearTimeout(ft);ft=setTimeout(function(){follow=true;cam()},20000)});
 map.on('touchstart mousedown',function(){map._userZ=1});
 function drawMap(){mk.forEach(function(m){map.removeLayer(m)});mk=[];if(line){map.removeLayer(line);line=null}
@@ -186,12 +196,13 @@ function drawMap(){mk.forEach(function(m){map.removeLayer(m)});mk=[];if(line){ma
 function fmtD(mi){return mi<0.1?Math.max(10,Math.round(mi*5280/10)*10)+' ft':(mi<10?mi.toFixed(1):Math.round(mi))+' mi'}
 function clock(d){var h=d.getHours(),m=d.getMinutes();return(h%12||12)+':'+('0'+m).slice(-2)+(h>=12?'pm':'am')}
 var ARR={'left':'←','right':'→','slight left':'↖','slight right':'↗','sharp left':'↙','sharp right':'↘','uturn':'↩','straight':'↑'};
-function stats(){var o=st.order,n=o.length;if(!n){$('stats').textContent='No shops selected';$('tnext').textContent='';$('eta').hidden=true;return}
+function fitNx(){var e=$('tnext'),f=13;e.style.fontSize=f+'px';while(f>8&&e.scrollHeight>e.clientHeight+1&&e.clientHeight>0){f-=.5;e.style.fontSize=f+'px'}if(e.scrollHeight>2*f*1.2){}}
+function stats(){var o=st.order,n=o.length;if(!n){$('stats').textContent='No shops selected';$('tnext').textContent='';$('eta').hidden=true;$('gob').hidden=true;return}
  var mi=0,prev=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null;o.forEach(function(s){if(prev)mi+=hav(prev.la,prev.lo,s.la,s.lo)*1.3;prev=s});
  var dmi=st.total?st.total.mi:mi,dmin=st.total?st.total.min:dmi/25*60;var tot=dmin+8*n;
  $('stats').textContent=n+' shops · '+Math.round(dmi)+' miles · '+Math.floor(tot/60)+'h '+Math.round(tot%60)+'m · '+Math.round(tot/n)+' min/shop';
- $('tnext').textContent=o[0].n;
- if(ld.on)$('eta').hidden=true;else if(st.pos){var d1=st.leg?st.leg.mi:hav(st.pos.lat,st.pos.lng,o[0].la,o[0].lo)*1.3,m1=st.leg?st.leg.min:d1/25*60;
+ $('tnext').textContent=o[0].n;fitNx();
+ $('gob').hidden=ld.on||!n;if(ld.on)$('eta').hidden=true;else if(st.pos){var d1=st.leg?st.leg.mi:hav(st.pos.lat,st.pos.lng,o[0].la,o[0].lo)*1.3,m1=st.leg?st.leg.min:d1/25*60;
   $('eta').hidden=false;$('eta').textContent=Math.max(1,Math.round(m1))+' min  '+d1.toFixed(1)+' mi  '+clock(new Date(Date.now()+m1*60000))}else $('eta').hidden=true}
 function turn(){var o=st.order;if(ld.on){var d=today();$('tarr').textContent='\uD83D\uDCC5';$('tdist').textContent='Previewing';$('tst').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' \u00B7 '+clock(d);return}if(!o.length){$('tdist').textContent='Pick some shops';$('tst').textContent='';$('tarr').textContent='•';return}
  if(!st.pos){$('tdist').textContent='Waiting for location';$('tst').textContent='Allow location to navigate';$('tarr').textContent='•';return}
@@ -228,8 +239,8 @@ function good(p){var c=p.coords,t=Date.now();if(okFix&&c.accuracy>120&&t-okFix.t
  if(okFix&&c.accuracy>25&&rej<3){var dt=Math.max(1,(t-okFix.t)/1000),jump=hav(okFix.la,okFix.lo,c.latitude,c.longitude)*1609.34;if(jump>Math.max(80,70*dt)){rej++;return false}}
  rej=0;okFix={la:c.latitude,lo:c.longitude,t:t};return true}
 function onFix(p){lastGot=Date.now();if(!good(p))return;var first=!st.pos;st.pos={lat:p.coords.latitude,lng:p.coords.longitude};
- if(!meM)meM=L.marker([st.pos.lat,st.pos.lng],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[16,16],iconAnchor:[8,8]}),zIndexOffset:1000}).addTo(map);else meM.setLatLng([st.pos.lat,st.pos.lng]);
- if(first){rebuild();fitted=false;follow=false;drawMap()}else{ if(Date.now()-lastRoutePos>1500){lastRoutePos=Date.now();turn();stats();maybeRoute();if(follow)cam()} }}
+ if(!meM)meM=L.marker([st.pos.lat,st.pos.lng],{icon:L.divIcon({className:'',html:meHtml(),iconSize:[28,28],iconAnchor:[14,14]}),zIndexOffset:1000}).addTo(map);else meM.setLatLng([st.pos.lat,st.pos.lng]);
+ if(first){rebuild();fitted=false;if(nav)setNav(true);else{follow=false;drawMap()}}else{ if(Date.now()-lastRoutePos>1500){lastRoutePos=Date.now();turn();stats();maybeRoute();if(follow)cam()} }}
 function startWatch(){if(!navigator.geolocation)return;if(wid!=null)navigator.geolocation.clearWatch(wid);
  wid=navigator.geolocation.watchPosition(onFix,function(){$('tdist').textContent=st.pos?$('tdist').textContent:'Location is off';if(!st.pos)$('tst').textContent='Turn on location for this site'},{enableHighAccuracy:true,maximumAge:0,timeout:30000});
  lastGot=Date.now();if(!wd)wd=setInterval(function(){if(Date.now()-lastGot>12000)startWatch()},4000)}
@@ -239,11 +250,16 @@ function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
  st.order.forEach(function(s,i){if(q&&s.n.toLowerCase().indexOf(q)<0)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0];
   h+='<div class="card" data-i="'+i+'"><div class="n">'+(i+1)+'</div><div class="m"><div class="nm">'+esc(s.n)+(V.benefit[s.n]?'<span class="heart" title="Supports a charity">♥</span>':'')+'</div><div class="ad">'+esc((s.ad||'').replace(/, Chattanooga, TN.*$/,'').replace(/, TN \d+$/,''))+'</div>'+
   (sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">TODAY: '+esc(dl)+'</div>':'')+'<button class="info" data-a="info">INFO</button></div>'+
-  '<div class="g"><button data-a="go" aria-label="Navigate">▶</button><button data-a="rm" aria-label="Remove">−</button><button data-a="up" aria-label="Up">▲</button><button data-a="dn" aria-label="Down">▼</button></div></div>'});
+  '<div class="g"><button data-a="go" aria-label="Navigate">▶</button><button data-a="rm" aria-label="Remove">'+MINUS+'</button><button data-a="up" aria-label="Up">▲</button><button data-a="dn" aria-label="Down">▼</button></div></div>'});
  h=h||'<p class="small">No shops match. Try another filter.</p>';
+ $('fn').textContent=st.order.length+' shops';
+ var onr={};st.order.forEach(function(x){onr[x.n]=1});
+ var more=shops.filter(function(x){return SPEC.indexOf(x.n)<0&&!inMore(x)&&!onr[x.n]&&!st.visited[x.n]}).sort(function(a,b){return (st.removed[b.n]?1:0)-(st.removed[a.n]?1:0)});
+ if(more.length){h+='<h3 class="sec" style="margin-top:18px">ADD MORE SHOPS</h3>';
+  more.forEach(function(x){var sx=status(x,now);h+='<div class="card sp" data-n="'+esc(x.n)+'"><div class="m"><div class="nm">'+esc(x.n)+(V.benefit[x.n]?'<span class="heart">\u2665</span>':'')+'</div><div class="ad">'+esc((x.ad||'').replace(/, TN \d+$/,''))+'</div>'+(st.removed[x.n]?'<div class="cl">Removed</div>':(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':''))+'<button class="info" data-a="info">INFO</button></div><div class="g" style="grid-template-columns:46px"><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'})}
  h+='<h3 class="sec" style="margin-top:18px">SPECIALTY SECONDHAND</h3>';
  SPEC.forEach(function(n){var s=byName[n];if(!s)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0];
-  h+='<div class="card sp" data-n="'+esc(n)+'"><div class="m"><div class="nm">'+esc(s.n)+'</div><div class="ad">'+esc(s.bd||'')+' \u00B7 '+esc((s.ad||'').replace(/, (Chattanooga|East Ridge|Rossville), (TN|GA).*$/,''))+'</div>'+(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">TODAY: '+esc(dl)+'</div>':'')+'<button class="info" data-a="info">INFO</button></div><div class="g"><button data-a="go" aria-label="Navigate">\u25B6</button><button data-a="add" aria-label="Add to route">+</button></div></div>'});
+  h+='<div class="card sp" data-n="'+esc(n)+'"><div class="m"><div class="nm">'+esc(s.n)+'</div><div class="ad">'+esc(s.bd||'')+' \u00B7 '+esc((s.ad||'').replace(/, (Chattanooga|East Ridge|Rossville), (TN|GA).*$/,''))+'</div>'+(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">TODAY: '+esc(dl)+'</div>':'')+'<button class="info" data-a="info">INFO</button></div><div class="g"><button data-a="go" aria-label="Navigate">\u25B6</button><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'});
  $('cards').innerHTML=h}
 $('cards').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.closest('.card'),i=+c.dataset.i,a=b.dataset.a,o=st.order,s=o[i];
  if(c.classList.contains('sp')){s=byName[c.dataset.n];i=o.indexOf(s);if(a==='add'){if(i<0){delete st.removed[s.n];o.push(s);refresh(true);b.textContent='\u2713'}return}if(a==='go'){if(i>=0)o.splice(i,1);o.unshift(s);st.route=null;st.steps=null;lastReq=null;closeSheet('build');refresh();follow=true;setTimeout(cam,400);return}}
@@ -253,13 +269,15 @@ $('cards').addEventListener('click',function(e){var b=e.target.closest('button')
  else if(a==='up'&&i>0){o[i]=o[i-1];o[i-1]=s;refresh(true)}
  else if(a==='dn'&&i<o.length-1){o[i]=o[i+1];o[i+1]=s;refresh(true)}});
 function pills(id,items,key){$(id).innerHTML=items.map(function(x){return'<button class="pill" data-k="'+key+'" data-v="'+esc(x[1])+'">'+esc(x[0])+'</button>'}).join('')}
-pills('qs',QS,'qs');pills('cats',CATS,'cats');pills('exs',[['More shops','more'],['Bonus','bonus'],['Closed & Removed','closed']],'ex');pills('hoods',HOODS.map(function(h){return[h,h]}),'hoods');
-$('fb').addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b)return;var k=b.dataset.k,v=b.dataset.v;
- if(k==='qs'){st.qs=st.qs===v?null:v;st.cats={};st.hoods={}}else if(k==='ex'){st.ex[v]=!st.ex[v]}else{st[k][v]=!st[k][v];st.qs=null}
- [].forEach.call($('fb').querySelectorAll('.pill'),function(p){var kk=p.dataset.k,vv=p.dataset.v;p.classList.toggle('on',kk==='qs'?st.qs===vv:!!st[kk][vv])});
- st.removed={};rebuild()});
+pills('qs',QS,'qs');pills('cats',CATS,'cats');pills('hoods',HOODS.map(function(h){return[h,h]}),'hoods');pills('exs',[['Closed','closed']],'ex');
+(function(){var m={};shops.forEach(function(x){if(inMore(x))m[x.a]=1});pills('cities',Object.keys(m).sort().map(function(c){return[c,c]}),'cities');$('cities').insertAdjacentHTML('afterbegin','<h4>CITIES</h4>')})();
+function syncF(){[].forEach.call($('fb').querySelectorAll('.pill'),function(p){var k=p.dataset.k,v=p.dataset.v;p.classList.toggle('on',k==='qs'?st.qs===v:!!st[k][v])});
+ $('fqs').hidden=st.fm!=='qs';$('fcu').hidden=st.fm!=='cu';[].forEach.call($('fm').children,function(b){b.classList.toggle('on',b.dataset.f===st.fm)});$('cities').hidden=!st.hoods.More}
+$('fm').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.fm=b.dataset.f;st.removed={};syncF();rebuild()});
+$('fb').addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b)return;var k=b.dataset.k,v=b.dataset.v;if(k==='qs')st.qs=v;else st[k][v]=!st[k][v];st.removed={};syncF();rebuild()});
 $('fh').onclick=function(){var o=$('fb').classList.toggle('open');$('fc').innerHTML=o?'&#9652;':'&#9662;'};
-$('tl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;ld.on=st.mode==='later';$('lt').hidden=!ld.on;[].forEach.call($('tl').children,function(x){x.classList.toggle('on',x===b)});rebuild()});
+syncF();
+$('tl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.mode=b.dataset.m;ld.on=st.mode==='later';if(ld.on&&nav)setNav(false);$('gob').hidden=ld.on;$('lt').classList.toggle('open',ld.on);[].forEach.call($('tl').children,function(x){x.classList.toggle('on',x===b)});rebuild()});
 $('ld').onchange=$('lti').onchange=function(){st.removed={};rebuild()};
 $('lsh').onclick=function(){var q=new URLSearchParams();q.set('date',$('ld').value);q.set('time',$('lti').value);var rm=Object.keys(st.removed);if(rm.length)q.set('removed',rm.join('|'));var u=location.origin+location.pathname+'?'+q.toString();function ok(){$('lms').textContent='Link copied';setTimeout(function(){$('lms').textContent=''},3000)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok).catch(function(){prompt('',u)});else ok()};
 $('q').addEventListener('input',function(){st.q=this.value;renderCards()});
@@ -267,7 +285,7 @@ $('q').addEventListener('input',function(){st.q=this.value;renderCards()});
 function openSheet(id){$(id).classList.add('open')}function closeSheet(id){$(id).classList.remove('open');setTimeout(function(){map.invalidateSize()},350)}
 document.addEventListener('click',function(e){var c=e.target.closest('[data-close]');if(c)closeSheet(c.dataset.close);if(e.target.closest('[data-mc]')||e.target===$('md'))$('md').classList.remove('open')});
 function modal(h){$('mdi').innerHTML=h;$('md').classList.add('open')}
-$('eta').onclick=function(){follow=true;cam()};
+$('eta').onclick=function(){follow=true;cam()};$('gob').onclick=function(){setNav(!nav)};
 $('bBuild').onclick=function(){renderCards();openSheet('build')};$('bMore').onclick=$('ham').onclick=function(){openSheet('more')};
 /* ---------- daily report ---------- */
 function dayInfo(d){var x=V.daily[iso(d)]||{hd:'',ft:''};var lines=(x.hd||'').split('\n').map(function(l){return l.trim()}).filter(function(l){return l.length>12&&l!=='×'});
@@ -293,11 +311,20 @@ function contact(role,msg){var sel=role||'';modal('<h2>Contact<button data-mc>×
  $('cg').onclick=function(){var em=$('ce').value.trim(),m=$('cm').value.trim();if(!sel){$('cs').textContent='Pick a reason above.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!m){$('cs').textContent='Add your email and a message.';return}
   $('cs').textContent='Sending...';post('Thrift Trail contact: '+sel,{name:$('cn').value||'(none)',email:em,message:'Reason: '+sel+'\n\n'+m},function(ok){$('cs').textContent=ok?'Sent. Thank you!':'That did not go through. Try again in a moment.'})}}
 $('tContact').onclick=function(){contact()};
-$('tRet').onclick=function(){modal('<h2>Retailers<button data-mc>×</button></h2><p class="small" style="margin:0 0 6px">For shop managers and vendors.</p><h3 class="sec">BOOTH OPENINGS</h3><button class="go" id="rb" style="width:100%">Post or ask about a booth opening</button><h3 class="sec">YOUR SHOP</h3><a class="lnk" href="/shops/update/">Update my shop listing</a><a class="lnk" href="/sponsors/">Become a Featured Shop</a><a class="lnk" href="/vendors/">Vendor supply picks</a>');$('rb').onclick=function(){contact('Vendor','Booth opening: ')}};
+var BOOTHS=[];
+function form(title,back,fields,btn,subject,extra){modal('<h2>'+title+'<button data-mc>×</button></h2><div class="form">'+fields.map(function(f,i){return'<label for="f'+i+'">'+f[0]+'</label>'+(f[2]==='area'?'<textarea class="t" id="f'+i+'" rows="3"></textarea>':f[2]==='role'?'<select id="f'+i+'"><option>Owner</option><option>Manager</option><option>Staff</option></select>':'<input class="t" id="f'+i+'" type="'+(f[2]||'text')+'">')}).join('')+'</div><div class="small" id="fs" style="min-height:18px"></div><button class="go" id="fg" style="width:100%">'+btn+'</button><button class="pill" id="fb2" style="margin:10px 0 0">‹ Back</button>');
+ $('fb2').onclick=back;$('fg').onclick=function(){var d={},bad=false;fields.forEach(function(f,i){var v=$('f'+i).value.trim();d[f[1]]=v;if(f[3]&&!v)bad=true;if(f[2]==='email'&&!okEm(v))bad=true});
+  if(bad){$('fs').textContent='Please fill in the shop, your name and a valid email.';return}
+  $('fs').textContent='Sending...';post(subject+' ('+(d.shop||'')+')',d,function(ok){if(ok){$('fg').hidden=true;$('fs').textContent='Thank you! We will be in touch.'}else $('fs').textContent='That did not go through. Try again in a moment.'})}}
+function retailers(){modal('<h2>Retailers<button data-mc>×</button></h2><p class="small" style="margin:0 0 6px">For shop managers and vendors.</p><h3 class="sec">VENDOR BOOTHS</h3>'+(BOOTHS.length?BOOTHS.map(function(b){return'<div class="card" style="display:block"><div class="nm">'+esc(b.shop)+'</div><div class="small">'+esc(b.details)+'</div></div>'}).join(''):'<p class="small" style="margin:2px 0 8px">No booth vacancies posted right now.</p>')+'<button class="go" id="rpost" style="width:100%">Post a booth vacancy</button><button class="pill" id="rask" style="margin:8px 0 0">Vendor? Ask about a booth</button><h3 class="sec">YOUR SHOP</h3><a class="lnk" href="/shops/update/">Update my shop listing</a><button class="go" id="rfeat" style="width:100%;margin-top:6px">Become a Featured Shop</button>');
+ $('rpost').onclick=function(){form('Post a booth vacancy',retailers,[['Shop name','shop','text',1],['Your name','name','text',1],['Email','email','email',1],['Booth details (size, rent, what is included)','booth','area']],'Post vacancy','Thrift Trail: booth vacancy')};
+ $('rask').onclick=function(){contact('Vendor','Booth question: ')};
+ $('rfeat').onclick=function(){form('Shop information',retailers,[['Shop name','shop','text',1],['Shop address','address','text'],['Your name','name','text',1],['Your role','role','role'],['Email','email','email',1],['Phone','phone','tel']],"I'm interested in being a featured shop",'Thrift Trail: Featured shop interest')}}
+$('tRet').onclick=retailers;
 var SITE='https://423thrift.com/',POSTER='https://drive.google.com/file/d/1iPSBSsrxgnbQx0cD6XsQbsGKOPrdvz2w/view';
 function shareMsg(t){var e=$('shs');if(e){e.textContent=t;setTimeout(function(){e.textContent=''},4000)}}
-function printTrail(){var o=st.order,w=window.open('','_blank');if(!w){shareMsg('Allow pop-ups to print');return}
- w.document.write('<title>Chattanooga Thrift Trail</title><body style="font:14px sans-serif;margin:24px"><h2>Chattanooga Thrift Trail</h2>'+o.map(function(x,i){return'<p style="margin:0 0 10px"><b>'+(i+1)+'. '+esc(x.n)+'</b><br>'+esc(x.ad||'')+'<br>'+esc(dec(x.h||''))+'</p>'}).join('')+'</body>');w.document.close();w.focus();setTimeout(function(){w.print()},300)}
+function printTrail(){var o=st.order;$('md').classList.remove('open');$('prb').innerHTML='<h2 style="margin:4px 0 10px">Chattanooga Thrift Trail</h2>'+o.map(function(x,i){return'<p style="margin:0 0 10px"><b>'+(i+1)+'. '+esc(x.n)+'</b><br>'+esc(x.ad||'')+'<br>'+esc(dec(x.h||''))+'</p>'}).join('');openSheet('prt')}
+$('prgo').onclick=function(){window.print()};
 var HS='<p>Add it to your home screen and it opens like an app, with one tap. Updates arrive on their own.</p><h4>iPhone &amp; iPad (Safari)</h4><ol><li>Open this page in <b>Safari</b>, not inside Facebook, Instagram, or another app&rsquo;s built-in browser.</li><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>. If you don&rsquo;t see it, tap <b>View More</b> first.</li><li>Tap <b>Add</b>.</li></ol><h4>Android (Chrome)</h4><ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>three dots</b> at the top right.</li><li>Tap <b>Add to Home screen</b> (or <b>Install app</b>).</li><li>Tap <b>Add</b> or <b>Install</b>.</li></ol><p><b>Samsung Internet:</b> tap the menu (three lines), then <b>Add page to</b>, then <b>Home screen</b>.</p><h4>Mac</h4><ol><li><b>Safari</b> (macOS Sonoma or newer): File menu, <b>Add to Dock&hellip;</b>, then <b>Add</b>.</li><li><b>Chrome:</b> three dots, <b>Save and share</b>, then <b>Install page as app</b>.</li></ol><h4>Windows PC</h4><ol><li><b>Chrome:</b> three dots, <b>Save and share</b>, then <b>Install page as app</b>.</li><li><b>Edge:</b> three dots, <b>Apps</b>, then <b>Install this site as an app</b>.</li></ol><p class="small">On an iPhone, the home-screen shortcut can keep its own saved progress, separate from what you did in Safari.</p>';
 $('tShare').onclick=function(){modal('<h2>Save &amp; Share<button data-mc>×</button></h2><h3 class="sec" style="margin-top:4px">TAKE IT WITH YOU</h3><div><button class="pill" id="s-print">🖨️ Print the Trail</button><button class="pill" id="s-app">📲 Get the Web App</button></div><h3 class="sec">SHARE THE TRAIL</h3><div><button class="pill" id="s-ig">📷 Instagram</button><button class="pill" id="s-fb">📘 Facebook</button><button class="pill" id="s-x">📣 X</button><button class="pill" id="s-tx">📱 Text It</button><button class="pill" id="s-cp">🔗 Copy Link</button></div><div class="small" id="shs" style="min-height:18px;margin-top:4px"></div><h3 class="sec">ENJOYING THE TRAIL?</h3><a class="lnk" target="_blank" rel="noopener" href="https://venmo.com/derekp13">Tip via Venmo</a><a class="lnk" target="_blank" rel="noopener" href="https://cash.app/$derekp">Tip via Cash App</a>');
  $('s-print').onclick=printTrail;
@@ -307,20 +334,35 @@ $('tShare').onclick=function(){modal('<h2>Save &amp; Share<button data-mc>×</bu
  $('s-tx').onclick=function(){var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);location.href='sms:'+(ios?'&':'?')+'body='+encodeURIComponent('Hey, check out this thrift trail site, it would be awesome for our treasure hunts! '+SITE)};
  $('s-cp').onclick=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(SITE).then(function(){shareMsg('Link copied')}).catch(function(){shareMsg(SITE)});else shareMsg(SITE)};
  $('s-ig').onclick=function(){fetch('/trail-poster-instagram.jpg').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){var f=new File([bl],'chattanooga-thrift-trail.jpg',{type:bl.type});if(navigator.canShare&&navigator.canShare({files:[f]})&&navigator.share)return navigator.share({files:[f],title:'Chattanooga Thrift Trail',text:'Chattanooga thrift trail: 423thrift.com'});window.open('/trail-poster-instagram.jpg','_blank')}).catch(function(e){if(e&&e.name==='AbortError')return;window.open(POSTER,'_blank')})}};
-$('tAcct').onclick=function(){var a={};try{a=JSON.parse(localStorage.getItem('ctt-account')||'null')||{}}catch(e){}
- modal('<h2>Account<button data-mc>×</button></h2><input class="t" id="an" placeholder="Name" value="'+esc(a.name||'')+'"><input class="t" id="ae" type="email" placeholder="Email" value="'+esc(a.email||'')+'"><button class="go" id="as" style="width:100%">Save</button>');
- $('as').onclick=function(){a.name=$('an').value.trim();a.email=$('ae').value.trim();try{localStorage.setItem('ctt-account',JSON.stringify(a))}catch(e){}$('md').classList.remove('open')}};
+var SHEET='https://script.google.com/macros/s/AKfycbxEQgGCzRxulLLKXTYmpYFH5Ivm5RX7WFiO576UPUOK3EjvIxy-r29tdX-w7-FCYgIb/exec';
+var ICONS=[['🚗','Car'],['🚙','SUV'],['🛻','Pickup'],['🛵','Scooter'],['🚀','Rocket'],['🛸','Flying saucer'],['🦅','Eagle'],['🏂','Snowboarder'],['🔥','Fire'],['🦖','T-Rex'],['👽','Alien'],['😺','Cat'],['💸','Money'],['🪣','Treasure chest'],['🎱','Eight ball'],['🍕','Pizza'],['🍩','Donut'],['🍑','Peach'],['🍆','Eggplant'],['💖','Heart'],['🇺🇸','USA'],['📍','Pin']],ICON_DEF='🚗';
+function acct(){try{return JSON.parse(localStorage.getItem('ctt-account')||'null')||{}}catch(e){return{}}}
+function iconNow(){var i=acct().icon;for(var k=0;k<ICONS.length;k++)if(ICONS[k][0]===i)return i;return ICON_DEF}
+function meHtml(){return'<div style="font-size:28px;line-height:1;filter:drop-shadow(0 1px 2px #0007)">'+iconNow()+'</div>'}
+function acctLabel(){var a=acct();$('tAcct').textContent=a.name?'Hi, '+a.name:'Account'}
+function okEm(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)}
+$('tAcct').onclick=function(){var a=acct(),pick=iconNow();
+ modal('<h2>Account<button data-mc>×</button></h2><label class="small" for="an">What should we call you?</label><input class="t" id="an" maxlength="40" value="'+esc(a.name||'')+'"><label class="small" for="ae">Email</label><input class="t" id="ae" type="email" maxlength="80" value="'+esc(a.email||'')+'"><h3 class="sec">YOUR ICON ON THE MAP</h3><div id="aic" style="display:flex;flex-wrap:wrap;gap:6px">'+ICONS.map(function(o){return'<button type="button" class="pill" data-ic="'+o[0]+'" aria-label="'+o[1]+'" title="'+o[1]+'" style="font-size:22px;padding:4px 9px;margin:0'+(o[0]===pick?';background:#2f5d50':'')+'">'+o[0]+'</button>'}).join('')+'</div><div class="small" id="am" style="min-height:18px;margin-top:6px"></div><div style="display:flex;gap:8px"><button class="go" id="as" style="flex:1">Save</button>'+((a.name||a.email||a.icon)?'<button class="pill" id="ac" style="margin:0">Clear From This Device</button>':'')+'</div>');
+ $('aic').onclick=function(e){var b=e.target.closest('[data-ic]');if(!b)return;pick=b.dataset.ic;[].forEach.call($('aic').children,function(x){x.style.background=x===b?'#2f5d50':''})};
+ $('as').onclick=function(){var nm=$('an').value.trim(),em=$('ae').value.trim(),prev=acct();if(em&&!okEm(em)){$('am').textContent='That email does not look right. You can leave it blank.';return}
+  var sent=(em&&em===prev.email)?!!prev.sent:false;
+  try{if(nm||em||pick!==ICON_DEF)localStorage.setItem('ctt-account',JSON.stringify({name:nm,email:em,icon:pick,sent:sent}));else localStorage.removeItem('ctt-account')}catch(e){$('am').textContent='This browser would not let us save.';return}
+  if(em&&!sent){try{fetch(SHEET,{method:'POST',mode:'no-cors',body:new URLSearchParams({name:nm||'',email:em,source:'account'})}).catch(function(){})}catch(e){}
+   post('Thrift Trail: new account contact',{name:nm||'(no name)',email:em,message:'Saved an optional Trail account.'},function(ok){if(ok){try{var c=acct();if(c.email===em){c.sent=true;localStorage.setItem('ctt-account',JSON.stringify(c))}}catch(e){}}})}
+  if(meM)meM.setIcon(L.divIcon({className:'',html:meHtml(),iconSize:[28,28],iconAnchor:[14,14]}));acctLabel();$('am').textContent=nm?'Saved. Hi, '+nm+'!':'Saved.'};
+ var cl=$('ac');if(cl)cl.onclick=function(){try{localStorage.removeItem('ctt-account')}catch(e){}$('an').value='';$('ae').value='';pick=ICON_DEF;[].forEach.call($('aic').children,function(x){x.style.background=x.dataset.ic===ICON_DEF?'#2f5d50':''});$('am').textContent='Cleared from this device.';if(meM)meM.setIcon(L.divIcon({className:'',html:meHtml(),iconSize:[28,28],iconAnchor:[14,14]}));acctLabel()}};
+acctLabel();
 fetch('/version.txt').then(function(r){return r.text()}).then(function(t){$('foot').innerHTML='© '+new Date().getFullYear()+' Chattanooga Thrift Trail · '+esc(t.trim().split('-')[0])}).catch(function(){$('foot').innerHTML='© '+new Date().getFullYear()+' Chattanooga Thrift Trail'});
 /* ---------- header auto-hide + pull down ---------- */
-var ht=null;function showHdr(){$('hdr').classList.remove('gone');clearTimeout(ht);ht=setTimeout(hideHdr,5000);setTimeout(function(){map.invalidateSize()},400)}
+var ht=null;function showHdr(){$('hdr').classList.remove('gone');clearTimeout(ht);ht=setTimeout(hideHdr,15000);setTimeout(function(){map.invalidateSize()},400)}
 function hideHdr(){$('hdr').classList.add('gone');setTimeout(function(){map.invalidateSize()},400)}
-ht=setTimeout(hideHdr,5000);
+ht=setTimeout(hideHdr,15000);
 var ty=null;function ts(e){ty=e.touches[0].clientY}function tm(e){if(ty!=null&&e.touches[0].clientY-ty>50){ty=null;showHdr();startWatch();lastRoutePos=0;lastReq=null;maybeRoute()}}
 ['turn','stats','hdr'].forEach(function(id){$(id).addEventListener('touchstart',ts,{passive:true});$(id).addEventListener('touchmove',tm,{passive:true})});
 var ez=document.createElement('div');ez.style.cssText='position:fixed;top:0;left:0;right:0;height:22px;z-index:1500';ez.addEventListener('touchstart',ts,{passive:true});ez.addEventListener('touchmove',tm,{passive:true});ez.addEventListener('click',showHdr);document.body.appendChild(ez);
 /* ---------- go ---------- */
 window.addEventListener('resize',function(){map.invalidateSize()});window.addEventListener('load',function(){map.invalidateSize()});setTimeout(function(){map.invalidateSize()},300);
-(function(){var q=new URLSearchParams(location.search),d=q.get('date');if(d){$('ld').value=d;if(q.get('time'))$('lti').value=q.get('time');var rm=q.get('removed');if(rm)rm.split('|').forEach(function(n){st.removed[n]=1});st.mode='later';ld.on=true;$('lt').hidden=false;[].forEach.call($('tl').children,function(x){x.classList.toggle('on',x.dataset.m==='later')})}})();
+(function(){var q=new URLSearchParams(location.search),d=q.get('date');if(d){$('ld').value=d;if(q.get('time'))$('lti').value=q.get('time');var rm=q.get('removed');if(rm)rm.split('|').forEach(function(n){st.removed[n]=1});st.mode='later';ld.on=true;$('lt').classList.add('open');[].forEach.call($('tl').children,function(x){x.classList.toggle('on',x.dataset.m==='later')})}})();
 rebuild();startWatch();
 window.__v3=st;
 })();
