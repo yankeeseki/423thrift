@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>V3 Test | Chattanooga Thrift Trail</title>
+<title>V3 Test | Chattanooga Thrift Trail</title><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/navmap/maplibre-gl.css?v=36.139">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -56,9 +56,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .dl{font-size:12px;color:#8a5a00;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .info{border:1px solid #2f5d50;background:#fff;color:#2f5d50;border-radius:8px;font-size:11px;font-weight:800;padding:2px 8px;margin-top:3px}
 .card{flex-wrap:wrap}.card .dl{flex:1 1 100%;white-space:normal}
-.card .g{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #cdbf9f;border-radius:8px;overflow:hidden}
-.card .g button{height:40px;border:0;border-right:1px solid #cdbf9f;border-bottom:1px solid #cdbf9f;background:#f6efdc;font-size:17px;padding:0}
-.card .g button:nth-child(2n){border-right:0}.card .g svg{display:block;margin:auto}.card .g button:nth-child(n+3){border-bottom:0}
+.card .g{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:2px}
+.card .g button{height:40px;border:1px solid #cdbf9f;border-radius:10px;background:#f6efdc;font-size:17px;padding:0}
+.card .g svg{display:block;margin:auto}
 .heart{color:#f5b800;margin-left:4px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 -12px 14px;border-top:2px solid #2f5d50}
 .tiles button{background:#fbf7ee;color:#2f5d50;border:0;border-right:2px solid #2f5d50;border-bottom:2px solid #2f5d50;border-radius:0;padding:30px 8px;font-weight:800;font-size:15px;text-decoration:none;text-align:center}
@@ -83,10 +83,54 @@ input.t,textarea.t{width:100%;border:2px solid #cdbf9f;border-radius:10px;paddin
 @media print{#app,.sheet:not(#prt),.modal{display:none!important}html,body{overflow:visible!important;height:auto!important;background:#fff}#prt{position:static!important;transform:none!important;display:block!important;background:#fff}#prt .top{display:none}#prt .body{overflow:visible}}
 .seg button.on{background:#2f5d50;color:#fff}.form label{display:block;font-size:12px;font-weight:700;margin:8px 0 2px;color:#4a3f2d}.form select{width:100%;border:2px solid #cdbf9f;border-radius:10px;padding:10px;font:inherit;background:#fff}
 #spd{position:absolute;right:8px;bottom:56px;z-index:500;width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid #d93025;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1;box-shadow:0 2px 6px #0004}#spd b{font-size:16px}#spd span{font-size:8px}#spd[hidden],#rec[hidden]{display:none}#rec{position:absolute;left:8px;bottom:56px;z-index:500;background:#1a73e8;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:800;font-size:13px;box-shadow:0 2px 6px #0004}.maplibregl-ctrl-attrib{font-size:9px}
+/* v1 Navigate view styles (copied from the live site) */
+/* v35.0 (Mod): Loop / Navigate switch on the map */
+#ctt-viewpill { display: none !important; position: absolute; left: 8px; top: 8px; z-index: 1000; display: flex; background: #fff; border-radius: 16px; box-shadow: 0 1px 5px rgba(0,0,0,.35); overflow: hidden; }
+#ctt-viewpill button { border: 0; background: #fff; color: #444; font: 700 12px 'Libre Franklin', sans-serif; padding: 6px 12px; cursor: pointer; }
+#ctt-viewpill button.on { background: var(--rust, #ae4c2c); color: #fff; }
+#ctt-navmap .maplibregl-ctrl-top-right { top: 6px; }
+@media (orientation: landscape) and (max-height: 520px) { #ctt-viewpill { display: none !important; } }
+#ctt-navmap .maplibregl-ctrl-attrib { background: transparent !important; box-shadow: none !important; margin: 0 !important; min-height: 0 !important; } #ctt-navmap .maplibregl-ctrl-attrib-button { width: 9px !important; height: 9px !important; background-size: 7px !important; opacity: .4; } #ctt-navmap .maplibregl-ctrl-attrib.maplibregl-compact { padding: 0 !important; min-height: 9px !important; } #ctt-navmap .maplibregl-ctrl-attrib-inner { font-size: 9px; background: rgba(255,255,255,.9); border-radius: 6px; padding: 1px 4px; }
+@media not all and (orientation: landscape) and (max-height: 520px) { .ctt-nav-view .ctt-full-toggle { display: none !important; } } /* v36.8 (Mod): only one full-screen button in the Navigate view */
+#ctt-navfs { display: none !important; position: absolute; right: 10px; top: 112px; z-index: 5; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #202124; color: #fff; font-size: 20px; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+#ctt-navmap.ctt-navfull { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 2147483000 !important; }
+@media (orientation: landscape) and (max-height: 520px) { #ctt-navfs { display: none; } }
+#ctt-navmap .maplibregl-ctrl-top-right { top: 96px; } /* v36.61 (Mod): the zoom and compass controls sit below the turn bar */
+#ctt-navre { position: absolute; left: 12px; bottom: 92px; z-index: 6; border: 0; border-radius: 22px; background: #fff; color: #1a73e8; font: 700 15px 'Libre Franklin', sans-serif; padding: 10px 16px 10px 12px; box-shadow: 0 2px 8px rgba(0,0,0,.35); } #ctt-navre span { display: inline-block; transform: rotate(-45deg); margin-right: 4px; } /* v36.81 */
+.ctt-map-col { position: relative; } /* v36.86: base value only; the sticky and sideways rules are more specific */
+@media (orientation: landscape) and (max-height: 520px) {
+  #ctt-thrift-wrap .ctt-cta-row .ctt-follow-info, #ctt-map .ctt-follow-info { display: none !important; } /* v36.87 (Mod): sideways: the cream directions banner is gone, the mini Navigate view has its own */
+  #ctt-navmap #ctt-navbar { top: 4px; left: 4px; right: 4px; padding: 3px 10px; gap: 8px; } #ctt-navmap #ctt-navbar i { font-size: 26px; width: 32px; } #ctt-navmap #ctt-navbar b { font-size: 18px; } #ctt-navmap #ctt-navbar span { font-size: 13px; } #ctt-navmap #ctt-navbar em { font-size: 14px; }
+  #ctt-navmap #ctt-navinfo { left: 6px; right: 56px; bottom: 6px; padding: 3px 6px 3px 12px; border-radius: 20px; } #ctt-navmap #ctt-navinfo b { font-size: 16px; } #ctt-navmap #ctt-navinfo span { font-size: 12px; }
+  #ctt-navmap #ctt-navrc { width: 40px; height: 40px; right: 6px; bottom: 6px; font-size: 22px; }
+  #ctt-navmap #ctt-navspd { width: 40px; height: 40px; right: 6px; bottom: 52px; } #ctt-navmap #ctt-navspd b { font-size: 15px; } #ctt-navmap #ctt-navspd span { font-size: 9px; }
+  #ctt-navmap #ctt-navmap #ctt-navre { bottom: 52px; left: 6px; padding: 6px 12px 6px 8px; font-size: 12px; }
+  #ctt-navmap .maplibregl-ctrl-top-right { top: 52px; }
+}
+body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-names-toggle, body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-full-toggle { display: none !important; } /* v36.95 (Mod): the home map's Close X and Names button no longer show over full screen Navigate */
+#ctt-navx { display: none !important; } @media all { #ctt-navx { display: block; position: absolute; left: 10px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); top: auto; right: auto; z-index: 5; background: #fff; color: #333; border: 0; border-radius: 22px; padding: 10px 16px; font: 700 14px 'Libre Franklin', sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.35); } } @media (orientation: landscape) and (max-height: 520px) { #ctt-navx { left: auto; right: 8px; top: 8px; bottom: auto; } #ctt-navbar { right: 110px; } }
+#ctt-navbar { transition: transform .3s ease; } #ctt-navbar.ctt-navbar-away { transform: translateY(calc(-100% - 40px)); }
+#ctt-navbar { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 5; display: none; align-items: center; gap: 12px; background: #0e5f55; color: #fff; border-radius: 14px; padding: 8px 14px; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+#ctt-navbar em { font-style: normal; margin-left: auto; max-width: 46%; text-align: right; font: 700 19px/1.15 'Libre Franklin', sans-serif; opacity: 0; transition: opacity .4s ease; pointer-events: none; } #ctt-navbar em.on { opacity: 1; } /* v36.74 */
+#ctt-navbar i { font-style: normal; font-size: 38px; line-height: 1; width: 44px; text-align: center; }
+#ctt-navbar div { min-width: 0; } #ctt-navbar b { display: block; font-size: 24px; line-height: 1.1; } #ctt-navbar span { display: block; font-size: 16px; line-height: 1.2; opacity: .95; overflow-wrap: anywhere; }
+#ctt-navinfo { position: absolute; left: 12px; right: 70px; bottom: 24px; z-index: 5; display: none; align-items: center; justify-content: space-between; gap: 10px; background: #202124; color: #fff; border-radius: 28px; padding: 8px 8px 8px 18px; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+#ctt-navinfo b { display: block; font-size: 22px; color: #34a853; line-height: 1.1; } #ctt-navinfo span { display: block; font-size: 14px; color: #dadce0; }
+#ctt-navinfo button { display: none !important; } /* v36.75 (Mod): Exit button removed */
+#ctt-navinfo button { border: 0; border-radius: 20px; background: #ea4335; color: #fff; font: 700 15px 'Libre Franklin', sans-serif; padding: 10px 18px; }
+#ctt-navspd { position: absolute; right: 8px; bottom: 92px; z-index: 5; width: 58px; height: 58px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 3px solid #dadce0; flex-direction: column; align-items: center; justify-content: center; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.35); font-family: 'Libre Franklin', sans-serif; } #ctt-navspd b { font-size: 20px; color: #202124; } #ctt-navspd span { font-size: 9px; color: #5f6368; }
+#ctt-map.ctt-map-overview .leaflet-marker-icon { pointer-events: none !important; } /* v36.42 (Mod) */
+#ctt-navyou { font-size: 34px; line-height: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); pointer-events: none; }
+#ctt-navrc { display: block !important; color: #fff; font-size: 28px; line-height: 1; padding: 0; position: absolute; right: 8px; bottom: 24px; z-index: 5; width: 58px; height: 58px; border-radius: 50%; border: 0; background: #202124; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+#ctt-navgo { display: none !important; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5; background: #1a73e8; color: #fff; border: 0; border-radius: 22px; padding: 10px 26px; font: 700 15px 'Libre Franklin', sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.35); cursor: pointer; }
+.ctt-navpin-nm { position: absolute; top: 27px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 12px/1.1 'Libre Franklin', sans-serif; color: #202124; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; pointer-events: none; } /* v36.59 */
+.ctt-navpin { width: 24px; height: 24px; border-radius: 50%; background: #4a5a3a; color: #fff; font: 700 12px/1 sans-serif; display: flex; align-items: center; justify-content: center; border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.35); } /* v36.72 (Mod): no white ring, number centered */
+#ctt-map{display:none;position:fixed;inset:0;z-index:5000;background:#f1f3f4}#ctt-map.ctt-map-full{display:block}
 </style></head><body>
 <div id="app">
  <div id="hdr"><h1>CHATTANOOGA THRIFT TRAIL</h1><button id="ham" aria-label="Menu">&#9776;</button></div>
  <div id="turn"><div class="l"><span class="arr" id="tarr">&#8593;</span><div><div class="dist" id="tdist">Getting your location</div><div class="st" id="tst"></div></div></div><div class="nx" id="tnext"></div></div>
+ <div class="ctt-map-col" id="cttcol"><div id="ctt-map"><button class="ctt-full-toggle" id="cttxit" aria-label="Exit" style="display:none"></button></div></div>
  <div id="mapw"><div id="map"></div><div id="spd" hidden><b>0</b><span>mph</span></div><button id="rec" hidden>&#10148; Re-center</button><div id="etar"><button id="gob">GO</button><div id="eta" hidden></div></div></div>
  <div id="stats"></div>
  <div id="bar"><button id="bBuild">BUILD</button><a href="/itemsearch/" aria-label="ThriftiVision"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></a><button id="bMore">MORE</button></div>
@@ -368,7 +412,24 @@ $('q').addEventListener('input',function(){st.q=this.value;renderCards()});
 function openSheet(id){$(id).classList.add('open')}function closeSheet(id){$(id).classList.remove('open');setTimeout(function(){map.invalidateSize()},350)}
 document.addEventListener('click',function(e){var c=e.target.closest('[data-close]');if(c)closeSheet(c.dataset.close);if(e.target.closest('[data-mc]')||e.target===$('md'))$('md').classList.remove('open')});
 function modal(h){$('mdi').innerHTML=h;$('md').classList.add('open')}
-$('eta').onclick=function(){follow=true;cam()};$('gob').onclick=function(){setNav(!nav)};
+
+/* ---------- GO: run the live site's own navigation module (navmap.js) ---------- */
+window.cttNavRoute=null;
+window.cttFollowTarget=function(){var s=st.order[0];return s?{name:s.n,lat:s.la,lng:s.lo}:null};
+window.cttFollowFix=function(){};
+window.cttAllShops=function(){return shops.filter(function(x){return x.la&&x.lo}).map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};
+window.cttArriveHours=function(n){try{var x=byName[n];return x?status(x,today()).t:''}catch(e){return ''}};
+window.cttArrive=function(){var s=st.order[0];if(!s)return;st.visited[s.n]=1;st.order.shift();st.route=null;st.steps=null;st.leg=null;lastReq=null;refresh()};
+window.cttSkip=function(){var s=st.order[0];if(!s)return;st.removed[s.n]=1;st.order.shift();window.cttNavRoute={points:st.order.map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};refresh()};
+var v1Loading=null;
+function loadV1(){if(v1Loading)return v1Loading;v1Loading=new Promise(function(ok,bad){var s=document.createElement('script');s.src='/navmap.js?v=36.169';s.onload=ok;s.onerror=bad;document.head.appendChild(s)});return v1Loading}
+function openV1Nav(){if(!st.order.length)return;
+ window.cttNavRoute={points:st.order.map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};
+ var host=$('ctt-map');host.classList.add('ctt-map-full');
+ loadV1().then(function(){host.classList.remove('ctt-map-full');host.classList.add('ctt-map-full');var n=0,iv=setInterval(function(){var g=document.getElementById('ctt-navmap'),m=g&&g.querySelector('.maplibregl-canvas');n++;
+  if(m||n>40){clearInterval(iv);if(m)setTimeout(function(){window.dispatchEvent(new CustomEvent('ctt-follow',{detail:{on:true}}))},600)}},300)});}
+$('cttxit').onclick=function(){$('ctt-map').classList.remove('ctt-map-full');refresh(true)};
+$('eta').onclick=function(){follow=true;cam()};$('gob').onclick=openV1Nav;
 $('bBuild').onclick=function(){renderCards();openSheet('build')};$('bMore').onclick=$('ham').onclick=function(){openSheet('more')};
 /* ---------- daily report ---------- */
 function dayInfo(d){var x=V.daily[iso(d)]||{hd:'',ft:''};var lines=(x.hd||'').split('\n').map(function(l){return l.trim()}).filter(function(l){return l.length>12&&l!=='×'});
