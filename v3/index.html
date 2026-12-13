@@ -51,7 +51,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .m{flex:1;min-width:0}
 .card .nm{width:fit-content;max-width:100%;text-decoration:underline;text-underline-offset:2px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .ad{font-size:12px;color:#6b5e45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.num.cf{background:#7a4a21;width:28px;height:28px;font-size:14px}.xrow{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e3d8bd;border-radius:10px;padding:10px 12px;margin:8px 0;font:inherit;color:#2b2118}.xrow b{display:block}.xrow span{display:block;font-size:12px;color:#6b5e45}.xic{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.xic button{font-size:20px;padding:4px 8px;border:1px solid #cdbf9f;border-radius:10px;background:#fff}.xic button.on{background:#f6efdc;border-color:#2f5d50}
+.num.cf{background:#7a4a21;width:28px;height:28px;font-size:14px}.xl{display:block;font-weight:700;font-size:13px;margin:12px 0 4px}.xmsg{min-height:1.3em;margin:10px 0 0;font-weight:700;font-size:13px;color:#ae4c2c}.xrow{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e3d8bd;border-radius:10px;padding:10px 12px;margin:8px 0;font:inherit;color:#2b2118}.xrow b{display:block}.xrow span{display:block;font-size:12px;color:#6b5e45}.xic{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:2px 0}.xic button{font-size:22px;height:46px;padding:0;border:1px solid #cdbf9f;border-radius:10px;background:#fff}.xic button.on{background:#fbf6ea;border-color:#d4572b;box-shadow:0 0 0 2px #d4572b}
 .card .tier{background:none;border:0;padding:0 3px;font-size:14px;line-height:1}
 .card .cl{font-size:12px;font-weight:700;color:#b3361a}
 .card .cl.o{color:#1b8a6b}
@@ -421,7 +421,7 @@ document.addEventListener('click',function(e){var c=e.target.closest('[data-clos
 function modal(h){$('mdi').innerHTML=h;$('md').classList.add('open')}
 
 /* ---------- coffee stop and own stops ---------- */
-var ICONS=[['🛒','Shopping'],['🔧','Car'],['🩺','Doctor'],['💊','Pharmacy'],['🏦','Bank'],['⛽','Gas'],['📮','Post office'],['✂️','Haircut'],['🍽️','Food'],['🐾','Pet'],['📍','Other']],XKEY='v3-stops',pickIc=ICONS.length-1,places=null;
+var XKEY='v3-stops',pickIc=11,places=null;
 function loadX(){try{var d=JSON.parse(localStorage.getItem(XKEY)||'null');return d&&d.date===iso(new Date())&&Array.isArray(d.items)?d.items:[]}catch(e){return[]}}
 function saveX(){try{localStorage.setItem(XKEY,JSON.stringify({date:iso(new Date()),items:st.xs.filter(function(x){return !x.cf})}))}catch(e){}}
 st.xs=loadX();
@@ -443,22 +443,47 @@ function cfOptions(){var o=st.order.filter(function(x){return !x.cf}),now=today(
 var cfCur=[];
 function openCoffee(){cfCur=cfOptions();
  modal('<h2>Add a Coffee Stop<button data-mc>×</button></h2>'+(cfCur.length?cfCur.map(function(x,i){return'<button class="xrow" data-cf="'+i+'"><b>'+esc(x.c.n)+'</b><span>'+esc((x.c.a||'').replace(/, TN \d+$/,''))+' · +'+x.det.toFixed(1)+' mi'+(x.open?'':' · Opens '+fh(x.op))+'</span></button>'}).join(''):'<p class="small">No coffee shops near this part of the route.</p>'))}
-function cfRows(){cfCur=cfOptions();return cfCur.map(function(x,i){return'<button class="xrow" data-cf="'+i+'"><b>\u2615 '+esc(x.c.n)+'</b><span>'+esc((x.c.a||'').replace(/, TN \d+$/,''))+' \u00B7 +'+x.det.toFixed(1)+' mi'+(x.open?'':' \u00B7 Opens '+fh(x.op))+'</span></button>'}).join('')}
-function openOwn(){modal('<h2>Add a Stop<button data-mc>×</button></h2><input class="t" id="xq" placeholder="Where to?" autocomplete="off"><div id="xic" class="xic">'+ICONS.map(function(c,i){return'<button data-ic="'+i+'" class="'+(i===pickIc?'on':'')+'" aria-label="'+c[1]+'">'+c[0]+'</button>'}).join('')+'</div><div id="xsg">'+cfRows()+'</div>');
- if(!places&&!window.__plBusy){window.__plBusy=1;fetch('/places.json').then(function(r){return r.json()}).then(function(a){places=a}).catch(function(){window.__plBusy=0})}}
-var xsug=[];
-function xsearch(q){q=q.trim().toLowerCase();var el=$('xsg');if(!el)return;xsug=[];if(q.length<2||!places){el.innerHTML=cfRows();return}
+var XICONS=[['🛒','Shopping'],['🔧','Car'],['🩺','Doctor'],['💊','Pharmacy'],['🏦','Bank'],['⛽','Gas'],['📮','Post office'],['✂️','Haircut'],['🍽️','Food'],['☕','Coffee'],['🐾','Pet'],['📍','Other']],
+XGUESS=[[/\b(walmart|target|kroger|publix|aldi|costco|sam'?s|grocery|market|dollar|lowe'?s|home depot|store)\b/i,0],[/\b(oil|tire|tires|car wash|auto|mechanic|brake|jiffy|valvoline|garage)\b/i,1],[/\b(doctor|dr\.?|clinic|dentist|dental|hospital|urgent|medical|optometrist|eye)\b/i,2],[/\b(pharmacy|cvs|walgreens|rite aid)\b/i,3],[/\b(bank|credit union|atm)\b/i,4],[/\b(gas|fuel|shell|exxon|marathon|racetrac|circle k)\b/i,5],[/\b(post office|usps|ups|fedex|mail)\b/i,6],[/\b(hair|salon|barber|nails|haircut)\b/i,7],[/\b(coffee|starbucks|dunkin|latte|espresso)\b/i,9],[/\b(vet|veterinar\w*|petco|petsmart|groomer|grooming|pet store|pet)\b/i,10],[/\b(lunch|dinner|breakfast|restaurant|pizza|burger|taco|cafe|diner|food|grill|bbq)\b/i,8]];
+var xsug=[],xch=null,xTouched=false;pickIc=XICONS.length-1;
+function cfRows(){cfCur=cfOptions();return cfCur.map(function(x,i){return'<button class="xrow" data-cf="'+i+'"><b>☕ '+esc(x.c.n)+'</b><span>'+esc((x.c.a||'').replace(/, TN \d+$/,''))+' · +'+x.det.toFixed(1)+' mi'+(x.open?'':' · Opens '+fh(x.op))+'</span></button>'}).join('')}
+function recents(){try{var r=JSON.parse(localStorage.getItem('ctt-recent-stops')||'[]');return Array.isArray(r)?r.filter(function(x){return x&&x.nm&&isFinite(x.lat)&&isFinite(x.lng)}).slice(0,6):[]}catch(e){return[]}}
+function openOwn(){xch=null;xTouched=false;pickIc=XICONS.length-1;
+ modal('<h2>Add Your Own Stop<button data-mc>×</button></h2><form id="xf" autocomplete="off"><label class="xl" for="xq">Where to?</label><input class="t" id="xq" maxlength="60" placeholder="Walmart, oil change, Dr. Smith, lunch"><div id="xsg"></div><label class="xl" for="xa">Address</label><input class="t" id="xa" maxlength="120" placeholder="Street address, or the business name and city"><label class="xl">Pick an icon</label><div id="xic" class="xic">'+XICONS.map(function(c,i){return'<button type="button" data-ic="'+i+'" class="'+(i===pickIc?'on':'')+'" aria-label="'+c[1]+'">'+c[0]+'</button>'}).join('')+'</div><label class="xl" for="xt">Appointment time (optional)</label><input class="t" type="time" id="xt"><p class="xmsg" id="xmsg"></p><button type="submit" class="go" id="xgo" style="width:100%">Add to My Trail</button></form>');
+ showSug();
+ if(!places&&!window.__plBusy){window.__plBusy=1;fetch('/places.json').then(function(r){return r.json()}).then(function(a){places=a;showSug()}).catch(function(){window.__plBusy=0})}
+ setTimeout(function(){var q=$('xq');if(q)q.focus()},60)}
+function showSug(){var el=$('xsg');if(!el)return;var q=$('xq').value.trim().toLowerCase();xsug=[];
+ if(q.length<2){var rc=recents();xsug=rc.map(function(r){return{p:[r.nm,r.ad||'','',+r.lat,+r.lng]}});el.innerHTML=xsug.map(function(o,i){return'<button type="button" class="xrow" data-xi="'+i+'"><b>'+esc(o.p[0])+'</b><span>Recent'+(o.p[1]?' · '+esc(o.p[1]):'')+'</span></button>'}).join('')+cfRows();return}
+ if(!places){el.innerHTML='';return}
  var toks=q.split(/\s+/),c=st.pos?{la:st.pos.lat,lo:st.pos.lng}:{la:35.0456,lo:-85.3097},out=[];
- places.forEach(function(p){if(!p[1]||/Be Caffeinated/i.test(p[0]))return;var w=p[0].toLowerCase().split(/[^a-z0-9']+/);if(!toks.every(function(t){return w.some(function(x){return x.indexOf(t)===0})}))return;out.push({p:p,d:hav(c.la,c.lo,p[3],p[4])})});
- out.sort(function(a,b){return a.d-b.d});xsug=out.slice(0,8);
- el.innerHTML=xsug.map(function(o,i){return'<button class="xrow" data-xi="'+i+'"><b>'+esc(o.p[0])+'</b><span>'+esc(o.p[1]+(o.p[2]?', '+o.p[2]:''))+'</span></button>'}).join('')}
+ places.forEach(function(p){if(!p[1]||/Be Caffeinated/i.test(p[0]))return;var nm=p[0].toLowerCase(),w=nm.split(/[^a-z0-9']+/);if(!toks.every(function(t){return w.some(function(x){return x.indexOf(t)===0})}))return;out.push({p:p,d:hav(c.la,c.lo,p[3],p[4]),s:nm.indexOf(q)===0?0:1})});
+ out.sort(function(a,b){return a.s-b.s||a.d-b.d});xsug=out.slice(0,6);
+ el.innerHTML=xsug.map(function(o,i){return'<button type="button" class="xrow" data-xi="'+i+'"><b>'+esc(o.p[0])+'</b><span>'+esc([o.p[1],o.p[2]].filter(Boolean).join(', '))+' · '+o.d.toFixed(1)+' mi away</span></button>'}).join('')}
 function openX(k){openOwn()}
+function geo(q,cb){fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&viewbox=-86.4,35.5,-84.4,34.5&q='+encodeURIComponent(q),{headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){cb(a&&a[0]?{la:parseFloat(a[0].lat),lo:parseFloat(a[0].lon),label:String(a[0].display_name||'')}:null,false)}).catch(function(){cb(null,true)})}
+/* with an appointment time the stop goes after the last shop that still fits before it, otherwise where it adds the least driving */
+function placeAt(list,x,tm){var m=/^(\d{1,2}):(\d{2})$/.exec(tm||'');if(!m){cheapest(list,x);return}
+ var appt=+m[1]+(+m[2])/60,n=new Date(),t=n.getHours()+n.getMinutes()/60,prev=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null,at=0,mi=function(a,b){return hav(a.la,a.lo,b.la,b.lo)*1.35};
+ for(var i=0;i<list.length;i++){t+=(prev?mi(prev,list[i]):0)/25+20/60;if(t+mi(list[i],x)/25+10/60<=appt){at=i+1;prev=list[i]}else break}
+ list.splice(at,0,x)}
+function addOwn(nm,ad,la,lo,tm){var base=nm||'My stop',n=base,k=2;while(st.xs.some(function(y){return y.n===n})||byName[n])n=base+' ('+(k++)+')';
+ var it={n:n,a:'',c:'Own',la:la,lo:lo,ad:ad,h:'',ex:1,ic:XICONS[pickIc][0],tm:tm||''};st.xs.push(it);saveX();placeAt(st.order,it,tm);
+ try{var rl=recents().filter(function(r){return !(r.nm===nm&&r.ad===ad)});rl.unshift({nm:nm||base,ad:ad,lat:la,lng:lo});localStorage.setItem('ctt-recent-stops',JSON.stringify(rl.slice(0,8)))}catch(e){}
+ $('md').classList.remove('open');refresh(true)}
 $('mdi').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.cf!=null){var x=cfCur[+b.dataset.cf];if(!x)return;var c=x.c,it={n:c.n,a:'',c:'Coffee',la:c.la,lo:c.lo,ad:c.a,h:'',ex:1,cf:1};st.xs=st.xs.filter(function(y){return !y.cf});st.order=st.order.filter(function(y){return !y.cf});st.xs.push(it);st.order.unshift(it);$('md').classList.remove('open');refresh(true)}
- else if(b.dataset.ic!=null){pickIc=+b.dataset.ic;[].forEach.call($('xic').children,function(q,i){q.classList.toggle('on',i===pickIc)})}
- else if(b.dataset.xi!=null){var o=xsug[+b.dataset.xi];if(!o)return;var nm=o.p[0],k=2;while(st.xs.some(function(y){return y.n===nm})||byName[nm])nm=o.p[0]+' '+(k++);
-  var it2={n:nm,a:'',c:'Own',la:o.p[3],lo:o.p[4],ad:o.p[1]+(o.p[2]?', '+o.p[2]:''),h:'',ex:1,ic:ICONS[pickIc][0]};st.xs.push(it2);saveX();cheapest(st.order,it2);$('md').classList.remove('open');refresh(true)}});
-$('mdi').addEventListener('input',function(e){if(e.target.id==='xq')xsearch(e.target.value)});
+ else if(b.dataset.ic!=null){xTouched=true;pickIc=+b.dataset.ic;[].forEach.call($('xic').children,function(q,i){q.classList.toggle('on',i===pickIc)})}
+ else if(b.dataset.xi!=null){var o=xsug[+b.dataset.xi];if(!o)return;var p=o.p;$('xq').value=p[0];$('xa').value=[p[1],p[2]].filter(Boolean).join(', ')||(p[0]+', Chattanooga');xch={la:p[3],lo:p[4],nm:p[0],ad:$('xa').value};$('xsg').innerHTML='';guessIc()}});
+function guessIc(){if(xTouched)return;var v=$('xq').value,g=XICONS.length-1;for(var i=0;i<XGUESS.length;i++)if(XGUESS[i][0].test(v)){g=XGUESS[i][1];break}pickIc=g;[].forEach.call($('xic').children,function(q,k){q.classList.toggle('on',k===pickIc)})}
+$('mdi').addEventListener('input',function(e){if(e.target.id==='xq'){xch=null;showSug();guessIc()}else if(e.target.id==='xa')xch=null});
+$('mdi').addEventListener('submit',function(e){if(e.target.id!=='xf')return;e.preventDefault();var nm=$('xq').value.trim(),ad=$('xa').value.trim(),msg=$('xmsg'),go=$('xgo'),tm=$('xt').value||'';
+ if(!nm&&!ad){msg.textContent='Add a name or an address first.';return}
+ msg.textContent='Looking it up…';go.disabled=true;
+ var fin=function(h,failed){go.disabled=false;if(!h){msg.textContent=failed?'Could not reach the address search. Check your connection and try again.':'We could not find that spot. Try the street address with the city, like 123 Main St, Chattanooga.';return}
+  if(hav(h.la,h.lo,35.0456,-85.3097)>100){msg.textContent='That looks far from Chattanooga. Check the address and try again.';return}
+  addOwn(nm||h.label.split(',').slice(0,2).join(',').trim(),ad||h.label.split(',').slice(0,3).join(',').trim(),h.la,h.lo,tm)};
+ if(xch&&xch.nm===nm&&xch.ad===ad)fin({la:xch.la,lo:xch.lo,label:nm+', '+ad},false);else geo(ad||nm,fin)});
 
 /* ---------- GO: run the live site's own navigation module (navmap.js) ---------- */
 window.cttNavRoute=null;
