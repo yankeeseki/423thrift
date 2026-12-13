@@ -89,7 +89,7 @@ input.t,textarea.t{width:100%;border:2px solid #cdbf9f;border-radius:10px;paddin
 <div class="sheet" id="build"><div class="top"><button class="x" data-close="build" aria-label="Close">&#8963;</button>
  <div class="seg" id="tl"><button data-m="today" class="on">TODAY</button><button data-m="later">LATER</button></div><input id="q" placeholder="Search shops"></div>
  <div class="body"><button class="fh" id="fh"><span>FILTER</span><span id="fc">&#9662;</span></button>
- <div class="fb" id="fb"><h4>QUICK START</h4><div id="qs"></div><h4>CATEGORY</h4><div id="cats"></div><h4>NEIGHBORHOOD</h4><div id="hoods"></div></div>
+ <div class="fb" id="fb"><h4>QUICK START</h4><div id="qs"></div><h4>CATEGORY</h4><div id="cats"></div><h4>NEIGHBORHOOD</h4><div id="hoods"></div><h4>MORE</h4><div id="exs"></div></div>
  <div id="cards"></div></div></div>
 
 <div class="sheet" id="more"><div class="top"><button class="x" data-close="more" aria-label="Close">&#8963;</button></div>
@@ -115,7 +115,7 @@ function hav(a,b,c,d){var R=3958.8,p=Math.PI/180,x=Math.sin((c-a)*p/2),y=Math.si
 function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 /* ---------- data ---------- */
-var shops=V.shops.filter(function(s){return !s.x&&!s.b});
+var shops=V.shops.filter(function(s){return !s.x&&!s.gt});
 var byName={};V.shops.forEach(function(s){byName[s.n]=s});
 function hoodOf(s){var a=s.a,ad=s.ad||'';
  if(/Hwy 58|Highway 58|TN-58|Hwy\. 58/i.test(ad))return'Hwy 58';
@@ -147,19 +147,20 @@ function dealsFor(name,now){var d=V.details[name];if(!d||!d.s)return[];var is=is
   if(lab&&lab.indexOf(dn)<0&&!/^Daily/.test(lab))return;if(/^(1st|2nd|3rd|4th|Last)/.test(lab))return;
   out.push(txt.charAt(0).toUpperCase()+txt.slice(1))});return out}
 /* ---------- state ---------- */
-var st={mode:'today',cats:{},hoods:{},qs:null,q:'',order:[],removed:{},visited:{},pos:null,route:null,steps:null,legStart:null};
+var st={mode:'today',cats:{},hoods:{},ex:{},qs:null,q:'',order:[],removed:{},visited:{},pos:null,route:null,steps:null,legStart:null};
 function today(){return new Date()}
-function pool(){var now=today(),L=null;
+function pool(){var now=today(),L=null,ex=st.ex;
  if(st.qs==='scenic')L=V.scenic;else if(st.qs==='lookout')L=V.lookout;else if(st.qs==='north')L=V.north;
- var p=shops.filter(function(s){
-  if(L&&L.indexOf(s.n)<0)return false;
+ var cs=Object.keys(st.cats).filter(function(k){return st.cats[k]}),hs=Object.keys(st.hoods).filter(function(k){return st.hoods[k]});
+ return shops.filter(function(s){
+  if(L){if(L.indexOf(s.n)<0)return false}
+  else if(s.bd){if(!ex.bonus)return false}
+  else if(s.bn){if(!ex.more&&!cs.length&&!hs.length&&st.qs!=='vint')return false}
   if(st.qs==='vint'&&s.c==='Thrift Store')return false;
-  var cs=Object.keys(st.cats).filter(function(k){return st.cats[k]});if(cs.length&&cs.indexOf(s.c)<0)return false;
-  var hs=Object.keys(st.hoods).filter(function(k){return st.hoods[k]});if(hs.length&&hs.indexOf(hoodOf(s))<0)return false;
-  if(st.mode==='today'&&status(s,now).x)return false;
-  if(st.removed[s.n]||st.visited[s.n])return false;return true});
- if(!L&&!st.qs&&!Object.keys(st.cats).some(function(k){return st.cats[k]})&&!Object.keys(st.hoods).some(function(k){return st.hoods[k]}))p=p.filter(function(s){return V.scenic.indexOf(s.n)>=0});
- return p}
+  if(cs.length&&cs.indexOf(s.c)<0)return false;
+  if(hs.length&&hs.indexOf(hoodOf(s))<0)return false;
+  if(!ex.closed){if(st.mode==='today'&&status(s,now).x)return false;if(st.removed[s.n])return false}
+  if(st.visited[s.n])return false;return true})}
 function nn(list,from){var out=[],rest=list.slice(),cur=from||{la:35.0456,lo:-85.3097};
  while(rest.length){var bi=0,bd=1e9;rest.forEach(function(s,i){var d=hav(cur.la,cur.lo,s.la,s.lo);if(d<bd){bd=d;bi=i}});cur=rest.splice(bi,1)[0];out.push(cur)}return out}
 function rebuild(){var p=pool();st.order=nn(p,st.pos?{la:st.pos.lat,lo:st.pos.lng}:null);refresh(true)}
@@ -241,9 +242,9 @@ $('cards').addEventListener('click',function(e){var b=e.target.closest('button')
  else if(a==='up'&&i>0){o[i]=o[i-1];o[i-1]=s;refresh(true)}
  else if(a==='dn'&&i<o.length-1){o[i]=o[i+1];o[i+1]=s;refresh(true)}});
 function pills(id,items,key){$(id).innerHTML=items.map(function(x){return'<button class="pill" data-k="'+key+'" data-v="'+esc(x[1])+'">'+esc(x[0])+'</button>'}).join('')}
-pills('qs',QS,'qs');pills('cats',CATS,'cats');pills('hoods',HOODS.map(function(h){return[h,h]}),'hoods');
+pills('qs',QS,'qs');pills('cats',CATS,'cats');pills('exs',[['More shops','more'],['Bonus','bonus'],['Closed & Removed','closed']],'ex');pills('hoods',HOODS.map(function(h){return[h,h]}),'hoods');
 $('fb').addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b)return;var k=b.dataset.k,v=b.dataset.v;
- if(k==='qs'){st.qs=st.qs===v?null:v;st.cats={};st.hoods={}}else{st[k][v]=!st[k][v];st.qs=null}
+ if(k==='qs'){st.qs=st.qs===v?null:v;st.cats={};st.hoods={}}else if(k==='ex'){st.ex[v]=!st.ex[v]}else{st[k][v]=!st[k][v];st.qs=null}
  [].forEach.call($('fb').querySelectorAll('.pill'),function(p){var kk=p.dataset.k,vv=p.dataset.v;p.classList.toggle('on',kk==='qs'?st.qs===vv:!!st[kk][vv])});
  st.removed={};rebuild()});
 $('fh').onclick=function(){var o=$('fb').classList.toggle('open');$('fc').innerHTML=o?'&#9652;':'&#9662;'};
@@ -258,7 +259,7 @@ $('bBuild').onclick=function(){renderCards();openSheet('build')};$('bMore').oncl
 /* ---------- daily report ---------- */
 function dayInfo(d){var x=V.daily[iso(d)]||{hd:'',ft:''};var lines=(x.hd||'').split('\n').map(function(l){return l.trim()}).filter(function(l){return l.length>12&&l!=='×'});
  return{title:(lines[0]||'').replace(/^Today is\s*/i,'').replace(/!$/,''),fun:lines[1]||'',ft:(x.ft||'').replace(/[★]/g,'').replace(/^\s*Featured Shop of the Day:\s*/,'').trim()}}
-function sales(){var now=today(),all=[];Object.keys(V.details).forEach(function(n){if(!byName[n]||byName[n].b)return;var s=byName[n];if(status(s,now).x)return;dealsFor(n,now).forEach(function(d){var p=/(\d+)\s*%/.exec(d);all.push({n:n,d:d,p:p?+p[1]:0})})});
+function sales(){var now=today(),all=[];Object.keys(V.details).forEach(function(n){if(!byName[n]||byName[n].x||byName[n].gt)return;var s=byName[n];if(status(s,now).x)return;dealsFor(n,now).forEach(function(d){var p=/(\d+)\s*%/.exec(d);all.push({n:n,d:d,p:p?+p[1]:0})})});
  all.sort(function(a,b){return b.p-a.p});var seen={},out=[];all.forEach(function(x){if(seen[x.n]||out.length>=6)return;seen[x.n]=1;out.push(x)});return out}
 function daily(){var i=dayInfo(today()),sl=sales();modal('<h2>Daily Report<button data-mc>×</button></h2>'+(i.title?'<h3 class="sec">TODAY</h3><p style="margin:2px 0;font-weight:800">'+esc(i.title)+'</p>'+(i.fun?'<p class="small" style="margin:4px 0">'+esc(i.fun)+'</p>':''):'')+(i.ft?'<h3 class="sec">FEATURED SHOP OF THE DAY</h3><p style="margin:2px 0;font-weight:800">'+esc(i.ft)+'</p>':'')+
  '<h3 class="sec">BEST SALES TODAY</h3>'+(sl.length?sl.map(function(x){return'<p class="small" style="margin:5px 0"><b>'+esc(x.n)+'</b><br>'+esc(x.d)+'</p>'}).join(''):'<p class="small">No sales posted today.</p>')+'<button class="go" data-mc style="width:100%;margin-top:12px">Close</button>')}
