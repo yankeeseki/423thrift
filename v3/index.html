@@ -150,13 +150,13 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
  <div id="bar"><button id="bBuild" aria-label="Build your trail"><svg width="24.7" height="22" viewBox="0 0.3 24 21.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="#2f5d50"/><circle cx="19.4" cy="16.3" r="2" fill="#2f5d50"/><circle cx="4.6" cy="16.3" r="2" fill="#2f5d50"/></svg></button><a href="/v3/itemsearch/" aria-label="ThriftiVision"><svg width="33" height="22" viewBox="0 4 24 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></a><button id="bMore" aria-label="Menu"><svg width="34.8" height="19.9" viewBox="0 5.15 24 13.7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
 </div>
 
-<div class="sheet" id="build"><div class="top"><button class="x" data-close="build" aria-label="Close">&#8963;</button>
+<div class="sheet" id="build"><div class="top">
  <div class="seg" id="tl"><button data-m="today" class="on">TODAY</button><button data-m="later">LATER &#9662;</button></div><input id="q" placeholder="Search shops"></div>
  <div class="body"><div class="lt" id="lt"><input type="date" id="ld"><input type="time" id="lti" value="09:00" min="07:00" max="19:00"><button id="lsh">Share This Day</button><span id="lms"></span></div><button class="fh" id="fh"><span>FILTER</span><span><b id="fn"></b> <span id="fc">&#9652;</span></span></button>
  <div class="fb open" id="fb"><div class="seg" id="fm" style="margin-bottom:6px"><button data-f="qs" class="on" style="flex:1">QUICK START</button><button data-f="cu" style="flex:1">CUSTOMIZE</button></div>
  <div id="fqs"><div id="qs"></div></div>
  <div id="fcu" hidden><h4>1. WHAT YOU WANT</h4><div id="cats"></div><h4>2. NEIGHBORHOOD</h4><div id="hoods"></div><div id="cities" hidden></div><h4>3. COFFEE &amp; ERRANDS</h4><div><button class="pill" data-addstop="1">+ Add a Stop</button></div></div></div>
- <div id="cards"></div></div></div>
+ <div id="cards"></div></div><div class="mbar"><button class="mb1" aria-label="Build your trail"><svg width="24.7" height="22" viewBox="0 0.3 24 21.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="#2f5d50"/><circle cx="19.4" cy="16.3" r="2" fill="#2f5d50"/><circle cx="4.6" cy="16.3" r="2" fill="#2f5d50"/></svg></button><a href="/v3/itemsearch/" aria-label="ThriftiVision"><svg width="33" height="22" viewBox="0 4 24 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></a><button class="mb3" aria-label="Menu"><svg width="34.8" height="19.9" viewBox="0 5.15 24 13.7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div>
 
 <div class="sheet" id="more">
  <div class="body" style="padding-top:12px;padding-bottom:14px"><div class="tiles">
@@ -548,7 +548,7 @@ function openV1Nav(){if(!st.order.length)return;
 function closeV1Nav(){var lb=document.querySelector('#ctt-viewpill [data-v=loop]');if(lb)lb.click();$('cttcol').classList.remove('on');document.body.classList.remove('v1nav');refresh(true)}
 $('cttxit').onclick=closeV1Nav;
 $('eta').onclick=function(){follow=true;cam()};$('gob').onclick=openV1Nav;
-$('bBuild').onclick=function(){renderCards();openSheet('build')};$('bMore').onclick=function(){openSheet('more')};document.querySelector('.mbar .mb1').onclick=function(){closeSheet('more');renderCards();openSheet('build')};document.querySelector('.mbar .mb3').onclick=function(){closeSheet('more')};
+$('bBuild').onclick=function(){renderCards();openSheet('build')};$('bMore').onclick=function(){openSheet('more')};document.querySelector('#more .mbar .mb1').onclick=function(){closeSheet('more');renderCards();openSheet('build')};document.querySelector('#more .mbar .mb3').onclick=function(){closeSheet('more')};document.querySelector('#build .mbar .mb1').onclick=function(){closeSheet('build')};document.querySelector('#build .mbar .mb3').onclick=function(){closeSheet('build');openSheet('more')};
 /* ---------- daily report ---------- */
 function dayInfo(d){var x=V.daily[iso(d)]||{hd:'',ft:''};var lines=(x.hd||'').split('\n').map(function(l){return l.trim()}).filter(function(l){return l.length>12&&l!=='×'});
  return{title:(lines[0]||'').replace(/^Today is\s*/i,'').replace(/!$/,''),fun:lines[1]||'',ft:(x.ft||'').replace(/[★]/g,'').replace(/^\s*Featured Shop of the Day:\s*/,'').trim()}}
