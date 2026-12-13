@@ -408,11 +408,12 @@ function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
  $('fn').textContent=st.order.length+' shops';
  var onr={};st.order.forEach(function(x){onr[x.n]=1});
  var more=shops.filter(function(x){return SPEC.indexOf(x.n)<0&&!inMore(x)&&!onr[x.n]&&!st.visited[x.n]}).sort(function(a,b){return (st.removed[b.n]?1:0)-(st.removed[a.n]?1:0)});
- h+='<h3 class="sec" style="margin-top:18px">ADD MORE SHOPS</h3>';if(more.length){
+
   var AREA,CAT;
-  var spc=function(x,sx,f){return '<div class="card sp'+(f===2?' dim':'')+'" data-n="'+esc(x.n)+'"><div class="m"><div class="nm">'+esc(sn(x.n))+tb(x.n)+(V.benefit[x.n]?'<span class="heart">\u2665</span>':'')+'</div><div class="ad adl"><span>'+esc(CAT(x)+' \u00B7 '+AREA(x)+' \u00B7 '+(x.ad||'').split(',')[0])+'</span>'+(st.removed[x.n]?'<b class="cl">Removed</b>':(sx.t?'<b class="cl'+(sx.o?' o':'')+'">'+sx.t+'</b>':''))+'</div></div><div class="g" style="grid-template-columns:46px"><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'};
-  var AREA=function(x){var a=hoodOf(x);return a==='More'?((x.ad||'').split(',').slice(-1)[0].replace(/\s*(TN|GA)\s*\d*$/,'').trim()||'Chattanooga'):a==='Brainerd & Hamilton Place'?'Brainerd':a},CAT=function(x){return x.c==='Curated Shop'?'Vintage':x.c==='Antique Mall'?'Antiques':'Thrift'},
-   fr=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null,ent=[];
+  var spc=function(x,sx,f){return '<div class="card sp'+(f===2?' dim':'')+'" data-n="'+esc(x.n)+'"><div class="m"><div class="nm">'+esc(sn(x.n))+tb(x.n)+(V.benefit[x.n]?'<span class="heart">\u2665</span>':'')+'</div><div class="ad adl"><span>'+esc((x.bd||CAT(x))+' \u00B7 '+AREA(x)+' \u00B7 '+(x.ad||'').split(',')[0])+'</span>'+(st.removed[x.n]?'<b class="cl">Removed</b>':(sx.t?'<b class="cl'+(sx.o?' o':'')+'">'+sx.t+'</b>':''))+'</div></div><div class="g" style="grid-template-columns:46px"><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'};
+  var AREA=function(x){var a=hoodOf(x);return a==='More'?((x.ad||'').split(',').slice(-1)[0].replace(/\s*(TN|GA)\s*\d*$/,'').trim()||'Chattanooga'):a==='Brainerd & Hamilton Place'?'Brainerd':a},CAT=function(x){return x.c==='Curated Shop'?'Vintage':x.c==='Antique Mall'?'Antiques':'Thrift'};
+ h+='<h3 class="sec" style="margin-top:18px">ADD MORE SHOPS</h3>';if(more.length){
+  var fr=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null,ent=[];
   more.forEach(function(x){var sx=status(x,now);if(st.removed[x.n]){h+=spc(x,sx,1);return}var cl=!!(sx.x||(!sx.o&&sx.t)),best=1e9;
    for(var q=0;q<=st.order.length;q++){var pv=q?st.order[q-1]:fr,nx=st.order[q]||null,d=(pv?hav(pv.la,pv.lo,x.la,x.lo):0)+(nx?hav(x.la,x.lo,nx.la,nx.lo):0)-(pv&&nx?hav(pv.la,pv.lo,nx.la,nx.lo):0);if(d<best)best=d}
    ent.push({x:x,sx:sx,cl:cl,d:best})});
@@ -422,8 +423,7 @@ function renderCards(){var h='',now=today(),q=st.q.toLowerCase();
   if(ent.length>6)h+='<button class="gh" data-g="all"><span>'+(all?'SHOW LESS':'SHOW '+(ent.length-6)+' MORE')+'</span><i>'+(all?'\u25B4':'\u25BE')+'</i></button>';
  }
  h+='<h3 class="sec" style="margin-top:18px">SPECIALTY SECONDHAND</h3>';
- SPEC.forEach(function(n){var s=byName[n];if(!s)return;var sx=status(s,now),dl=dealsFor(s.n,now)[0];
-  h+='<div class="card sp" data-n="'+esc(n)+'"><div class="m"><div class="nm">'+esc(sn(s.n))+tb(s.n)+'</div><div class="ad">'+esc(s.bd||'')+' \u00B7 '+esc((s.ad||'').replace(/,? (TN|GA)[ ,]*\d*$/,''))+'</div>'+(sx.t?'<div class="cl'+(sx.o?' o':'')+'">'+sx.t+'</div>':'')+(dl?'<div class="dl">'+esc(dl)+'</div>':'')+'</div><div class="g"><button data-a="go" aria-label="Navigate">\u25B6</button><button data-a="add" aria-label="Add to route">'+PLUS+'</button></div></div>'});
+ SPEC.forEach(function(n){var s=byName[n];if(!s)return;h+=spc(s,status(s,now),0)});
  $('cards').innerHTML=h}
 function showInfo(s){var sx=status(s,today()),ds=dealsFor(s.n,today());modal('<h2>'+esc(s.n)+'<button data-mc>×</button></h2><p class="small">'+esc(s.ad||'')+'</p><p class="small">'+esc(dec(s.h||''))+'</p>'+(s.note?'<p class="small">'+esc(s.note)+'</p>':'')+(V.benefit[s.n]?'<p class="small"><span class="heart">♥</span> '+esc(V.benefit[s.n])+'</p>':'')+ds.map(function(d){return'<p class="small"><b>Deal:</b> '+esc(d)+'</p>'}).join('')+'<a class="lnk" style="display:inline-block;padding:10px 20px" href="/shops/#'+s.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'">Learn More</a>')}
 $('cards').addEventListener('click',function(e){var gb=e.target.closest('.gh');if(gb){st.gx=st.gx||{};st.gx[gb.dataset.g]=!st.gx[gb.dataset.g];renderCards();return}var b=e.target.closest('button');if(!b){var cc=e.target.closest('.card');if(cc&&cc.dataset.x){openX(cc.dataset.x);return}if(cc&&e.target.closest('.nm')&&!(st.order[+cc.dataset.i]||{}).ex){var ss=cc.classList.contains('sp')?byName[cc.dataset.n]:st.order[+cc.dataset.i];if(ss){showInfo(ss);return}}if(cc&&!cc.classList.contains('sp')&&cc.dataset.i!=null){var nm=st.order[+cc.dataset.i].n,cur=st.open==null?st.order[0].n:st.open;st.open=cur===nm?'-':nm;renderCards()}return}var c=b.closest('.card'),i=+c.dataset.i,a=b.dataset.a,o=st.order,s=o[i];
