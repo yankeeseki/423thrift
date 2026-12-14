@@ -135,13 +135,17 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12px;color:var
 <p class="sm-foot">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener">Thrifty Flea</a></p><script src="/menu.js" defer></script>
 <script>
 (function(){
-/* Approved openings go in this list (shop, type, size, rent, fees, avail, link, phone, note). Remove one when it is filled. */
+/* Approved openings now live in /openings.json (shop, type, size, rent, fees, avail, link, phone, note, until). An opening drops off by itself after its until date. */
 var OPENINGS=[];
 var list=document.getElementById('list');
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function safe(u){return /^https?:\/\//i.test(u)?u:'';}
+function show(){var is=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());OPENINGS=OPENINGS.filter(function(o){return !o.until||o.until>=is;});
 if(!OPENINGS.length){list.innerHTML='<p class="empty">No openings posted yet. If your shop has space for vendors, use the form below to be the first.</p>';}
 else{list.innerHTML=OPENINGS.map(function(o){var l=safe(o.link);return '<div class="open-card"><h3>'+esc(o.shop)+'</h3><p class="facts"><b>'+esc(o.type)+'</b>'+(o.size?' &middot; '+esc(o.size):'')+(o.rent?' &middot; <b>'+esc(o.rent)+'</b>':'')+'</p>'+(o.fees?'<p class="facts">Other fees: '+esc(o.fees)+'</p>':'')+(o.inc?'<p class="facts">Includes: '+esc(o.inc)+'</p>':'')+(o.avail?'<p class="facts">Available: '+esc(o.avail)+'</p>':'')+(o.note?'<p class="facts">'+esc(o.note)+'</p>':'')+(l?'<a class="go" href="'+esc(l)+'" target="_blank" rel="noopener">Apply or learn more</a>':'')+(o.phone?' <span class="facts">'+esc(o.phone)+'</span>':'')+'</div>';}).join('');}
+}
+show();
+fetch('/openings.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){OPENINGS=(j&&j.openings)||[];show();}).catch(function(){});
 var KEY='c1c6f136-31d8-41aa-b9f0-c27e4e92665a',f=document.getElementById('mf'),st=document.getElementById('mf-st'),btn=document.getElementById('mf-send');
 function v(i){return document.getElementById(i).value.trim();}
 function r(n){var x=f.querySelector('input[name='+n+']:checked');return x?x.value:'';}
