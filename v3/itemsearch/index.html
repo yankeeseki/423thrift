@@ -39,7 +39,8 @@
   /* Brand colors only (no logos): Google blue #1A73E8, eBay red #E53238. */
   .btn.tiv { background:#c98a2b; border-color:#c98a2b; color:#2c2417; } /* v27.7 (Mod): the ThriftiVision photo button is brand mustard so it is not close to the blue Google or red eBay buttons */
   .btn.tiv.alt { background:var(--card); color:#7f610b; }
-  #tivbtns #snap, #tivbtns #lib { flex:1 1 0; } #tivbtns #lib { background:#f6e7c4; border-color:#c98a2b; color:#5b430a; } /* V3: Take Photo and Library share the row as equal halves, Library in a soft mustard tint */
+  #tivbtns { flex-wrap:wrap; } #tivbtns #snap { flex:1 1 0; } #tivbtns #lib { order:5; flex:1 1 100%; background:none; border:0; color:var(--taupe); font-weight:600; font-size:15px; text-decoration:underline; padding:8px; } /* V3: Library is a quiet text link under Take Photo */
+  .wrap { min-height:calc(100vh - 40px); min-height:calc(100dvh - 40px); display:flex; flex-direction:column; } .wrap > .card { width:100%; } .wrap > #tiv { margin-top:auto; } .wrap > #lookup { margin-top:auto; margin-bottom:14px !important; } body > #disc { width:calc(100% - 32px); margin:0 auto 22px; } /* V3: Take Photo sits near the middle of the screen, the Google and eBay buttons near the bottom */
   .btn.brand-g { background:#1A73E8; border-color:#1A73E8; color:#fff; }
   .btn.brand-e { background:#E53238; border-color:#E53238; color:#fff; }
   .btn.brand-s { background:#86B817; border-color:#86B817; color:#2c2417; } /* eBay logo green; dark text because white is hard to read on it */
@@ -259,14 +260,14 @@
   </div>
 
   <div class="card" id="lookup">
-    <a class="btn brand-g" id="lens" href="https://lens.google.com/" target="_blank" rel="noopener">&#128247; Google Image Search</a>
-    <a class="btn brand-e" id="ebaycam" href="https://www.ebay.com/" target="_blank" rel="noopener">&#128247; eBay Image Search</a>
-    <a class="btn brand-s" id="sold" target="_blank" rel="noopener">&#128269; eBay Sold Search</a>
+    <a class="btn brand-g" id="lens" href="https://lens.google.com/" target="_blank" rel="noopener">&#128247; Google Lens</a>
+    <a class="btn brand-e" id="ebaycam" href="https://www.ebay.com/" target="_blank" rel="noopener">&#128247; eBay Photo</a>
+    <a class="btn brand-s" id="sold" target="_blank" rel="noopener">&#128269; eBay Sold</a>
   </div>
 
-  <div class="card" id="disc"><button type="button" class="tiv-disc-x" id="discx" aria-label="Close disclaimer">&times;</button><p class="tiv-disc">ThriftiVision values are educated guesses based on current eBay listings. They are not appraisals or guarantees, and real prices can differ. Use your own judgment before you buy or sell. The Chattanooga Thrift Trail is not responsible for buying or resale decisions.</p></div>
 
 </div>
+  <div class="card" id="disc"><button type="button" class="tiv-disc-x" id="discx" aria-label="Close disclaimer">&times;</button><p class="tiv-disc">ThriftiVision values are educated guesses based on current eBay listings. They are not appraisals or guarantees, and real prices can differ. Use your own judgment before you buy or sell. The Chattanooga Thrift Trail is not responsible for buying or resale decisions.</p></div>
 
 <script>
 /* v27.2 (Mod): ThriftiVision can be installed as its own app (own manifest and icon); the Trail's background file keeps it installable */
