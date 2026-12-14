@@ -11,7 +11,8 @@
    "imgFallback": "/og-image.png",
    "link": "/blog/vinterest-southside-chattanooga-closing-2026/",
    "linkText": "Read More",
-   "by": "Photo: Chattanoogan.com"
+   "by": "Photo: Chattanoogan.com",
+   "topUntil": "2026-12-20"
   },
   {
    "date": "2026-12-01",
@@ -24,7 +25,7 @@
    "linkText": "Read The Guide",
    "link2": "https://northchatt.roundabout.town/",
    "link2Text": "Roundabout North Chatt",
-   "by": "From the Mod \u00b7 Image: Roundabout North Chatt",
+   "by": "From the Mod · Image: Roundabout North Chatt",
    "imgFull": true,
    "topUntil": "2026-12-10"
   },
