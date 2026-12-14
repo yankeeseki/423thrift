@@ -135,8 +135,25 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12px;color:var
 <div id="np-press"></div>
 <div id="np-lead"></div>
 <div id="np-grid" class="np-grid"></div>
+<div id="np-blog"></div>
 </div>
-<p class="sm-foot">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener">Thrifty Flea</a></p><script src="/menu.js" defer></script>
+<p class="sm-foot">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener">Thrifty Flea</a></p><script>
+/* From the Blog: the News page also carries the newest published blog posts (same date rule as /blog/), so one News button covers both. */
+(function(){
+  function td(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());}catch(e){return '9999';}}
+  fetch('/blog/').then(function(r){return r.text();}).then(function(t){
+    var doc=new DOMParser().parseFromString(t,'text/html'),d=td(),out=[];
+    [].slice.call(doc.querySelectorAll('article.card')).forEach(function(c){
+      if(c.getAttribute('data-date')>d||out.length>=6)return;
+      var a=c.querySelector('h2 a'),m=c.querySelector('.meta'),p=c.querySelector('p:not(.meta):not(.readmore)');
+      if(!a)return;
+      out.push('<article class="np-card"><p class="np-kick">'+(m?m.textContent.replace(/\s+/g,' '):'')+'</p><h3 style="margin:0 0 6px;font-size:20px;line-height:1.15"><a class="np-tl" href="'+a.getAttribute('href')+'">'+a.innerHTML+'</a></h3>'+(p?'<p>'+p.innerHTML+'</p>':'')+'</article>');
+    });
+    if(!out.length)return;
+    document.getElementById('np-blog').innerHTML='<div class="np-mast" style="margin-top:26px"><h1 style="font-size:clamp(26px,7vw,38px)">From the Blog</h1></div><div class="np-grid">'+out.join('')+'</div><p style="text-align:center;margin:16px 0"><a class="np-tl" href="/blog/">All blog posts &rarr;</a></p>';
+  }).catch(function(){});
+})();
+</script><script src="/menu.js" defer></script>
 <script>
 /* Trail News. Stories live in /news.json (edit that file; newest first). the NEWEST Trail story is always the full-width featured story (no pin needed); the rest run in two columns. kind "press" shows in the dark Thank You band. Fields: date, kind, pin, kicker, title, text, img, link, linkText, by. */
 (function(){
