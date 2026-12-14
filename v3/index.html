@@ -318,8 +318,15 @@ map.doubleClickZoom.disable();
 /* markers and names shrink when zoomed out */
 function mkScale(){var z=map.getZoom(),t=Math.max(0,Math.min(1,(z-9)/5)),w=$('mapw');w.style.setProperty('--ms',(15+9*t).toFixed(1)+'px');w.style.setProperty('--mf',(9+3*t).toFixed(1)+'px');w.style.setProperty('--lf',(8+3*t).toFixed(1)+'px')}
 map.on('zoom',mkScale);mkScale();
-function fitAll(){if(nav||!st.order.length)return;var b=new maplibregl.LngLatBounds([st.order[0].lo,st.order[0].la],[st.order[0].lo,st.order[0].la]);st.order.forEach(function(x){b.extend([x.lo,x.la])});if(st.pos)b.extend([st.pos.lng,st.pos.lat]);map.fitBounds(b,{padding:{top:30,bottom:70,left:30,right:30},duration:500,maxZoom:15})}
-map.on('dblclick',function(e){if(e.originalEvent&&e.originalEvent.preventDefault)e.originalEvent.preventDefault();fitAll()});
+function fitAll(){if(nav)return;if(!st.order.length){map.easeTo({center:[-85.3097,35.0456],zoom:11,duration:500});return}var b=new maplibregl.LngLatBounds([st.order[0].lo,st.order[0].la],[st.order[0].lo,st.order[0].la]);st.order.forEach(function(x){b.extend([x.lo,x.la])});if(st.pos)b.extend([st.pos.lng,st.pos.lat]);map.fitBounds(b,{padding:{top:30,bottom:70,left:30,right:30},duration:500,maxZoom:15})}
+window.cttV3Map=map;var dtAt=0;
+map.on('dblclick',function(e){if(e.originalEvent&&e.originalEvent.preventDefault)e.originalEvent.preventDefault();if(Date.now()-dtAt<600)return;dtAt=Date.now();fitAll()});
+/* double tap on a phone: the map's own dblclick does not fire for touch, so two quick taps in the same spot also fit the whole trail */
+(function(){var c=map.getCanvasContainer(),lt=0,lx=0,ly=0,sx=0,sy=0,mv=false;
+ c.addEventListener('touchstart',function(e){if(e.touches.length!==1){lt=0;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY;mv=false},{passive:true});
+ c.addEventListener('touchmove',function(e){var q=e.touches[0];if(q&&Math.abs(q.clientX-sx)+Math.abs(q.clientY-sy)>10)mv=true},{passive:true});
+ c.addEventListener('touchend',function(e){if(mv||e.changedTouches.length!==1||e.touches.length)return;if(e.target.closest&&e.target.closest('.maplibregl-marker,.maplibregl-ctrl,button,a'))return;
+  var q=e.changedTouches[0],n=Date.now();if(n-lt<350&&Math.abs(q.clientX-lx)+Math.abs(q.clientY-ly)<40){lt=0;if(n-dtAt>600){dtAt=n;setTimeout(fitAll,120)}}else{lt=n;lx=q.clientX;ly=q.clientY}},{passive:true})})();
 /* phones: two quick taps (iOS does not send a double click) */
 (function(){var cc=map.getCanvasContainer(),lt=0,lx=0,ly=0,sx=0,sy=0;cc.addEventListener('touchstart',function(e){if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}else lt=0},{passive:true});
  cc.addEventListener('touchend',function(e){if(e.touches.length||!e.changedTouches.length)return;var t=e.changedTouches[0],n=Date.now();if(Math.abs(t.clientX-sx)>12||Math.abs(t.clientY-sy)>12){lt=0;return}
