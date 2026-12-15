@@ -1682,6 +1682,8 @@ $('q').addEventListener('input',function(){st.q=this.value;renderCards()});
 /* ---------- sheets / modal ---------- */
 function openSheet(id){$(id).classList.add('open')}function closeSheet(id){$(id).classList.remove('open');setTimeout(function(){map.invalidateSize()},350)}
 document.addEventListener('click',function(e){var c=e.target.closest('[data-close]');if(c)closeSheet(c.dataset.close);if(e.target.closest('[data-mc]')||e.target===$('md'))$('md').classList.remove('open')});
+/* iOS scrolls the whole page when a field is focused and can leave the bottom bar off screen: snap back when the field is left */
+(function(){function fix(){var e=document.activeElement;if(e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName))return;window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}document.addEventListener('focusout',function(){setTimeout(fix,60);setTimeout(fix,400)});if(window.visualViewport){visualViewport.addEventListener('resize',function(){setTimeout(fix,60)});visualViewport.addEventListener('scroll',function(){setTimeout(fix,60)})}})();
 function modal(h){$('mdi').innerHTML=h;$('md').classList.add('open')}
 
 /* ---------- coffee stop and own stops ---------- */
