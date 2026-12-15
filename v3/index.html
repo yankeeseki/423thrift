@@ -1554,10 +1554,10 @@ function arrive(){var s=st.order[0];st.visited[s.n]=1;arrHold=Date.now()+5000;$(
 /* ---------- routing ---------- */
 var lastReq=null,reqBusy=false;
 var HOSTS=['https://router.project-osrm.org/route/v1/driving/','https://routing.openstreetmap.de/routed-car/route/v1/driving/'];
-function osrm(){if(reqBusy||!st.order.length||!st.pos)return;
- var pts=[[st.pos.lng,st.pos.lat]].concat(st.order.slice(0,24).map(function(s){return[s.lo,s.la]}));pts.push(pts[0]);/* loop: back to the start */
+function osrm(){if(reqBusy||!st.order.length)return;
+ var o24=st.order.slice(0,24).map(function(s){return[s.lo,s.la]}),pts=st.pos?[[st.pos.lng,st.pos.lat]].concat(o24):o24;pts.push(pts[0]);/* loop: back to the start */
  var path=pts.map(function(p){return p.join(',')}).join(';')+'?overview=full&geometries=geojson&steps=true';
- reqBusy=true;lastReq={la:st.pos.lat,lo:st.pos.lng,t:Date.now(),k:st.order.map(function(s){return s.n}).join('|')};
+ reqBusy=true;lastReq={la:pts[0][1],lo:pts[0][0],t:Date.now(),k:st.order.map(function(s){return s.n}).join('|')};
  function ok(j){if(!j||!j.routes||!j.routes[0])throw 0;var r=j.routes[0];
   st.route=r.geometry.coordinates.map(function(c){return[c[1],c[0]]});st.total={mi:r.distance/1609.34,min:r.duration/60};
   var l0=r.legs[0];st.leg={mi:l0.distance/1609.34,min:l0.duration/60};
@@ -1566,8 +1566,8 @@ function osrm(){if(reqBusy||!st.order.length||!st.pos)return;
   var c=new AbortController(),to=setTimeout(function(){c.abort()},8000);
   fetch(HOSTS[i]+path,{signal:c.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(to);ok(j)}).catch(function(){clearTimeout(to);t(i+1)})}
  t(0)}
-function maybeRoute(){if(ld.on||!st.pos||!st.order.length)return;var k=st.order.map(function(s){return s.n}).join('|');
- if(!lastReq||lastReq.k!==k||hav(lastReq.la,lastReq.lo,st.pos.lat,st.pos.lng)>0.15||Date.now()-lastReq.t>60000)osrm()}
+function maybeRoute(){if(!st.order.length)return;var k=st.order.map(function(s){return s.n}).join('|');
+ if(!lastReq||lastReq.k!==k||(st.pos&&hav(lastReq.la,lastReq.lo,st.pos.lat,st.pos.lng)>0.15)||Date.now()-lastReq.t>60000)osrm()}
 function refresh(redraw){if(redraw){st.route=null;st.steps=null;st.leg=null;st.total=null;lastReq=null}[drawMap,stats,turn,renderCards,maybeRoute,saveS].forEach(function(f){try{f()}catch(e){}})}
 /* ---------- location ---------- */
 var okFix=null,rej=0,lastGot=0,wid=null,wd=null,lastRoutePos=0;
