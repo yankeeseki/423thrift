@@ -1361,7 +1361,10 @@ function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 /* ---------- data ---------- */
 V.shops.push({n:'Four Bridges Outfitters',a:'North Shore',c:'Curated Shop',la:35.0622,lo:-85.3084,ad:'315 N Market St, Chattanooga, TN 37405',h:'Mon-Fri 10-6',u:'',note:'Outdoor gear on consignment, new and used, on the North Shore.',x:0,bn:1,bd:'Used Outdoor Gear',gt:0});
-var SPEC=['Overstock Warehouse','Creative ReSupply','I-75 Flea Market','Four Bridges Outfitters'];
+V.shops.push({n:'The Gear Closet',a:'North Shore',c:'Curated Shop',la:35.0867761,lo:-85.3271038,ad:'305 Signal Mountain Rd, Chattanooga, TN 37405',h:'Mon-Sat 10-6 &middot; Sun 12-6',u:'https://gearcloset.org',note:'Outdoor gear shop on Signal Mountain Rd. All proceeds support protecting our water resources.',x:0,bn:1,bd:'Used Outdoor Gear',gt:0});
+V.details['The Gear Closet']={pet:1,r:'Yes',w:1,f:1,m:'No',p:'Cash, credit &amp; debit cards, tap to pay, checks, Venmo'};
+V.benefit['The Gear Closet']='Proceeds support protecting our water resources. Learn more at mywaterways.org.';
+var SPEC=['Overstock Warehouse','Creative ReSupply','I-75 Flea Market','Four Bridges Outfitters','The Gear Closet'];
 var shops=V.shops.filter(function(s){return !s.gt});
 var byName={};V.shops.forEach(function(s){byName[s.n]=s});
 
