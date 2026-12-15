@@ -1163,7 +1163,11 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .tiles button:nth-child(2n),.tiles a:nth-child(2n){border-right:0}
 h3.sec{margin:14px 0 6px;font-size:13px;letter-spacing:.1em;color:#7a6a4a}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:12px;margin-bottom:8px}
-.cal b{color:#7a6a4a;font-size:10px}.cal span{padding:5px 0;border-radius:6px}.cal .hv{background:#f2dfb0}.cal .td{background:#2f5d50;color:#fff;font-weight:800}
+.calr{display:flex;flex-direction:column;justify-content:space-between}.calsub{align-self:flex-end;margin-top:8px;background:#fff;border:1px solid #e3d8bd;border-radius:999px;padding:6px 12px;color:#2f5d50;font:800 12px/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.calnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:17px}.calnav .pill{margin:0;min-width:44px}
+.calbig{font-size:15px;gap:4px}.calbig b{font-size:11px;padding-bottom:2px}.calbig span{padding:11px 0;position:relative;cursor:pointer}.calbig .sel{outline:2px solid #2f5d50;outline-offset:-2px}.cal .ev::after{content:'';position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#d4572a}.cal .td.ev::after{background:#fff}
+.cev{background:#fff;border:1px solid #e3d8bd;border-radius:12px;padding:10px 12px;margin:8px 0}.cev h4{margin:0 0 2px;font-size:15px}.cev p{margin:2px 0;font-size:13px}.cev .rp{background:none;border:0;color:#7a6a4a;font:inherit;font-size:12px;text-decoration:underline;padding:4px 0;cursor:pointer}
+.cal b{color:#7a6a4a;font-size:10px}.cal span{padding:5px 0;border-radius:6px;position:relative}.cal .hv{background:#f2dfb0}.cal .td{background:#2f5d50;color:#fff;font-weight:800}
 .calrow{display:flex;gap:14px}.calrow>div{flex:1;min-width:0}
 .nl{display:flex;border:2px solid #2f5d50;border-radius:24px;overflow:hidden;background:#fff}.nl input{flex:1;min-width:0;border:0;padding:12px 14px;font:inherit;background:none;outline:0}.nl button{border:0;background:#2f5d50;color:#fff;font-weight:800;padding:0 16px;letter-spacing:.06em}
 .up{font-size:13px;padding:3px 0}.up b{display:block;color:#2f5d50}.up{padding:5px 0;border-bottom:1px dashed #cdbf9f}
@@ -1341,7 +1345,7 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
   <a href="/shops/">Shops</a><a href="/how-to/">How It Works</a>
   <button id="tContact">Contact</button><a href="/news/">News</a>
   <button id="tRet">Retailers</button><button id="tShare">Save &amp; Share</button></div>
-  <h3 class="sec" style="margin-top:6px">COMMUNITY CALENDAR</h3><div class="calrow"><div id="calw"></div><div id="upl"></div></div><a href="/calendar/#add" style="display:block;background:#fff;border:1px solid #e3d8bd;border-radius:10px;padding:11px;margin:8px 0 2px;color:#2f5d50;font-weight:800;text-decoration:none;text-align:center">Submit Your Event</a>
+  <h3 class="sec" style="margin-top:6px">COMMUNITY CALENDAR</h3><div class="calrow"><div id="calw"></div><div class="calr"><div id="upl"></div><button class="calsub" id="calbtn">Submit Your Event</button></div></div>
   <h3 class="sec">NEWSLETTER</h3><div class="nl"><input id="nle" type="email" placeholder="you@email.com"><button id="nls">SIGN UP</button></div><div class="small" id="nlm"></div>
   <div style="display:flex;gap:8px;margin:10px 0 6px"><a class="lnk" target="_blank" rel="noopener" href="https://venmo.com/derekp13" style="flex:1;display:block;background:#fff;border:1px solid #e3d8bd;border-radius:10px;padding:11px 6px;margin:0;color:#2f5d50;font-weight:800;text-decoration:none;text-align:center">Tip via Venmo</a><a class="lnk" target="_blank" rel="noopener" href="https://cash.app/$derekp" style="flex:1;display:block;background:#fff;border:1px solid #e3d8bd;border-radius:10px;padding:11px 6px;margin:0;color:#2f5d50;font-weight:800;text-decoration:none;text-align:center">Tip via Cash App</a></div><div class="foot" id="foot"></div><div class="foot" style="margin-top:2px">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">OpenStreetMap</a> contributors · <a href="https://openfreemap.org" target="_blank" rel="noopener" style="color:inherit">OpenFreeMap</a> · <a href="https://maplibre.org" target="_blank" rel="noopener" style="color:inherit">MapLibre</a></div></div><div class="mbar"><button class="mb1" aria-label="Build your trail"><svg width="24.7" height="22" viewBox="0 0.3 24 21.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="#2f5d50"/><circle cx="19.4" cy="16.3" r="2" fill="#2f5d50"/><circle cx="4.6" cy="16.3" r="2" fill="#2f5d50"/></svg></button><a href="/v3/itemsearch/" aria-label="ThriftiVision"><svg width="33" height="22" viewBox="0 4 24 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></a><button class="mb3" aria-label="Menu"><svg width="34.8" height="19.9" viewBox="0 5.15 24 13.7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div>
 
@@ -1350,7 +1354,7 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
 <div class="modal" id="md"><div class="in" id="mdi"></div></div>
 
 <script src="/navmap/maplibre-gl.js?v=36.139"></script>
-<script src="data.js"></script><script src="coffee.js"></script>
+<script src="/cal-core.js"></script><script src="data.js"></script><script src="coffee.js"></script>
 <script>
 (function(){
 var V=window.V3,$=function(i){return document.getElementById(i)};
@@ -1783,10 +1787,7 @@ function daily(){var i=dayInfo(today()),sl=sales(),al=alertsNow(),pf=popFact();i
 $('tDaily').onclick=daily;
 try{var k=new Date().toDateString();if(localStorage.getItem('v3-daily')!==k){localStorage.setItem('v3-daily',k);setTimeout(daily,900)}}catch(e){setTimeout(daily,900)}
 /* ---------- more: calendar, newsletter, tiles ---------- */
-(function(){var n=new Date(),y=n.getFullYear(),m=n.getMonth(),f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),h='<div class="cal">'+DAYS.map(function(d){return'<b>'+d[0]+'</b>'}).join('');
- for(var i=0;i<f;i++)h+='<span></span>';for(var d=1;d<=dim;d++){h+='<span class="'+(d===n.getDate()?'td':'')+'">'+d+'</span>'}
- $('calw').innerHTML='<div style="font-weight:800;margin-bottom:4px">'+MON[m]+' '+y+'</div>'+h+'</div>';
- var u='';for(var j=0;j<5;j++){var dt=new Date(n.getTime()+j*864e5*(j?2:0)),inf=dayInfo(dt);if(inf.title&&!/^Happy Holidays/.test(inf.title))u+='<div class="up"><b>'+(j?MON[dt.getMonth()].slice(0,3)+' '+dt.getDate():'Today')+'</b>'+esc(inf.title)+'</div>'}$('upl').innerHTML=u})();
+
 $('nls').onclick=function(){var em=$('nle').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('nlm').textContent='That email does not look right.';return}
  $('nlm').textContent='Sending...';post('Thrift Trail: newsletter signup (V3 test)',{name:'Newsletter signup',email:em,message:'New newsletter signup from the V3 test page.'},function(ok){$('nlm').textContent=ok?'You are on the list.':'That did not go through. Try again in a moment.'})};
 function post(sub,data,done){var o={access_key:'c1c6f136-31d8-41aa-b9f0-c27e4e92665a',subject:sub,from_name:'Chattanooga Thrift Trail'};for(var k in data)o[k]=data[k];
@@ -1822,6 +1823,76 @@ function fpage(title,fs,subject,btn,thanks,bind){page(title,fhtml(fs)+'<div clas
 var NM={k:'name',l:'Your name',r:1},EM={k:'email',l:'Email',t:'email',r:1};
 function msgForm(title,msgLabel,subject,extra){fpage(title,(extra||[]).concat([NM,EM,{k:'message',l:msgLabel,t:'area',r:1,m:'Please add a message.'}]),subject,'Send')}
 function contact(role,msg){var m={'Vendor':boothList,'Shop manager or staff':mgrMenu};(m[role]||contactMenu)()}
+
+/* ---------- calendar page: full-size month, community events, and the submit form ---------- */
+var CAL={y:0,m:0,sel:'',sales:[],fs:null,db:null,ok:false,busy:false,fail:false},CALCFG={apiKey:'AIzaSyDSJYyUkpUQuwyZ6E7gNwutNb819BS_sTU',authDomain:'chattanooga-thrift-trail.firebaseapp.com',projectId:'chattanooga-thrift-trail',messagingSenderId:'553643358865',appId:'1:553643358865:web:66cbf21479e7ab67c71d30'};
+function c2(n){return('0'+n).slice(-2)}
+function calLoad(done){if(CAL.ok){done(true);return}if(CAL.busy)return;CAL.busy=true;
+ Promise.all([import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')]).then(function(a){
+  var app=a[0].getApps()[0]||a[0].initializeApp(CALCFG);CAL.fs=a[1];CAL.db=a[1].getFirestore(app);return a[1].getDocs(a[1].collection(CAL.db,'sales'))}).then(function(snap){
+  var t=iso(new Date());CAL.sales=[];snap.forEach(function(d){var x=d.data();x._id=d.id;if((x.reports||0)<3&&(x.endDate||x.date)>=t)CAL.sales.push(x)});
+  CAL.sales.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});CAL.ok=true;CAL.busy=false;CAL.fail=false;done(true)}).catch(function(){CAL.busy=false;CAL.fail=true;done(false)})}
+function calReported(){try{return JSON.parse(localStorage.getItem('ctt_reported_sales')||'{}')}catch(e){return{}}}
+function calWhen(x){function f(d){var q=d.split('-');return MON[+q[1]-1].slice(0,3)+' '+(+q[2])}return f(x.date)+(x.endDate&&x.endDate!==x.date?' to '+f(x.endDate):'')}
+function calOn(k){return CAL.sales.filter(function(x){return x.date<=k&&(x.endDate||x.date)>=k})}
+function spAll(y){try{return window.CTTCal?CTTCal.specials(y):[]}catch(e){return[]}}
+function calSp(k){return spAll(+k.slice(0,4)).filter(function(x){return x.date<=k&&(x.end||x.date)>=k})}
+function spWhen(x){function f(d){var q=d.split('-');return MON[+q[1]-1].slice(0,3)+' '+(+q[2])}return f(x.date)+(x.end&&x.end!==x.date?' to '+f(x.end):'')}
+function spCard(x){return'<div class="cev"><h4>'+esc(x.title)+'</h4><p><b>'+spWhen(x)+'</b> · '+esc(x.tag||'')+'</p>'+(x.note?'<p>'+esc(String(x.note).replace(/<a [^>]*>(.*?)<\/a>/g,'$1'))+'</p>':'')+'</div>'}
+function miniCal(){var n=new Date(),y=n.getFullYear(),m=n.getMonth(),f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),t=iso(n),h='<div class="cal">'+DAYS.map(function(d){return'<b>'+d[0]+'</b>'}).join('');
+ var items=spAll(y).concat(m>8?spAll(y+1):[]).map(function(x){return{date:x.date,end:x.end||null,title:x.title}});(CAL.sales||[]).forEach(function(x){items.push({date:x.date,end:x.endDate||null,title:x.title})});
+ for(var i=0;i<f;i++)h+='<span></span>';
+ for(var d=1;d<=dim;d++){var k=y+'-'+c2(m+1)+'-'+c2(d),has=items.some(function(x){return x.date<=k&&(x.end||x.date)>=k});h+='<span class="'+(d===n.getDate()?'td ':'')+(has?'ev':'')+'">'+d+'</span>'}
+ $('calw').innerHTML='<div style="font-weight:800;margin-bottom:4px">'+MON[m]+' '+y+'</div>'+h+'</div>';
+ var up=items.filter(function(x){return(x.end||x.date)>=t}).sort(function(a,b){var da=a.date<t?t:a.date,db=b.date<t?t:b.date;return da<db?-1:da>db?1:0}),seen={},u='';
+ up.filter(function(x){var k=x.date+x.title;if(seen[k])return false;seen[k]=1;return true}).slice(0,3).forEach(function(x){var dt=x.date<t?t:x.date,q=dt.split('-');u+='<div class="up"><b>'+(dt===t?'Today':MON[+q[1]-1].slice(0,3)+' '+(+q[2]))+'</b>'+esc(x.title)+'</div>'});$('upl').innerHTML=u}
+
+function calDraw(){var y=CAL.y,m=CAL.m,f=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),td=iso(new Date()),h='<div class="calnav"><button class="pill" id="calp" aria-label="Previous month">‹</button><b>'+MON[m]+' '+y+'</b><button class="pill" id="caln" aria-label="Next month">›</button></div><div class="cal calbig">'+DAYS.map(function(d){return'<b>'+d[0]+'</b>'}).join('');
+ for(var i=0;i<f;i++)h+='<span></span>';
+ for(var d=1;d<=dim;d++){var k=y+'-'+c2(m+1)+'-'+c2(d);h+='<span class="'+(k===td?'td ':'')+(k===CAL.sel?'sel ':'')+((calOn(k).length||calSp(k).length)?'ev':'')+'" data-d="'+k+'">'+d+'</span>'}
+ h+='</div><div id="calday"></div>';$('calbox').innerHTML=h;
+ $('calp').onclick=function(){CAL.m--;if(CAL.m<0){CAL.m=11;CAL.y--}CAL.sel='';calDraw()};$('caln').onclick=function(){CAL.m++;if(CAL.m>11){CAL.m=0;CAL.y++}CAL.sel='';calDraw()};
+ [].forEach.call($('calbox').querySelectorAll('.cal span[data-d]'),function(e){e.onclick=function(){CAL.sel=e.dataset.d;calDraw()}});
+ var sel=CAL.sel||(td.slice(0,7)===y+'-'+c2(m+1)?td:''),o='';
+ if(sel){var q=sel.split('-'),dt=new Date(+q[0],+q[1]-1,+q[2]),inf=dayInfo(dt),rep=calReported();
+  o+='<h3 class="sec" style="margin-top:12px">'+(sel===td?'TODAY':MON[dt.getMonth()].slice(0,3).toUpperCase()+' '+dt.getDate())+'</h3>';
+  if(inf.title&&!/^Happy Holidays/.test(inf.title))o+='<div class="up">'+esc(inf.title)+'</div>';
+  var sp=calSp(sel),ev=calOn(sel);sp.forEach(function(x){o+=spCard(x)});ev.forEach(function(x){o+=calCard(x,rep)});
+  if(!sp.length&&!ev.length&&!(inf.title&&!/^Happy Holidays/.test(inf.title)))o+='<div class="up">Nothing listed</div>'}
+ else{var mk=y+'-'+c2(m+1),ms=CAL.sales.filter(function(x){return x.date.slice(0,7)<=mk&&(x.endDate||x.date).slice(0,7)>=mk}),rep2=calReported();o+='<h3 class="sec" style="margin-top:12px">EVENTS</h3>';var sm=spAll(y).filter(function(x){return x.date.slice(0,7)<=mk&&(x.end||x.date).slice(0,7)>=mk});sm.forEach(function(x){o+=spCard(x)});ms.forEach(function(x){o+=calCard(x,rep2)});if(!ms.length&&!sm.length)o+='<div class="up">Nothing listed</div>'}
+ if(CAL.fail)o+='<div class="small">Community events could not load right now.</div>';
+ $('calday').innerHTML=o;
+ [].forEach.call($('calday').querySelectorAll('[data-rep]'),function(b){b.onclick=function(){calReport(b.dataset.rep,b)}})}
+function calCard(x,rep){return'<div class="cev"><h4>'+esc(x.title)+'</h4><p><b>'+calWhen(x)+'</b>'+(x.time?' · '+esc(x.time):'')+'</p><p>'+esc(x.place)+', '+esc(x.city)+'</p>'+(x.details?'<p>'+esc(x.details)+'</p>':'')+(rep[x._id]?'<p class="small">Thanks, reported.</p>':'<button class="rp" data-rep="'+x._id+'">Report</button>')+'</div>'}
+function calReport(id,b){var r=calReported();if(r[id])return;r[id]=1;try{localStorage.setItem('ctt_reported_sales',JSON.stringify(r))}catch(e){}
+ var n=1;CAL.sales.forEach(function(x){if(x._id===id)n=(x.reports||0)+1});b.outerHTML='<p class="small">Thanks, reported.</p>';
+ try{var F=CAL.fs;F.updateDoc(F.doc(CAL.db,'sales',id),{reports:F.increment(1)}).then(function(){if(n>=3)return F.deleteDoc(F.doc(CAL.db,'sales',id)).catch(function(){})}).catch(function(){})}catch(e){}}
+var CBAD=['fuck','shit','bitch','asshole','bastard','cunt','dick','piss','cock','whore','slut','fag','nigger','nigga','retard','douchebag','twat'];
+function calBad(t){t=t.toLowerCase();return CBAD.some(function(w){return new RegExp('\\b'+w+'\\b').test(t)})}
+var CALF=[{k:'title',l:'What is it? (example: Church rummage sale or Grand opening)'},{k:'place',l:'Street address',p:'123 Main St'},{k:'city',l:'City'},{k:'date',l:'Date',t:'date'},{k:'end',l:'Last day (only if it runs more than one day)',t:'date'},{k:'time',l:'Hours (example: 8am to 2pm)'},{k:'details',l:'Anything shoppers should know (optional)',t:'area'},{k:'ok',t:'confirm',l:'This event happens in person at the address above. It is not online.'}];
+function calendarPage(open){var now=new Date();CAL.y=now.getFullYear();CAL.m=now.getMonth();CAL.sel='';
+ page('CALENDAR','<div id="calbox"></div><h3 class="sec" id="calsub" style="margin-top:18px">SUBMIT YOUR EVENT</h3><div id="calform">'+fhtml(CALF)+'<div class="hp"><input id="q_hp" tabindex="-1" autocomplete="off"></div><div class="small" id="fs" style="min-height:20px;margin-top:8px"></div><button class="go" id="fg" style="width:100%;margin-top:4px">Post My Event</button></div>',function(){
+  var t=iso(new Date());$('q_city').value='Chattanooga';$('q_date').min=t;$('q_end').min=t;calDraw();
+  calLoad(function(){if($('calbox'))calDraw()});
+  $('fg').onclick=function(){if($('q_hp').value)return;var g=function(k){return $('q_'+k).value.trim()},o={title:g('title'),place:g('place'),city:g('city'),date:g('date'),endDate:g('end')||null,time:g('time'),details:g('details'),reports:0},all=[o.title,o.place,o.city,o.time,o.details].join(' '),max=iso(new Date(Date.now()+366*864e5)),err='';
+   if(o.title.length<3||o.place.length<5||o.city.length<2||!o.date)err='Please fill in what it is, a street address, the city and the date.';
+   else if(!/\d/.test(o.place))err='Please include a street number in the address. We only list in-person events.';
+   else if(o.date<t||o.date>max)err='Please pick a date from today to a year from now.';
+   else if(o.endDate&&(o.endDate<o.date||o.endDate>max))err='The last day needs to be on or after the first day.';
+   else if(!$('q_ok').checked)err='Please confirm the event is in person.';
+   else if(calBad(all))err='Please keep it family friendly.';
+   else if(/(https?:|www\.|\.com|\.net|\.org|\.co\b|@\w+\.)/i.test(all))err='Please leave out web links and email addresses.';
+   else{try{if(Date.now()-(+localStorage.getItem('ctt_sale_last')||0)<60000)err='Please wait a minute before posting another.'}catch(x){}}
+   if(err){$('fs').textContent=err;return}
+   $('fg').disabled=true;$('fs').textContent='Posting...';
+   calLoad(function(ok){if(!ok){$('fg').disabled=false;$('fs').textContent='Sorry, that did not post. Please try again in a moment.';return}
+    var F=CAL.fs;o.createdAt=F.serverTimestamp();
+    F.addDoc(F.collection(CAL.db,'sales'),o).then(function(){try{localStorage.setItem('ctt_sale_last',String(Date.now()))}catch(x){}
+     var n2={};for(var k in o)n2[k]=o[k];n2._id='n'+Date.now();CAL.sales.push(n2);CAL.sales.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+     $('calform').innerHTML='<p>Posted! Thank you. Your event is on the calendar.</p>';calDraw()}).catch(function(){$('fg').disabled=false;$('fs').textContent='Sorry, that did not post. Please try again in a moment.'})})};
+  if(open)$('calsub').scrollIntoView()})}
+$('calbtn').onclick=function(){calendarPage(false)};
+miniCal();setTimeout(function(){try{calLoad(function(ok){if(ok)miniCal()})}catch(e){}},3500);
 var cItems=[['💡 Feedback, ideas or a find',function(){msgForm('FEEDBACK','Your feedback, idea or find','Thrift Trail contact: Feedback or an idea')}],
  ['🏪 Shop managers & staff',function(){mgrMenu()}],
  ['🏷️ Vendors',function(){boothList()}],
@@ -1898,4 +1969,4 @@ rebuild();startWatch();loadPh();setTimeout(function(){try{loadV1()}catch(e){}},5
 window.cttBgData=function(){return{all:Object.keys(byName).map(function(k){return{lat:byName[k].la,lng:byName[k].lo}}),route:st.order.map(function(x){return{lat:x.la,lng:x.lo}})}};
 window.__v3=st;
 })();
-</script><script>window.cttBgFresh=30*60*1000;window.cttBgFiles=['/v3/','/v3/data.js','/v3/coffee.js','/v3/itemsearch/','/navmap.js?v=36.169','/navmap/maplibre-gl.js?v=36.139','/navmap/maplibre-gl.css?v=36.139','/prefetch.js?v=36.170','/places.json','/version.txt','/manifest.webmanifest','/apple-touch-icon.png','/icon-192.png','/icon-512.png','/favicon.ico','/ctt-title-stacked.webp','/ctt-title-wide.webp','/shops/','/how-to/','/news/','/calendar/','/blog/']</script><script src="/prefetch.js?v=36.170" defer></script></body></html>
+</script><script>window.cttBgFresh=30*60*1000;window.cttBgFiles=['/v3/','/v3/data.js','/cal-core.js','/v3/coffee.js','/v3/itemsearch/','/navmap.js?v=36.169','/navmap/maplibre-gl.js?v=36.139','/navmap/maplibre-gl.css?v=36.139','/prefetch.js?v=36.170','/places.json','/version.txt','/manifest.webmanifest','/apple-touch-icon.png','/icon-192.png','/icon-512.png','/favicon.ico','/ctt-title-stacked.webp','/ctt-title-wide.webp','/shops/','/how-to/','/news/','/calendar/','/blog/']</script><script src="/prefetch.js?v=36.170" defer></script></body></html>
