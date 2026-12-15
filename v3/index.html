@@ -1781,6 +1781,9 @@ function closeV1Nav(){var lb=document.querySelector('#ctt-viewpill [data-v=loop]
 $('cttxit').onclick=closeV1Nav;
 $('eta').onclick=function(){follow=true;cam()};$('gob').onclick=openV1Nav;
 $('bBuild').onclick=function(){renderCards();openSheet('build')};$('bMore').onclick=function(){openSheet('more')};document.querySelector('#more .mbar .mb1').onclick=function(){closeSheet('more');renderCards();openSheet('build')};document.querySelector('#more .mbar .mb3').onclick=function(){closeSheet('more')};document.querySelector('#build .mbar .mb1').onclick=function(){closeSheet('build')};document.querySelector('#build .mbar .mb3').onclick=function(){closeSheet('build');openSheet('more')};
+/* links from the other pages: /v3/#build and /v3/#more open that screen */
+function hashSheet(){var k=location.hash;if(k!=='#build'&&k!=='#more')return;if(k==='#build'){closeSheet('more');$('bBuild').onclick()}else{closeSheet('build');openSheet('more')}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+window.addEventListener('hashchange',hashSheet);setTimeout(hashSheet,0);
 /* ---------- daily report ---------- */
 function dayInfo(d){var x=V.daily[iso(d)]||{hd:'',ft:''};var lines=(x.hd||'').split('\n').map(function(l){return l.trim()}).filter(function(l){return l.length>12&&l!=='×'});
  return{title:(lines[0]||'').replace(/^Today is\s*/i,'').replace(/!$/,''),fun:lines[1]||'',ft:(x.ft||'').replace(/[★]/g,'').replace(/^\s*Featured Shop of the Day:\s*/,'').trim()}}
@@ -1975,4 +1978,4 @@ rebuild();startWatch();loadPh();setTimeout(function(){try{loadV1()}catch(e){}},5
 window.cttBgData=function(){return{all:Object.keys(byName).map(function(k){return{lat:byName[k].la,lng:byName[k].lo}}),route:st.order.map(function(x){return{lat:x.la,lng:x.lo}})}};
 window.__v3=st;
 })();
-</script><script>window.cttBgFresh=30*60*1000;window.cttBgFiles=['/v3/','/v3/data.js','/cal-core.js','/v3/coffee.js','/v3/itemsearch/','/navmap.js?v=36.169','/navmap/maplibre-gl.js?v=36.139','/navmap/maplibre-gl.css?v=36.139','/prefetch.js?v=36.170','/places.json','/version.txt','/manifest.webmanifest','/apple-touch-icon.png','/icon-192.png','/icon-512.png','/favicon.ico','/ctt-title-stacked.webp','/ctt-title-wide.webp','/shops/','/how-to/','/news/','/calendar/','/blog/']</script><script src="/prefetch.js?v=36.170" defer></script></body></html>
+</script><script>window.cttBgFresh=30*60*1000;window.cttBgFiles=['/v3/','/v3-skin.js','/v3/data.js','/cal-core.js','/v3/coffee.js','/v3/itemsearch/','/navmap.js?v=36.169','/navmap/maplibre-gl.js?v=36.139','/navmap/maplibre-gl.css?v=36.139','/prefetch.js?v=36.170','/places.json','/version.txt','/manifest.webmanifest','/apple-touch-icon.png','/icon-192.png','/icon-512.png','/favicon.ico','/ctt-title-stacked.webp','/ctt-title-wide.webp','/shops/','/how-to/','/news/','/calendar/','/blog/']</script><script src="/prefetch.js?v=36.170" defer></script></body></html>
