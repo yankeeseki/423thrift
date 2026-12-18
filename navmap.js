@@ -113,9 +113,8 @@
     ck=location.origin+'/__route/'+ck;
     function cget(){ try{ return window.caches?caches.open('ctt-routes').then(function(c){return c.match(ck)}).then(function(r){return r?r.json():null}).catch(function(){return null}):Promise.resolve(null); }catch(e){ return Promise.resolve(null); } }
     function cput(j){ try{ if(window.caches) caches.open('ctt-routes').then(function(c){ c.put(ck,new Response(JSON.stringify(j))); }).catch(function(){}); }catch(e){} }
-    function net(i){ if(i>=hs.length) return Promise.reject(new Error('x')); var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){ if(ctl) ctl.abort(); },8000);
-      return fetch(hs[i]+path+q,ctl?{signal:ctl.signal}:{}).then(function(r){ clearTimeout(t); if(!r.ok) throw new Error('x'); return r.json(); }).then(function(j){ if(!j.routes||!j.routes[0]) throw new Error('x'); return j; }).catch(function(){ clearTimeout(t); return net(i+1); }); }
-    function fresh(){ return net(0).then(function(j){ cput(j); return j; }); }
+    function net(){ var ctls=hs.map(function(){return window.AbortController?new AbortController():null;}),left=hs.length,done=false; return new Promise(function(res,rej){ hs.forEach(function(h,i){ var t=setTimeout(function(){ if(ctls[i]) ctls[i].abort(); },8000); fetch(h+path+q,ctls[i]?{signal:ctls[i].signal}:{}).then(function(r){ clearTimeout(t); if(!r.ok) throw new Error('x'); return r.json(); }).then(function(j){ if(!j.routes||!j.routes[0]) throw new Error('x'); if(done) return; done=true; ctls.forEach(function(c,k){ if(k!==i&&c) try{ c.abort(); }catch(e){} }); res(j); }).catch(function(){ clearTimeout(t); if(--left<=0&&!done) rej(new Error('x')); }); }); }); } /* both routing servers are asked at once; the first good answer wins */
+    function fresh(){ return net().then(function(j){ cput(j); return j; }); }
     if(first) return cget().then(function(c){ return c||fresh(); });
     return fresh().catch(function(){ return cget().then(function(c){ if(c) return c; throw new Error('x'); }); });
   }

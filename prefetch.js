@@ -103,7 +103,7 @@
     }
     function track(job, redo) { return job.catch(function () { retry.push(redo); }); }
     function nextTask() {
-      if (ai < appFiles.length) { var af = appFiles[ai++]; return track(save('ctt-v3-shell', af, true), function () { appFiles.push(af); }); }
+      if (ai < appFiles.length) { var af = appFiles[ai++]; if (warmed[af]) return Promise.resolve(); return track(save('ctt-v3-shell', af, true), function () { appFiles.push(af); }); }
       if (ei < extras.length) { var u = extras[ei++]; return track(save(OFM_CACHE, u), function () { extras.push(u); }); }
       if (idx >= tiles.length && retry.length && !inflight && navigator.onLine !== false) { var rr = retry.splice(0); rr.forEach(function (f) { f(); }); rounds++; return nextTask(); }
       if (idx >= tiles.length && ei >= extras.length && ai >= appFiles.length) return null;
@@ -136,6 +136,17 @@
     });
   }
 
-  function go() { setTimeout(function () { whenIdle(start); }, 2500); }
+  /* v36.176: the app's own files (Navigate map code, map library, page data) start downloading right away, ahead of the map tiles, so the first Go or page tap never waits on them */
+  var warmed = {};
+  function warm() {
+    var cn = navigator.connection; if (cn && cn.saveData) return;
+    var list = (window.cttBgFiles || []).slice(), n = 0;
+    function next() {
+      if (n >= list.length) return; var u = list[n++]; warmed[u] = 1;
+      caches.open('ctt-v3-shell').then(function (c) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (r && r.ok) return c.put(u, r); }); }).catch(function () { delete warmed[u]; }).then(next);
+    }
+    next(); next();
+  }
+  function go() { setTimeout(function () { warm(); whenIdle(start); }, 1200); }
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();

@@ -83,7 +83,7 @@ self.addEventListener('fetch', function(e) {
 
   // The page: network first, saved copy when offline.
   if (req.mode === 'navigate') {
-    e.respondWith(networkFirstFast(req, req.url, req, 3500, true));
+    e.respondWith(networkFirstFast(req, req.url, req, 2500, true));
     return;
   }
 
@@ -91,7 +91,15 @@ self.addEventListener('fetch', function(e) {
     // Pages, scripts, data and lists (html, js, json, xml, txt): network first, so a new release is never one reload behind (saved copy only when offline).
     // Pictures, icons and the manifest: saved copy first, refreshed quietly in the background.
     if (/\.(png|jpe?g|gif|svg|webp|ico|webmanifest|woff2?)$/i.test(url.pathname)) { e.respondWith(staleWhileRevalidate(req, SHELL_CACHE)); return; }
-    e.respondWith(networkFirstFast(req, req.url, req, 3500, false));
+    // v36.176: scripts and styles with a version in the address (?v=) never change under that address, so the saved copy is used at once and the network only fills it in the first time
+    if (/\.(js|css)$/i.test(url.pathname) && /[?&]v=/.test(url.search)) {
+      e.respondWith(caches.match(req).then(function(hit) {
+        if (hit) return hit;
+        return fetch(req).then(function(res) { if (res && res.ok) { var cp = res.clone(); caches.open(SHELL_CACHE).then(function(c) { c.put(req, cp); }); } return res; });
+      }));
+      return;
+    }
+    e.respondWith(networkFirstFast(req, req.url, req, 2000, false));
     return;
   }
   if (/(^|\.)(tile\.openstreetmap\.org|basemaps\.cartocdn\.com)$/.test(url.hostname)) {

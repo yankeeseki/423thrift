@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preconnect" href="https://router.project-osrm.org" crossorigin><link rel="preconnect" href="https://routing.openstreetmap.de" crossorigin><link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2f5d50">
 <meta name="robots" content="noindex,nofollow">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
@@ -1564,18 +1564,23 @@ function arrive(){var s=st.order[0];if(!s.ex)noteDone(s);st.visited[s.n]=1;arrHo
 /* ---------- routing ---------- */
 var lastReq=null,reqBusy=false;
 var HOSTS=['https://router.project-osrm.org/route/v1/driving/','https://routing.openstreetmap.de/routed-car/route/v1/driving/'];
-function osrm(){if(reqBusy||!st.order.length)return;
+var RC={},curCtl=null,curKey='';
+function osrm(){if(!st.order.length)return;
  var o24=st.order.slice(0,24).map(function(s){return[s.lo,s.la]}),pts=st.pos?[[st.pos.lng,st.pos.lat]].concat(o24):o24;pts.push(pts[0]);/* loop: back to the start */
- var path=pts.map(function(p){return p.join(',')}).join(';')+'?overview=full&geometries=geojson&steps=true';
- reqBusy=true;lastReq={la:pts[0][1],lo:pts[0][0],t:Date.now(),k:st.order.map(function(s){return s.n}).join('|')};
- function ok(j){if(!j||!j.routes||!j.routes[0])throw 0;var r=j.routes[0];
+ var path=pts.map(function(p){return p.join(',')}).join(';')+'?overview=full&geometries=geojson&steps=true',key=st.order.map(function(s){return s.n}).join('|');
+ if(reqBusy&&curKey===key)return;/* same request already on its way */
+ if(curCtl){try{curCtl.forEach(function(c){c.abort()})}catch(e){}curCtl=null}
+ reqBusy=true;curKey=key;lastReq={la:pts[0][1],lo:pts[0][0],t:Date.now(),k:key};
+ function ok(j){if(!j||!j.routes||!j.routes[0])throw 0;if(curKey!==key)return;var r=j.routes[0];
   st.route=r.geometry.coordinates.map(function(c){return[c[1],c[0]]});st.total={mi:r.distance/1609.34,min:r.duration/60};
   var l0=r.legs[0];st.leg={mi:l0.distance/1609.34,min:l0.duration/60};
-  st.steps=l0.steps.map(function(s){return{g:s.geometry.coordinates,m:s.maneuver,n:s.name||''}});reqBusy=false;drawMap();stats();turn()}
- function t(i){if(i>=HOSTS.length){reqBusy=false;lastReq.t=Date.now()-45000;return}
-  var c=new AbortController(),to=setTimeout(function(){c.abort()},8000);
-  fetch(HOSTS[i]+path,{signal:c.signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(to);ok(j)}).catch(function(){clearTimeout(to);t(i+1)})}
- t(0)}
+  st.steps=l0.steps.map(function(s){return{g:s.geometry.coordinates,m:s.maneuver,n:s.name||''}});reqBusy=false;curCtl=null;drawMap();stats();turn()}
+ if(RC[path]){try{ok(RC[path]);return}catch(e){}}
+ /* both free routing servers are asked at once and the first good answer wins (one slow server no longer stalls the route) */
+ var left=HOSTS.length,done=false,ctls=HOSTS.map(function(){return new AbortController()});curCtl=ctls;
+ function fail(){if(--left>0||done)return;if(curKey===key){reqBusy=false;lastReq.t=Date.now()-45000}}
+ HOSTS.forEach(function(h,i){var to=setTimeout(function(){ctls[i].abort()},9000);
+  fetch(h+path,{signal:ctls[i].signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(to);if(done)return;if(!j||!j.routes||!j.routes[0])throw 0;done=true;RC[path]=j;ctls.forEach(function(c,k){if(k!==i)try{c.abort()}catch(e){}});ok(j)}).catch(function(){clearTimeout(to);fail()})})}
 function maybeRoute(){if(!st.order.length)return;var k=st.order.map(function(s){return s.n}).join('|');
  if(!lastReq||lastReq.k!==k||(st.pos&&hav(lastReq.la,lastReq.lo,st.pos.lat,st.pos.lng)>0.15)||Date.now()-lastReq.t>60000)osrm()}
 function refresh(redraw){if(redraw){st.route=null;st.steps=null;st.leg=null;st.total=null;lastReq=null}[drawMap,stats,turn,renderCards,maybeRoute,saveS].forEach(function(f){try{f()}catch(e){}})}
@@ -1771,7 +1776,7 @@ window.cttArriveHours=function(n){try{var x=byName[n];return x?status(x,today())
 window.cttArrive=function(){var s=st.order[0];if(!s)return;if(!s.ex)noteDone(s);if(s.ex)removeX(s);st.visited[s.n]=1;st.order.shift();st.route=null;st.steps=null;st.leg=null;lastReq=null;refresh()};
 window.cttSkip=function(){var s=st.order[0];if(!s)return;if(s.ex)removeX(s);else st.removed[s.n]=1;st.order.shift();window.cttNavRoute={points:st.order.map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};refresh()};
 var v1Loading=null;
-function loadV1(){if(v1Loading)return v1Loading;v1Loading=new Promise(function(ok,bad){var s=document.createElement('script');s.src='/navmap.js?v=36.169e';s.onload=ok;s.onerror=bad;document.head.appendChild(s)});return v1Loading}
+function loadV1(){if(v1Loading)return v1Loading;v1Loading=new Promise(function(ok,bad){var s=document.createElement('script');s.src='/navmap.js?v=36.176';s.onload=ok;s.onerror=bad;document.head.appendChild(s)});return v1Loading}
 function openV1Nav(){if(!st.order.length)return;
  if(st.pos&&st.order.length>1&&hav(st.pos.lat,st.pos.lng,st.order[0].la,st.order[0].lo)<0.05)window.cttArrive();/* already standing at the first stop: count it as visited and head to the next one */
  window.cttNavRoute={points:st.order.map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};
@@ -1979,4 +1984,4 @@ rebuild();startWatch();loadPh();setTimeout(function(){try{loadV1()}catch(e){}},5
 window.cttBgData=function(){return{all:Object.keys(byName).map(function(k){return{lat:byName[k].la,lng:byName[k].lo}}),route:st.order.map(function(x){return{lat:x.la,lng:x.lo}})}};
 window.__v3=st;
 })();
-</script><script>window.cttBgFresh=30*60*1000;window.cttBgFiles=['/v3/','/v3-skin.js','/v3/data.js','/cal-core.js','/v3/coffee.js','/v3/itemsearch/','/navmap.js?v=36.169e','/navmap/maplibre-gl.js?v=36.139','/navmap/maplibre-gl.css?v=36.139','/prefetch.js?v=36.170','/places.json','/version.txt','/manifest.webmanifest','/apple-touch-icon.png','/icon-192.png','/icon-512.png','/favicon.ico','/ctt-title-stacked.webp','/ctt-title-wide.webp','/shops/','/how-to/','/news/','/calendar/','/blog/']</script><script src="/prefetch.js?v=36.170" defer></script></body></html>
+</script><script>window.cttBgFresh=30*60*1000;window.cttBgFiles=['/v3/','/v3-skin.js','/v3/data.js','/cal-core.js','/v3/coffee.js','/v3/itemsearch/','/navmap.js?v=36.176','/navmap/maplibre-gl.js?v=36.139','/navmap/maplibre-gl.css?v=36.139','/prefetch.js?v=36.176','/places.json','/version.txt','/manifest.webmanifest','/apple-touch-icon.png','/icon-192.png','/icon-512.png','/favicon.ico','/ctt-title-stacked.webp','/ctt-title-wide.webp','/shops/','/how-to/','/news/','/calendar/','/blog/']</script><script src="/prefetch.js?v=36.176" defer></script></body></html>
