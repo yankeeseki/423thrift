@@ -1629,8 +1629,8 @@ function stuckReport(x,y,side,sh){if(BB.sent)return;BB.sent=1;try{
   else if(sh==='more'){closeSheet('more');if(side==='l'){renderCards();openSheet('build')}}
   else{if(side==='l'){renderCards();openSheet('build')}else openSheet('more')}}catch(e){}}
 })();
-var netT=0;function netChanged(){clearTimeout(netT);netT=setTimeout(function(){heal();if(!nav){saveS();location.reload()}},1500)}
-window.addEventListener('online',netChanged);try{if(navigator.connection)navigator.connection.addEventListener('change',netChanged)}catch(e){}window.addEventListener('pageshow',function(e){if(e.persisted)heal()});
+var netT=0;function netChanged(){clearTimeout(netT);netT=setTimeout(function(){heal();try{lastReq=null;maybeRoute()}catch(e){}},1500)}/* a network blip no longer reloads the app */
+window.addEventListener('online',netChanged);window.addEventListener('pageshow',function(e){if(e.persisted)heal()});
 window.addEventListener('unhandledrejection',function(e){reqBusy=false});
 /* ---------- build sheet ---------- */
 var TIER={"Crocbuster Video": "s", "The Gear Closet": "s", "Electric Crocodile (N. Shore)": "s", "Electric Crocodile (Southside)": "s", "Vinterest (Hixson)": "g", "Vinterest (Southside)": "g", "Chattanooga Room in the Inn Thrift Store": "g", "Ladies of Charity Thrift": "s", "Creative ReSupply": "s", "St. Timothy's Thrift Shop": "s"};
@@ -1996,4 +1996,4 @@ rebuild();startWatch();loadPh();setTimeout(function(){try{loadV1()}catch(e){}},5
 window.cttBgData=function(){return{all:Object.keys(byName).map(function(k){return{lat:byName[k].la,lng:byName[k].lo}}),route:st.order.map(function(x){return{lat:x.la,lng:x.lo}})}};
 window.__v3=st;
 })();
-</script><script>window.cttBgFresh=30*60*1000;window.cttBgFiles=['/v3/','/v3-skin.js','/v3/data.js','/cal-core.js','/v3/coffee.js','/v3/itemsearch/','/navmap.js?v=36.178','/navmap/maplibre-gl.js?v=36.139','/navmap/maplibre-gl.css?v=36.139','/prefetch.js?v=36.176','/places.json','/version.txt','/manifest.webmanifest','/apple-touch-icon.png','/icon-192.png','/icon-512.png','/favicon.ico','/ctt-title-stacked.webp','/ctt-title-wide.webp','/shops/','/how-to/','/news/','/calendar/','/blog/']</script><script src="/prefetch.js?v=36.176" defer></script></body></html>
+</script><script>window.cttBgFresh=12*3600*1000;window.cttBgFiles=['/v3/','/v3-skin.js','/v3/data.js','/cal-core.js','/v3/coffee.js','/v3/itemsearch/','/navmap.js?v=36.178','/navmap/maplibre-gl.js?v=36.139','/navmap/maplibre-gl.css?v=36.139','/prefetch.js?v=36.179','/places.json','/version.txt','/manifest.webmanifest','/apple-touch-icon.png','/icon-192.png','/icon-512.png','/favicon.ico','/ctt-title-stacked.webp','/ctt-title-wide.webp','/shops/','/how-to/','/news/','/calendar/','/blog/']</script><script src="/prefetch.js?v=36.179" defer></script></body></html>

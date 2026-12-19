@@ -9,7 +9,7 @@
   var lastInput = 0;
   ['touchstart', 'touchmove', 'wheel', 'keydown', 'pointerdown'].forEach(function (ev) { window.addEventListener(ev, function () { lastInput = Date.now(); }, { passive: true, capture: true }); });
 
-  try { var d0 = parseInt(localStorage.getItem(DONE_KEY) || '0', 10); if (d0 && Date.now() - d0 < (window.cttBgFresh || WEEK)) { window.cttBgP = 1; return; } } catch (e) {}
+  var bgFresh = false; try { var d0 = parseInt(localStorage.getItem(DONE_KEY) || '0', 10); if (d0 && Date.now() - d0 < (window.cttBgFresh || WEEK)) { window.cttBgP = 1; bgFresh = true; } } catch (e) {}
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 
   function tx(lng, z) { return Math.floor((lng + 180) / 360 * (1 << z)); }
@@ -147,6 +147,8 @@
     }
     next(); next();
   }
-  function go() { setTimeout(function () { warm(); whenIdle(start); }, 1200); }
+  /* v36.179: never stops. Every few minutes while the app is open (and each time you come back to it) the app's own files are checked for a newer copy and saved again, so nothing is ever fetched while you wait. The map tiles run in rings until the whole service area is saved. */
+  function keep() { setInterval(function () { if (!document.hidden && navigator.onLine !== false) { warmed = {}; warm(); } }, 5 * 60 * 1000); document.addEventListener('visibilitychange', function () { if (!document.hidden && navigator.onLine !== false) { warmed = {}; setTimeout(warm, 1500); } }); window.addEventListener('online', function () { setTimeout(function () { warmed = {}; warm(); }, 1500); }); }
+  function go() { setTimeout(function () { warm(); keep(); if (!bgFresh) whenIdle(start); }, 1200); }
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
