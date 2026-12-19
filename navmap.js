@@ -139,7 +139,7 @@
     }).catch(function(){legBusy=false;});
   }
   var legPre={},lastLeg='',preTm=0;
-  function legPrefetch(T){ try{ clearTimeout(preTm); preTm=setTimeout(function(){ var nx=(window.cttFollowAfter&&window.cttFollowAfter())||[],from=T,i=0; (function go(){ var n=nx[i++]; if(!n||i>2) return; var ex=legPre[n.name]; if(ex&&ex.from===from.name){ from=n; go(); return; } var f=from; routeGet(f.lng+','+f.lat+';'+n.lng+','+n.lat,'pre:'+f.lng+','+f.lat+';'+n.lng+','+n.lat,false).then(function(j){ legPre[n.name]={j:j,from:f.name,t:Date.now()}; from=n; setTimeout(go,800); }).catch(function(){}); })(); },1500); }catch(e){} }
+  function legPrefetch(T){ try{ clearTimeout(preTm); preTm=setTimeout(function(){ var nx=(window.cttFollowAfter&&window.cttFollowAfter())||[],from=T,i=0; (function go(){ var n=nx[i++]; if(!n) return; var ex=legPre[n.name]; if(ex&&ex.from===from.name){ from=n; go(); return; } var f=from; routeGet(f.lng+','+f.lat+';'+n.lng+','+n.lat,'pre:'+f.lng+','+f.lat+';'+n.lng+','+n.lat,false).then(function(j){ legPre[n.name]={j:j,from:f.name,t:Date.now()}; from=n; setTimeout(go,800); }).catch(function(){}); })(); },1500); }catch(e){} }
   function legApply(j,k,early){ var T=window.cttFollowTarget&&window.cttFollowTarget();
       var r=j.routes&&j.routes[0]; if(!r) return; legKey=k; lastLeg=k; legAt=early?Date.now()-14000:Date.now(); if(T&&T.name===k) legPrefetch(T);
        if(k!==shownShop){ shownShop=k; var em=bar.querySelector('em'); if(em){ em.textContent=String(k).replace(/ \([^)]*\)$/,''); em.classList.add('on'); clearTimeout(em._t); em._t=setTimeout(function(){ em.classList.remove('on'); },3000); } } /* v36.74 (Mod): the shop we are headed to shows in the banner for 3 seconds */
