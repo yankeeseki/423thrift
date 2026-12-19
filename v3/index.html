@@ -1388,7 +1388,7 @@ function hrsToday(s,now){var h=dec(s.h||''),d=now.getDay(),res=null;
   var a=DAYS.indexOf(m[1]),b=m[2]?DAYS.indexOf(m[2]):a,hit=a<=b?(d>=a&&d<=b):(d>=a||d<=b);if(!hit)return;
   if(/closed/i.test(m[3])){res={closed:true};return}
   var t=/(\d{1,2})(?::(\d\d))?\s*(?:am|pm)?\s*-\s*(\d{1,2})(?::(\d\d))?/i.exec(m[3]);if(!t)return;
-  var o=+t[1]+(t[2]?t[2]/60:0),c=+t[3]+(t[4]?t[4]/60:0);if(o<7)o+=12;if(c<=12&&c<o)c+=12;res={o:o,c:c}});
+  var o=+t[1]+(t[2]?t[2]/60:0),c=+t[3]+(t[4]?t[4]/60:0);if(o<7)o+=12;if(c<=o)c+=12;else if(c<12&&o<10&&c-o<=2.5)c+=12;/* 8-10 and 9-9 mean evening closings */res={o:o,c:c}});
  return res}
 function status(s,now){var r=hrsToday(s,now);if(!r)return{t:'',o:true};if(r.closed)return{t:'Closed today',o:false,x:true};
  var n=now.getHours()+now.getMinutes()/60;
@@ -1419,7 +1419,7 @@ function pool(){var now=today(),out;
   out=base.filter(function(s){var m=inMore(s);if(cs.length&&cs.indexOf(s.c)<0)return false;
    if(hs.length){if(m){if(!st.hoods.More)return false;if(ci.length&&ci.indexOf(s.a)<0)return false}else if(!st.hoods[hoodOf(s)])return false}
    else if(m)return false;return true})}
- if(!st.ex.closed)out=out.filter(function(s){var x=status(s,now);return !(x.x||(ld.on&&x.t==='Closed'))});
+ if(!st.ex.closed)out=out.filter(function(s){var x=status(s,now);return !(x.x||x.t==='Closed')});/* shops already closed for the day leave the route */
  return out}
 function nn(list,from){var out=[],rest=list.slice(),cur=from||{la:35.0456,lo:-85.3097};
  while(rest.length){var bi=0,bd=1e9;rest.forEach(function(s,i){var d=hav(cur.la,cur.lo,s.la,s.lo);if(d<bd){bd=d;bi=i}});cur=rest.splice(bi,1)[0];out.push(cur)}return out}
