@@ -1613,7 +1613,7 @@ function startWatch(){if(!navigator.geolocation)return;if(wid!=null)navigator.ge
  lastGot=Date.now();if(!wd)wd=setInterval(function(){if(Date.now()-lastGot>12000)startWatch()},4000)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)startWatch()});
 function heal(){reqBusy=false;lastReq=null;try{map.resize()}catch(e){}try{startWatch()}catch(e){}try{refresh()}catch(e){}}
-/* black box: remembers recent errors and page stalls so a stuck-tap report can say what was wrong */
+/* black box: remembers recent errors and page stalls so a freeze report can say what was wrong */
 var BB={err:[],gap:0,last:Date.now(),sent:0,t0:Date.now()};
 window.addEventListener('error',function(e){BB.err.push(String(e.message||'').slice(0,120)+'@'+String(e.lineno||''));if(BB.err.length>8)BB.err.shift()});
 window.addEventListener('unhandledrejection',function(e){BB.err.push('rej:'+String(e.reason&&e.reason.message||e.reason||'').slice(0,100));if(BB.err.length>8)BB.err.shift()});
@@ -1624,23 +1624,22 @@ setInterval(function(){var n=Date.now(),g=n-BB.last-500;if(g>BB.gap)BB.gap=g;BB.
  /* a real freeze: the page was visible the whole time and still did not run for 2.5 s or more. One report per freeze, 3 per session. */
  if(g>2500&&!document.hidden&&n-visT>g+1500&&BB.fr<3&&(!BB.frT||n-BB.frT>60000)){BB.fr++;BB.frT=n;try{post('Thrift Trail V3 freeze report',{stallMs:String(g),nav:String(!!nav),next:st.order[0]?st.order[0].n:'',recent:BB.ev.join(' | ')||'none',longTasks:BB.lt.join(' ')||'none',bg:String(window.cttBgP),errors:BB.err.join(' | ')||'none',online:String(navigator.onLine),heapMB:String(performance.memory?Math.round(performance.memory.usedJSHeapSize/1e6):'?'),age:Math.round((n-BB.t0)/1000)+'s',ua:navigator.userAgent.slice(0,90)},function(){})}catch(e){}}},500);
 function descEl(e){var o=[];while(e&&o.length<4){o.push((e.tagName||'')+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).join('.'):''));e=e.parentElement}return o.join(' < ')}
-function stuckReport(x,y,side,sh){if(BB.sent)return;BB.sent=1;try{
- var info={tap:Math.round(x)+','+Math.round(y)+' side '+side+' sheet '+(sh||'none'),hit:descEl(document.elementFromPoint(x,y)),open:[].map.call(document.querySelectorAll('.sheet.open,.modal.open'),function(e){return e.id}).join(','),nav:String(!!nav),online:String(navigator.onLine),vis:document.visibilityState,age:Math.round((Date.now()-BB.t0)/1000)+'s',maxStallMs:String(BB.gap),styleReady:String(styleReady),errors:BB.err.join(' | ')||'none',ua:navigator.userAgent.slice(0,90)};
- post('Thrift Trail V3 stuck-tap report',info,function(){})}catch(e){}}
-/* bottom bar safety net: if a tap on the three bar buttons produces no click (stuck overlay, half-working page), run the action anyway */
-(function(){var lastClick=0,tT=0;
- window.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.mbar,#bar'))lastClick=Date.now()},true);
- function barRect(){var sh=document.querySelector('.sheet.open .mbar'),b=sh||$('bar');return{el:b,r:b.getBoundingClientRect(),sheet:sh?sh.parentNode.id:''}}
- window.addEventListener('touchend',function(e){var t=e.changedTouches&&e.changedTouches[0];if(!t||e.touches.length)return;var o=barRect(),r=o.r;
-  if(t.clientY<r.top||t.clientY>r.bottom+40||t.clientX<0||t.clientX>r.right)return;
+/* bottom bar taps: iOS sometimes sends no click for a tap on the bar (both stuck-tap reports came from the open Build sheet).
+   A clean tap (finger moved under 12 px, under 0.7 s) on a bar button now acts right away on touchend, and the late click that may follow is ignored.
+   A swipe or scroll that ends on the bar does nothing. A tap that iOS sent no click for is noted in the black box (it shows in freeze reports). */
+(function(){var sx=0,sy=0,t0=0,multi=false,quiet=0,synth=false;
+ function barBtn(x,y){var el=document.elementFromPoint(x,y);return el&&el.closest?el.closest('.mbar button,.mbar a,#bar button,#bar a'):null}
+ window.addEventListener('touchstart',function(e){quiet=0;multi=e.touches.length>1;var t=e.touches[0];if(t){sx=t.clientX;sy=t.clientY;t0=Date.now()}},{capture:true,passive:true});
+ window.addEventListener('touchend',function(e){var t=e.changedTouches&&e.changedTouches[0];if(!t||e.touches.length||multi)return;
+  var dur=Date.now()-t0;if(Math.abs(t.clientX-sx)>12||Math.abs(t.clientY-sy)>12||dur>700)return;
   if($('md').classList.contains('open')||document.body.classList.contains('v1nav'))return;
-  var side=t.clientX<(r.width-84)/2?'l':t.clientX>(r.width+84)/2?'r':'m',t0=Date.now();clearTimeout(tT);
-  tT=setTimeout(function(){if(lastClick>=t0-30)return;stuckReport(t.clientX,t.clientY,side,o.sheet);barAct(o.sheet,side)},380)},{capture:true,passive:true});
- function barAct(sh,side){try{
-  if(side==='m'){location.href='/v3/itemsearch/';return}
-  if(sh==='build'){closeSheet('build');if(side==='r')openSheet('more')}
-  else if(sh==='more'){closeSheet('more');if(side==='l'){renderCards();openSheet('build')}}
-  else{if(side==='l'){renderCards();openSheet('build')}else openSheet('more')}}catch(e){}}
+  var b=barBtn(t.clientX,t.clientY);if(!b)return;var bar=b.closest('.mbar,#bar'),sh=bar&&bar.parentNode&&bar.parentNode.classList&&bar.parentNode.classList.contains('sheet')?bar.parentNode.id:'',
+   r=bar.getBoundingClientRect(),side=t.clientX<(r.width-84)/2?'l':t.clientX>(r.width+84)/2?'r':'m',at=Date.now();
+  quiet=at+700;synth=true;try{b.click()}catch(er){}synth=false;
+  setTimeout(function(){if(quiet===at+700)bb('bar tap, no click from iOS '+side+(sh?' '+sh:''))},600)
+ },{capture:true,passive:true});
+ /* the late click from the same tap: swallow it so the action does not run twice */
+ window.addEventListener('click',function(e){if(synth||!quiet)return;if(Date.now()<quiet){quiet=0;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation()}},true);
 })();
 /* the saved copy for offline use: V3 now registers it itself, so someone who opens the app first from V3 still gets it */
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}catch(e){}
