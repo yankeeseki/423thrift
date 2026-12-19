@@ -1562,12 +1562,12 @@ function turn(){var o=st.order;if(Date.now()<arrHold)return;if(ld.on){var d=toda
 window.cttEggs=[{n:'Pathfinder Films',lat:35.0331,lng:-85.301554,u:'https://www.pathfinderfilms.com/'},{n:'Lo Main',lat:35.0238445,lng:-85.2733823,u:'https://www.lomainchatt.com/'},{n:'Tremont Tavern',lat:35.069562,lng:-85.2895126,u:'https://www.tremonttavern.com/'},{n:'Tennessee Aquarium',lat:35.0558229,lng:-85.3110646,u:'https://tnaqua.org/',gable:1},{n:"Giorgio Men's Wear",lat:35.048092,lng:-85.3090575,u:'https://giorgiomenswear.com/',h:60},{n:'Tinker Ma',lat:35.0479734,lng:-85.3083104,u:'https://www.tinkerma.com/'}];
 window.cttHold90=1;
 function noteDone(s){st.done=(st.done||[]).filter(function(x){return x.n!==s.n});st.done.push(s);while(st.done.length>2)st.done.shift()}
-function arrive(){var s=st.order[0];if(!s.ex)noteDone(s);st.visited[s.n]=1;arrHold=Date.now()+5000;$('tarr').textContent='\u2691';$('tdist').textContent='Arrived';$('tst').textContent=s.n.replace(/ \([^)]*\)$/,'');st.route=null;st.steps=null;st.leg=null;lastReq=null;rebuild();setTimeout(turn,5100)}
+function arrive(){bb('arrive');var s=st.order[0];if(!s.ex)noteDone(s);st.visited[s.n]=1;arrHold=Date.now()+5000;$('tarr').textContent='\u2691';$('tdist').textContent='Arrived';$('tst').textContent=s.n.replace(/ \([^)]*\)$/,'');st.route=null;st.steps=null;st.leg=null;lastReq=null;rebuild();setTimeout(turn,5100)}
 /* ---------- routing ---------- */
 var lastReq=null,reqBusy=false;
 var HOSTS=['https://router.project-osrm.org/route/v1/driving/','https://routing.openstreetmap.de/routed-car/route/v1/driving/'];
 var RC={},curCtl=null,curKey='';
-function osrm(){if(!st.order.length)return;
+function osrm(){if(!st.order.length)return;bb('osrm');
  var o24=st.order.slice(0,24).map(function(s){return[s.lo,s.la]}),pts=st.pos?[[st.pos.lng,st.pos.lat]].concat(o24):o24;pts.push(pts[0]);/* loop: back to the start */
  var path=pts.map(function(p){return p.join(',')}).join(';')+'?overview=full&geometries=geojson&steps=true',key=st.order.map(function(s){return s.n}).join('|');
  if(reqBusy&&curKey===key)return;/* same request already on its way */
@@ -1617,7 +1617,12 @@ function heal(){reqBusy=false;lastReq=null;try{map.resize()}catch(e){}try{startW
 var BB={err:[],gap:0,last:Date.now(),sent:0,t0:Date.now()};
 window.addEventListener('error',function(e){BB.err.push(String(e.message||'').slice(0,120)+'@'+String(e.lineno||''));if(BB.err.length>8)BB.err.shift()});
 window.addEventListener('unhandledrejection',function(e){BB.err.push('rej:'+String(e.reason&&e.reason.message||e.reason||'').slice(0,100));if(BB.err.length>8)BB.err.shift()});
-setInterval(function(){var n=Date.now(),g=n-BB.last-500;if(g>BB.gap)BB.gap=g;BB.last=n},500);
+BB.ev=[];BB.fr=0;BB.lt=[];function bb(s){BB.ev.push(Math.round((Date.now()-BB.t0)/1000)+'s '+s);if(BB.ev.length>14)BB.ev.shift()}window.cttBB=bb;
+try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.duration>400){BB.lt.push(Math.round(e.duration)+'ms@'+Math.round((e.startTime)/1000)+'s');if(BB.lt.length>6)BB.lt.shift()}})}).observe({entryTypes:['longtask']})}catch(e){}
+var visT=0;document.addEventListener('visibilitychange',function(){visT=Date.now()});
+setInterval(function(){var n=Date.now(),g=n-BB.last-500;if(g>BB.gap)BB.gap=g;BB.last=n;
+ /* a real freeze: the page was visible the whole time and still did not run for 2.5 s or more. One report per freeze, 3 per session. */
+ if(g>2500&&!document.hidden&&n-visT>g+1500&&BB.fr<3&&(!BB.frT||n-BB.frT>60000)){BB.fr++;BB.frT=n;try{post('Thrift Trail V3 freeze report',{stallMs:String(g),nav:String(!!nav),next:st.order[0]?st.order[0].n:'',recent:BB.ev.join(' | ')||'none',longTasks:BB.lt.join(' ')||'none',bg:String(window.cttBgP),errors:BB.err.join(' | ')||'none',online:String(navigator.onLine),heapMB:String(performance.memory?Math.round(performance.memory.usedJSHeapSize/1e6):'?'),age:Math.round((n-BB.t0)/1000)+'s',ua:navigator.userAgent.slice(0,90)},function(){})}catch(e){}}},500);
 function descEl(e){var o=[];while(e&&o.length<4){o.push((e.tagName||'')+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).join('.'):''));e=e.parentElement}return o.join(' < ')}
 function stuckReport(x,y,side,sh){if(BB.sent)return;BB.sent=1;try{
  var info={tap:Math.round(x)+','+Math.round(y)+' side '+side+' sheet '+(sh||'none'),hit:descEl(document.elementFromPoint(x,y)),open:[].map.call(document.querySelectorAll('.sheet.open,.modal.open'),function(e){return e.id}).join(','),nav:String(!!nav),online:String(navigator.onLine),vis:document.visibilityState,age:Math.round((Date.now()-BB.t0)/1000)+'s',maxStallMs:String(BB.gap),styleReady:String(styleReady),errors:BB.err.join(' | ')||'none',ua:navigator.userAgent.slice(0,90)};
@@ -1637,6 +1642,8 @@ function stuckReport(x,y,side,sh){if(BB.sent)return;BB.sent=1;try{
   else if(sh==='more'){closeSheet('more');if(side==='l'){renderCards();openSheet('build')}}
   else{if(side==='l'){renderCards();openSheet('build')}else openSheet('more')}}catch(e){}}
 })();
+/* the saved copy for offline use: V3 now registers it itself, so someone who opens the app first from V3 still gets it */
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}catch(e){}
 var netT=0;function netChanged(){clearTimeout(netT);netT=setTimeout(function(){heal();try{lastReq=null;maybeRoute()}catch(e){}},1500)}/* a network blip no longer reloads the app */
 window.addEventListener('online',netChanged);window.addEventListener('pageshow',function(e){if(e.persisted)heal()});
 window.addEventListener('unhandledrejection',function(e){reqBusy=false});
@@ -1793,11 +1800,11 @@ window.cttAllShops=function(){var seen={},out=[];function add(n,la,lo,k){if(!la|
  (window.V3COFFEE||[]).forEach(function(c){if(!/Be Caffeinated/i.test(c.n))add(c.n,c.la,c.lo,'c')});/* brown: every coffee shop */
  return out};
 window.cttArriveHours=function(n){try{var x=byName[n];return x?status(x,today()).t:''}catch(e){return ''}};
-window.cttArrive=function(){var s=st.order[0];if(!s)return;if(!s.ex)noteDone(s);if(s.ex)removeX(s);st.visited[s.n]=1;st.order.shift();st.route=null;st.steps=null;st.leg=null;lastReq=null;refresh()};
-window.cttSkip=function(){var s=st.order[0];if(!s)return;if(s.ex)removeX(s);else st.removed[s.n]=1;st.order.shift();window.cttNavRoute={points:st.order.map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};refresh()};
+window.cttArrive=function(){bb('cttArrive');var s=st.order[0];if(!s)return;if(!s.ex)noteDone(s);if(s.ex)removeX(s);st.visited[s.n]=1;st.order.shift();st.route=null;st.steps=null;st.leg=null;lastReq=null;refresh()};
+window.cttSkip=function(){bb('cttSkip');var s=st.order[0];if(!s)return;if(s.ex)removeX(s);else st.removed[s.n]=1;st.order.shift();window.cttNavRoute={points:st.order.map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};refresh()};
 var v1Loading=null;
 function loadV1(){if(v1Loading)return v1Loading;v1Loading=new Promise(function(ok,bad){var s=document.createElement('script');s.src='/navmap.js?v=36.180';s.onload=ok;s.onerror=bad;document.head.appendChild(s)});return v1Loading}
-function openV1Nav(){if(!st.order.length)return;
+function openV1Nav(){if(!st.order.length)return;bb('GO');
  if(st.pos&&st.order.length>1&&hav(st.pos.lat,st.pos.lng,st.order[0].la,st.order[0].lo)<0.05)window.cttArrive();/* already standing at the first stop: count it as visited and head to the next one */
  window.cttNavRoute={points:st.order.map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};
  $('cttcol').classList.add('on');document.body.classList.add('v1nav');
