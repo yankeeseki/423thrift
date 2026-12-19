@@ -133,15 +133,22 @@
   function leg(lng,lat){
     var T=window.cttFollowTarget&&window.cttFollowTarget(); if(!T||!map||legBusy) return;
     var k=T.name; if(k===legKey&&Date.now()-legAt<20000) return; legBusy=true;
+    var pre=legPre[k]; if(k!==legKey&&pre&&!pre.used&&pre.from===lastLeg&&Date.now()-pre.t<1800000){ pre.used=1; legBusy=false; legApply(pre.j,k,true); return; } /* the road to this stop was fetched while you were still driving the last one: no wait */
     routeGet(lng+','+lat+';'+T.lng+','+T.lat,lng.toFixed(3)+','+lat.toFixed(3)+';'+T.lng+','+T.lat,false).then(function(j){
-      legBusy=false; var r=j.routes&&j.routes[0]; if(!r) return; legKey=k; legAt=Date.now(); if(k!==shownShop){ shownShop=k; var em=bar.querySelector('em'); if(em){ em.textContent=String(k).replace(/ \([^)]*\)$/,''); em.classList.add('on'); clearTimeout(em._t); em._t=setTimeout(function(){ em.classList.remove('on'); },3000); } } /* v36.74 (Mod): the shop we are headed to shows in the banner for 3 seconds */
+      legBusy=false; legApply(j,k,false);
+    }).catch(function(){legBusy=false;});
+  }
+  var legPre={},lastLeg='',preTm=0;
+  function legPrefetch(T){ try{ clearTimeout(preTm); preTm=setTimeout(function(){ var nx=(window.cttFollowAfter&&window.cttFollowAfter())||[],from=T,i=0; (function go(){ var n=nx[i++]; if(!n||i>2) return; var ex=legPre[n.name]; if(ex&&ex.from===from.name){ from=n; go(); return; } var f=from; routeGet(f.lng+','+f.lat+';'+n.lng+','+n.lat,'pre:'+f.lng+','+f.lat+';'+n.lng+','+n.lat,false).then(function(j){ legPre[n.name]={j:j,from:f.name,t:Date.now()}; from=n; setTimeout(go,800); }).catch(function(){}); })(); },1500); }catch(e){} }
+  function legApply(j,k,early){ var T=window.cttFollowTarget&&window.cttFollowTarget();
+      var r=j.routes&&j.routes[0]; if(!r) return; legKey=k; lastLeg=k; legAt=early?Date.now()-14000:Date.now(); if(T&&T.name===k) legPrefetch(T);
+       if(k!==shownShop){ shownShop=k; var em=bar.querySelector('em'); if(em){ em.textContent=String(k).replace(/ \([^)]*\)$/,''); em.classList.add('on'); clearTimeout(em._t); em._t=setTimeout(function(){ em.classList.remove('on'); },3000); } } /* v36.74 (Mod): the shop we are headed to shows in the banner for 3 seconds */
       legCoords=r.geometry.coordinates; legDur=r.duration; legDist=r.distance; steps=[]; r.legs.forEach(function(l){l.steps.forEach(function(s){steps.push(s)})});
       var d={type:'Feature',geometry:r.geometry};
       if(!map.isStyleLoaded()){ legKey=''; return; }
       if(map.getSource('leg')) map.getSource('leg').setData(d); else { map.addSource('leg',{type:'geojson',data:d});
         map.addLayer({id:'legc',type:'line',source:'leg',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#0b57d0','line-width':['interpolate',['linear'],['zoom'],10,6,16,13]}});
         map.addLayer({id:'legl',type:'line',source:'leg',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#4285f4','line-width':['interpolate',['linear'],['zoom'],10,4,16,9]}}); } pale(true);
-    }).catch(function(){legBusy=false;});
   }
   function aheadHd(lng,lat){ if(legCoords&&legCoords.length>1){ var kx=Math.cos(lat*Math.PI/180)*111320,ky=110540; for(var i=0;i<legCoords.length;i++){ var dx=(legCoords[i][0]-lng)*kx,dy=(legCoords[i][1]-lat)*ky; if(Math.hypot(dx,dy)>25) return (Math.atan2(dx,dy)*180/Math.PI+360)%360; } } return lastHd||0; }
   function snap(lng,lat){ if(!legCoords||legCoords.length<2) return null; var kx=Math.cos(lat*Math.PI/180)*111320, ky=110540, best=1e9, out=null;
