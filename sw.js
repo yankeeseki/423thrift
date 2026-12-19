@@ -6,9 +6,11 @@
 var VERSION = 'ctt-v3'; // v20.9: bumped so every device drops its old caches and the new network-first rule below takes over
 var SHELL_CACHE = VERSION + '-shell';
 var RUNTIME_CACHE = VERSION + '-runtime';
-var TILE_CACHE = VERSION + '-tiles';
+/* Saved map data has fixed names shared with prefetch.js and navmap.js. Never rename them: a new name would throw away every map tile and road saved on the phone in the background. */
+var TILE_CACHE = 'ctt-v3-tiles';
 var MAX_TILES = 9000; /* v36.169: the background download saves a whole service area of home-map tiles */
-var OFM_CACHE = VERSION + '-ofm';
+var OFM_CACHE = 'ctt-v3-ofm';
+var KEEP = [SHELL_CACHE, RUNTIME_CACHE, TILE_CACHE, OFM_CACHE, 'ctt-v3-shell', 'ctt-routes']; /* ctt-routes: roads between shops saved by prefetch.js (v36.181) */
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.ico'];
 var RUNTIME_HOSTS = ['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
 
@@ -23,7 +25,7 @@ self.addEventListener('install', function(e) {
 self.addEventListener('activate', function(e) {
   e.waitUntil(
     caches.keys().then(function(keys) {
-      return Promise.all(keys.filter(function(k) { return k.indexOf(VERSION) !== 0; }).map(function(k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function(k) { return KEEP.indexOf(k) === -1; }).map(function(k) { return caches.delete(k); }));
     }).then(function() { return self.clients.claim(); })
   );
 });
