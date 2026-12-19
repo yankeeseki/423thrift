@@ -1489,7 +1489,9 @@ function gstyle(m){
     if(!has3d){ try{ var src=Object.keys(m.getStyle().sources)[0];
       m.addLayer({id:'ctt-3d',type:'fill-extrusion',source:'openmaptiles',minzoom:13,'source-layer':'building',paint:{'fill-extrusion-color':'#dfe1e5','fill-extrusion-height':['coalesce',['get','render_height'],12],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':0.9}}); }catch(e){} }
   }
-var map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[-85.3097,35.0456],zoom:11,attributionControl:{compact:true}});
+/* if this browser can't draw the map (no WebGL, map library not loaded), keep the rest of the app working: every map call becomes a harmless no-op */
+var map;try{map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[-85.3097,35.0456],zoom:11,attributionControl:{compact:true}})}catch(e){window.cttNoMap=String(e&&e.message||e).slice(0,80);
+ map=(function(){var p,f=function(){return p};p=new Proxy(f,{get:function(t,k){if(k==='then'||typeof k==='symbol')return undefined;if(k==='valueOf')return function(){return 0};if(k==='toString')return function(){return''};if(/^(loaded|isStyleLoaded|isMoving|getLayer|getStyle|getCanvas|getContainer|queryRenderedFeatures)$/.test(k))return k==='getCanvas'||k==='getContainer'?function(){return document.createElement('canvas')}:k==='queryRenderedFeatures'?function(){return[]}:function(){return k==='getStyle'?{layers:[]}:undefined};return p},apply:function(){return p}});return p})()}
 /* attribution stays collapsed (tap the i to read it) */
 /* double tap on the map recenters on the whole trail instead of zooming in */
 map.doubleClickZoom.disable();
