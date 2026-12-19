@@ -241,6 +241,12 @@
   var ft = document.createElement('div'); ft.className = 'smx-foot'; ft.setAttribute('role', 'contentinfo'); ft.setAttribute('aria-label', 'Site footer');
   ft.innerHTML = '<div class="smx-foot-in"><div class="ctt-bottom-row"><div class="ctt-bottom-right">' + FOOT_HTML + '</div></div></div>';
   document.body.appendChild(ft);
+  /* the version line always shows the latest build: read it from /version.txt (one line like v36.184-20261219) instead of a stamp typed into this file */
+  try { fetch('/version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    var m = String(t || '').trim().match(/^(v\d+\.\d+)-(\d{4})(\d{2})(\d{2})$/); if (!m) return;
+    var mo = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+m[3] - 1];
+    var a = ft.querySelector('.ctt-version a'); if (a && mo) a.textContent = m[1] + ': ' + mo + ' ' + (+m[4]) + ', ' + m[2];
+  }).catch(function () {}); } catch (e) {}
   (function () {
     function fix() {
       var n = ft.querySelector('.ctt-footnav'); if (!n) return;
