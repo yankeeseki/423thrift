@@ -149,6 +149,39 @@
   }
   /* v36.179: never stops. Every few minutes while the app is open (and each time you come back to it) the app's own files are checked for a newer copy and saved again, so nothing is ever fetched while you wait. The map tiles run in rings until the whole service area is saved. */
   function keep() { setInterval(function () { if (!document.hidden && navigator.onLine !== false) { warmed = {}; warm(); } }, 5 * 60 * 1000); document.addEventListener('visibilitychange', function () { if (!document.hidden && navigator.onLine !== false) { warmed = {}; setTimeout(warm, 1500); } }); window.addEventListener('online', function () { setTimeout(function () { warmed = {}; warm(); }, 1500); }); }
-  function go() { setTimeout(function () { warm(); keep(); if (!bgFresh) whenIdle(start); }, 1200); }
+
+  /* v36.181 (Mod): every road between neighbouring shops is fetched and saved on the phone, so any route you build or change is already on the device. Each shop gets its 6 nearest neighbours both ways; today's route goes first. Runs one at a time, never while you are tapping, and starts again whenever there is something new to fetch. */
+  var LEGS = { run: 0, want: [], fail: {}, done: {} }, HOSTS = ['https://router.project-osrm.org/route/v1/driving/', 'https://routing.openstreetmap.de/routed-car/route/v1/driving/'], LQ = '?overview=full&geometries=geojson&steps=true';
+  function lkey(a, b) { return location.origin + '/__route/pre:' + a.lng + ',' + a.lat + ';' + b.lng + ',' + b.lat; }
+  window.cttLegWant = function (pairs) { try { pairs.forEach(function (p) { LEGS.want.push(p); }); setTimeout(legsRun, 300); } catch (e) {} };
+  function legFetch(a, b) {
+    return new Promise(function (res, rej) {
+      var left = HOSTS.length, done = false, path = a.lng + ',' + a.lat + ';' + b.lng + ',' + b.lat;
+      HOSTS.forEach(function (h) { var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, 9000);
+        fetch(h + path + LQ, c ? { signal: c.signal } : {}).then(function (r) { clearTimeout(t); if (!r.ok) throw 0; return r.json(); }).then(function (j) { if (!j.routes || !j.routes[0]) throw 0; if (!done) { done = true; res(j); } }).catch(function () { clearTimeout(t); if (--left <= 0 && !done) rej(0); }); });
+    });
+  }
+  function legPairs() {
+    var d = null; try { d = window.cttBgData && window.cttBgData(); } catch (e) {} if (!d) return [];
+    var all = (d.all || []).filter(function (x) { return typeof x.lat === 'number' && typeof x.lng === 'number'; }), out = [], seen = {};
+    function add(a, b) { var k = a.lng + ',' + a.lat + '>' + b.lng + ',' + b.lat; if (a === b || (a.lat === b.lat && a.lng === b.lng) || seen[k]) return; seen[k] = 1; out.push([a, b]); }
+    var rt = (d.route || []).filter(function (x) { return typeof x.lat === 'number'; }); for (var i = 0; i < rt.length; i++) add(rt[i], rt[(i + 1) % rt.length]);
+    all.forEach(function (a) { all.map(function (b) { return { b: b, d: km(a.lat, a.lng, b.lat, b.lng) }; }).sort(function (x, y) { return x.d - y.d; }).slice(1, 7).forEach(function (n) { add(a, n.b); add(n.b, a); }); });
+    return out;
+  }
+  function legsRun() {
+    if (LEGS.run || !window.caches) return; var cn = navigator.connection; if (cn && cn.saveData) return; LEGS.run = 1;
+    caches.open('ctt-routes').then(function (c) {
+      var list = LEGS.want.splice(0).concat(legPairs()), i = 0;
+      (function next() {
+        if (document.hidden || navigator.onLine === false || i >= list.length) { LEGS.run = 0; return; }
+        if (Date.now() - lastInput < 1200) { setTimeout(next, 800); return; }
+        var p = list[i++], a = p[0], b = p[1], k = lkey(a, b); if (LEGS.done[k]) { next(); return; }
+        c.match(k).then(function (h) { if (h) { LEGS.done[k] = 1; return 0; } return legFetch(a, b).then(function (j) { LEGS.done[k] = 1; return c.put(k, new Response(JSON.stringify(j))).then(function () { return 1; }); }).catch(function () { return -1; }); })
+          .then(function (r) { setTimeout(next, r === 1 ? 600 : (r === -1 ? 3000 : 0)); });
+      })();
+    }).catch(function () { LEGS.run = 0; });
+  }
+  function go() { setTimeout(function () { warm(); keep(); if (!bgFresh) whenIdle(start); setTimeout(legsRun, 6000); setInterval(function () { if (!document.hidden) legsRun(); }, 60000); }, 1200); }
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
