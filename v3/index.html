@@ -1371,7 +1371,7 @@ function pool(){var now=today(),out;
   out=base.filter(function(s){var m=inMore(s);if(cs.length&&cs.indexOf(s.c)<0)return false;
    if(hs.length){if(m){if(!st.hoods.More)return false;if(ci.length&&ci.indexOf(s.a)<0)return false}else if(!st.hoods[hoodOf(s)])return false}
    else if(m)return false;return true})}
- if(!st.ex.closed)out=out.filter(function(s){var x=status(s,now);return !(x.x||x.t==='Closed')});/* shops already closed for the day leave the route */
+ if(!st.ex.closed||st.fm==='qs')out=out.filter(function(s){var x=status(s,now);return !(x.x||x.t==='Closed')});/* shops already closed for the day leave the route; v36.216: Quick start never takes a closed shop */
  return out}
 function nn(list,from){var out=[],rest=list.slice(),cur=from||{la:35.0456,lo:-85.3097};
  while(rest.length){var bi=0,bd=1e9;rest.forEach(function(s,i){var d=hav(cur.la,cur.lo,s.la,s.lo);if(d<bd){bd=d;bi=i}});cur=rest.splice(bi,1)[0];out.push(cur)}return out}
@@ -1419,6 +1419,8 @@ function rebuild(){var p=pool(),now=today(),from=st.pos?{la:st.pos.lat,lo:st.pos
  if(!ld.on&&p.length>2){for(var g=0;g<12;g++){var mn=p.filter(function(x){return L.indexOf(x)<0});if(mn.length<2)break;var o=lateOff(plan(mn,from,now),now,from);if(!o)break;L.push(o)}}
  st.order=plan(p.filter(function(x){return L.indexOf(x)<0}),from,now);if(L.length)st.order=fitLate(st.order,L,now,from);placeX();
  if(st.pend&&st.pend.length&&!ld.on){var seen={},no=[];st.pend.forEach(function(n){var sh=byName[n]||st.xs.filter(function(x){return x.n===n})[0];if(sh&&!seen[n]&&!st.visited[n]&&!st.removed[n]){seen[n]=1;no.push(sh)}});if(no.length){st.xs.forEach(function(x){if(!x.cf&&!seen[x.n])cheapest(no,x)});st.order.filter(function(x){return x.cf}).forEach(function(x){no.unshift(x)});st.order=no}}
+ /* v36.216: closed shops never ride along on Quick start, and any closed shop sinks to the bottom of the list */
+ var nc=today(),isCl=function(x){if(byName[x.n]!==x)return false;var z=status(x,nc);return !!(z.x||z.t==='Closed')};if(st.fm==='qs')st.order=st.order.filter(function(x){return !isCl(x)});else{var cz=st.order.filter(isCl);if(cz.length)st.order=st.order.filter(function(x){return !isCl(x)}).concat(cz)}
  refresh(true)}
 /* ---------- map (MapLibre, same vector map as the live Navigate view) ---------- */
 function gstyle(m){
