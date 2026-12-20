@@ -81,7 +81,7 @@
     }).catch(function () {});
     var appFiles = (window.cttBgFiles || []).slice(), ai = 0, retry = [], rounds = 0;
     var conc = 3, ewma = 600, inflight = 0, idx = 0, ei = 0, missed = 0, rasterOk = true, spaceChecked = 0;
-    function pace() { if (ewma > 2500) conc = 1; else if (ewma > 1200) conc = 2; else if (ewma > 500) conc = 4; else conc = 8; }
+    function pace() { if (ewma > 2500) conc = 1; else if (ewma > 1200) conc = 2; else if (ewma > 500) conc = 4; else if (ewma > 250) conc = 8; else if (ewma > 120) conc = 14; else conc = 20; } /* v36.204: a fast connection (wifi) downloads many more map pieces at once */
     function spaceOk() {
       if (Date.now() - spaceChecked < 20000) return Promise.resolve(true);
       spaceChecked = Date.now();

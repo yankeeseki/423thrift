@@ -62,7 +62,7 @@ function networkFirstFast(req, fetchUrl, cacheKey, ms, fixRedirect) {
     var timer = setTimeout(function() {
       caches.match(cacheKey, { ignoreSearch: true }).then(function(hit) { if (hit) finish(hit); });
     }, ms);
-    fetch(fetchUrl, { cache: 'no-store', credentials: 'same-origin' }).then(function(res) {
+    fetch(fetchUrl, { cache: 'no-cache', credentials: 'same-origin' }) /* v36.204: asks "has this changed?" instead of downloading the whole file every time, so an unchanged page costs only a tiny reply */.then(function(res) {
       if (fixRedirect && res && res.redirected && res.url && new URL(res.url).origin === self.location.origin) { clearTimeout(timer); finish(Response.redirect(res.url, 302)); return; }
       if (res && res.ok) { var copy = res.clone(); caches.open(SHELL_CACHE).then(function(c) { c.put(cacheKey, copy); }); }
       clearTimeout(timer); finish(res);
@@ -85,7 +85,7 @@ self.addEventListener('fetch', function(e) {
 
   // The page: network first, saved copy when offline.
   if (req.mode === 'navigate') {
-    e.respondWith(networkFirstFast(req, req.url, req, 2500, true));
+    e.respondWith(networkFirstFast(req, req.url, req, 1500, true)); /* v36.204: a weak signal falls back to the saved copy after 1.5 s (was 2.5 s) */
     return;
   }
 
@@ -101,7 +101,7 @@ self.addEventListener('fetch', function(e) {
       }));
       return;
     }
-    e.respondWith(networkFirstFast(req, req.url, req, 2000, false));
+    e.respondWith(networkFirstFast(req, req.url, req, 1500, false));
     return;
   }
   if (/(^|\.)(tile\.openstreetmap\.org|basemaps\.cartocdn\.com)$/.test(url.hostname)) {
