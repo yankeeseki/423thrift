@@ -1390,7 +1390,7 @@ function plan(list,from,now){
   for(var f=1;f<m;f++){var nd=r[f],w=r.slice(0,f).concat(r.slice(f+1)),best=null,bl=len(r)-1e-9;for(var t=1;t<=w.length;t++){if(t===f)continue;var c2=w.slice(0,t).concat([nd],w.slice(t));var l2=len(c2);if(l2<bl){bl=l2;best=c2}}if(best){r=best;imp=true}}}
  /* hours nudge */
  var hrs=pts.map(function(p,i){if(i===0&&off)return null;var h=hrsToday(p,now);return h&&!h.closed?h:null}),sh=now.getHours()+now.getMinutes()/60;
- function cost(rr){var t=sh,wait=0,big=0,viol=0;for(var k=0;k<rr.length;k++){if(k>0)t+=D[rr[k-1]][rr[k]]/25;var h=hrs[rr[k]];if(h){if(t<h.o){var w=(h.o-t)*60;wait+=w;if(k>off&&w>12)big+=w-12;t=h.o}if(t>=h.c)viol++}t+=1/3}return wait*.02+big*.1+viol*20}
+ function cost(rr){var t=sh,wait=0,big=0,viol=0;for(var k=0;k<rr.length;k++){if(k>0)t+=D[rr[k-1]][rr[k]]/25;var h=hrs[rr[k]];if(h){if(t<h.o){var w=(h.o-t)*60;wait+=w;if(k>off&&w>20)big+=w-20;t=h.o}if(t>=h.c)viol++}t+=1/3}return wait*.02+big*.1+viol*20}
  var cap=len(r)*1.12,cc=cost(r),ch=true,gg=0;
  while(ch&&gg++<10){ch=false;for(f=1;f<m;f++){nd=r[f];w=r.slice(0,f).concat(r.slice(f+1));for(t=1;t<=w.length;t++){c2=w.slice(0,t).concat([nd],w.slice(t));if(len(c2)>cap)continue;var k2=cost(c2);if(k2<cc-1e-6){r=c2;cc=k2;ch=true;break}}}}
  var res=r.slice(off?1:0).map(function(i){return pts[i]});
@@ -1403,13 +1403,21 @@ function plan(list,from,now){
  var hi=-1,gi=-1;res.forEach(function(x,i){if(x.n==='Humane Ed. Soc. Thrift')hi=i;else if(x.n==='Goodwill (Hwy 58)')gi=i});
  if(hi>=0&&gi>=0&&hi>gi){var hh=res.splice(hi,1)[0];res.splice(gi,0,hh)}
  return res}
-function lateOff(list,now,from){var t=now.getHours()+now.getMinutes()/60,worst=null,ww=.2;
- var h0=list.length?hrsToday(list[0],now):null;if(h0&&!h0.closed&&t<h0.o-.2)t=h0.o-.2;
+/* v36.215: a shop opening within 20 minutes counts as open */
+function lateOff(list,now,from){var t=now.getHours()+now.getMinutes()/60,worst=null,ww=1/3;
+ var h0=list.length?hrsToday(list[0],now):null;if(h0&&!h0.closed&&t<h0.o-1/3)t=h0.o-1/3;
  for(var k=0;k<list.length;k++){var pv=k?list[k-1]:from;if(pv)t+=hav(pv.la,pv.lo,list[k].la,list[k].lo)/25;var h=hrsToday(list[k],now);
   if(h&&!h.closed&&t<h.o){var w=h.o-t;if(k>0&&w>ww){ww=w;worst=list[k]}t=h.o}t+=1/3}return worst}
-function rebuild(){var p=pool(),now=today(),from=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null;
- if(!ld.on&&p.length>2){for(var g=0;g<8;g++){var o=lateOff(plan(p,from,now),now,from);if(!o)break;p=p.filter(function(x){return x!==o})}}
- st.order=plan(p,from,now);placeX();
+/* v36.215: shops that open later are no longer dropped from an all-day route; each one is slotted in where the Trail reaches it after it opens (or at the end) */
+function sim(list,now,from){var t=now.getHours()+now.getMinutes()/60,arr=[],bad=0,h0=list.length?hrsToday(list[0],now):null;if(h0&&!h0.closed&&t<h0.o-1/3)t=h0.o-1/3;
+ for(var k=0;k<list.length;k++){var pv=k?list[k-1]:from;if(pv)t+=hav(pv.la,pv.lo,list[k].la,list[k].lo)/25;arr.push(t);var h=hrsToday(list[k],now);if(h&&!h.closed){if(t>=h.c)bad++;if(t<h.o)t=h.o}t+=1/3}return{a:arr,b:bad}}
+function fitLate(head,L,now,from){L.slice().sort(function(a,b){var x=hrsToday(a,now),y=hrsToday(b,now);return((x&&x.o)||0)-((y&&y.o)||0)}).forEach(function(s){var h=hrsToday(s,now),best=-1,bd=1e9,b0=sim(head,now,from).b;
+  for(var k=0;k<=head.length;k++){var c=head.slice(0,k).concat([s],head.slice(k)),r=sim(c,now,from),t=r.a[k];if(h&&!h.closed&&(t<h.o-1/3||t>=h.c))continue;if(r.b>b0)continue;
+   var pv=k?head[k-1]:from,nx=head[k],add=(pv?hav(pv.la,pv.lo,s.la,s.lo):0)+(nx?hav(s.la,s.lo,nx.la,nx.lo):0)-(pv&&nx?hav(pv.la,pv.lo,nx.la,nx.lo):0);if(add<bd){bd=add;best=k}}
+  if(best>=0)head.splice(best,0,s);else{var t2=sim(head.concat([s]),now,from).a[head.length];if(!h||h.closed||t2<h.c)head.push(s)}});return head}
+function rebuild(){var p=pool(),now=today(),from=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null,L=[];
+ if(!ld.on&&p.length>2){for(var g=0;g<12;g++){var mn=p.filter(function(x){return L.indexOf(x)<0});if(mn.length<2)break;var o=lateOff(plan(mn,from,now),now,from);if(!o)break;L.push(o)}}
+ st.order=plan(p.filter(function(x){return L.indexOf(x)<0}),from,now);if(L.length)st.order=fitLate(st.order,L,now,from);placeX();
  if(st.pend&&st.pend.length&&!ld.on){var seen={},no=[];st.pend.forEach(function(n){var sh=byName[n]||st.xs.filter(function(x){return x.n===n})[0];if(sh&&!seen[n]&&!st.visited[n]&&!st.removed[n]){seen[n]=1;no.push(sh)}});if(no.length){st.xs.forEach(function(x){if(!x.cf&&!seen[x.n])cheapest(no,x)});st.order.filter(function(x){return x.cf}).forEach(function(x){no.unshift(x)});st.order=no}}
  refresh(true)}
 /* ---------- map (MapLibre, same vector map as the live Navigate view) ---------- */
@@ -1917,7 +1925,7 @@ function mgrForm(){var fs=[{t:'h',l:'ABOUT YOU'},{k:'shop',l:'Shop name',r:1,dl:
 function boothPost(){fpage('POST A BOOTH OPENING',[{k:'shop',l:'Shop name',r:1,dl:'shl'},NM,{k:'role',l:'Your role',t:'radio',o:['Owner','Manager','Staff'],d:'Owner'},EM,{k:'space_type',l:'Type of space',t:'radio',o:['Booth','Rack or shelf','Locked case','Wall space','Room or studio','Other'],r:1,m:'Please pick the type of space.'},{k:'size',l:'Size',r:1},{k:'spaces_open',l:'How many spaces are open?'},{k:'available',l:'Available starting'},{k:'monthly_rent',l:'Monthly rent',r:1},{k:'other_monthly_fees',l:'Other monthly fees'},{k:'commission',l:'Commission or sales percentage'},{k:'vendor_registration_link',l:'Link to your vendor application',t:'url'},{k:'vendor_phone',l:'Phone for vendor questions',t:'tel'},{k:'notes',l:'Anything else vendors should know?',t:'area'},{k:'confirmed_storefront_within_20_miles',l:'I confirm that my shop has a storefront.',t:'confirm',r:1,m:'Please tick the box to confirm your shop has a storefront.'}],function(d){return'Thrift Trail: Vendor opening ('+d.shop+')'},'Send',null,function(){$('pgb').insertAdjacentHTML('beforeend',dlist())})}
 function boothList(){page('BOOTH OPENINGS','<p class="small" id="bl">Loading...</p><button class="go" id="bpost" style="width:100%;margin-top:12px">Post a booth opening</button>',function(){$('bpost').onclick=boothPost;fetch('/openings.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){var is=iso(today()),L=((j&&j.openings)||[]).filter(function(o){return!o.until||o.until>=is});
   $('bl').outerHTML=L.length?L.map(function(o){return'<div class="card" style="display:block"><div class="nm">'+esc(o.shop)+'</div><div class="small"><b>'+esc(o.type||'')+'</b>'+(o.size?' · '+esc(o.size):'')+(o.rent?' · '+esc(o.rent):'')+'</div>'+(o.avail?'<div class="small">Available: '+esc(o.avail)+'</div>':'')+(o.note?'<div class="small">'+esc(o.note)+'</div>':'')+(/^https?:\/\//.test(o.link||'')?'<a class="lnk" style="display:block;background:#fff;border:1px solid #e3d8bd;border-radius:10px;padding:10px;margin-top:6px;color:#2f5d50;font-weight:800;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="'+esc(o.link)+'">Apply or learn more</a>':'')+'</div>'}).join(''):'<p class="small">No booth openings posted right now.</p>'}).catch(function(){$('bl').textContent='Could not load openings right now.'})})}
-function retailers(){PG=[];/* v36.213: one page, no Other step */var it=[['🏷️ Booth openings',boothList],['✏️ Update my shop listing',mgrForm],['⭐ Become a Featured Shop',mgrItems[1][1]],['📣 Report a sale or deal',mgrItems[2][1]]];page('RETAILERS','<p class="small" style="text-align:center;margin:0 0 12px">For shop managers, staff and vendors.</p>'+menu(it),function(){menuBind(it)})}
+function retailers(){PG=[];/* v36.213: one page, no Other step */var it=[['🏷️ Booth openings',boothList],['✏️ Update my shop listing',mgrForm],['⭐ Become a Featured Shop',mgrItems[1][1]],['📣 Report a sale or deal',mgrItems[2][1]]];page('RETAILERS','<p class="small" style="text-align:center;margin:8px 0 12px">For shop managers, staff and vendors.</p>'+menu(it),function(){menuBind(it)})}
 $('tRet').onclick=retailers;
 var SITE='https://423thrift.com/',POSTER='https://drive.google.com/file/d/1iPSBSsrxgnbQx0cD6XsQbsGKOPrdvz2w/view';
 function shareMsg(t){var e=$('shs');if(e){e.textContent=t;setTimeout(function(){e.textContent=''},4000)}}
