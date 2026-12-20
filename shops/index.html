@@ -796,7 +796,8 @@ html{scroll-padding-top:12px}
 (function(){
   var today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   var shops=[].slice.call(document.querySelectorAll('.shop'));
-  shops.forEach(function(s){var c=s.getAttribute('data-closes-after'); if(c&&today>c) s.setAttribute('data-gone','1');});
+  var nowET=(function(){try{var o={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});return o.year+'-'+o.month+'-'+o.day+' '+o.hour+':'+o.minute}catch(e){return today+' 00:00'}})();
+  shops.forEach(function(s){var c=s.getAttribute('data-closes-after'); if(c&&nowET>=c+' 19:00') s.setAttribute('data-gone','1');}); /* gone at 7 PM Eastern on its last day */
   function apply(){
     var q=document.getElementById('q').value.trim().toLowerCase(), shown=0;
     shops.forEach(function(s){
