@@ -1579,21 +1579,24 @@ function arrive(){bb('arrive');var s=st.order[0];if(!s.ex)noteDone(s);st.visited
 /* ---------- routing ---------- */
 var lastReq=null,reqBusy=false;
 var HOSTS=['https://router.project-osrm.org/route/v1/driving/','https://routing.openstreetmap.de/routed-car/route/v1/driving/'];
-var RC={},curCtl=null,curKey='';
+var RC={},RT={},curCtl=null,curKey='';
 function osrm(){if(!st.order.length)return;bb('osrm');
  var o24=st.order.slice(0,24).map(function(s){return[s.lo,s.la]}),pts=st.pos?[[st.pos.lng,st.pos.lat]].concat(o24):o24;pts.push(pts[0]);/* loop: back to the start */
- var path=pts.map(function(p){return p.join(',')}).join(';')+'?overview=full&geometries=geojson&steps=true',key=st.order.map(function(s){return s.n}).join('|');
+ var path=pts.map(function(p){return p.join(',')}).join(';')+'?overview=full&geometries=geojson&steps=false',key=st.order.map(function(s){return s.n}).join('|');/* v36.203: the whole loop comes back without turn steps (a much smaller, faster answer); the turn steps for the first stretch are fetched on their own */
  if(reqBusy&&curKey===key)return;/* same request already on its way */
  if(curCtl){try{curCtl.forEach(function(c){c.abort()})}catch(e){}curCtl=null}
  reqBusy=true;curKey=key;lastReq={la:pts[0][1],lo:pts[0][0],t:Date.now(),k:key};
  function ok(j){if(!j||!j.routes||!j.routes[0])throw 0;if(curKey!==key)return;var r=j.routes[0];
   st.route=r.geometry.coordinates.map(function(c){return[c[1],c[0]]});st.total={mi:r.distance/1609.34,min:r.duration/60};
   var l0=r.legs[0];st.leg={mi:l0.distance/1609.34,min:l0.duration/60};
-  st.steps=l0.steps.map(function(s){return{g:s.geometry.coordinates,m:s.maneuver,n:s.name||''}});reqBusy=false;curCtl=null;drawMap();stats();turn()}
+  st.steps=(l0.steps||[]).map(function(s){return{g:s.geometry.coordinates,m:s.maneuver,n:s.name||''}});reqBusy=false;curCtl=null;RT[key]=0;drawMap();stats();turn();
+  if(!st.steps.length&&pts.length>1)legLive(pts[0],pts[1]).then(function(q){if(curKey!==key)return;var g=q.routes[0].legs[0];st.steps=(g.steps||[]).map(function(s){return{g:s.geometry.coordinates,m:s.maneuver,n:s.name||''}});turn()}).catch(function(){})}
  if(RC[path]){try{ok(RC[path]);return}catch(e){}}
  /* both free routing servers are asked at once and the first good answer wins (one slow server no longer stalls the route) */
  var left=HOSTS.length,done=false,ctls=HOSTS.map(function(){return new AbortController()});curCtl=ctls;
- function fail(){if(--left>0||done)return;if(curKey===key){reqBusy=false;lastReq.t=Date.now()-45000}}
+ function fail(){if(--left>0||done)return;if(curKey===key){reqBusy=false;lastReq.t=Date.now()-45000;
+  /* v36.203: a failed or slow answer is tried again by itself (3, 6, 12, then every 20 seconds) until the blue line is drawn, instead of waiting for the next tap or location update */
+  var n=RT[key]=(RT[key]||0)+1;setTimeout(function(){if(curKey===key&&!st.route&&!reqBusy){lastReq=null;osrm()}},Math.min(20000,3000*Math.pow(2,n-1)))}}
  HOSTS.forEach(function(h,i){var to=setTimeout(function(){ctls[i].abort()},9000);
   fetch(h+path,{signal:ctls[i].signal}).then(function(r){return r.json()}).then(function(j){clearTimeout(to);if(done)return;if(!j||!j.routes||!j.routes[0])throw 0;done=true;RC[path]=j;ctls.forEach(function(c,k){if(k!==i)try{c.abort()}catch(e){}});ok(j)}).catch(function(){clearTimeout(to);fail()})});
  /* the roads between neighbouring shops are already saved on the phone: put the route together from them, no waiting on the routing servers */
@@ -1819,7 +1822,7 @@ window.cttArriveHours=function(n){try{var x=byName[n];return x?status(x,today())
 window.cttArrive=function(){bb('cttArrive');var s=st.order[0];if(!s)return;if(!s.ex)noteDone(s);if(s.ex)removeX(s);st.visited[s.n]=1;st.order.shift();st.route=null;st.steps=null;st.leg=null;lastReq=null;refresh()};
 window.cttSkip=function(){bb('cttSkip');var s=st.order[0];if(!s)return;if(s.ex)removeX(s);else st.removed[s.n]=1;st.order.shift();window.cttNavRoute={points:st.order.map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};refresh()};
 var v1Loading=null;
-function loadV1(){if(v1Loading)return v1Loading;v1Loading=new Promise(function(ok,bad){var s=document.createElement('script');s.src='/navmap.js?v=36.180';s.onload=ok;s.onerror=bad;document.head.appendChild(s)});return v1Loading}
+function loadV1(){if(v1Loading)return v1Loading;v1Loading=new Promise(function(ok,bad){var s=document.createElement('script');s.src='/navmap.js?v=36.203';s.onload=ok;s.onerror=bad;document.head.appendChild(s)});return v1Loading}
 function openV1Nav(){if(!st.order.length)return;bb('GO');
  if(st.pos&&st.order.length>1&&hav(st.pos.lat,st.pos.lng,st.order[0].la,st.order[0].lo)<0.05)window.cttArrive();/* already standing at the first stop: count it as visited and head to the next one */
  window.cttNavRoute={points:st.order.map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};
@@ -2028,4 +2031,4 @@ rebuild();startWatch();loadPh();setTimeout(function(){try{loadV1()}catch(e){}},5
 window.cttBgData=function(){return{all:Object.keys(byName).map(function(k){return{lat:byName[k].la,lng:byName[k].lo}}),route:st.order.map(function(x){return{lat:x.la,lng:x.lo}})}};
 window.__v3=st;
 })();
-</script><script>window.cttBgFresh=12*3600*1000;window.cttBgFiles=['/v3/','/v3-skin.js','/v3/data.js','/cal-core.js','/v3/coffee.js','/v3/itemsearch/','/navmap.js?v=36.180','/navmap/maplibre-gl.js?v=36.139','/navmap/maplibre-gl.css?v=36.139','/prefetch.js?v=36.181','/places.json','/version.txt','/manifest.webmanifest','/apple-touch-icon.png','/icon-192.png','/icon-512.png','/favicon.ico','/ctt-title-stacked.webp','/ctt-title-wide.webp','/shops/','/how-to/','/news/','/calendar/','/blog/','/team/','/disclaimer/','/menu.js'];/* v36.194: every shop's own page (what Learn More opens) is saved on the phone too, so it opens with no signal */try{[].forEach.call(document.querySelectorAll('a[href^="/shop/"]'),function(a){var u=a.getAttribute('href');if(window.cttBgFiles.indexOf(u)<0)window.cttBgFiles.push(u)})}catch(e){}</script><script src="/prefetch.js?v=36.181" defer></script></body></html>
+</script><script>window.cttBgFresh=12*3600*1000;window.cttBgFiles=['/v3/','/v3-skin.js','/v3/data.js','/cal-core.js','/v3/coffee.js','/v3/itemsearch/','/navmap.js?v=36.203','/navmap/maplibre-gl.js?v=36.139','/navmap/maplibre-gl.css?v=36.139','/prefetch.js?v=36.181','/places.json','/version.txt','/manifest.webmanifest','/apple-touch-icon.png','/icon-192.png','/icon-512.png','/favicon.ico','/ctt-title-stacked.webp','/ctt-title-wide.webp','/shops/','/how-to/','/news/','/calendar/','/blog/','/team/','/disclaimer/','/menu.js'];/* v36.194: every shop's own page (what Learn More opens) is saved on the phone too, so it opens with no signal */try{[].forEach.call(document.querySelectorAll('a[href^="/shop/"]'),function(a){var u=a.getAttribute('href');if(window.cttBgFiles.indexOf(u)<0)window.cttBgFiles.push(u)})}catch(e){}</script><script src="/prefetch.js?v=36.181" defer></script></body></html>
