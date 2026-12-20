@@ -1388,11 +1388,13 @@ var CATS=[['Thrift','Thrift Store'],['Vintage','Curated Shop'],['Antiques','Anti
 var QS=[['Lookout Loop','lookout','Hand-picked shops around town, plus Fort O.'],['Scenic City Loop','scenic','The same hand-picked shops, minus Fort O.'],['North Chatt Loop','north','Every shop north of the river to Soddy-Daisy.'],['Vintage Loop','vint','All the curated vintage and antique shops.']];
 /* ---------- hours ---------- */
 function hrsToday(s,now){var h=dec(s.h||''),d=now.getDay(),res=null;
- h.split('·').forEach(function(seg){seg=seg.trim();var m=/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:-(Sun|Mon|Tue|Wed|Thu|Fri|Sat))?\s+(.*)$/.exec(seg);if(!m)return;
-  var a=DAYS.indexOf(m[1]),b=m[2]?DAYS.indexOf(m[2]):a,hit=a<=b?(d>=a&&d<=b):(d>=a||d<=b);if(!hit)return;
-  if(/closed/i.test(m[3])){res={closed:true};return}
-  var t=/(\d{1,2})(?::(\d\d))?\s*(?:am|pm)?\s*-\s*(\d{1,2})(?::(\d\d))?/i.exec(m[3]);if(!t)return;
-  var o=+t[1]+(t[2]?t[2]/60:0),c=+t[3]+(t[4]?t[4]/60:0);if(o<7)o+=12;if(c<=o)c+=12;else if(c<12&&o<10&&c-o<=2.5)c+=12;/* 8-10 and 9-9 mean evening closings */res={o:o,c:c}});
+ /* v36.192: also reads "Daily 10-7", "Fri/Sat 11-7" and "Mon/Tue/Wed/Fri/Sat 10-7", and early openings like flea markets' "6-5" */
+ function inDays(spec){if(/^daily$/i.test(spec))return true;return spec.split('/').some(function(p){var r=/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:-(Sun|Mon|Tue|Wed|Thu|Fri|Sat))?$/.exec(p.trim());if(!r)return false;var a=DAYS.indexOf(r[1]),b=r[2]?DAYS.indexOf(r[2]):a;return a<=b?(d>=a&&d<=b):(d>=a||d<=b)})}
+ h.split('·').forEach(function(seg){seg=seg.trim();var m=/^(Daily|(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:-(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))?(?:\/(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:-(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))?)*)\s+(.*)$/i.exec(seg);if(!m)return;
+  if(!inDays(m[1]))return;
+  if(/closed/i.test(m[2])){res={closed:true};return}
+  var t=/(\d{1,2})(?::(\d\d))?\s*(?:am|pm)?\s*-\s*(\d{1,2})(?::(\d\d))?/i.exec(m[2]);if(!t)return;
+  var o=+t[1]+(t[2]?t[2]/60:0),c=+t[3]+(t[4]?t[4]/60:0);if(o<7&&c<o)c+=12;/* 6-5 and 5-4: early-morning openings */else{if(o<7)o+=12;if(c<=o)c+=12;else if(c<12&&o<10&&c-o<=2.5)c+=12;}/* 8-10 and 9-9 mean evening closings */res={o:o,c:c}});
  return res}
 function status(s,now){var r=hrsToday(s,now);if(!r)return{t:'',o:true};if(r.closed)return{t:'Closed today',o:false,x:true};
  var n=now.getHours()+now.getMinutes()/60;
