@@ -1942,7 +1942,8 @@ function calendarPage(open){var now=new Date();CAL.y=now.getFullYear();CAL.m=now
   if(open)$('calsub').scrollIntoView()})}
 $('calbtn').onclick=function(){calendarPage(false)};
 miniCal();setTimeout(function(){try{calLoad(function(ok){if(ok)miniCal()})}catch(e){}},3500);
-var cItems=[['💡 Feedback, ideas or a find',function(){msgForm('FEEDBACK','Your feedback, idea or find','Thrift Trail contact: Feedback or an idea')}],
+var cItems=[['👋 Meet the Team',function(){location.href='/team/'}],
+ ['💡 Feedback, ideas or a find',function(){msgForm('FEEDBACK','Your feedback, idea or find','Thrift Trail contact: Feedback or an idea')}],
  ['🏪 Shop managers & staff',function(){mgrMenu()}],
  ['🏷️ Vendors',function(){boothList()}],
  ['💛 Charities & nonprofits',function(){msgForm('CHARITIES','How can we help? Tell us about your cause','Thrift Trail contact: Charity or nonprofit',[{k:'organization',l:'Organization',r:1},{k:'website',l:'Website (optional)',t:'url'}])}],
