@@ -1372,6 +1372,10 @@ V.shops.push({n:'Four Bridges Outfitters',a:'North Shore',c:'Curated Shop',la:35
 V.shops.push({n:'The Gear Closet',a:'North Shore',c:'Curated Shop',la:35.0867761,lo:-85.3271038,ad:'305 Signal Mountain Rd, Chattanooga, TN 37405',h:'Mon-Sat 10-6 &middot; Sun 12-6',u:'https://gearcloset.org',note:'Outdoor gear shop on Signal Mountain Rd. All proceeds support protecting our water resources.',x:0,bn:1,bd:'Used Outdoor Gear',gt:0});
 V.details['The Gear Closet']={pet:1,r:'Yes',w:1,f:1,m:'No',p:'Cash, credit &amp; debit cards, tap to pay, checks, Venmo'};
 V.benefit['The Gear Closet']='Proceeds support protecting our water resources. Learn more at mywaterways.org.';
+/* v36.198 (Mod): a shop drops off V3 by itself after its last day (Vinterest Southside's last day is Dec 27, 2026). Later plans for a day after that leave it out too. */
+var GONE={'Vinterest (Southside)':'2026-12-27'};function ymdET(d){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(d)}catch(e){return d.toISOString().slice(0,10)}}function gone(n,d){return !!GONE[n]&&ymdET(d||new Date())>GONE[n]}
+V.shops=V.shops.filter(function(s){return !gone(s.n)});['lookout','scenic','north'].forEach(function(k){if(Array.isArray(V[k]))V[k]=V[k].filter(function(n){return !gone(n)})});
+try{[].forEach.call(document.querySelectorAll('.seo-only li'),function(li){var a=li.querySelector('a');if(a&&gone(a.textContent))li.parentNode.removeChild(li)})}catch(e){}
 var SPEC=['Overstock Warehouse','Creative ReSupply','I-75 Flea Market','Four Bridges Outfitters','The Gear Closet'];
 var shops=V.shops.filter(function(s){return !s.gt});
 var byName={};V.shops.forEach(function(s){byName[s.n]=s});
@@ -1419,7 +1423,7 @@ function inMore(s){return !!s.x||s.a==='Signal Mountain'}
 function keys(o){return Object.keys(o).filter(function(k){return o[k]})}
 function pool(){var now=today(),out;
  var gate=st.fm==='cu'&&st.cats['Antique Mall']&&st.hoods.Ooltewah;
- var base=shops.filter(function(s){return SPEC.indexOf(s.n)<0&&!st.removed[s.n]&&!st.visited[s.n]&&(!s.gt||gate)});
+ var base=shops.filter(function(s){return SPEC.indexOf(s.n)<0&&!gone(s.n,now)&&!st.removed[s.n]&&!st.visited[s.n]&&(!s.gt||gate)});
  if(st.fm==='qs'){var L=st.qs==='scenic'?V.scenic:st.qs==='lookout'?V.lookout:st.qs==='north'?V.north:null;
   out=base.filter(function(s){if(L)return L.indexOf(s.n)>=0;return !inMore(s)&&s.c!=='Thrift Store'})}
  else{var cs=keys(st.cats),hs=keys(st.hoods),ci=keys(st.cities);
