@@ -1895,15 +1895,9 @@ function calendarPage(open){var now=new Date();CAL.y=now.getFullYear();CAL.m=now
 $('calbtn').onclick=function(){calendarPage(false)};
 miniCal();setTimeout(function(){try{calLoad(function(ok){if(ok)miniCal()})}catch(e){}},3500);
 var Y27=new Date()>=new Date('2027-01-01T05:00:00Z');/* v36.212: Meet the Team stays hidden until 2027 */if(Y27&&$('teamLi'))$('teamLi').hidden=false;
-var cItems=(Y27?[['👋 Meet the Team',function(){location.href='/team/'}]]:[]).concat([
- ['💡 Feedback, ideas or a find',function(){msgForm('FEEDBACK','Your feedback, idea or find','Thrift Trail contact: Feedback or an idea')}],
- ['🏪 Shop managers & staff',function(){mgrMenu()}],
- ['🏷️ Vendors',function(){boothList()}],
- ['💛 Charities & nonprofits',function(){msgForm('CHARITIES','How can we help? Tell us about your cause','Thrift Trail contact: Charity or nonprofit',[{k:'organization',l:'Organization',r:1},{k:'website',l:'Website (optional)',t:'url'}])}],
- ['📣 Advertising & sponsors',function(){msgForm('ADVERTISING','What would you like to promote?','Thrift Trail contact: Advertising or sponsorship',[{k:'business',l:'Business',r:1},{k:'website',l:'Website (optional)',t:'url'}])}],
- ['📷 Media & creators',function(){msgForm('MEDIA','What are you working on?','Thrift Trail contact: Blogger, creator or media',[{k:'outlet',l:'Outlet or channel',r:1},{k:'link',l:'Link (optional)',t:'url'}])}],
- ['✉️ Something else',function(){msgForm('CONTACT','Your message','Thrift Trail contact: Other')}]]);
-function contactMenu(){PG=[];pmenu('CONTACT',cItems)}
+/* v36.214: Contact is one simple form with check boxes */
+var CFS=[{k:'i_am',l:'This is about',t:'check',r:1,m:'Please tick at least one box.',o:['I\u2019m a shop manager','I\u2019m a vendor','General feedback','Report a bug','Media & creators','Advertising & sponsorship','Something else']},{k:'name',l:'Your name'},EM,{k:'message',l:'Your message',t:'area',r:1,m:'Please add a message.'}];
+function contactMenu(){PG=[];fpage('CONTACT',CFS,function(d){return'Thrift Trail contact: '+(d.i_am||'General')},'Send')}
 $('tContact').onclick=contactMenu;
 var SHOPNAMES=Object.keys(byName).sort();
 function dlist(){return'<datalist id="shl">'+SHOPNAMES.map(function(n){return'<option value="'+esc(n)+'">'}).join('')+'</datalist>'}
