@@ -130,12 +130,17 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12px;color:var
 .np-tl{color:inherit;text-decoration:none}.np-tl:hover{text-decoration:underline}.np-press .np-tl{color:var(--paper)}
 .np-sec{font-size:20px;margin:22px 0 10px;border-bottom:1.5px solid var(--ink);padding-bottom:3px;text-transform:uppercase;letter-spacing:.03em}
 @media(max-width:620px){.np-lead{grid-template-columns:1fr}.np-grid{grid-template-columns:1fr}}
+.np-tabs{display:flex;gap:8px;justify-content:center;margin:6px 0 18px;font-family:system-ui,sans-serif}.np-tabs button{font:700 15px system-ui,sans-serif;padding:9px 18px;border-radius:999px;border:1.5px solid var(--olive,#4a5a3a);background:var(--card,#fbf6ea);color:var(--olive,#4a5a3a);cursor:pointer;white-space:nowrap}.np-tabs button.on{background:var(--olive,#4a5a3a);color:#fff}
 </style></head><body><div class="topbar"><a class="sitetitle" href="/"><picture><source media="(max-width: 600px)" srcset="/ctt-title-stacked.webp"><img class="ctt-title-img" src="/ctt-title-wide.webp" alt="Chattanooga Thrift Trail" width="1400" height="134" style="display:block;height:auto;max-width:100%"></picture></a><button type="button" class="sm-btn" id="sm-btn" aria-label="Menu" aria-expanded="false" aria-controls="sm-menu"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 6h20M3 13h20M3 20h20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></svg></button><nav class="sm-menu" id="sm-menu" aria-label="Menu" hidden><a href="/">🗺️ Trail Map</a><a href="/shops/">🛍️ Shops &amp; Charities</a><a href="/calendar/">📅 Community Calendar</a><a href="/how-to/">📖 How It Works</a><a href="/blog/">📝 Blog</a><a href="/#ctt-news">📬 Newsletter</a></nav></div><div class="wrap">
-<div class="np-mast"><h1>Trail News</h1><div class="np-dateline"><span id="np-date"></span><span>Chattanooga, Tennessee</span></div></div>
+<div class="np-mast"><h1>Blog &amp; News</h1><div class="np-dateline"><span id="np-date"></span><span>Chattanooga, Tennessee</span></div></div>
+<div class="np-tabs" role="tablist"><button type="button" role="tab" data-t="n" class="on" aria-selected="true">News &amp; Updates</button><button type="button" role="tab" data-t="b" aria-selected="false">Blog</button></div>
+<div id="tab-n">
 <div id="np-press"></div>
 <div id="np-lead"></div>
 <div id="np-grid" class="np-grid"></div>
-<div id="np-blog"></div>
+<div id="np-upd"></div>
+</div>
+<div id="tab-b" hidden><div id="np-blog"></div></div>
 </div>
 <p class="sm-foot">Site sponsored by <a href="https://www.instagram.com/thethriftyflea" target="_blank" rel="noopener">Thrifty Flea</a></p><script>
 /* From the Blog: the News page also carries the newest published blog posts (same date rule as /blog/), so one News button covers both. */
@@ -144,13 +149,26 @@ footer{margin-top:28px;font-family:system-ui,sans-serif;font-size:12px;color:var
   fetch('/blog/').then(function(r){return r.text();}).then(function(t){
     var doc=new DOMParser().parseFromString(t,'text/html'),d=td(),out=[];
     [].slice.call(doc.querySelectorAll('article.card')).forEach(function(c){
-      if(c.getAttribute('data-date')>d||out.length>=6)return;
+      if(c.getAttribute('data-date')>d||out.length>=40)return;
       var a=c.querySelector('h2 a'),m=c.querySelector('.meta'),p=c.querySelector('p:not(.meta):not(.readmore)');
       if(!a)return;
       out.push('<article class="np-card"><p class="np-kick">'+(m?m.textContent.replace(/\s+/g,' '):'')+'</p><h3 style="margin:0 0 6px;font-size:20px;line-height:1.15"><a class="np-tl" href="'+a.getAttribute('href')+'">'+a.innerHTML+'</a></h3>'+(p?'<p>'+p.innerHTML+'</p>':'')+'</article>');
     });
     if(!out.length)return;
-    document.getElementById('np-blog').innerHTML='<div class="np-mast" style="margin-top:26px"><h1 style="font-size:clamp(26px,7vw,38px)">From the Blog</h1></div><div class="np-grid">'+out.join('')+'</div><p style="text-align:center;margin:16px 0"><a class="np-tl" href="/blog/">All blog posts &rarr;</a></p>';
+    document.getElementById('np-blog').innerHTML='<div class="np-grid">'+out.join('')+'</div><p style="text-align:center;margin:16px 0"><a class="np-tl" href="/blog/">All blog posts &rarr;</a></p>';
+  }).catch(function(){});
+})();
+</script><script>
+/* v36.208: Blog & News. News & Updates (Trail News stories plus the newest Trail Updates) is one tab, the Blog is the other. /news/#blog opens the Blog tab. */
+(function(){
+  var tabs=document.querySelectorAll('.np-tabs button');
+  function show(t){[].forEach.call(tabs,function(b){var on=b.getAttribute('data-t')===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});document.getElementById('tab-n').hidden=t!=='n';document.getElementById('tab-b').hidden=t!=='b';}
+  [].forEach.call(tabs,function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t');show(t);try{history.replaceState(null,'',t==='b'?'#blog':location.pathname);}catch(e){}});});
+  if(location.hash==='#blog')show('b');
+  fetch('/updates/').then(function(r){return r.text();}).then(function(t){
+    var doc=new DOMParser().parseFromString(t,'text/html'),items=[].slice.call(doc.querySelectorAll('article.upd')).slice(0,4);
+    if(!items.length)return;
+    document.getElementById('np-upd').innerHTML='<div class="np-mast" style="margin-top:26px"><h1 style="font-size:clamp(26px,7vw,38px)">Trail Updates</h1></div><div class="np-grid">'+items.map(function(a){var h=a.querySelector('h2'),v=h&&h.querySelector('.upd-v'),ttl=h?h.textContent.replace(v?v.textContent:'','').trim():'',ul=a.querySelector('ul');return '<article class="np-card"><p class="np-kick">Trail Update'+(v?' '+v.textContent:'')+'</p><h3 style="margin:0 0 6px;font-size:20px;line-height:1.15">'+ttl.replace(/[<>&]/g,'')+'</h3>'+(ul?'<ul style="margin:0;padding-left:18px">'+ul.innerHTML+'</ul>':'')+'</article>';}).join('')+'</div><p style="text-align:center;margin:16px 0"><a class="np-tl" href="/updates/">All Trail Updates &rarr;</a></p>';
   }).catch(function(){});
 })();
 </script><script src="/menu.js" defer></script>
