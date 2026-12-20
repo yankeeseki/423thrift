@@ -1554,7 +1554,7 @@ function stats(){var o=st.order,n=o.length,sn=Math.max(1,o.filter(function(x){re
  var mi=0,prev=st.pos?{la:st.pos.lat,lo:st.pos.lng}:null;o.forEach(function(s){if(prev)mi+=hav(prev.la,prev.lo,s.la,s.lo)*1.3;prev=s});{var f0=st.pos?{la:st.pos.lat,lo:st.pos.lng}:o[0];mi+=hav(prev.la,prev.lo,f0.la,f0.lo)*1.3}
  var dmi=st.total?st.total.mi:mi,dmin=st.total?st.total.min:dmi/25*60;var tot=dmin+8*sn;
  $('stats').textContent=sn+' shops · '+Math.round(dmi)+' miles · '+Math.floor(tot/60)+'h '+Math.round(tot%60)+'m · '+Math.round(tot/sn)+' min/shop';
- $('tnext').textContent=sn(o[0].n);fitNx();riSet();
+ $('tnext').textContent=o[0].n.replace(' (Fort Oglethorpe)',' (Fort O)');fitNx();riSet();
  $('gob').hidden=ld.on||!n;if(ld.on)$('eta').hidden=true;else if(st.pos){var d1=st.leg?st.leg.mi:hav(st.pos.lat,st.pos.lng,o[0].la,o[0].lo)*1.3,m1=st.leg?st.leg.min:d1/25*60;
   $('eta').hidden=false;$('eta').textContent=Math.max(1,Math.round(m1))+' min  '+d1.toFixed(1)+' mi  '+clock(new Date(Date.now()+m1*60000))}else $('eta').hidden=true}
 function turn(){var o=st.order;if(Date.now()<arrHold)return;if(ld.on){var d=today();$('tarr').textContent='\uD83D\uDCC5';$('tdist').textContent='Previewing';$('tst').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' \u00B7 '+clock(d);return}if(!o.length){$('tdist').textContent='Pick some shops';$('tst').textContent='';$('tarr').textContent='•';return}
