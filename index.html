@@ -9,7 +9,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
 
 <meta charset="UTF-8"><link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preconnect" href="https://router.project-osrm.org" crossorigin><link rel="preconnect" href="https://routing.openstreetmap.de" crossorigin><link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="ctt-build" content="v36.224-20261221">
+<meta name="ctt-build" content="v36.225-20261221">
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
 <meta property="og:title" content="Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route">
@@ -2545,7 +2545,7 @@ To resume work in a new chat: attach index.html and HANDOFF-NOTES.md and say "Re
   .ctt-shops-hood span { font-family: 'Libre Franklin', sans-serif; font-weight: 400; font-size: 14px; color: #6b6252; }
   .ctt-shop-card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 15px; margin: 0 0 10px; font-family: 'Libre Franklin', sans-serif; font-size: 14px; color: var(--ink); }
   .ctt-shop-head { display: flex; align-items: center; gap: 11px; margin: 0 0 4px; } .ctt-shop-head .ctt-tag-photo, .ctt-shop-head .ctt-tag-photo-fallback { width: 46px; height: 46px; } .ctt-shop-head h4 { margin: 0; min-width: 0; } /* v34.31 */
-  .ctt-shop-card .ctt-prv { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--line); font-size: 14px; } /* v34.38 (Mod): Trail Reviews in the Shops & Charities popup */
+  .ctt-shop-card .ctt-prv { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--line); font-size: 14px; } /* v34.38 (Mod): Trail Reviews in the Shops popup */
   .ctt-prv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; } .ctt-prv-h { font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--taupe, #6b6252); } .ctt-prv-sum { font-weight: 700; } .ctt-prv-star { color: #b8891a; }
   .ctt-prv-q { margin: 5px 0 0; font-style: italic; color: #6b6252; line-height: 1.45; } .ctt-prv-q b { font-style: normal; color: var(--ink); }
   .ctt-prv-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; } .ctt-prv-acts button { cursor: pointer; font: 700 13px/1.2 'Libre Franklin', system-ui, sans-serif; padding: 6px 14px; border-radius: 999px; border: 1px solid #2c3e44; color: #2c3e44; background: var(--card); } .ctt-prv-acts button:hover { background: var(--olive); border-color: var(--olive); color: #fff; }
@@ -3214,7 +3214,7 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
   <div class="ctt-shops-overlay" id="ctt-shops-overlay" role="dialog" aria-modal="true" aria-labelledby="ctt-shops-title">
     <div class="ctt-shops-dialog">
       <div class="ctt-shops-top">
-        <h2 class="ctt-shops-title" id="ctt-shops-title">Shops &amp; Charities</h2>
+        <h2 class="ctt-shops-title" id="ctt-shops-title">Shops</h2>
         <p class="ctt-shops-sub">Every shop on the Trail by neighborhood. A &#128155; note shows which local cause a shop&rsquo;s proceeds benefit.</p>
         <button type="button" class="ctt-shops-close" id="ctt-shops-close" aria-label="Close shop list">&times;</button>
       </div>
@@ -3543,7 +3543,7 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
   <div class="ctt-bottom-row">
 
     <div class="ctt-bottom-right">
-      <nav class="ctt-footnav" aria-label="Site links"><a class="ctt-disclaimer-toggle" id="ctt-shops-open" href="shops/">Shops &amp; Charities</a><a class="ctt-disclaimer-toggle" id="ctt-xshops-open" href="/beyond/shops/">Neighboring Town Shops</a><a class="ctt-disclaimer-toggle" id="ctt-cal-open" href="calendar/">Community Calendar</a><a class="ctt-disclaimer-toggle" id="ctt-news-open" href="news/">Trail News</a><a class="ctt-disclaimer-toggle" id="ctt-itemsearch-open" href="itemsearch/">ThriftiVision</a><a class="ctt-disclaimer-toggle" id="ctt-gi-open" href="#get-involved" style="display:none">Get in Touch</a><a class="ctt-disclaimer-toggle" id="ctt-blog-open" href="blog/">Blog</a><a class="ctt-disclaimer-toggle" id="ctt-enablers-open" href="enablers/" style="display:none">Enablers</a><a class="ctt-disclaimer-toggle" id="ctt-arcade-open" href="arcade/">Arcade</a><a class="ctt-disclaimer-toggle" id="ctt-ig-open" href="https://www.instagram.com/chattanoogathrifttrail/" target="_blank" rel="noopener">Instagram</a><button class="ctt-feedback-link-btn" id="ctt-feedback-toggle" style="display:none" tabindex="-1" aria-hidden="true">Send Feedback</button><a class="ctt-disclaimer-toggle" id="ctt-team-open" href="team/">Meet the Team</a><a class="ctt-disclaimer-toggle" id="ctt-mgr-open" href="shops/update/">Shop Managers</a><a class="ctt-disclaimer-toggle" id="ctt-booths-open" href="vendors/">Booth &amp; Space Openings</a><button class="ctt-disclaimer-toggle" id="ctt-disclaimer-toggle">Disclaimer</button><button class="ctt-disclaimer-toggle" id="ctt-fullreset-open" type="button">Reset</button></nav>
+      <nav class="ctt-footnav" aria-label="Site links"><a class="ctt-disclaimer-toggle" id="ctt-shops-open" href="shops/">Shops</a><a class="ctt-disclaimer-toggle" id="ctt-xshops-open" href="/beyond/shops/">Neighboring Town Shops</a><a class="ctt-disclaimer-toggle" id="ctt-cal-open" href="calendar/">Community Calendar</a><a class="ctt-disclaimer-toggle" id="ctt-news-open" href="news/">Trail News</a><a class="ctt-disclaimer-toggle" id="ctt-itemsearch-open" href="itemsearch/">ThriftiVision</a><a class="ctt-disclaimer-toggle" id="ctt-gi-open" href="#get-involved" style="display:none">Get in Touch</a><a class="ctt-disclaimer-toggle" id="ctt-blog-open" href="blog/">Blog</a><a class="ctt-disclaimer-toggle" id="ctt-enablers-open" href="enablers/" style="display:none">Enablers</a><a class="ctt-disclaimer-toggle" id="ctt-arcade-open" href="arcade/">Arcade</a><a class="ctt-disclaimer-toggle" id="ctt-ig-open" href="https://www.instagram.com/chattanoogathrifttrail/" target="_blank" rel="noopener">Instagram</a><button class="ctt-feedback-link-btn" id="ctt-feedback-toggle" style="display:none" tabindex="-1" aria-hidden="true">Send Feedback</button><a class="ctt-disclaimer-toggle" id="ctt-team-open" href="team/">Meet the Team</a><a class="ctt-disclaimer-toggle" id="ctt-mgr-open" href="shops/update/">Shop Managers</a><a class="ctt-disclaimer-toggle" id="ctt-booths-open" href="vendors/">Booth &amp; Space Openings</a><button class="ctt-disclaimer-toggle" id="ctt-disclaimer-toggle">Disclaimer</button><button class="ctt-disclaimer-toggle" id="ctt-fullreset-open" type="button">Reset</button></nav>
     <div class="ctt-tip-section">
       <span class="ctt-tip-label">Enjoying the trail?</span>
       <a class="ctt-tip-btn" href="https://venmo.com/derekp13" target="_blank" rel="noopener">Tip via Venmo</a>
@@ -3772,7 +3772,7 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
     ['Red Bank', ['Red Bank', 'Red Bank/Hixson']],
     ['Fort O', ['Fort Oglethorpe']],
     ['Signal Mountain', ['Signal Mountain']],   // popup only, no Filter chip
-    ['Ooltewah', ['Ooltewah']],   // listed on the Shops & Charities popup only; no Filter chip (see AREA_CHIP_SKIP)
+    ['Ooltewah', ['Ooltewah']],   // listed on the Shops popup only; no Filter chip (see AREA_CHIP_SKIP)
     ['Dalton', ['Dalton']],
     ['Chatsworth', ['Chatsworth']],
     ['Cleveland', ['Cleveland']],
@@ -3978,7 +3978,7 @@ body:has(#ctt-navmap.ctt-navfull) #ctt-map .ctt-mapbar, body:has(#ctt-navmap.ctt
       if (history.replaceState) history.replaceState(null, '', location.pathname + (_rest ? '?' + _rest : '') + location.hash);
     }
   } catch (e) {}
-  /* v34.45 (Mod): the map icon on each Shops & Charities card links here (?shop=<slug>): open the Trail with the map centered on that shop */
+  /* v34.45 (Mod): the map icon on each Shops card links here (?shop=<slug>): open the Trail with the map centered on that shop */
   try {
     var _sq = new URLSearchParams(location.search), _sh = _sq.get('shop');
     if (_sh) {
@@ -5622,7 +5622,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       '<div class="ctt-tag-row">' + photoCol + '<div class="ctt-tag-info">' +
       '<div class="ctt-tag-top">' +
         '<div class="ctt-tag-name"><span class="ctt-tag-num' + (onRoute ? (isFeaturedToday(store) ? (String(label).replace(/<[^>]*>/g,'').length > 1 ? ' star two' : ' star') : '') : (store.xregion && !beyondPicked(store) ? ' diamond beyond' : ' diamond')) + '">' + (onRoute ? label : '<span class="ctt-tag-num-inner">' + label + '</span>') + '</span>' +
-          '<a class="ctt-tag-name-link ctt-moreinfo" href="' + moreInfoHref(store) + '">' + cttParen(cardTitle(store)) + '</a>' + tierBadge(store) + /* v23.5 (Mod): list view shows E.Brainerd; v34.30 (Mod): the title opens the shop's Shops & Charities popup */
+          '<a class="ctt-tag-name-link ctt-moreinfo" href="' + moreInfoHref(store) + '">' + cttParen(cardTitle(store)) + '</a>' + tierBadge(store) + /* v23.5 (Mod): list view shows E.Brainerd; v34.30 (Mod): the title opens the shop's Shops popup */
         '</div>' + visitedHtml +
       '</div>' +
       (function() { var parts = (onRoute ? opensInHtml(store) : '') + dealsHtml(store.name); return parts ? '<div class="ctt-statusrow">' + parts + '</div>' : ''; })() + /* v33.16 (Mod): Featured Shop, Opens in and the deal share one line (they only drop to a second line when they cannot fit) */
@@ -7813,7 +7813,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
     document.body.style.overflow = '';
     if (shopsLastFocus && shopsLastFocus.focus) shopsLastFocus.focus();
   }
-  /* v33.58 (Mod): More Info on a shop card opens the Shops & Charities popup right at that shop (Back to the Map returns home) instead of a new tab */
+  /* v33.58 (Mod): More Info on a shop card opens the Shops popup right at that shop (Back to the Map returns home) instead of a new tab */
   function openShopInfo(slug) {
     openShopsPopup();
     var ov = document.getElementById('ctt-shops-overlay'), q = document.getElementById('ctt-shops-q');
@@ -8236,7 +8236,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       try { cttTrack('deal_popup', { shop: name }); } catch (x) {}
     }, true);
   })();
-  // ---- v24.0: deep link to one shop's reviews. https://423thrift.com/#reviews=<shop name, URL-encoded> scrolls to that shop's card and opens its Reviews drop-down (used by the Shops & Charities page). ----
+  // ---- v24.0: deep link to one shop's reviews. https://423thrift.com/#reviews=<shop name, URL-encoded> scrolls to that shop's card and opens its Reviews drop-down (used by the Shops page). ----
   (function() {
     var tries = 0, done = false;
     function wanted() { var m = /[#&]reviews=([^&]+)/.exec(location.hash || ''); if (!m) return null; try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return null; } }
@@ -9202,7 +9202,7 @@ var HOLIDAY_FUN = {"01-01": ["🐻‍❄️", "Polar Bear Plunge Day"], "01-02":
       }
     });
   }
-  // v34.38 (Mod): Trail Reviews inside the Shops & Charities popup: summary, best quote, and Read / Write buttons that open a review popup right there.
+  // v34.38 (Mod): Trail Reviews inside the Shops popup: summary, best quote, and Read / Write buttons that open a review popup right there.
   function prvEsc(t) { return String(t).replace(/[&<>"]/g, function(c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function prvSummary(name) {
     var list = reviewsByStore[name] || [];
