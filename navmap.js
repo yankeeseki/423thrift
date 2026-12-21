@@ -53,8 +53,8 @@
   }
   var has3d=false;
   function dist(m){var f=m*3.28084;return f<500?Math.round(f/10)*10+' ft':(m/1609.34).toFixed(1)+' mi';}
-  /* v36.227: street names in the turn bar use short forms (East->E, Road->Rd) so they stay on one line */
-  function ab(n){return n?String(n).replace(/\bNorth\b/g,'N').replace(/\bSouth\b/g,'S').replace(/\bEast\b/g,'E').replace(/\bWest\b/g,'W').replace(/\bBoulevard\b/g,'Blvd').replace(/\bAvenue\b/g,'Ave').replace(/\bRoad\b/g,'Rd').replace(/\bStreet\b/g,'St').replace(/\bHighway\b/g,'Hwy').replace(/\bParkway\b/g,'Pkwy').replace(/\bDrive\b/g,'Dr'):n;}
+  /* v36.227: street names in the turn bar use short forms (East->E., Road->Rd.) so they stay on one line */
+  function ab(n){return n?String(n).replace(/\bNorth\b/g,'N.').replace(/\bSouth\b/g,'S.').replace(/\bEast\b/g,'E.').replace(/\bWest\b/g,'W.').replace(/\bBoulevard\b/g,'Blvd.').replace(/\bAvenue\b/g,'Ave.').replace(/\bRoad\b/g,'Rd.').replace(/\bStreet\b/g,'St.').replace(/\bHighway\b/g,'Hwy.').replace(/\bParkway\b/g,'Pkwy.').replace(/\bDrive\b/g,'Dr.').replace(/\bLane\b/g,'Ln.').replace(/\bCourt\b/g,'Ct.').replace(/\bCircle\b/g,'Cir.'):n;}
   function txt(s){s=Object.assign({},s,{name:ab(s.name)});var m=s.maneuver,t=m.type,d=m.modifier||'';
     if(t==='depart')return 'Head '+(d||'out')+(s.name?' on '+s.name:''); if(t==='arrive')return 'Arrive';
     if(t==='roundabout'||t==='rotary')return 'Take the roundabout';
