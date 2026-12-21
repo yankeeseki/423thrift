@@ -29,3 +29,7 @@ jobs:
           git commit -m "V3 is live: Christmas launch"
           git pull --rebase -q || true
           git push
+      - name: Tell Bing and other search engines (IndexNow)
+        run: |
+          K=$(cat launch/indexnow.txt)
+          curl -s -o /dev/null -w "%{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d "{\"host\":\"423thrift.com\",\"key\":\"$K\",\"keyLocation\":\"https://423thrift.com/$K.txt\",\"urlList\":[\"https://423thrift.com/\",\"https://423thrift.com/shops/\",\"https://423thrift.com/how-to/\",\"https://423thrift.com/blog/\",\"https://423thrift.com/itemsearch/\"]}" || true

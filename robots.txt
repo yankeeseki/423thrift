@@ -4,3 +4,4 @@ Disallow: /how-to-preview/
 Allow: /
 
 Sitemap: https://423thrift.com/sitemap.xml
+Sitemap: https://423thrift.com/sitemap-blog.xml

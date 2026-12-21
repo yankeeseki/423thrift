@@ -1,0 +1,35 @@
+name: Christmas V3 launch
+on:
+  schedule:
+    - cron: '0 12 25 12 *'
+    - cron: '30 12 25 12 *'
+    - cron: '0 14 25 12 *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Type 1 to launch now'
+        required: false
+permissions:
+  contents: write
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Launch V3
+        env:
+          FORCE: ${{ github.event.inputs.force }}
+        run: ./launch/run.sh
+      - name: Publish
+        run: |
+          git config user.name "ctt-launch"
+          git config user.email "ctt-launch@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "V3 is live: Christmas launch"
+          git pull --rebase -q || true
+          git push
+      - name: Tell Bing and other search engines (IndexNow)
+        run: |
+          K=$(cat launch/indexnow.txt)
+          curl -s -o /dev/null -w "%{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' -d "{\"host\":\"423thrift.com\",\"key\":\"$K\",\"keyLocation\":\"https://423thrift.com/$K.txt\",\"urlList\":[\"https://423thrift.com/\",\"https://423thrift.com/shops/\",\"https://423thrift.com/how-to/\",\"https://423thrift.com/blog/\",\"https://423thrift.com/itemsearch/\"]}" || true
