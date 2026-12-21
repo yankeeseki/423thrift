@@ -1,6 +1,7 @@
 /* v32.1: "Meet This Month's Enablers" box at the end of every blog. Content lives in /blog-enablers.json (edit that file monthly). */
 (function () {
-  var host = document.getElementById('ctt-blog-enablers'); if (!host) return;
+  var ENABLERS_ON = false; /* hidden until the plan for enablers and sponsors is decided; set to true to show the box again */
+  var host = document.getElementById('ctt-blog-enablers'); if (!host || !ENABLERS_ON) return;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var css = '#ctt-blog-enablers{margin:22px 0 8px}.cen{background:#fbf6ea;border:2px solid #c98a2b;border-radius:14px;padding:16px 16px 14px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#2c2417}'
     + '.cen-h{margin:0 0 4px;font:400 22px/1.15 "Archivo Black",Georgia,serif;color:#ae4c2c;text-align:center}'
