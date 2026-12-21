@@ -45,6 +45,7 @@
   .btn.brand-e { background:#E53238; border-color:#E53238; color:#fff; }
   .btn.brand-s { background:#86B817; border-color:#86B817; color:#2c2417; } /* eBay logo green; dark text because white is hard to read on it */
   .btn:focus-visible, input:focus-visible { outline:3px solid var(--olive); outline-offset:2px; }
+  #live { display:none; width:100%; max-height:300px; object-fit:cover; border-radius:10px; background:#000; margin-bottom:12px; }
   #preview { display:none; width:100%; max-height:300px; object-fit:contain; border-radius:10px; background:#e7dec5; margin-bottom:12px; }
   label { display:block; font-weight:700; font-size:14px; margin-bottom:6px; }
   input[type=text] { width:100%; font-family:inherit; font-size:16px; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
@@ -226,6 +227,7 @@
 
   <div class="card" id="tiv">
     <h2>ThriftiVision</h2>
+    <video id="live" playsinline muted autoplay></video>
     <img id="preview" alt="Your photo">
     <div class="btnrow" id="tivbtns"><button type="button" class="btn tiv" id="snap">&#128247; Take Photo</button><button type="button" class="btn tiv alt" id="lib">Library</button><button type="button" class="btn tiv alt" id="retry" hidden>&#8635; Try Again</button></div>
     <input type="file" id="file" accept="image/*" capture="environment"><input type="file" id="file2" accept="image/*">
@@ -456,7 +458,16 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
   }
 
   [['lens','tiv_google_search'],['ebaycam','tiv_ebay_search'],['sold','tiv_ebay_sold']].forEach(function (x) { var el = $(x[0]); if (el) el.addEventListener('click', function () { cttTrack(x[1]); }); });
-  snap.addEventListener('click', function () { fileEl.value = ''; fileEl.click(); });
+  /* The camera is already open when the page opens (phones): tap Take Photo and the photo is used right away, no "Use Photo" step. If the camera is not allowed, Take Photo opens the phone's camera as before. */
+  var live = $('live'), stream = null, camDenied = false;
+  function camOn() { try { if (stream || camDenied || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false; navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false }).then(function (st) { if (document.hidden) { st.getTracks().forEach(function (t) { t.stop(); }); return; } stream = st; live.srcObject = st; live.style.display = 'block'; preview.style.display = 'none'; document.documentElement.classList.remove('tiv-photo'); try { live.play(); } catch (e) {} }).catch(function () { camDenied = true; stream = null; }); return true; } catch (e) { camDenied = true; return false; } }
+  function camOff() { try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} stream = null; live.srcObject = null; live.style.display = 'none'; }
+  snap.addEventListener('click', function () {
+    if (stream && live.videoWidth) { var cv = document.createElement('canvas'); cv.width = live.videoWidth; cv.height = live.videoHeight; cv.getContext('2d').drawImage(live, 0, 0); cv.toBlob(function (b) { if (!b) return; camOff(); var f; try { f = new File([b], 'photo.jpg', { type: 'image/jpeg' }); } catch (e) { f = b; } usePhoto(f); }, 'image/jpeg', 0.92); return; }
+    if (!stream && !camDenied && photo && camOn()) return; /* New Photo: open the camera again */
+    fileEl.value = ''; fileEl.click();
+  });
+  if (window.matchMedia && matchMedia('(pointer:coarse)').matches) { setTimeout(function () { if (!photo) camOn(); }, 300); document.addEventListener('visibilitychange', function () { if (document.hidden) camOff(); else if (!photo) camOn(); }); window.addEventListener('pagehide', camOff); }
   $('sold').addEventListener('click', function (e) { if (!full()) { e.preventDefault(); setRes(true); q.focus(); } });
   $('lib').addEventListener('click', function () { $('file2').value = ''; $('file2').click(); });
   $('retry').addEventListener('click', function () { if (!lastName && q.value) lastName = q.value; readPhoto(true); }); /* v27.1 (Mod): Try Again reads the same photo again and tells the reader the first name was wrong */
@@ -492,7 +503,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
   }
 
   function onPick(ev) {
-    var inp = ev.target, f = inp.files && inp.files[0]; if (!f) return;
+    var inp = ev.target, f = inp.files && inp.files[0]; if (!f) return; usePhoto(f); }
+  function usePhoto(f) {
     setRes(false); setStatus('');
     shrink(f, function (err, dataUrl) {
       if (err) { photo = ''; refresh(); setStatus('That photo would not open. Try another.', true); return; }
