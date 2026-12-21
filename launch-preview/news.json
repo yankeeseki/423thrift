@@ -1,0 +1,77 @@
+{
+ "news": [
+  {
+   "date": "2026-12-03",
+   "kind": "shop",
+   "kicker": "Shop News",
+   "title": "Vinterest Southside Closes December 27",
+   "text": "Vinterest Southside at 2121 Chestnut St has its last day Sunday, December 27. The Vinterest shop in Hixson stays open, and some Southside vendors are moving their booths there.",
+   "img": "https://images.chattanoogan.com/2026/11/article.526299.jpg",
+   "imgPos": "50% 50%",
+   "imgFallback": "/launch-preview/og-image.png",
+   "link": "/launch-preview/blog/vinterest-southside-chattanooga-closing-2026/",
+   "linkText": "Read More",
+   "by": "Photo: Chattanoogan.com",
+   "topUntil": "2026-12-20"
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "trail",
+   "kicker": "Big News · In NOOGAtoday",
+   "title": "NOOGAtoday Shares The Thrift Trail",
+   "text": "NOOGAtoday's Sarah Dickson wrote about the Chattanooga Thrift Trail: a free website that brings together 50+ thrift shops, vintage shops and antique shops so you can plan a day of thrifting, plus ThriftiVision for resellers. Thank you to NOOGAtoday for sharing the Trail with Chattanooga.",
+   "img": "/launch-preview/og-image.png",
+   "link": "https://6amcity.com/tn/chattanooga/business/chattanooga-thrifting-tool",
+   "linkText": "Read It In NOOGAtoday",
+   "by": "From the Mod"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "trail",
+   "kicker": "Teaming Up · North Chatt Loop",
+   "title": "The Thrift Trail Teams Up With Roundabout North Chatt",
+   "text": "We've joined forces with Roundabout North Chatt, the neighborhood newsletter and online community for North Chatt, on a guide to antique, thrift and vintage shopping north of the river. Together we connected 23 shops across the Northshore, Red Bank, Hixson, Soddy-Daisy and Signal Mountain into one route, the North Chatt Loop, right here on the Chattanooga Thrift Trail. Open it, tap Let's Go Thrifting!, and set aside a full day. Have a favorite shop or tip? Add it in the comments on their guide.",
+   "img": "/launch-preview/news-roundabout-guide.jpg",
+   "link": "https://northchatt.roundabout.town/post/0bgy/did:plc:pcgrolltotynpdgnidk6vzrm-3n3i7zi4ytc2u?s=2a9d3sih",
+   "linkText": "Read The Guide",
+   "link2": "https://northchatt.roundabout.town/",
+   "link2Text": "Roundabout North Chatt",
+   "by": "From the Mod · Image: Roundabout North Chatt",
+   "imgFull": true,
+   "topUntil": "2026-12-10"
+  },
+  {
+   "date": "2026-11-18",
+   "kind": "trail",
+   "kicker": "Big News · In The Chattanoogan",
+   "title": "New Chattanooga Thrift Trail Website Is “Labor Of Love”",
+   "text": "The Chattanoogan has featured the Thrift Trail: a new website that maps more than 50 thrift shops, vintage shops and antique malls across Chattanooga and nearby North Georgia. Enter your location, pick a route, and get a driving plan built around shop hours. Thank you to The Chattanoogan for sharing the Trail with the community.",
+   "img": "https://images.chattanoogan.com/2026/11/article.526296.jpg",
+   "link": "https://www.chattanoogan.com/2026/11/18/526296/New-Chattanooga-Thrift-Trail-Website.aspx",
+   "linkText": "Read It In The Chattanoogan",
+   "by": "The Chattanoogan",
+   "imgPos": "50% 25%",
+   "imgFallback": "/launch-preview/og-image.png"
+  },
+  {
+   "date": "2026-11-18",
+   "kind": "trail",
+   "kicker": "On the Trail",
+   "title": "The Thrift Trail Is Now On Instagram",
+   "text": "Follow @chattanoogathrifttrail for new shops, sales and finds from all around the Trail.",
+   "link": "https://www.instagram.com/chattanoogathrifttrail/",
+   "linkText": "Follow On Instagram",
+   "by": "From the Mod"
+  },
+  {
+   "date": "2026-11-18",
+   "kind": "trail",
+   "kicker": "On the Trail",
+   "title": "Trail News Has Opened",
+   "text": "Shop sales, new small businesses, events and every time the Thrift Trail makes the news will land here. Have news from your shop? Send it to the moderators.",
+   "link": "/launch-preview/#feedback",
+   "linkText": "Send Shop News",
+   "by": "From the Mod"
+  }
+ ]
+}
