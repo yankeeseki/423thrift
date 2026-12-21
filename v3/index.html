@@ -1329,7 +1329,7 @@ function hoodOf(s){var a=s.a,ad=s.ad||'';
  if(/East Ridge/i.test(a))return'East Ridge';if(/Brainerd|Hamilton Place/i.test(a))return'Brainerd & Hamilton Place';
  if(/Hixson/i.test(a))return'Hixson';if(/Red Bank/i.test(a))return'Redbank';if(/Fort Oglethorpe/i.test(a))return'Fort O';if(/Ooltewah/i.test(a))return'Ooltewah';
  if(/Hwy 58|Highway 58|TN-58|Hwy\. 58/i.test(ad))return'Hwy 58';return'More'}
-function hl(h){return h==='Northshore'?'North Shore':h==='Redbank'?'Red Bank':h}
+function hl(h){return h==='Northshore'?'North Shore':h==='Redbank'?'Red Bank':h==='East Ridge'?'E. Ridge':h}
 var HOODS=['Northshore','Southside','Highland Park','East Ridge','Brainerd & Hamilton Place','Hwy 58','Hixson','Redbank','Fort O','Ooltewah','More'];
 var CATS=[['Thrift','Thrift Store'],['Vintage','Curated Shop'],['Antiques','Antique Mall']];
 var QS=[['Lookout Loop','lookout','Hand-picked shops around Chattanooga, plus Fort O.'],['Scenic City Loop','scenic','Hand-picked Chattanooga area shops.'],['North Chatt Loop','north','Every shop north of the river to Soddy-Daisy.'],['Vintage Loop','vint','All the curated vintage and antique shops.']];
