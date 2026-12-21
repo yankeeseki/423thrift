@@ -18,6 +18,7 @@
   function latOf(y, z) { var n = Math.PI - 2 * Math.PI * y / (1 << z); return 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))); }
   function km(la1, lo1, la2, lo2) { var dx = (lo2 - lo1) * 91.2, dy = (la2 - la1) * 111; return Math.sqrt(dx * dx + dy * dy); }
 
+  function navBusy() { try { return document.body.classList.contains('v1nav'); } catch (e) { return false; } } /* v36.223: no background saving while Go is driving: the phone froze for minutes */
   function whenIdle(fn) { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 4000 }); else setTimeout(fn, 1500); }
   function start() {
     var data = null; try { data = window.cttBgData && window.cttBgData(); } catch (e) {}
@@ -65,7 +66,7 @@
       }
     });
     list.sort(function (a, b) { return a.k - b.k; });
-    return list.slice(0, 9000);
+    return list.slice(0, 5000);
   }
 
   function run(tiles) {
@@ -81,7 +82,7 @@
     }).catch(function () {});
     var appFiles = (window.cttBgFiles || []).slice(), ai = 0, retry = [], rounds = 0;
     var conc = 3, ewma = 600, inflight = 0, idx = 0, ei = 0, missed = 0, rasterOk = true, spaceChecked = 0;
-    function pace() { if (ewma > 2500) conc = 1; else if (ewma > 1200) conc = 2; else if (ewma > 500) conc = 4; else if (ewma > 250) conc = 8; else if (ewma > 120) conc = 14; else conc = 20; } /* v36.204: a fast connection (wifi) downloads many more map pieces at once */
+    function pace() { if (ewma > 2500) conc = 1; else if (ewma > 1200) conc = 2; else if (ewma > 500) conc = 3; else conc = 5; } /* v36.204: a fast connection (wifi) downloads many more map pieces at once */
     function spaceOk() {
       if (Date.now() - spaceChecked < 20000) return Promise.resolve(true);
       spaceChecked = Date.now();
@@ -117,7 +118,7 @@
     }
     function pump() {
       if (stop) return;
-      if (Date.now() - lastInput < 1200) { setTimeout(pump, 800); return; } // stay out of the way while you scroll or tap
+      if (Date.now() - lastInput < 1200 || navBusy()) { setTimeout(pump, navBusy() ? 4000 : 800); return; } // stay out of the way while you scroll or tap
       pace();
       while (inflight < conc) {
         var p = nextTask();
@@ -182,6 +183,6 @@
       })();
     }).catch(function () { LEGS.run = 0; });
   }
-  function go() { setTimeout(function () { warm(); keep(); if (!bgFresh) whenIdle(start); setTimeout(legsRun, 6000); setInterval(function () { if (!document.hidden) legsRun(); }, 60000); }, 1200); }
+  function go() { setTimeout(function () { warm(); keep(); if (!bgFresh) setTimeout(function () { whenIdle(start); }, 25000); setTimeout(legsRun, 40000); setInterval(function () { if (!document.hidden) legsRun(); }, 60000); }, 1200); }
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
