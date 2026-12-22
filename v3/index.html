@@ -1605,7 +1605,26 @@ setInterval(function(){var n=Date.now(),g=n-BB.last-500;if(g>BB.gap)BB.gap=g;BB.
  if(g>2500)setTimeout(function(){fz(g,n)},2000)},500);
 function fz(g,n){
  /* a real freeze: the page was visible the whole time and still did not run for 2.5 s or more. One report per freeze, 3 per session. */
- if(!document.hidden&&document.hasFocus()&&n-g-1000>visT&&BB.fr<3&&(!BB.frT||n-BB.frT>60000)){BB.fr++;BB.frT=n;try{post('Thrift Trail V3 freeze report',{stallMs:String(g),nav:String(!!nav),next:st.order[0]?st.order[0].n:'',recent:BB.ev.join(' | ')||'none',longTasks:BB.lt.join(' ')||'none',bg:String(window.cttBgP),errors:BB.err.join(' | ')||'none',online:String(navigator.onLine),heapMB:String(performance.memory?Math.round(performance.memory.usedJSHeapSize/1e6):'?'),age:Math.round((n-BB.t0)/1000)+'s',ua:navigator.userAgent.slice(0,90)},function(){})}catch(e){}}}
+ if(!document.hidden&&document.hasFocus()&&n-g-1000>visT&&BB.fr<3&&(!BB.frT||n-BB.frT>60000)){BB.fr++;BB.frT=n;try{oopsOK('Freeze '+Math.round(g/1000)+'s')&&post('Thrift Trail V3 problem: Freeze',{stallMs:String(g),nav:String(!!nav),next:st.order[0]?st.order[0].n:'',recent:BB.ev.join(' | ')||'none',longTasks:BB.lt.join(' ')||'none',bg:String(window.cttBgP),errors:BB.err.join(' | ')||'none',online:String(navigator.onLine),heapMB:String(performance.memory?Math.round(performance.memory.usedJSHeapSize/1e6):'?'),age:Math.round((n-BB.t0)/1000)+'s',ua:navigator.userAgent.slice(0,90)},function(){})}catch(e){}}}
+/* v36.230: problem emails. Problems the app can see on a phone are emailed to the Trail inbox.
+   Limits, because the email form allows 250 a month for everything, contact forms included: the same problem once a week per phone,
+   2 problem emails a day per phone, nothing while offline, nothing from test robots. */
+var OOPS=null;function oopsOK(sig){try{if(navigator.webdriver||!navigator.onLine)return false;var now=Date.now(),day=new Date().toDateString();
+ if(!OOPS){try{OOPS=JSON.parse(localStorage.getItem('ctt-oops')||'{}')||{}}catch(e){OOPS={}}}
+ if(OOPS.d!==day){OOPS.d=day;OOPS.n=0}OOPS.s=OOPS.s||{};for(var k in OOPS.s)if(now-OOPS.s[k]>7*864e5)delete OOPS.s[k];
+ sig=String(sig).slice(0,140);if(OOPS.s[sig]||OOPS.n>=2)return false;OOPS.s[sig]=now;OOPS.n++;try{localStorage.setItem('ctt-oops',JSON.stringify(OOPS))}catch(e){}return true}catch(e){return false}}
+function oops(kind,detail){try{var d=String(detail||'').slice(0,300);if(!oopsOK(kind+'|'+d))return;bb('report '+kind);
+ post('Thrift Trail V3 problem: '+kind,{problem:kind,detail:d,version:window.cttVer||'?',page:location.pathname,shops:String(st.order.length),next:st.order[0]?st.order[0].n:'',going:String(document.body.classList.contains('v1nav')),online:String(navigator.onLine),recent:BB.ev.join(' | ')||'none',errors:BB.err.join(' | ')||'none',age:Math.round((Date.now()-BB.t0)/1000)+'s',ua:navigator.userAgent.slice(0,90)},function(){})}catch(e){}}
+window.cttOops=oops;
+/* our own script errors (not browser extensions or other sites) */
+window.addEventListener('error',function(e){try{var f=String(e.filename||'');if(!e.lineno||!f||f.indexOf(location.host)<0)return;var m=String(e.message||'');if(/ResizeObserver|^Script error/i.test(m))return;
+ setTimeout(function(){oops('Script error',m.slice(0,160)+' @'+f.split('/').slice(3).join('/').split('?')[0]+':'+e.lineno)},1500)}catch(x){}});
+/* the map never showed */
+var mapOK=false;try{map.on('load',function(){mapOK=true})}catch(e){}
+setTimeout(function(){if(window.cttNoMap)oops('Map could not start',window.cttNoMap);else if(!mapOK&&!document.hidden&&!visT&&navigator.onLine)oops('Map still blank after 30s','')},30000);
+/* shops are picked, the phone is online and on screen, and the blue route line still has not drawn after 90 seconds */
+var rtW=0;setInterval(function(){var want=st.order.length>1&&!st.route&&navigator.onLine&&!document.hidden;if(!want){rtW=0;return}var n=Date.now();if(!rtW)rtW=n;
+ if(n-rtW>90000){rtW=n+36e5;var c=0;for(var k in RT)c+=RT[k];oops('Route line never drew',st.order.length+' shops, '+c+' tries')}},5000);
 function descEl(e){var o=[];while(e&&o.length<4){o.push((e.tagName||'')+(e.id?'#'+e.id:'')+(e.className&&typeof e.className==='string'?'.'+e.className.trim().split(/\s+/).join('.'):''));e=e.parentElement}return o.join(' < ')}
 /* bottom bar taps: iOS sometimes sends no click for a tap on the bar (both stuck-tap reports came from the open Build sheet).
    A clean tap (finger moved under 12 px, under 0.7 s) on a bar button now acts right away on touchend, and the late click that may follow is ignored.
@@ -1828,8 +1847,8 @@ function openV1Nav(){if(!st.order.length)return;bb('GO');
  if(st.pos&&st.order.length>1&&hav(st.pos.lat,st.pos.lng,st.order[0].la,st.order[0].lo)<0.05)window.cttArrive();/* already standing at the first stop: count it as visited and head to the next one */
  window.cttNavRoute={points:st.order.map(function(x){return{name:x.n,lat:x.la,lng:x.lo}})};
  $('cttcol').classList.add('on');document.body.classList.add('v1nav');
- loadV1().then(function(){var rcb=document.getElementById('ctt-navrc');if(rcb)rcb.innerHTML='&#10005;';var pb=document.querySelector('#ctt-viewpill [data-v=nav]');if(pb)pb.click();var n=0,iv=setInterval(function(){var g=document.getElementById('ctt-navmap'),m=g&&g.querySelector('.maplibregl-canvas');n++;
-  if(m||n>40){clearInterval(iv);if(m)setTimeout(function(){var go=document.getElementById('ctt-navgo');if(go&&go.textContent==='Start')go.click()},600)}},300)});}
+ loadV1().catch(function(){oops('Go screen could not load','navmap.js')});loadV1().then(function(){var rcb=document.getElementById('ctt-navrc');if(rcb)rcb.innerHTML='&#10005;';var pb=document.querySelector('#ctt-viewpill [data-v=nav]');if(pb)pb.click();var n=0,iv=setInterval(function(){var g=document.getElementById('ctt-navmap'),m=g&&g.querySelector('.maplibregl-canvas');n++;
+  if(m||n>40){clearInterval(iv);if(!m&&!document.hidden&&navigator.onLine)oops('Go map did not draw in 12s','');if(m)setTimeout(function(){var go=document.getElementById('ctt-navgo');if(go&&go.textContent==='Start')go.click()},600)}},300)});}
 function closeV1Nav(){var lb=document.querySelector('#ctt-viewpill [data-v=loop]');if(lb)lb.click();$('cttcol').classList.remove('on');document.body.classList.remove('v1nav');refresh(true)}
 $('cttxit').onclick=closeV1Nav;
 $('eta').onclick=function(){follow=true;cam()};$('gob').onclick=openV1Nav;
@@ -2011,7 +2030,7 @@ $('tAcct').onclick=function(){var a=acct(),pick=iconNow();
   meMk(true);acctLabel();$('md').classList.remove('open')};/* v36.220: Save saves and closes */
  var cl=$('ac');if(cl)cl.onclick=function(){try{localStorage.removeItem('ctt-account')}catch(e){}$('an').value='';$('ae').value='';pick=ICON_DEF;[].forEach.call($('aic').children,function(x){x.style.background=x.dataset.ic===ICON_DEF?'#2f5d50':''});$('am').textContent='Cleared from this device.';meMk(true);acctLabel()}};
 acctLabel();
-fetch('/version.txt',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){$('foot').innerHTML='© '+new Date().getFullYear()+' Chattanooga Thrift Trail · '+esc(t.trim().split('-')[0])}).catch(function(){$('foot').innerHTML='© '+new Date().getFullYear()+' Chattanooga Thrift Trail'});
+fetch('/version.txt',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){window.cttVer=t.trim();$('foot').innerHTML='© '+new Date().getFullYear()+' Chattanooga Thrift Trail · '+esc(t.trim().split('-')[0])}).catch(function(){$('foot').innerHTML='© '+new Date().getFullYear()+' Chattanooga Thrift Trail'});
 /* ---------- header auto-hide + pull down ---------- */
 var ht=null;function showHdr(){$('hdr').classList.remove('gone');clearTimeout(ht);ht=setTimeout(hideHdr,15000);setTimeout(function(){map.invalidateSize()},400)}
 function hideHdr(){$('hdr').classList.add('gone');setTimeout(function(){map.invalidateSize()},400)}
