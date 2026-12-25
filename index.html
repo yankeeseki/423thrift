@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><script>(function(){var q=location.search;if(/[?&](trip|shop|overrides)=/.test(q))location.replace("/v1/"+q+location.hash)})()</script><meta charset="utf-8"><link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preconnect" href="https://router.project-osrm.org" crossorigin><link rel="preconnect" href="https://routing.openstreetmap.de" crossorigin><link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin>
-<meta name="ctt-build" content="v36.238-20261225"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2f5d50">
+<meta name="ctt-build" content="v36.239-20261225"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2f5d50">
 
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
@@ -1094,7 +1094,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #hdr.gone{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
 #hdr h1{margin:0;font-size:17px;letter-spacing:.06em;font-weight:800;white-space:nowrap}
 #ham{background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:0 4px}
-#turn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1d1d1f;color:#fff;padding:0 12px;height:58px;overflow:hidden;box-sizing:border-box}#turn.xmas{background:linear-gradient(90deg,#a3201f,#1d6a46)}#turn.xmas .st{max-width:none;white-space:nowrap;font-size:13.5px}
+#turn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1d1d1f;color:#fff;padding:0 12px;height:58px;overflow:hidden;box-sizing:border-box}#turn.xmas{background:linear-gradient(90deg,#a3201f,#1d6a46)}#turn.xmas .st{max-width:none;font-size:12.5px;line-height:1.1}
 #turn .nx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#turn .l{display:flex;align-items:center;gap:10px;min-width:0}
 #turn .arr{font-size:36px;line-height:1;width:41px;text-align:center}
 #turn .dist{font-weight:800;font-size:21.6px;white-space:nowrap}
@@ -1524,7 +1524,7 @@ function stats(){var o=st.order,n=o.length,sn=Math.max(1,o.filter(function(x){re
  $('tnext').textContent=o[0].n.replace(' (Fort Oglethorpe)',' (Fort O)');fitNx();riSet();
  $('gob').hidden=ld.on||!n;if(ld.on)$('eta').hidden=true;else if(st.pos){var d1=st.leg?st.leg.mi:hav(st.pos.lat,st.pos.lng,o[0].la,o[0].lo)*1.3,m1=st.leg?st.leg.min:d1/25*60;
   $('eta').hidden=false;$('eta').textContent=Math.max(1,Math.round(m1))+' min  '+d1.toFixed(1)+' mi  '+clock(new Date(Date.now()+m1*60000))}else $('eta').hidden=true}
-function turn(){var o=st.order;if(Date.now()<arrHold)return;var xm=new Date();$('turn').classList.toggle('xmas',xm.getMonth()===11&&xm.getDate()===25&&!o.length&&!ld.on);if(ld.on){var d=today();$('tarr').textContent='\uD83D\uDCC5';$('tdist').textContent='Previewing';$('tst').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' \u00B7 '+clock(d);return}if(!o.length){var xo=xm.getMonth()===11&&xm.getDate()===25;$('tdist').textContent=xo?'Merry Christmas!':'Pick some shops';$('tst').textContent=xo?'Not all shops updated hours, call ahead':'';$('tarr').textContent=xo?'\uD83C\uDF84':'•';return}
+function turn(){var o=st.order;if(Date.now()<arrHold)return;var xm=new Date(),xo=xm.getMonth()===11&&xm.getDate()===25&&!nav&&!ld.on;$('turn').classList.toggle('xmas',xo);if(xo){$('tdist').textContent='Merry Christmas!';$('tst').textContent='Not all shops may be open today, call ahead before shopping';$('tarr').textContent='\uD83C\uDF84';$('tnext').textContent='';return}if(ld.on){var d=today();$('tarr').textContent='\uD83D\uDCC5';$('tdist').textContent='Previewing';$('tst').textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' \u00B7 '+clock(d);return}if(!o.length){$('tdist').textContent='Pick some shops';$('tst').textContent='';$('tarr').textContent='•';return}
  if(!st.pos){$('tdist').textContent='Waiting for location';$('tst').textContent='Allow location to navigate';$('tarr').textContent='•';return}
  var dd=hav(st.pos.lat,st.pos.lng,o[0].la,o[0].lo);
  if(nav&&dd<0.025){arrive();return}
