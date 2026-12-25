@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><script>(function(){var q=location.search;if(/[?&](trip|shop|overrides)=/.test(q))location.replace("/v1/"+q+location.hash)})()</script><meta charset="utf-8"><link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preconnect" href="https://router.project-osrm.org" crossorigin><link rel="preconnect" href="https://routing.openstreetmap.de" crossorigin><link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin>
-<meta name="ctt-build" content="v36.232-20261225"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2f5d50">
+<meta name="ctt-build" content="v36.233-20261225"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2f5d50">
 
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
@@ -1108,8 +1108,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 body.v1nav #turn{display:none!important}
 #hsb{flex:none;width:33px;height:33px;border-radius:50%;background:#fff;color:#2f5d50;border:0;font:800 19px system-ui;line-height:1;padding:0;box-shadow:0 2px 6px #0004}#mapw.nonum #hsb{background:#2f5d50;color:#fff}#mapw.nonum .num:not(.cf){background:transparent;border:0;box-shadow:none;color:transparent;width:var(--ms,24px);height:var(--ms,24px)}#mapw.nonum .num.nx:not(.cf){width:var(--ms,24px);height:var(--ms,24px)}
 #nmb{flex:none;width:33px;height:33px;border-radius:50%;background:#fff;color:#2f5d50;border:0;font:italic 800 20px Georgia,serif;line-height:1;padding:0;box-shadow:0 2px 6px #0004}#mapw.names #nmb{background:#2f5d50;color:#fff}.num .lb{display:none;position:absolute;left:calc(100% + 4px);top:50%;transform:translateY(-50%);white-space:nowrap;font:800 var(--lf,11px) system-ui;color:#1a1a1a;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff;pointer-events:none}#mapw.names .num .lb{display:block}
-#etar{position:absolute;left:0;right:0;bottom:10px;z-index:500;display:flex;justify-content:center;align-items:center;gap:14px;pointer-events:none}#etar>*{pointer-events:auto}#etar [hidden]{display:none}#gob{background:#1b8a6b;color:#fff;border:0;border-radius:22px;font-weight:900;letter-spacing:.08em;padding:9px 21px;font-size:18px;box-shadow:0 2px 8px #0004}#gob.stop{background:#b3361a}
-#eta{background:#fff;border-radius:20px;padding:6px 14px;font-weight:800;font-size:16.8px;box-shadow:0 2px 8px #0004;white-space:nowrap}
+#etar{position:absolute;left:0;right:0;bottom:10px;z-index:500;display:flex;justify-content:center;align-items:center;gap:10px;padding:0 8px;box-sizing:border-box;pointer-events:none}#etar>*{pointer-events:auto}#etar [hidden]{display:none}#gob{background:#1b8a6b;color:#fff;border:0;border-radius:22px;font-weight:900;letter-spacing:.08em;padding:9px 21px;font-size:18px;box-shadow:0 2px 8px #0004}#gob.stop{background:#b3361a}
+#eta{background:#fff;border-radius:20px;padding:6px 12px;font-weight:800;font-size:clamp(12.5px,4.1vw,16.8px);box-shadow:0 2px 8px #0004;white-space:nowrap;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
 #stats{text-align:center;padding:6px 8px;font-size:13px;font-weight:700;background:#fff;border-top:1px solid #e6dcc6;white-space:nowrap}
 .mbar{flex:none;display:grid;grid-template-columns:1fr 84px 1fr;background:#2f5d50;padding-bottom:calc(env(safe-area-inset-bottom,0px)*.2)}
 .mbar button,.mbar a{display:flex;align-items:center;justify-content:center;height:57.6px;background:none;border:0;padding:0;color:#fff;text-decoration:none}
@@ -1346,6 +1346,7 @@ var CATS=[['Thrift','Thrift Store'],['Vintage','Curated Shop'],['Antiques','Anti
 var QS=[['Lookout Loop','lookout','Hand-picked shops around Chattanooga, plus Fort O.'],['Scenic City Loop','scenic','Hand-picked Chattanooga area shops.'],['North Chatt Loop','north','Every shop north of the river to Soddy-Daisy.'],['Vintage Loop','vint','All the curated vintage and antique shops.']];
 /* ---------- hours ---------- */
 function hrsToday(s,now){var h=dec(s.h||''),d=now.getDay(),res=null;
+ if(now.getMonth()===11&&now.getDate()===25)return{closed:true};/* Christmas Day: shops are closed unless their listing says otherwise */
  /* v36.192: also reads "Daily 10-7", "Fri/Sat 11-7" and "Mon/Tue/Wed/Fri/Sat 10-7", and early openings like flea markets' "6-5" */
  function inDays(spec){if(/^daily$/i.test(spec))return true;return spec.split('/').some(function(p){var r=/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:-(Sun|Mon|Tue|Wed|Thu|Fri|Sat))?$/.exec(p.trim());if(!r)return false;var a=DAYS.indexOf(r[1]),b=r[2]?DAYS.indexOf(r[2]):a;return a<=b?(d>=a&&d<=b):(d>=a||d<=b)})}
  h.split('·').forEach(function(seg){seg=seg.trim();var m=/^(Daily|(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:-(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))?(?:\/(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:-(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))?)*)\s+(.*)$/i.exec(seg);if(!m)return;
