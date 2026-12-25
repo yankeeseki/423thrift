@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://423thrift.com/og-image.png">
 <link rel="apple-touch-icon" href="/itemsearch/apple-touch-icon.png">
 <link rel="manifest" href="/itemsearch/manifest.webmanifest">
-<meta name="theme-color" content="#f2ead9">
+<meta name="theme-color" content="#2f5d50">
 <script>/* v27.3 (Mod): the app look is ONLY for the stand-alone ThriftiVision app. That app opens at /itemsearch/?app=1 (see manifest start_url), or, from an iPhone home-screen shortcut, straight at /itemsearch/ with no page before it; the window remembers it. A trip from the Trail app arrives from a Trail page, so it is not the app. The Trail website, and the Trail app's own Image Search page, stay as they were. */try { var tivStand = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone; if (tivStand && (/[?&]app=1\b/.test(location.search) || (document.referrer === "" && /^\/itemsearch/.test(location.pathname)))) sessionStorage.setItem("tivApp", "1"); if (tivStand && sessionStorage.getItem("tivApp") === "1") document.documentElement.classList.add("tiv-app"); } catch (e) {}</script>
 <meta name="apple-mobile-web-app-title" content="ThriftiVision">
 <link rel="icon" href="/favicon.ico">
@@ -39,10 +39,13 @@
   /* Brand colors only (no logos): Google blue #1A73E8, eBay red #E53238. */
   .btn.tiv { background:#c98a2b; border-color:#c98a2b; color:#2c2417; } /* v27.7 (Mod): the ThriftiVision photo button is brand mustard so it is not close to the blue Google or red eBay buttons */
   .btn.tiv.alt { background:var(--card); color:#7f610b; }
+  #tivbtns { flex-wrap:wrap; } #tivbtns #snap { flex:1 1 0; } #tivbtns #lib { order:5; flex:1 1 100%; background:none; border:0; color:var(--taupe); font-weight:600; font-size:15px; text-decoration:underline; padding:8px; } /* V3: Library is a quiet text link under Take Photo */
+  .wrap { min-height:calc(100vh - 40px); min-height:calc(100dvh - 40px); display:flex; flex-direction:column; } .wrap > .card { width:100%; } .wrap > #tiv { margin-top:auto; } .wrap > #lookup { margin-top:auto; margin-bottom:14px !important; } body > #disc { width:calc(100% - 32px); margin:0 auto 22px; } /* V3: Take Photo sits near the middle of the screen, the Google and eBay buttons near the bottom */
   .btn.brand-g { background:#1A73E8; border-color:#1A73E8; color:#fff; }
   .btn.brand-e { background:#E53238; border-color:#E53238; color:#fff; }
   .btn.brand-s { background:#86B817; border-color:#86B817; color:#2c2417; } /* eBay logo green; dark text because white is hard to read on it */
   .btn:focus-visible, input:focus-visible { outline:3px solid var(--olive); outline-offset:2px; }
+  #live { display:none; width:100%; max-height:300px; object-fit:cover; border-radius:10px; background:#000; margin-bottom:12px; }
   #preview { display:none; width:100%; max-height:300px; object-fit:contain; border-radius:10px; background:#e7dec5; margin-bottom:12px; }
   label { display:block; font-weight:700; font-size:14px; margin-bottom:6px; }
   input[type=text] { width:100%; font-family:inherit; font-size:16px; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
@@ -50,7 +53,7 @@
   .status.err { color:var(--rust); font-weight:600; }
   .note { font-size:12px; color:var(--taupe); margin:12px 0 0; }
   #results { display:none; margin-top:4px; }
-  #file { display:none; }
+  #file, #file2 { display:none; }
   .spin { display:inline-block; width:14px; height:14px; border:2px solid var(--line); border-top-color:var(--rust); border-radius:50%; animation:sp .8s linear infinite; vertical-align:-2px; margin-right:6px; }
   .btn[disabled] { opacity:.45; cursor:default; }
   .two { border:1.5px solid var(--line); border-radius:10px; background:#fff; overflow:hidden; }
@@ -161,6 +164,51 @@
   .sm-menu a{display:block!important;width:auto!important;margin:0!important;padding:11px 12px!important;border:none!important;border-radius:8px!important;background:none!important;color:var(--ink)!important;text-decoration:none!important;font-size:15px!important;font-weight:600!important;font-family:system-ui,sans-serif!important;text-align:left!important}
   .sm-menu a:hover,.sm-menu a:focus-visible{background:var(--paper)!important;color:var(--rust)!important;outline:none}
   @keyframes sp { to { transform:rotate(360deg); } }
+
+  /* ---- V3 look (test page): green top bar, cream background, white rounded cards, green accents ---- */
+  :root { --paper:#faf6ec; --card:#fff; --line:#e3d8bd; --rust:#d4572b; --olive:#2f5d50; --slate:#2f5d50; --taupe:#6b5e45; }
+  body { background:var(--paper); font-family:'Libre Franklin',system-ui,sans-serif; }
+  .topbar, html .wrap > header.sitehead { background:#2f5d50 !important; border-bottom:0 !important; padding:12px 14px !important; gap:0 !important; flex-wrap:nowrap !important; align-items:center !important; }
+  html body .topbar .sm-btn, html body .sitehead .sm-btn { position:absolute !important; top:0 !important; right:2px !important; margin:0 !important; width:50px !important; height:46px !important; }
+  html body .topbar .sm-btn svg { width:30px !important; height:30px !important; }
+  .topbar, html .wrap > header.sitehead { min-height:46px; position:sticky; }
+  .topbar a.sitetitle picture, .topbar a.sitetitle img { display:none; }
+  .topbar a.sitetitle { font:800 clamp(13px,4vw,20px)/1.1 'Libre Franklin',system-ui,sans-serif !important; letter-spacing:.07em; text-transform:uppercase; color:#fff !important; white-space:nowrap; }
+  .topbar a.sitetitle::after { content:'Chattanooga Thrift Trail'; }
+  .topbar a.sitetitle:hover { text-decoration:none; }
+  html body .topbar .tiv-home{position:absolute;left:2px;top:0;width:50px;height:46px;display:flex;align-items:center;justify-content:center;z-index:2}
+  html body .topbar{padding:8px 12px !important;min-height:0 !important}
+  html body .topbar a.sitetitle{flex:1 1 auto;margin:0 !important;padding:0 !important;text-align:center;font:800 17px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif !important;letter-spacing:.06em}
+  body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#2f5d50;z-index:60}
+  #tbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 84px 1fr;background:#2f5d50;padding-bottom:calc(env(safe-area-inset-bottom,0px)*.2)}
+  #tbar a{display:flex;align-items:center;justify-content:center;height:57.6px;color:#fff;text-decoration:none}
+  #tbar a:nth-child(2){border-left:1px solid #ffffff55;border-right:1px solid #ffffff55}
+  #tbar svg{display:block;margin:0 auto}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px)*.2) !important}
+  html body .topbar .sm-btn, html body .sm-menu { display:none !important; }
+  html body .topbar { justify-content:center !important; max-height:120px; overflow:hidden; transition:max-height .35s, padding .35s, min-height .35s, opacity .35s; }
+  html body .topbar.gone { max-height:0 !important; min-height:0 !important; padding-top:0 !important; padding-bottom:0 !important; opacity:0; }
+  .topbar .sm-btn, .sitehead .sm-btn, .sm-btn:hover, .sm-btn[aria-expanded=true] { color:#fff !important; }
+  .card { border:1.5px solid #e3d8bd; border-radius:16px; box-shadow:none; background:#fff; }
+  .btn { border-radius:14px; font-weight:800; letter-spacing:.01em; padding:15px 16px; }
+  .btn.tiv { background:#2f5d50; border-color:#2f5d50; color:#fff; }
+  .btn.tiv.alt { background:#f6efdc; border-color:#cdbf9b; color:#2f5d50; }
+/* v36.218: Library sits at the right; the three outside search buttons are quiet so they no longer look like v1 */
+#lib { text-align:right; padding:8px 4px 0; }
+.btn.brand-g,.btn.brand-e,.btn.brand-s { background:#fff; border-color:#cdbf9b; color:#2f5d50; }
+  .btn.alt { background:#f6efdc; border-color:#cdbf9b; color:#4a3f2d; }
+  .btn.brand-g, .btn.brand-e, .btn.brand-s { border-radius:14px; }
+  .est { background:#fbf6ea; border-color:#e3d8bd; border-radius:14px; }
+  .est-head { color:#2f5d50; letter-spacing:.08em; }
+  .est-match { border-color:#e3d8bd; border-radius:14px; }
+  .est-match .em-p { color:#d4572b; }
+  .cond button, .calc-ex button { background:#f6efdc; border-color:#cdbf9b; color:#4a3f2d; border-radius:12px; }
+  .cond button[aria-pressed=true], .calc-ex button[aria-pressed=true] { background:#2f5d50; border-color:#2f5d50; color:#fff; }
+  .calc { background:#fbf6ea; border-color:#e3d8bd; border-radius:14px; }
+  .calc-fill { background:#2f5d50; } .calc-fill.thin { background:#c98a2b; } .calc-fill.pass { background:#d4572b; }
+  input[type=text], .two { border-color:#e3d8bd; border-radius:12px; }
+  .linkbtn { color:#2f5d50; }
+  .status.err { color:#d4572b; }
 </style>
 <script>
   window.CTT_GA_ID = 'G-6DXP5B81PJ';
@@ -179,9 +227,10 @@
 
   <div class="card" id="tiv">
     <h2>ThriftiVision</h2>
+    <video id="live" playsinline muted autoplay></video>
     <img id="preview" alt="Your photo">
-    <div class="btnrow" id="tivbtns"><button type="button" class="btn tiv" id="snap">&#128247; Take or Choose a Photo</button><button type="button" class="btn tiv alt" id="retry" hidden>&#8635; Try Again</button></div>
-    <input type="file" id="file" accept="image/*">
+    <div class="btnrow" id="tivbtns"><button type="button" class="btn tiv" id="snap">&#128247; Take Photo</button><button type="button" class="btn tiv alt" id="lib">Library</button><button type="button" class="btn tiv alt" id="retry" hidden>&#8635; Try Again</button></div>
+    <input type="file" id="file" accept="image/*" capture="environment"><input type="file" id="file2" accept="image/*">
     <p class="status" id="status" role="status" aria-live="polite"></p>
     <div id="results">
       <label for="q">We think it is this. Add accurate details.</label>
@@ -216,14 +265,14 @@
   </div>
 
   <div class="card" id="lookup">
-    <a class="btn brand-g" id="lens" href="https://lens.google.com/" target="_blank" rel="noopener">&#128247; Google Image Search</a>
-    <a class="btn brand-e" id="ebaycam" href="https://www.ebay.com/" target="_blank" rel="noopener">&#128247; eBay Image Search</a>
-    <a class="btn brand-s" id="sold" target="_blank" rel="noopener" style="display:none">&#128269; eBay Sold Search</a>
+    <a class="btn brand-g" id="lens" href="https://lens.google.com/" target="_blank" rel="noopener">&#128247; Google Lens</a>
+    <a class="btn brand-e" id="ebaycam" href="https://www.ebay.com/" target="_blank" rel="noopener">&#128247; eBay Photo</a>
+    <a class="btn brand-s" id="sold" target="_blank" rel="noopener">&#128269; eBay Sold</a>
   </div>
 
-  <div class="card" id="disc"><button type="button" class="tiv-disc-x" id="discx" aria-label="Close disclaimer">&times;</button><p class="tiv-disc">ThriftiVision values are educated guesses based on current eBay listings. They are not appraisals or guarantees, and real prices can differ. Use your own judgment before you buy or sell. The Chattanooga Thrift Trail is not responsible for buying or resale decisions.</p></div>
 
 </div>
+  <div class="card" id="disc"><button type="button" class="tiv-disc-x" id="discx" aria-label="Close disclaimer">&times;</button><p class="tiv-disc">ThriftiVision values are educated guesses based on current eBay listings. They are not appraisals or guarantees, and real prices can differ. Use your own judgment before you buy or sell. The Chattanooga Thrift Trail is not responsible for buying or resale decisions.</p></div>
 
 <script>
 /* v27.2 (Mod): ThriftiVision can be installed as its own app (own manifest and icon); the Trail's background file keeps it installable */
@@ -267,7 +316,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
     d.style.setProperty('--ph', fs + 'px');
   }
   window.addEventListener('resize', fitHint);
-  function setRes(on) { results.style.display = on ? 'block' : 'none'; if (on) fitHint(); $('sold').style.display = on ? 'block' : 'none'; }
+  function setRes(on) { results.style.display = on ? 'block' : 'none'; if (on) fitHint(); }
   var tickTimer = null;
   function stopTicker() { if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } }
   var SERIOUS = ["Examining the photo closely...", "Inspecting the item’s finer details...", "Reading tags and maker marks...", "Checking labels for identifying clues...", "Looking for stamps and signatures...", "Studying the item’s construction...", "Identifying the object type...", "Classifying the item’s style...", "Estimating the item’s age...", "Examining materials and finishes...", "Comparing patterns and designs...", "Decoding vintage manufacturer markings...", "Checking for original labels...", "Researching the item’s history...", "Narrowing down the era...", "Identifying unusual design features...", "Selecting useful search terms...", "Building a targeted search...", "Finding the right keywords...", "Refining the item description...", "Matching details to listings...", "Scanning current eBay listings...", "Comparing similar items on eBay...", "Reviewing recent listing activity...", "Checking comparable vintage pieces...", "Weighing condition and rarity...", "Comparing materials and craftsmanship...", "Cross-checking maker information...", "Evaluating similar designs...", "Reviewing available market examples...", "Sorting through comparable listings...", "Checking variations in style...", "Investigating possible manufacturers...", "Looking for matching patterns...", "Comparing vintage production details...", "Assessing the item’s condition...", "Calculating an estimated market value...", "Working through the valuation...", "Weighing the available evidence...", "Fine-tuning the estimate..."];
@@ -296,8 +345,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
     var t = encodeURIComponent(full());
     var on = !!t;
     var ec = '&LH_ItemCondition=' + cond.map(function (c) { return EBAY_COND[c]; }).join('|').replace(/\|/g, '%7C');
-    $('sold').href = on ? 'https://www.ebay.com/sch/i.html?_nkw=' + t + '&LH_Sold=1&LH_Complete=1' + ec : '#';
-    ['sold'].forEach(function (id) { $(id).style.opacity = on ? '1' : '.5'; $(id).style.pointerEvents = on ? '' : 'none'; });
+    $('sold').href = on ? 'https://www.ebay.com/sch/i.html?_nkw=' + t + '&LH_Sold=1&LH_Complete=1' + ec : '#'; /* V3: always visible; with nothing typed yet, a tap opens the item name box instead */
+    
   }
   var cond = ['good'], EBAY_COND = { 'new': '1000', like: '1500|1750|2750', good: '2000|2010|2020|2030|2500|3000|4000|5000', fair: '6000', poor: '7000' }; /* v26.1 (Mod): condition (New / Used / For Parts, Used by default) narrows the estimate and the eBay links */
   var lastKw = {}, priced = '', approx = 0;
@@ -409,7 +458,18 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
   }
 
   [['lens','tiv_google_search'],['ebaycam','tiv_ebay_search'],['sold','tiv_ebay_sold']].forEach(function (x) { var el = $(x[0]); if (el) el.addEventListener('click', function () { cttTrack(x[1]); }); });
-  snap.addEventListener('click', function () { fileEl.value = ''; fileEl.click(); });
+  /* The camera is already open when the page opens (phones): tap Take Photo and the photo is used right away, no "Use Photo" step. If the camera is not allowed, Take Photo opens the phone's camera as before. */
+  var live = $('live'), stream = null, camDenied = false;
+  function camOn() { try { if (stream || camDenied || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false; navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false }).then(function (st) { if (document.hidden) { st.getTracks().forEach(function (t) { t.stop(); }); return; } stream = st; live.srcObject = st; live.style.display = 'block'; preview.style.display = 'none'; document.documentElement.classList.remove('tiv-photo'); try { live.play(); } catch (e) {} }).catch(function () { camDenied = true; stream = null; }); return true; } catch (e) { camDenied = true; return false; } }
+  function camOff() { try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} stream = null; live.srcObject = null; live.style.display = 'none'; }
+  snap.addEventListener('click', function () {
+    if (stream && live.videoWidth) { var cv = document.createElement('canvas'); cv.width = live.videoWidth; cv.height = live.videoHeight; cv.getContext('2d').drawImage(live, 0, 0); cv.toBlob(function (b) { if (!b) return; camOff(); var f; try { f = new File([b], 'photo.jpg', { type: 'image/jpeg' }); } catch (e) { f = b; } usePhoto(f); }, 'image/jpeg', 0.92); return; }
+    if (!stream && !camDenied && photo && camOn()) return; /* New Photo: open the camera again */
+    fileEl.value = ''; fileEl.click();
+  });
+  if (window.matchMedia && matchMedia('(pointer:coarse)').matches) { setTimeout(function () { if (!photo) camOn(); }, 300); document.addEventListener('visibilitychange', function () { if (document.hidden) camOff(); else if (!photo) camOn(); }); window.addEventListener('pagehide', camOff); }
+  $('sold').addEventListener('click', function (e) { if (!full()) { e.preventDefault(); setRes(true); q.focus(); } });
+  $('lib').addEventListener('click', function () { $('file2').value = ''; $('file2').click(); });
   $('retry').addEventListener('click', function () { if (!lastName && q.value) lastName = q.value; readPhoto(true); }); /* v27.1 (Mod): Try Again reads the same photo again and tells the reader the first name was wrong */
 
   // Shrink the photo before sending: smaller upload, faster answer, and it stays well under the free limits.
@@ -442,17 +502,19 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
     } else viaImg();
   }
 
-  fileEl.addEventListener('change', function () {
-    var f = fileEl.files && fileEl.files[0]; if (!f) return;
+  function onPick(ev) {
+    var inp = ev.target, f = inp.files && inp.files[0]; if (!f) return; usePhoto(f); }
+  function usePhoto(f) {
     setRes(false); setStatus('');
     shrink(f, function (err, dataUrl) {
       if (err) { photo = ''; refresh(); setStatus('That photo would not open. Try another.', true); return; }
       photo = dataUrl; preview.src = dataUrl; preview.style.display = 'block'; document.documentElement.classList.add('tiv-photo');
-      snap.innerHTML = '&#128247; New Photo'; $('retry').hidden = false; $("tivbtns").className = 'btnrow wide';
+      snap.innerHTML = "&#128247; New Photo"; $('retry').hidden = false; $("tivbtns").className = 'btnrow wide';
       refresh();
       readPhoto(); // reads the photo right away
     });
-  });
+  }
+  fileEl.addEventListener('change', onPick); $('file2').addEventListener('change', onPick);
 
   var lastName = '';
   function readPhoto(again) {
@@ -480,6 +542,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { window.add
   links();
 })();
 </script>
+<script>setTimeout(function(){var t=document.querySelector(".topbar");if(t)t.classList.add("gone")},15000)</script>
 <script src="/menu.js" defer></script>
+<div id="tbar"><a href="/#build" aria-label="Build your trail"><svg width="24.7" height="22" viewBox="0 0.3 24 21.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="#2f5d50"/><circle cx="19.4" cy="16.3" r="2" fill="#2f5d50"/><circle cx="4.6" cy="16.3" r="2" fill="#2f5d50"/></svg></a><a href="/itemsearch/" aria-label="ThriftiVision"><svg width="33" height="22" viewBox="0 4 24 16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></a><a href="/#more" aria-label="Menu"><svg width="34.8" height="19.9" viewBox="0 5.15 24 13.7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></a></div>
 </body>
 </html>

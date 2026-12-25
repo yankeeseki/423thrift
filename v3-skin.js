@@ -4,7 +4,7 @@
    Preview any page: add ?v3=1 to its address (?v3=0 turns it off).
    To shift the branding later, change the colors in PALETTE; nothing else needs to move. */
 (function () {
-  var LIVE = false;
+  var LIVE = true;
   var PALETTE = {
     green: '#2f5d50',  /* top bar, bottom bar, buttons, headings, links */
     orange: '#d4572b', /* small accents */

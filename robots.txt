@@ -1,6 +1,4 @@
 User-agent: *
-Disallow: /launch-preview/
-Disallow: /how-to-preview/
 Allow: /
 
 Sitemap: https://423thrift.com/sitemap.xml
