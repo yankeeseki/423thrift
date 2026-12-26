@@ -175,6 +175,7 @@
     caches.open('ctt-routes').then(function (c) {
       var list = LEGS.want.splice(0).concat(legPairs()), i = 0;
       (function next() {
+        if (LEGS.want.length) list.splice.apply(list, [i, 0].concat(LEGS.want.splice(0))); // v36.242: roads the trail on screen is missing jump the queue
         if (document.hidden || navigator.onLine === false || i >= list.length) { LEGS.run = 0; return; }
         if (Date.now() - lastInput < 1200) { setTimeout(next, 800); return; }
         var p = list[i++], a = p[0], b = p[1], k = lkey(a, b); if (LEGS.done[k]) { next(); return; }
