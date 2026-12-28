@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><script>(function(){var q=location.search;if(/[?&](trip|shop|overrides)=/.test(q))location.replace("/v1/"+q+location.hash)})()</script><meta charset="utf-8"><link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin><link rel="preconnect" href="https://router.project-osrm.org" crossorigin><link rel="preconnect" href="https://routing.openstreetmap.de" crossorigin><link rel="preconnect" href="https://basemaps.cartocdn.com" crossorigin>
-<meta name="ctt-build" content="v36.243-20261226"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2f5d50">
+<meta name="ctt-build" content="v36.244-20261228"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2f5d50">
 
 <title>Thrift Stores Near Me in Chattanooga: Open Now Map &amp; Route</title>
 <meta name="description" content="Find thrift stores near you in Chattanooga. See which of 50+ thrift, vintage and antique shops are open now, check hours and deals, and follow a route.">
@@ -1464,6 +1464,10 @@ function gstyle(m){
   }
 /* if this browser can't draw the map (no WebGL, map library not loaded), keep the rest of the app working: every map call becomes a harmless no-op */
 var map;try{map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[-85.3097,35.0456],zoom:11,attributionControl:{compact:true}})}catch(e){window.cttNoMap=String(e&&e.message||e).slice(0,80);
+ /* v36.244: in-app browsers (Instagram, Facebook) can open the page in the background, where the phone refuses to start the map. As soon as the page is on screen and the phone can draw maps again, reload once so the map starts (at most once every 2 minutes, so a computer that can never draw maps doesn't keep reloading) */
+ if(typeof maplibregl!=='undefined')(function(){function again(){if(document.hidden||(document.hasFocus&&!document.hasFocus()))return;var g=null;try{var c=document.createElement('canvas');g=c.getContext('webgl2')||c.getContext('webgl')}catch(x){}if(!g)return;try{var lc=g.getExtension('WEBGL_lose_context');if(lc)lc.loseContext()}catch(x){}
+  try{if(Date.now()-(+sessionStorage.getItem('cttGLre')||0)<120000)return;sessionStorage.setItem('cttGLre',String(Date.now()))}catch(x){return}try{window.cttBB&&window.cttBB('glretry')}catch(x){}location.reload()}
+  window.addEventListener('focus',again);window.addEventListener('pageshow',again);document.addEventListener('visibilitychange',again);setTimeout(again,1500)})();
  map=(function(){var p,f=function(){return p};p=new Proxy(f,{get:function(t,k){if(k==='then'||typeof k==='symbol')return undefined;if(k==='valueOf')return function(){return 0};if(k==='toString')return function(){return''};if(/^(loaded|isStyleLoaded|isMoving|getLayer|getStyle|getCanvas|getContainer|queryRenderedFeatures)$/.test(k))return k==='getCanvas'||k==='getContainer'?function(){return document.createElement('canvas')}:k==='queryRenderedFeatures'?function(){return[]}:function(){return k==='getStyle'?{layers:[]}:undefined};return p},apply:function(){return p}});return p})()}
 /* attribution stays collapsed (tap the i to read it) */
 /* double tap on the map recenters on the whole trail instead of zooming in */
