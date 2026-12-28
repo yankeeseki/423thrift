@@ -180,7 +180,7 @@
         if (Date.now() - lastInput < 1200) { setTimeout(next, 800); return; }
         var p = list[i++], a = p[0], b = p[1], k = lkey(a, b); if (LEGS.done[k]) { next(); return; }
         c.match(k).then(function (h) { if (h) { LEGS.done[k] = 1; return 0; } return legFetch(a, b).then(function (j) { LEGS.done[k] = 1; return c.put(k, new Response(JSON.stringify(j))).then(function () { return 1; }); }).catch(function () { return -1; }); })
-          .then(function (r) { setTimeout(next, r === 1 ? 600 : (r === -1 ? 3000 : 0)); });
+          .then(function (r) { setTimeout(next, r === 1 ? 1100 : (r === -1 ? 3000 : 0)); }); // v36.246: about 1 request a second per routing server, so the free servers don't turn the phone away
       })();
     }).catch(function () { LEGS.run = 0; });
   }
